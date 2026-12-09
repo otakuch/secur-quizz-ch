@@ -77,3 +77,18 @@ L'attribution est portée par `asset.copyright` du GLB, affichée sur chaque exe
 ## Polices
 
 Inter (sous-ensemble latin, variable) et IBM Plex Mono, empaquetées. Aucun de ces sous-ensembles ne contient `₂ ≤ ≥ →` : ces quatre glyphes sont rendus par la police système, comme avec les polices précédentes.
+
+## Illustrations de cas — lot démo
+
+Source : `SECUR_QUIZ_Illustrations_Cas_Demo.zip` (4 images × 400/800 px, WebP, **générées par IA**). Emplacement : `public/assets/secur-quiz/cases/`. Manifeste et SHA-256 : `docs/design/cases-manifest.json`, vérifiés par `tests/illustrations.test.ts`. Aucune croix ni emblème protégé relevé à l'agrandissement des insignes et du véhicule.
+
+L'affectation aux cas vit dans `content/illustrations.json`. Critère : une image peut différer dans les détails, **jamais sur un élément qui pèse sur la décision** (sécurité de la scène, mécanisme, nombre et état des victimes).
+
+| Image | Affectation | Motif |
+|---|---|---|
+| Douleur thoracique | IAS3-01, briefing | Tableau clinique concordant. ⚠️ Décor différent : salon, alors que le cas décrit un passant sur un banc, rue de Berne |
+| Accueil au PMA | CAT-01, première question en phase PMA | Tente PMA en montagne, cohérente avec le Grand-Saint-Bernard |
+| Collision multiple | **Non affectée** | Car debout, route sèche, aucun camion — le briefing de CAT-01 décrit un car couché sur le flanc, de la neige, du verglas, une falaise |
+| Hémorragie de jambe | **Non affectée** | Aucun cas publié ne décrit une plaie de jambe chez un randonneur |
+
+Les références du lot (`IAS3-DEMO-01`, `CAT-02`, `CAT-03`…) désignaient le prototype HTML, pas le corpus : elles n'ont pas été reprises telles quelles.

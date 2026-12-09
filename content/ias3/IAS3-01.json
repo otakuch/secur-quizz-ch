@@ -53,10 +53,57 @@
         "gestion-de-l-airway-et-spo"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-01-Q01-S",
+      "text": "Approche initiale : l'homme est conscient, pâle, sudorifère. L'alarme 144 est donnée. Quelle est votre première série d'actions ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 98,
+        "spo2": 93,
+        "bp": {
+          "systolic": 162,
+          "diastolic": 98
+        },
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-01-Q01-S-C1",
+          "text": "Position demi-assise, O₂ selon délégation médicale, oxymètre et tension, DAE à portée",
+          "correct": true
+        },
+        {
+          "id": "IAS3-01-Q01-S-C2",
+          "text": "Allonger à plat jambes surélevées, et lui faire croquer une aspirine 500 mg de la pharmacie",
+          "correct": false
+        },
+        {
+          "id": "IAS3-01-Q01-S-C3",
+          "text": "Le faire marcher jusqu'à l'infirmerie pour l'examiner au calme, puis rappeler le 144",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ X-ABCDE dans votre champ : la position demi-assise soulage le cœur et la respiration, l'oxygène s'administre selon la délégation médicale de votre service, l'oxymètre et le tensiomètre documentent l'évolution. Le DAE à portée anticipe l'arrêt cardiaque, un risque réel dans un syndrome coronarien.",
+        "incorrect": "❌ Aucun médicament sans ordre médical, aspirine comprise. Un patient suspect d'infarctus ne marche pas : tout effort augmente le besoin en oxygène du cœur. Il reste sur place, au repos, surveillé, DAE prêt.",
+        "naca": "NACA IV – Urgence vitale potentielle (SCA probable)"
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -78,7 +125,7 @@
       "choices": [
         {
           "id": "IAS3-01-Q02-C1",
-          "text": "Signaler le traitement anticoagulant au médecin, éviter aspirine sans ordre médical, préparer défibrillateur",
+          "text": "Signaler le traitement antiagrégant au médecin, éviter aspirine sans ordre médical, préparer défibrillateur",
           "correct": true
         },
         {
@@ -101,10 +148,56 @@
         "reanimation-cardiopulmonaire-src-2021"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-01-Q02-S",
+      "text": "Le patient vous dit qu'il prend du Plavix, « pour fluidifier le sang ». Que faites-vous de cette information ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 92,
+        "bp": {
+          "systolic": 158,
+          "diastolic": 96
+        },
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "supra_st",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-01-Q02-S-C1",
+          "text": "Vous la notez et la transmettez aux secours, sans rien modifier vous-même",
+          "correct": true
+        },
+        {
+          "id": "IAS3-01-Q02-S-C2",
+          "text": "Vous lui donnez une aspirine en plus, puisque l'infarctus la justifie toujours",
+          "correct": false
+        },
+        {
+          "id": "IAS3-01-Q02-S-C3",
+          "text": "Vous lui conseillez de sauter sa prochaine dose de Plavix par prudence aujourd'hui",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le Plavix (clopidogrel) est un antiagrégant plaquettaire : une information décisive pour l'équipe médicale, qui adaptera le traitement. Votre rôle : recueillir, noter, transmettre — avec l'heure de la dernière prise si le patient la connaît.",
+        "incorrect": "❌ Ajouter, retirer ou modifier un médicament n'est pas dans vos compétences, même pour un produit en vente libre. Le traitement habituel du patient est une information à transmettre, pas à ajuster.",
+        "naca": "NACA IV – Urgence vitale potentielle (SCA probable)"
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -150,10 +243,57 @@
         "reanimation-cardiopulmonaire-src-2021"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-01-Q03-S",
+      "text": "Brutalement, le pouls tombe à 48/min à l'oxymètre, TA 88/60, et le patient devient somnolent. Que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 48,
+        "spo2": 91,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 60
+        },
+        "rr": 18,
+        "gcs": 14,
+        "ecg": "bav3",
+        "state": "subconscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-01-Q03-S-C1",
+          "text": "Allonger à plat, O₂ maintenu, rappeler le 144 pour signaler l'aggravation, DAE prêt",
+          "correct": true
+        },
+        {
+          "id": "IAS3-01-Q03-S-C2",
+          "text": "Le relever en position assise pour le stimuler et le garder bien éveillé jusqu'aux secours",
+          "correct": false
+        },
+        {
+          "id": "IAS3-01-Q03-S-C3",
+          "text": "Ne rien changer : la baisse de tension vient de la douleur, elle va se corriger seule",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Pouls lent, tension basse et somnolence : l'état s'aggrave, un choc d'origine cardiaque est probable. Allongé à plat, le cerveau est mieux irrigué. Rappeler le 144 permet à la centrale d'adapter les moyens engagés (médecin d'urgence). Le DAE est prêt : l'arrêt cardiaque peut survenir.",
+        "incorrect": "❌ Asseoir ou relever un patient en choc fait chuter l'irrigation du cerveau. Toute aggravation se signale immédiatement au 144 : les moyens engagés au départ ne correspondent peut-être plus à la situation.",
+        "naca": "NACA V – Choc cardiogénique"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -195,10 +335,53 @@
         "reanimation-cardiopulmonaire-src-2021"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-01-Q04-S",
+      "text": "Le patient perd connaissance et ne respire plus normalement. Action immédiate ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 0,
+        "spo2": 0,
+        "rr": 0,
+        "gcs": 3,
+        "ecg": "fv",
+        "state": "arrêt"
+      },
+      "choices": [
+        {
+          "id": "IAS3-01-Q04-S-C1",
+          "text": "Compressions immédiates (30:2), DAE posé dès qu'il arrive, choc s'il est conseillé",
+          "correct": true
+        },
+        {
+          "id": "IAS3-01-Q04-S-C2",
+          "text": "Coup de poing sur le sternum, puis contrôle du pouls carotidien pendant 30 secondes",
+          "correct": false
+        },
+        {
+          "id": "IAS3-01-Q04-S-C3",
+          "text": "Insufflations seules en attendant le DAE, pour ne pas abîmer les côtes du patient",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ BLS-AED selon le SRC : inconscient et respiration anormale = arrêt cardiaque. Compressions sans délai, DAE dès que possible : c'est lui qui analyse le rythme, pas vous. Chaque minute sans choc sur une fibrillation fait chuter la survie d'environ 10 %.",
+        "incorrect": "❌ Le coup de poing sternal n'est plus recommandé, et la recherche du pouls retarde les compressions. Les insufflations seules n'assurent aucune circulation. Compressions et DAE, immédiatement.",
+        "naca": "NACA VII – Arrêt cardiorespiratoire"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -247,6 +430,54 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-01-Q05-S",
+      "text": "Après 2 chocs, le patient respire de nouveau normalement mais reste inconscient. Que faites-vous en attendant les secours ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 72,
+        "spo2": 97,
+        "bp": {
+          "systolic": 118,
+          "diastolic": 78
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-01-Q05-S-C1",
+          "text": "PLS, DAE laissé branché, O₂ maintenu, respiration réévaluée en continu, heure notée",
+          "correct": true
+        },
+        {
+          "id": "IAS3-01-Q05-S-C2",
+          "text": "Retirer les électrodes du DAE pour éviter un choc accidentel pendant la surveillance",
+          "correct": false
+        },
+        {
+          "id": "IAS3-01-Q05-S-C3",
+          "text": "L'asseoir contre le mur pour qu'il respire mieux, et lui faire boire de l'eau sucrée dès son réveil",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après un retour de circulation, le risque de nouvel arrêt est élevé : le DAE reste branché, électrodes en place, et la respiration est contrôlée en permanence. La PLS protège les voies aériennes d'un patient inconscient qui respire. Notez l'heure du retour de la respiration et le nombre de chocs pour la transmission.",
+        "incorrect": "❌ Le DAE ne délivre jamais de choc sans analyse : on ne retire pas les électrodes. Un patient inconscient ne boit rien (risque d'inhalation) et ne s'assoit pas : il est en PLS, sous surveillance continue.",
+        "naca": "NACA VI – Post-ACR stabilisé"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     }
   ]

@@ -21,7 +21,9 @@ import { Scope } from './components/Scope';
 import { Flashcards } from './routes/Flashcards';
 import { AppShell, useOnline, type Section } from './ui/AppShell';
 import { AnatomyNav, type ExerciseId } from './ui/AnatomyNav';
-import { Icon, Photo } from './ui/Icon';
+import { CaseFigure, Icon, Photo } from './ui/Icon';
+import { FEATURES } from './config/features';
+import { caseIllustration } from './content/illustrations';
 import type { IconName } from './ui/assets';
 
 /**
@@ -29,9 +31,9 @@ import type { IconName } from './ui/assets';
  * exercice. Sans cela, ~600 Ko de moteur alourdiraient l'écran d'accueil
  * pour tous les utilisateurs, y compris ceux qui ne feront jamais de 3D.
  */
-const Practice = lazy(() =>
-  import('./routes/Practice').then((m) => ({ default: m.Practice }))
-);
+const Practice = FEATURES.practice
+  ? lazy(() => import('./routes/Practice').then((m) => ({ default: m.Practice })))
+  : null;
 import './styles/app.css';
 import './styles/clinical.css';
 import './styles/flashcards.css';
@@ -215,7 +217,10 @@ function Home({
     () => ({ ias3: publishedCases('ias3'), catastrophe: publishedCases('catastrophe') }),
     []
   );
-  const total = (mode: Mode) => counts[mode].reduce((n, c) => n + c.questionCount, 0);
+  // Par niveau : une variante secouriste et son original « santé » ne
+  // doivent pas être comptés deux fois.
+  const total = (mode: Mode) =>
+    counts[mode].reduce((n, c) => n + (c.levelCounts?.[level] ?? c.questionCount), 0);
 
   const inProgress = session && session.state.finishedAt === null ? session : null;
   const offlineReady =
@@ -236,7 +241,7 @@ function Home({
         </p>
       </header>
 
-      <div className="sq-dashboard">
+      <div className="sq-dashboard" data-practice={FEATURES.practice ? 'on' : 'off'}>
         {/* ── Session en cours ── */}
         <section className="sq-panel sq-dash-session" aria-labelledby="session-title">
           <header className="sq-panel__head">
@@ -301,21 +306,25 @@ function Home({
               meta="Tout le corpus de votre niveau"
               onOpen={onRevise}
             />
-            <ModuleCard
-              icon="practice"
-              eyebrow="Gestes pratiques"
-              title="Exercices de placement"
-              description="Scope 3 brins et garrot sur modèle anatomique, correction géométrique."
-              meta="2 gestes"
-              onOpen={() => onPractice()}
-            />
+            {FEATURES.practice && (
+              <ModuleCard
+                icon="practice"
+                eyebrow="Gestes pratiques"
+                title="Exercices de placement"
+                description="Scope 3 brins et garrot sur modèle anatomique, correction géométrique."
+                meta="2 gestes"
+                onOpen={() => onPractice()}
+              />
+            )}
           </div>
         </section>
 
         {/* ── Atelier anatomique ── */}
-        <div className="sq-dash-anatomy">
-          <AnatomyNav onOpen={(id) => onPractice(id)} />
-        </div>
+        {FEATURES.practice && (
+          <div className="sq-dash-anatomy">
+            <AnatomyNav onOpen={(id) => onPractice(id)} />
+          </div>
+        )}
 
         {/* ── Accès rapides et disponibilité ── */}
         <section className="sq-panel sq-dash-quick" aria-labelledby="quick-title">
@@ -337,18 +346,22 @@ function Home({
                 Réviser les cartes
               </button>
             </li>
-            <li>
-              <button className="sq-quick__item" onClick={() => onPractice('scope')}>
-                <Icon name="scope" size={20} />
-                Exercice scope 3 brins
-              </button>
-            </li>
-            <li>
-              <button className="sq-quick__item" onClick={() => onPractice('tourniquet')}>
-                <Icon name="circulation" size={20} />
-                Exercice garrot
-              </button>
-            </li>
+            {FEATURES.practice && (
+              <>
+                <li>
+                  <button className="sq-quick__item" onClick={() => onPractice('scope')}>
+                    <Icon name="scope" size={20} />
+                    Exercice scope 3 brins
+                  </button>
+                </li>
+                <li>
+                  <button className="sq-quick__item" onClick={() => onPractice('tourniquet')}>
+                    <Icon name="circulation" size={20} />
+                    Exercice garrot
+                  </button>
+                </li>
+              </>
+            )}
           </ul>
 
           <div className="sq-availability" role="status">
@@ -496,12 +509,25 @@ function Training({ onStart }: { onStart: (mode: Mode, seed?: number) => void })
 ═══════════════════════════════════════════════════════════════ */
 function Briefing({ kase, onGo }: { kase: Case; onGo: () => void }) {
   const b = kase.briefing;
+  const image = caseIllustration(kase.id, 'briefing');
   return (
     <main className="sq-page sq-page--narrow briefing">
       <p className="sq-eyebrow">
-        <Icon name="methane" size={16} /> Engagement · {kase.id}
+        {b.kind === 'incident' ? (
+          <>
+            <Icon name="methane" size={16} /> Engagement · {kase.id}
+          </>
+        ) : (
+          <>
+            <Icon name="intervention" size={16} /> Prise en charge · {kase.id}
+          </>
+        )}
       </p>
       <h1 className="sq-pagehead__title">{kase.title}</h1>
+
+      {image && (
+        <CaseFigure image={image} eager sizes="(min-width: 760px) 720px, 100vw" className="briefing__scene" />
+      )}
 
       {b.kind === 'incident' && (
         <dl className="briefing__grid">
@@ -524,6 +550,9 @@ function Briefing({ kase, onGo }: { kase: Case; onGo: () => void }) {
         </dl>
       )}
 
+      {/* Le contexte clinique n'était jamais affiché : un cas IAS 3
+          s'ouvrait sur « l'homme est conscient, pâle » sans dire où, quand,
+          ni ce que rapportaient les témoins. */}
       <p className="briefing__desc">{b.description}</p>
 
       <div className="actions">
@@ -617,6 +646,12 @@ function Quiz({
     return selected.includes(choiceId) ? 'wrong' : undefined;
   }
 
+  // Bascule au poste médical avancé : l'illustration accompagne la première
+  // question du cas en phase PMA, pas les suivantes.
+  const firstPma = kase.questions.findIndex((x) => x.phase === 'pma');
+  const pmaScene =
+    q.phase === 'pma' && state.questionIndex === firstPma ? caseIllustration(kase.id, 'pma') : null;
+
   const phaseTag =
     q.phase === 'pma' ? (
       <span className="tag tag--pma">
@@ -643,6 +678,10 @@ function Quiz({
             </span>
             {q.multiSelect && <span className="tag tag--id">Réponses multiples</span>}
           </div>
+
+          {pmaScene && (
+            <CaseFigure image={pmaScene} sizes="(min-width: 1024px) 560px, 100vw" className="quiz__scene" />
+          )}
 
           <h1 className="question">{q.text}</h1>
 
@@ -911,7 +950,7 @@ export default function App() {
         setCase(loaded);
         setState(startSession(mode, chosenId, seed, hist));
         setHistory([...hist, chosenId]);
-        setScreen(loaded.briefing.kind === 'incident' ? 'briefing' : 'quiz');
+        setScreen('briefing');
       } catch (e) {
         setError(e instanceof Error ? e.message : 'Chargement du scénario impossible.');
       }
@@ -941,10 +980,13 @@ export default function App() {
   function navigate(section: Section) {
     setError(null);
     if (section === 'flashcards') setReviseDomain(null);
-    if (section === 'practice') setPracticeTarget(null);
+    if (section === 'practice') {
+      if (!FEATURES.practice) return;
+      setPracticeTarget(null);
+    }
     // « Entraînement » ramène à la session en cours s'il y en a une.
     if (section === 'training' && state && kase && state.finishedAt === null) {
-      setScreen(state.answers.length === 0 && kase.briefing.kind === 'incident' ? 'briefing' : 'quiz');
+      setScreen(state.answers.length === 0 ? 'briefing' : 'quiz');
       return;
     }
     setScreen(section);
@@ -952,7 +994,7 @@ export default function App() {
 
   function resume() {
     if (!state || !kase) return;
-    setScreen(state.answers.length === 0 && kase.briefing.kind === 'incident' ? 'briefing' : 'quiz');
+    setScreen(state.answers.length === 0 ? 'briefing' : 'quiz');
   }
 
   const results = state?.answers.map((a) => a.correct) ?? [];
@@ -1002,7 +1044,7 @@ export default function App() {
       {screen === 'training' && level && (
         <Training onStart={(m, s) => begin(m, s ?? randomSeed(), [])} />
       )}
-      {screen === 'practice' && (
+      {screen === 'practice' && Practice && (
         <Suspense
           fallback={
             <main className="sq-page">

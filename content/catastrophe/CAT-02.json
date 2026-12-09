@@ -336,10 +336,61 @@
         "inhalation-de-fumee-et-co"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": "A",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-02-Q07-S",
+      "text": "PMA. Patient A : ROUGE, brûlures 25 %, CO suspecté, sous O₂. Patient B, ROUGE, en détresse respiratoire après un choc au thorax, vient d'arriver. Vous êtes seul au poste de soins. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 148,
+        "spo2": 86,
+        "bp": {
+          "systolic": 78,
+          "diastolic": 44
+        },
+        "rr": 36,
+        "gcs": 9,
+        "ecg": "sinusal_tachy",
+        "state": "obnubilé"
+      },
+      "choices": [
+        {
+          "id": "CAT-02-Q07-S-C1",
+          "text": "Confier A, stable sous O₂, à un collègue, évaluer B aussitôt et appeler le médecin du PMA",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q07-S-C2",
+          "text": "Terminer entièrement la prise en charge du patient A, puis seulement vous occuper du patient B qui attend",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q07-S-C3",
+          "text": "Rester entre les deux patients et les évaluer en alternance, sans rien prioriser",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Priorisation au sein des ROUGE : une détresse respiratoire après un choc thoracique peut évoluer en minutes vers l'arrêt. Le patient A, sous oxygène et partiellement stabilisé, est confié pour être surveillé. Le médecin du PMA est appelé : lui seul peut traiter un pneumothorax.",
+        "incorrect": "❌ Finir un patient avant de voir l'autre ROUGE peut coûter la vie au second. Évaluer sans prioriser n'aide personne : décidez, déléguez, alertez.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve",
+        "inhalation-de-fumee-et-co"
+      ],
+      "patientRef": "A",
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {

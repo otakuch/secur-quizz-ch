@@ -101,10 +101,57 @@
         "gestion-de-l-airway-et-spo"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-02-Q02-S",
+      "text": "Le GCS descend à 8, la respiration devient irrégulière à 10/min. Une pupille est nettement plus grande que l'autre. Que retenez-vous et que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 55,
+        "spo2": 94,
+        "bp": {
+          "systolic": 185,
+          "diastolic": 108
+        },
+        "rr": 10,
+        "gcs": 8,
+        "ecg": "sinusal_brady",
+        "state": "semi-comateux"
+      },
+      "choices": [
+        {
+          "id": "IAS3-02-Q02-S-C1",
+          "text": "Signe d'aggravation cérébrale : rappeler le 144, axe tête-cou maintenu, respiration surveillée",
+          "correct": true
+        },
+        {
+          "id": "IAS3-02-Q02-S-C2",
+          "text": "Une pupille plus grande est banale après une chute à vélo, vous poursuivez la surveillance",
+          "correct": false
+        },
+        {
+          "id": "IAS3-02-Q02-S-C3",
+          "text": "Vous redressez la tête et le buste à 45° pour faire baisser la pression dans le crâne sans attendre",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une pupille dilatée d'un seul côté après un traumatisme crânien, avec une conscience qui baisse, signale une compression du cerveau : urgence neurochirurgicale. Votre rôle : signaler l'aggravation au 144, maintenir l'axe tête-cou, garder les voies aériennes libres et être prêt à insuffler si la respiration devient insuffisante.",
+        "incorrect": "❌ Une asymétrie des pupilles après un choc à la tête n'est jamais banale. Mobiliser la tête ou le buste d'un traumatisé non immobilisé expose la moelle épinière : l'axe tête-cou reste maintenu.",
+        "naca": "NACA VI – Engagement temporal, urgence neurochirurgicale"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -195,10 +242,54 @@
       },
       "domains": [],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-02-Q04-S",
+      "text": "Pendant que l'équipe prépare le transport, le patient convulse (mouvements tonico-cloniques depuis 45 secondes). Le médecin prépare un traitement. Quel est votre rôle ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 78,
+        "spo2": 100,
+        "bp": {
+          "systolic": 148,
+          "diastolic": 82
+        },
+        "rr": 14,
+        "gcs": 8,
+        "ecg": "sinusal",
+        "state": "intubé"
+      },
+      "choices": [
+        {
+          "id": "IAS3-02-Q04-S-C1",
+          "text": "Le protéger des chocs, chronométrer la crise et annoncer sa durée au médecin à voix haute",
+          "correct": true
+        },
+        {
+          "id": "IAS3-02-Q04-S-C2",
+          "text": "Maintenir fermement ses membres pour arrêter les mouvements le plus vite possible",
+          "correct": false
+        },
+        {
+          "id": "IAS3-02-Q04-S-C3",
+          "text": "Lui placer un objet entre les dents, pour éviter qu'il se morde la langue pendant la crise",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Vous assistez l'équipe : sécuriser le patient contre les chutes et les chocs, mesurer la durée de la crise (une donnée qui guide le traitement), communiquer clairement avec le médecin. Préparer et administrer le médicament reste l'affaire de l'équipe médicale.",
+        "incorrect": "❌ Retenir les membres pendant une convulsion provoque des blessures (luxations, fractures). Rien ne doit être introduit dans la bouche : risque de bris dentaire et d'obstruction des voies aériennes.",
+        "naca": "NACA VI"
+      },
+      "domains": [],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -249,6 +340,56 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-02-Q05-S",
+      "text": "Avant le départ, le médecin vous demande ce que vous avez observé depuis votre arrivée. Que lui transmettez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 80,
+        "spo2": 99,
+        "bp": {
+          "systolic": 145,
+          "diastolic": 80
+        },
+        "rr": 14,
+        "gcs": 8,
+        "ecg": "sinusal",
+        "state": "intubé"
+      },
+      "choices": [
+        {
+          "id": "IAS3-02-Q05-S-C1",
+          "text": "Mécanisme et heure, état initial, évolution du GCS et des pupilles, constantes et gestes",
+          "correct": true
+        },
+        {
+          "id": "IAS3-02-Q05-S-C2",
+          "text": "Uniquement le GCS actuel, puisque les valeurs plus anciennes ne lui servent plus à rien maintenant",
+          "correct": false
+        },
+        {
+          "id": "IAS3-02-Q05-S-C3",
+          "text": "Votre avis sur le diagnostic, pour lui faire gagner du temps, sans détailler vos mesures",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'évolution compte plus qu'une valeur isolée : un GCS passé de 9 à 8 et une pupille qui se dilate orientent l'urgence chirurgicale. Une transmission structurée — mécanisme, état initial, évolution, gestes, heures — est précisément ce que l'IAS attend de votre rapport.",
+        "incorrect": "❌ Le médecin a besoin de la chronologie complète, pas d'une photo de l'instant. Le diagnostic lui revient : transmettez des faits observés et mesurés, horodatés.",
+        "naca": "NACA V-VI"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     }
   ]

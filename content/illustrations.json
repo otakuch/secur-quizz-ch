@@ -1,0 +1,37 @@
+{
+  "$comment": "Illustrations des cas. Images IA du lot démo (docs/design/cases-manifest.json), affectées après vérification de la concordance avec le scénario et de l'absence d'indice de réponse. 'briefing' : affichée avant la première question ; 'pma' : affichée à la première question en phase PMA. Critère : une image peut différer dans les détails, jamais sur un élément qui pèse sur la décision (sécurité de la scène, mécanisme, nombre et état des victimes).",
+  "images": {
+    "ias3-demo-01-douleur-thoracique": {
+      "alt": "Homme adulte assis, une main sur la poitrine, face à une secouriste.",
+      "width": 800,
+      "height": 450
+    },
+    "cat-demo-01-collision-multiple": {
+      "alt": "Autocar et véhicule léger accidentés, équipes de secours sur une route alpine.",
+      "width": 800,
+      "height": 450
+    },
+    "ias3-demo-hemorragie-jambe": {
+      "alt": "Homme assis présentant un saignement visible sur le pantalon, secouriste à proximité.",
+      "width": 800,
+      "height": 451
+    },
+    "cat-demo-pma": {
+      "alt": "Patient couvert d’une couverture de survie à l’entrée d’une tente de secours.",
+      "width": 800,
+      "height": 451
+    }
+  },
+  "cases": {
+    "IAS3-01": {
+      "briefing": "ias3-demo-01-douleur-thoracique"
+    },
+    "CAT-01": {
+      "pma": "cat-demo-pma"
+    }
+  },
+  "unassigned": {
+    "ias3-demo-hemorragie-jambe": "Aucun cas publié ne décrit une plaie hémorragique de jambe chez un randonneur : IAS3-A-R est un accident de voiture sur l'A1, IAS3-06 un motard, IAS3-D-R ne comporte pas de plaie. L'affecter induirait une information absente du scénario.",
+    "cat-demo-01-collision-multiple": "Contredit le briefing de CAT-01 sur des points qui comptent pour la décision : car debout contre une voiture, route sèche d'automne, aucun camion — le scénario décrit un car couché sur le flanc après un choc avec un camion, de la neige et une route verglacée, une falaise de 4 m. Aucun autre cas ne correspond."
+  }
+}

@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import type { Level } from '../content/schema';
 import { asset, type IconName } from './assets';
 import { Icon } from './Icon';
+import { FEATURES } from '../config/features';
 
 /** Rubriques de navigation. N'existent ici que les écrans réellement livrés. */
 export type Section = 'home' | 'training' | 'flashcards' | 'practice' | 'level';
@@ -11,7 +12,12 @@ const NAV: { id: Section; label: string; short: string; icon: IconName }[] = [
   { id: 'training', label: 'Entraînement', short: 'Scénarios', icon: 'intervention' },
   { id: 'flashcards', label: 'Révision', short: 'Révision', icon: 'flashcards' },
   { id: 'practice', label: 'Exercices', short: 'Exercices', icon: 'practice' },
-];
+].filter((item) => item.id !== 'practice' || FEATURES.practice) as {
+  id: Section;
+  label: string;
+  short: string;
+  icon: IconName;
+}[];
 
 const LEVEL_SHORT: Record<Level, string> = {
   secouriste: 'Secouriste IAS 3',

@@ -1,0 +1,606 @@
+{
+  "$comment": "Adaptations au niveau secouriste IAS 3, appliquées par scripts/adapt-levels.mjs après content:migrate et content:balance. Référence du champ de compétence : Règlement IAS niveau 3 (144.ch). Toutes les variantes sont à relire par un instructeur (reviewed: false).",
+  "reference": "https://www.144.ch/wp-content/uploads/2023/04/First-Aid-IVR-Doc.-30-Kursreglement-IVR-Stufe-3-f.pdf",
+  "publish": [
+    "IAS3-A-R",
+    "IAS3-B-R",
+    "IAS3-C-R",
+    "IAS3-D-R"
+  ],
+  "levels": {
+    "CAT-01-Q10": [
+      "sante"
+    ],
+    "CAT-04-Q06": [
+      "sante"
+    ],
+    "CAT-05-Q06": [
+      "sante"
+    ],
+    "CAT-08-Q04": [
+      "sante"
+    ],
+    "CAT-13-Q02": [
+      "sante"
+    ],
+    "IAS3-06-Q05": [
+      "sante"
+    ],
+    "IAS3-08-Q01": [
+      "secouriste",
+      "sante"
+    ]
+  },
+  "corrections": [
+    {
+      "question": "IAS3-07-Q01",
+      "from": "Sublimaze voies aériennes",
+      "to": "Libérer les voies aériennes"
+    },
+    {
+      "question": "IAS3-01-Q02",
+      "from": "Signaler le traitement anticoagulant",
+      "to": "Signaler le traitement antiagrégant"
+    }
+  ],
+  "variants": [
+    {
+      "of": "IAS3-01-Q01",
+      "text": "Approche initiale : l'homme est conscient, pâle, sudorifère. L'alarme 144 est donnée. Quelle est votre première série d'actions ?",
+      "choices": [
+        {
+          "text": "Position demi-assise, O₂ selon délégation médicale, oxymètre et tension, DAE à portée",
+          "correct": true
+        },
+        {
+          "text": "Allonger à plat jambes surélevées, et lui faire croquer une aspirine 500 mg de la pharmacie",
+          "correct": false
+        },
+        {
+          "text": "Le faire marcher jusqu'à l'infirmerie pour l'examiner au calme, puis rappeler le 144",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ X-ABCDE dans votre champ : la position demi-assise soulage le cœur et la respiration, l'oxygène s'administre selon la délégation médicale de votre service, l'oxymètre et le tensiomètre documentent l'évolution. Le DAE à portée anticipe l'arrêt cardiaque, un risque réel dans un syndrome coronarien.",
+        "incorrect": "❌ Aucun médicament sans ordre médical, aspirine comprise. Un patient suspect d'infarctus ne marche pas : tout effort augmente le besoin en oxygène du cœur. Il reste sur place, au repos, surveillé, DAE prêt."
+      }
+    },
+    {
+      "of": "IAS3-01-Q02",
+      "text": "Le patient vous dit qu'il prend du Plavix, « pour fluidifier le sang ». Que faites-vous de cette information ?",
+      "choices": [
+        {
+          "text": "Vous la notez et la transmettez aux secours, sans rien modifier vous-même",
+          "correct": true
+        },
+        {
+          "text": "Vous lui donnez une aspirine en plus, puisque l'infarctus la justifie toujours",
+          "correct": false
+        },
+        {
+          "text": "Vous lui conseillez de sauter sa prochaine dose de Plavix par prudence aujourd'hui",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le Plavix (clopidogrel) est un antiagrégant plaquettaire : une information décisive pour l'équipe médicale, qui adaptera le traitement. Votre rôle : recueillir, noter, transmettre — avec l'heure de la dernière prise si le patient la connaît.",
+        "incorrect": "❌ Ajouter, retirer ou modifier un médicament n'est pas dans vos compétences, même pour un produit en vente libre. Le traitement habituel du patient est une information à transmettre, pas à ajuster.",
+        "naca": "NACA IV – Urgence vitale potentielle (SCA probable)"
+      }
+    },
+    {
+      "of": "IAS3-01-Q03",
+      "text": "Brutalement, le pouls tombe à 48/min à l'oxymètre, TA 88/60, et le patient devient somnolent. Que faites-vous ?",
+      "choices": [
+        {
+          "text": "Allonger à plat, O₂ maintenu, rappeler le 144 pour signaler l'aggravation, DAE prêt",
+          "correct": true
+        },
+        {
+          "text": "Le relever en position assise pour le stimuler et le garder bien éveillé jusqu'aux secours",
+          "correct": false
+        },
+        {
+          "text": "Ne rien changer : la baisse de tension vient de la douleur, elle va se corriger seule",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Pouls lent, tension basse et somnolence : l'état s'aggrave, un choc d'origine cardiaque est probable. Allongé à plat, le cerveau est mieux irrigué. Rappeler le 144 permet à la centrale d'adapter les moyens engagés (médecin d'urgence). Le DAE est prêt : l'arrêt cardiaque peut survenir.",
+        "incorrect": "❌ Asseoir ou relever un patient en choc fait chuter l'irrigation du cerveau. Toute aggravation se signale immédiatement au 144 : les moyens engagés au départ ne correspondent peut-être plus à la situation."
+      }
+    },
+    {
+      "of": "IAS3-01-Q04",
+      "text": "Le patient perd connaissance et ne respire plus normalement. Action immédiate ?",
+      "choices": [
+        {
+          "text": "Compressions immédiates (30:2), DAE posé dès qu'il arrive, choc s'il est conseillé",
+          "correct": true
+        },
+        {
+          "text": "Coup de poing sur le sternum, puis contrôle du pouls carotidien pendant 30 secondes",
+          "correct": false
+        },
+        {
+          "text": "Insufflations seules en attendant le DAE, pour ne pas abîmer les côtes du patient",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ BLS-AED selon le SRC : inconscient et respiration anormale = arrêt cardiaque. Compressions sans délai, DAE dès que possible : c'est lui qui analyse le rythme, pas vous. Chaque minute sans choc sur une fibrillation fait chuter la survie d'environ 10 %.",
+        "incorrect": "❌ Le coup de poing sternal n'est plus recommandé, et la recherche du pouls retarde les compressions. Les insufflations seules n'assurent aucune circulation. Compressions et DAE, immédiatement."
+      }
+    },
+    {
+      "of": "IAS3-01-Q05",
+      "text": "Après 2 chocs, le patient respire de nouveau normalement mais reste inconscient. Que faites-vous en attendant les secours ?",
+      "choices": [
+        {
+          "text": "PLS, DAE laissé branché, O₂ maintenu, respiration réévaluée en continu, heure notée",
+          "correct": true
+        },
+        {
+          "text": "Retirer les électrodes du DAE pour éviter un choc accidentel pendant la surveillance",
+          "correct": false
+        },
+        {
+          "text": "L'asseoir contre le mur pour qu'il respire mieux, et lui faire boire de l'eau sucrée dès son réveil",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après un retour de circulation, le risque de nouvel arrêt est élevé : le DAE reste branché, électrodes en place, et la respiration est contrôlée en permanence. La PLS protège les voies aériennes d'un patient inconscient qui respire. Notez l'heure du retour de la respiration et le nombre de chocs pour la transmission.",
+        "incorrect": "❌ Le DAE ne délivre jamais de choc sans analyse : on ne retire pas les électrodes. Un patient inconscient ne boit rien (risque d'inhalation) et ne s'assoit pas : il est en PLS, sous surveillance continue."
+      }
+    },
+    {
+      "of": "IAS3-02-Q02",
+      "text": "Le GCS descend à 8, la respiration devient irrégulière à 10/min. Une pupille est nettement plus grande que l'autre. Que retenez-vous et que faites-vous ?",
+      "choices": [
+        {
+          "text": "Signe d'aggravation cérébrale : rappeler le 144, axe tête-cou maintenu, respiration surveillée",
+          "correct": true
+        },
+        {
+          "text": "Une pupille plus grande est banale après une chute à vélo, vous poursuivez la surveillance",
+          "correct": false
+        },
+        {
+          "text": "Vous redressez la tête et le buste à 45° pour faire baisser la pression dans le crâne sans attendre",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une pupille dilatée d'un seul côté après un traumatisme crânien, avec une conscience qui baisse, signale une compression du cerveau : urgence neurochirurgicale. Votre rôle : signaler l'aggravation au 144, maintenir l'axe tête-cou, garder les voies aériennes libres et être prêt à insuffler si la respiration devient insuffisante.",
+        "incorrect": "❌ Une asymétrie des pupilles après un choc à la tête n'est jamais banale. Mobiliser la tête ou le buste d'un traumatisé non immobilisé expose la moelle épinière : l'axe tête-cou reste maintenu."
+      }
+    },
+    {
+      "of": "IAS3-02-Q04",
+      "text": "Pendant que l'équipe prépare le transport, le patient convulse (mouvements tonico-cloniques depuis 45 secondes). Le médecin prépare un traitement. Quel est votre rôle ?",
+      "choices": [
+        {
+          "text": "Le protéger des chocs, chronométrer la crise et annoncer sa durée au médecin à voix haute",
+          "correct": true
+        },
+        {
+          "text": "Maintenir fermement ses membres pour arrêter les mouvements le plus vite possible",
+          "correct": false
+        },
+        {
+          "text": "Lui placer un objet entre les dents, pour éviter qu'il se morde la langue pendant la crise",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Vous assistez l'équipe : sécuriser le patient contre les chutes et les chocs, mesurer la durée de la crise (une donnée qui guide le traitement), communiquer clairement avec le médecin. Préparer et administrer le médicament reste l'affaire de l'équipe médicale.",
+        "incorrect": "❌ Retenir les membres pendant une convulsion provoque des blessures (luxations, fractures). Rien ne doit être introduit dans la bouche : risque de bris dentaire et d'obstruction des voies aériennes."
+      }
+    },
+    {
+      "of": "IAS3-02-Q05",
+      "text": "Avant le départ, le médecin vous demande ce que vous avez observé depuis votre arrivée. Que lui transmettez-vous ?",
+      "choices": [
+        {
+          "text": "Mécanisme et heure, état initial, évolution du GCS et des pupilles, constantes et gestes",
+          "correct": true
+        },
+        {
+          "text": "Uniquement le GCS actuel, puisque les valeurs plus anciennes ne lui servent plus à rien maintenant",
+          "correct": false
+        },
+        {
+          "text": "Votre avis sur le diagnostic, pour lui faire gagner du temps, sans détailler vos mesures",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'évolution compte plus qu'une valeur isolée : un GCS passé de 9 à 8 et une pupille qui se dilate orientent l'urgence chirurgicale. Une transmission structurée — mécanisme, état initial, évolution, gestes, heures — est précisément ce que l'IAS attend de votre rapport.",
+        "incorrect": "❌ Le médecin a besoin de la chronologie complète, pas d'une photo de l'instant. Le diagnostic lui revient : transmettez des faits observés et mesurés, horodatés."
+      }
+    },
+    {
+      "of": "IAS3-03-Q01",
+      "choices": [
+        {
+          "text": "Assise penchée en avant (la position qu'elle choisit), O₂ au masque selon délégation, 144",
+          "correct": true
+        },
+        {
+          "text": "Allongée sur le dos pour qu'elle se détende, avec quelques bouffées de son spray en plus",
+          "correct": false
+        },
+        {
+          "text": "Demi-assise, lunettes nasales à 2 L/min seulement, car le masque risque de l'angoisser davantage",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La patiente adopte d'instinct la position qui l'aide à respirer : on la respecte. L'oxygène au masque s'administre selon la délégation médicale de votre service — une SpO₂ à 86 % l'exige. L'alarme 144 est immédiate : asthme aigu grave.",
+        "incorrect": "❌ Allongée, elle respire moins bien. Elle a déjà pris son spray huit fois sans effet : en rajouter ne règle rien, et ce n'est pas à vous d'en décider. Un faible débit d'oxygène est insuffisant sur une SpO₂ à 86 %."
+      }
+    },
+    {
+      "of": "IAS3-03-Q02",
+      "choices": [
+        {
+          "text": "Signe de gravité extrême : l'air ne passe presque plus — rappel 144, masque de poche prêt",
+          "correct": true
+        },
+        {
+          "text": "Amélioration : les bronches se relâchent enfin, c'est pour cela que les sifflements ont cessé",
+          "correct": false
+        },
+        {
+          "text": "Rien d'alarmant : la SpO₂ fluctue souvent, vous attendez quelques minutes avant d'agir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le « poumon silencieux » est l'un des signes les plus graves de l'asthme : si les sifflements disparaissent sans amélioration, l'air ne circule presque plus. L'arrêt respiratoire peut survenir en quelques minutes : signaler l'aggravation au 144 et préparer la ventilation au masque de poche.",
+        "incorrect": "❌ Sur un asthme sévère, la disparition des sifflements n'est jamais une amélioration. C'est un signe d'asphyxie imminente qui impose d'agir tout de suite."
+      }
+    },
+    {
+      "of": "IAS3-03-Q03",
+      "text": "La patiente s'effondre : 6 respirations par minute, GCS 10, pouls présent. Comment ventilez-vous en attendant l'équipe médicale ?",
+      "choices": [
+        {
+          "text": "Masque de poche relié à l'O₂, insufflations lentes d'une seconde, environ 10 par minute",
+          "correct": true
+        },
+        {
+          "text": "Masque de poche, insufflations rapides et fortes à 30/min pour corriger vite l'hypoxie",
+          "correct": false
+        },
+        {
+          "text": "Compressions thoraciques immédiates, puisqu'une respiration aussi lente équivaut déjà à un arrêt",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Respiration insuffisante avec un pouls présent : on assiste la ventilation, sans compressions. Sur un asthme, les insufflations sont lentes et douces, avec une expiration complète avant la suivante : ventiler vite et fort piège l'air dans les poumons et peut les rompre.",
+        "incorrect": "❌ Une ventilation rapide sur des bronches rétrécies piège l'air et expose au pneumothorax. Avec un pouls présent, on ne comprime pas le thorax : on ventile."
+      }
+    },
+    {
+      "of": "IAS3-04-Q01",
+      "choices": [
+        {
+          "text": "La glycémie au glucomètre, puis le reste du bilan X-ABCDE et les constantes",
+          "correct": true
+        },
+        {
+          "text": "Rien pour l'instant : vous lui donnez directement du sucre, le diagnostic est évident",
+          "correct": false
+        },
+        {
+          "text": "Sa température, car une infection explique le plus souvent une confusion soudaine",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La mesure de la glycémie fait partie de vos compétences IAS 3 : elle prend quelques secondes et confirme ou écarte l'hypoglycémie. Le bilan X-ABCDE reste complet : une confusion a d'autres causes possibles (AVC, intoxication, traumatisme).",
+        "incorrect": "❌ Mesurez avant d'agir : la confusion d'un diabétique peut aussi venir d'une hyperglycémie ou d'une autre urgence. La glycémie capillaire est rapide et dans votre champ de compétence."
+      }
+    },
+    {
+      "of": "IAS3-04-Q02",
+      "text": "Glycémie : 1.8 mmol/L (32 mg/dL). Le patient est semi-conscient, mais le réflexe de déglutition est présent. Que lui donnez-vous ?",
+      "choices": [
+        {
+          "text": "Du gel de glucose appliqué contre la joue, par petites doses, en le gardant sous surveillance",
+          "correct": true
+        },
+        {
+          "text": "Un grand verre de jus d'orange à boire d'un seul trait, pour remonter la glycémie le plus vite possible",
+          "correct": false
+        },
+        {
+          "text": "Rien par la bouche : vous attendez l'ambulance, qui posera une voie veineuse sur place",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Réflexe de déglutition présent : un apport de sucre par la bouche est possible, par petites quantités, patient sous surveillance. Le gel de glucose s'applique contre la muqueuse de la joue. S'il perd connaissance ou ne déglutit plus : plus rien par la bouche, PLS, et signalement au 144.",
+        "incorrect": "❌ Un patient semi-conscient qui boit d'un trait risque de s'étouffer ou d'inhaler. Attendre sans rien faire laisse le cerveau en manque de sucre : tant qu'il déglutit, le sucre par petites doses est votre geste."
+      }
+    },
+    {
+      "of": "IAS3-04-Q03",
+      "text": "La glycémie remonte à 4.2 mmol/L après le gel de glucose. Le patient reprend ses esprits. Peut-il rester seul et reprendre le volant ?",
+      "choices": [
+        {
+          "text": "Non : risque de rebond hypoglycémique dans l'heure.",
+          "correct": true
+        },
+        {
+          "text": "Oui : glycémie normalisée = sécurité restaurée, autoriser la conduite",
+          "correct": false
+        },
+        {
+          "text": "Laisser le patient décider seul : il est adulte et connait sa maladie",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une glycémie à 4,2 mmol/L reste à la limite, et le sucre rapide s'épuise vite : la récidive est fréquente, surtout sous insuline. Il mange un sucre lent, reste accompagné et ne conduit pas ; un avis médical est nécessaire.",
+        "incorrect": "❌ Conduire après une hypoglycémie avec troubles de la conscience met en danger le patient et les autres. Il peut refuser des soins, mais il doit être clairement informé du risque — et vous le documentez."
+      }
+    },
+    {
+      "of": "IAS3-05-Q02",
+      "text": "Après 2 minutes de RCP, le DAE analyse et annonce « pas de choc conseillé ». Continuez-vous ?",
+      "choices": [
+        {
+          "text": "Oui — compressions et insufflations reprises sans délai, jusqu'à la relève par les secours",
+          "correct": true
+        },
+        {
+          "text": "Non — si le DAE ne conseille aucun choc, c'est que l'enfant est décédé et la RCP inutile",
+          "correct": false
+        },
+        {
+          "text": "Vous attendez l'avis du 144 avant de poursuivre, puisque l'appareil ne recommande plus rien",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ « Pas de choc conseillé » signifie que le rythme n'est pas choquable — pas que la réanimation est vaine. On reprend immédiatement les compressions. Sur une noyade d'enfant, surtout en eau froide, la RCP se poursuit jusqu'à la relève : des enfants ont survécu après des réanimations prolongées.",
+        "incorrect": "❌ Le DAE ne choque que certains rythmes : l'absence de choc n'est jamais une raison d'arrêter. Chaque pause dans les compressions réduit les chances de survie."
+      }
+    },
+    {
+      "of": "IAS3-06-Q01",
+      "choices": [
+        {
+          "text": "<C> saignement stoppé, A voies libres et tête maintenue, B O₂ sur délégation, C recherche du choc",
+          "correct": true
+        },
+        {
+          "text": "Retirer d'abord le casque, seul et rapidement, pour pouvoir dégager les voies aériennes du motard",
+          "correct": false
+        },
+        {
+          "text": "Commencer par réaligner la jambe déformée, car la douleur de la fracture aggrave fortement le choc",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ <C>ABCDE : on arrête d'abord l'hémorragie massive, puis on ouvre les voies aériennes en protégeant la colonne cervicale, on assure la respiration (oxygène sur délégation médicale) et on recherche les signes de choc — pouls rapide, peau pâle et froide, tension basse. Ici, TA 86/50 et pouls à 130 : choc probable, alarme 144 en urgence.",
+        "incorrect": "❌ Le retrait du casque se fait à deux, tête maintenue dans l'axe, et seulement si nécessaire. Une fracture de membre peut attendre : le choc hémorragique, lui, menace la vie immédiatement."
+      }
+    },
+    {
+      "of": "IAS3-07-Q01",
+      "choices": [
+        {
+          "text": "Libérer les voies aériennes et ventiler au masque de poche relié à l'O₂, alarme 144",
+          "correct": true
+        },
+        {
+          "text": "PLS et surveillance : avec 4 respirations par minute, il respire encore suffisamment",
+          "correct": false
+        },
+        {
+          "text": "Chercher dans l'appartement un antidote qu'il aurait chez lui, et le lui administrer vous-même",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ À 4 respirations par minute, l'oxygène n'arrive plus au cerveau : c'est la ventilation qui sauve, immédiatement, au masque de poche. L'antidote (naloxone) relève de l'équipe médicale. Si la respiration s'arrête et que le pouls est absent : RCP et DAE.",
+        "incorrect": "❌ La PLS ne suffit pas quand la respiration est aussi lente : il faut ventiler. Administrer un médicament trouvé sur place n'est pas dans vos compétences, même un antidote."
+      }
+    },
+    {
+      "of": "IAS3-08-Q04",
+      "text": "Le patient souffre énormément de ses brûlures et vous supplie de le soulager. Que faites-vous en attendant le médecin ?",
+      "choices": [
+        {
+          "text": "Refroidir selon le protocole, couvrir sans serrer, rassurer, et signaler sa douleur au médecin",
+          "correct": true
+        },
+        {
+          "text": "Lui donner deux comprimés d'antidouleur de votre trousse, puisque la douleur est intense",
+          "correct": false
+        },
+        {
+          "text": "Appliquer de la glace sur les brûlures les plus douloureuses pour anesthésier la peau rapidement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le refroidissement à l'eau (15 °C, 20 minutes au plus) et un pansement non adhérent soulagent réellement. Le traitement de la douleur par médicament relève de l'équipe médicale : votre rôle est de lui transmettre l'intensité de la douleur et son évolution.",
+        "incorrect": "❌ Aucun médicament sans ordre médical, même un antidouleur courant. La glace aggrave les lésions et expose à l'hypothermie chez un grand brûlé."
+      }
+    },
+    {
+      "of": "IAS3-C-R-Q03",
+      "text": "Elle ne respire plus que 6 fois par minute, pouls présent. Le médecin, au téléphone, vous demande d'assister sa respiration. Comment procédez-vous ?",
+      "choices": [
+        {
+          "text": "Masque de poche bien appliqué, insufflations lentes et douces, une toutes les 5 à 6 secondes",
+          "correct": true
+        },
+        {
+          "text": "Insufflations rapides et fortes au masque, pour faire entrer le maximum d'air le plus vite possible",
+          "correct": false
+        },
+        {
+          "text": "Vous attendez l'arrivée du médecin, car toute ventilation est un acte qui lui est réservé",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Ventilation lente et douce sur un asthme : laisser l'air ressortir complètement avant l'insufflation suivante. Le masque de poche fait partie de la réanimation de base ; ventiler vite et fort peut provoquer une rupture pulmonaire.",
+        "incorrect": "❌ Ventiler vite et fort sur un asthme est dangereux (barotraumatisme). Assister la respiration au masque est un geste de réanimation de base, dans vos compétences : on n'attend pas."
+      }
+    },
+    {
+      "of": "CAT-01-Q09",
+      "choices": [
+        {
+          "text": "Ouvrir une fiche TRACER et identifier le patient (bracelet couleur rouge)",
+          "correct": true
+        },
+        {
+          "text": "O₂ selon les consignes du médecin du PMA, oxymètre et tension en surveillance continue",
+          "correct": true
+        },
+        {
+          "text": "Signaler immédiatement ce ROUGE pédiatrique au médecin du PMA, avec les constantes",
+          "correct": true
+        },
+        {
+          "text": "Commencer la réanimation sans fiche TRACER — la paperasse peut attendre",
+          "correct": false
+        },
+        {
+          "text": "Poser vous-même une voie veineuse pour gagner du temps avant l'arrivée du médecin",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Excellent. Traçabilité (TRACER), surveillance et oxygène selon les consignes médicales, alerte immédiate du médecin : c'est l'accueil d'un ROUGE dans votre rôle. La voie veineuse et les traitements reviennent à l'équipe médicale.",
+        "incorrect": "Incomplet. Au PMA, tout patient est tracé dès son arrivée, surveillé, et un ROUGE pédiatrique est signalé sans délai au médecin. Les gestes invasifs ne sont pas de votre ressort."
+      }
+    },
+    {
+      "of": "CAT-01-Q11",
+      "choices": [
+        {
+          "text": "Eau à ~15 °C moins de 20 min, pansement non adhérent, cloques intactes, protéger du froid",
+          "correct": true
+        },
+        {
+          "text": "Refroidir avec la neige disponible sur place, bien plus froide et donc plus efficace que l'eau",
+          "correct": false
+        },
+        {
+          "text": "Percer les phlyctènes pour soulager la tension de la peau, puis couvrir d'une compresse",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Sur 35 % de surface brûlée, le refroidissement est bref et localisé (moins de 20 minutes) : le risque d'hypothermie est réel. Pansement non adhérent, cloques intactes, couverture. Le remplissage et l'antalgie sont prescrits par le médecin du PMA, à qui vous signalez le patient.",
+        "incorrect": "❌ La neige est bien trop froide : elle aggrave les lésions et expose à l'hypothermie. Percer les cloques augmente le risque d'infection."
+      }
+    },
+    {
+      "of": "CAT-02-Q07",
+      "text": "PMA. Patient A : ROUGE, brûlures 25 %, CO suspecté, sous O₂. Patient B, ROUGE, en détresse respiratoire après un choc au thorax, vient d'arriver. Vous êtes seul au poste de soins. Que faites-vous ?",
+      "choices": [
+        {
+          "text": "Confier A, stable sous O₂, à un collègue, évaluer B aussitôt et appeler le médecin du PMA",
+          "correct": true
+        },
+        {
+          "text": "Terminer entièrement la prise en charge du patient A, puis seulement vous occuper du patient B qui attend",
+          "correct": false
+        },
+        {
+          "text": "Rester entre les deux patients et les évaluer en alternance, sans rien prioriser",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Priorisation au sein des ROUGE : une détresse respiratoire après un choc thoracique peut évoluer en minutes vers l'arrêt. Le patient A, sous oxygène et partiellement stabilisé, est confié pour être surveillé. Le médecin du PMA est appelé : lui seul peut traiter un pneumothorax.",
+        "incorrect": "❌ Finir un patient avant de voir l'autre ROUGE peut coûter la vie au second. Évaluer sans prioriser n'aide personne : décidez, déléguez, alertez."
+      }
+    },
+    {
+      "of": "CAT-06-Q06",
+      "choices": [
+        {
+          "text": "Il avale normalement : sucre rapide par la bouche, puis nouvelle glycémie 15 minutes après",
+          "correct": true
+        },
+        {
+          "text": "Rien par la bouche, et vous attendez simplement que l'équipe médicale vienne lui injecter du glucose",
+          "correct": false
+        },
+        {
+          "text": "Une dose d'insuline de réserve, pour prévenir la hausse brutale du sucre qui va suivre",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Conscient et capable d'avaler : le sucre rapide par la bouche (comprimés, gel, boisson sucrée) est votre geste, suivi d'un contrôle à 15 minutes et d'un sucre lent. S'il ne peut plus avaler : plus rien par la bouche, PLS et médecin du PMA. Signalez l'absence d'insuline : elle devra être remplacée.",
+        "incorrect": "❌ Tant qu'il avale, ne pas attendre : le cerveau manque de sucre. L'insuline ferait baisser encore la glycémie — et aucun médicament ne s'administre sans ordre médical."
+      }
+    },
+    {
+      "of": "CAT-10-Q01",
+      "choices": [
+        {
+          "text": "Hypothermie : retirer les vêtements mouillés, isoler du sol, couvrir, manipuler doucement",
+          "correct": true
+        },
+        {
+          "text": "Attendre que tous les naufragés soient sortis de l'eau avant de commencer les soins",
+          "correct": false
+        },
+        {
+          "text": "Priorité aux blessures dues aux chocs : l'hypothermie, elle, évolue lentement et attendra",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Dans une eau à 11 °C, l'hypothermie s'installe vite et tue silencieusement. Vêtements mouillés retirés, isolation du sol, couvertures. Les victimes très froides se manipulent avec douceur et restent allongées : un mouvement brusque peut déclencher un arrêt cardiaque. Le DAE reste à portée.",
+        "incorrect": "❌ Attendre, c'est laisser la température centrale baisser. Les blessures d'impact sont réelles, mais l'hypothermie menace la vie dès les premières minutes."
+      }
+    },
+    {
+      "of": "CAT-10-Q02",
+      "text": "Homme 55 ans sorti de l'eau après 35 min d'exposition, T° estimée 24 °C. Il est inconscient et ne respire pas normalement. Que faites-vous ?",
+      "vitals": {
+        "hr": null,
+        "spo2": null,
+        "rr": 4,
+        "gcs": 3,
+        "ecg": "fv",
+        "state": "noyade, hypothermie profonde, arrêt cardiaque"
+      },
+      "choices": [
+        {
+          "text": "RCP immédiate, DAE posé et ses consignes suivies, sans interruption jusqu'à la relève",
+          "correct": true
+        },
+        {
+          "text": "Pas de réanimation : à 24 °C après 35 minutes passées dans l'eau, il ne peut plus être sauvé",
+          "correct": false
+        },
+        {
+          "text": "Le réchauffer d'abord avec des bouillottes sur les bras et les jambes, la RCP ensuite",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ « Personne n'est mort tant qu'il n'est pas chaud et mort » : l'hypothermie protège le cerveau, et des survivants sans séquelles après des réanimations très longues sont documentés. RCP et DAE selon le SRC : le DAE décide des chocs. Signalez l'hypothermie : l'orientation vers un hôpital capable de réchauffer par circulation extracorporelle est décisive.",
+        "incorrect": "❌ On ne renonce pas sur une hypothermie profonde. Réchauffer les membres en premier renvoie le sang froid vers le cœur et peut aggraver la situation : la RCP ne se diffère pas."
+      }
+    }
+  ]
+}

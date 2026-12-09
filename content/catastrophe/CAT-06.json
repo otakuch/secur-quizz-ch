@@ -282,10 +282,57 @@
         "reanimation-cardiopulmonaire-src-2021"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q06-S",
+      "text": "Homme 55 ans diabétique type 1, évacué sans son insuline. Dextro 2.1 mmol/L (hypoglycémie sévère), légèrement confus. Action ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 97,
+        "bp": {
+          "systolic": 142,
+          "diastolic": 88
+        },
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient, dextro 2.1 mmol/L"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q06-S-C1",
+          "text": "Il avale normalement : sucre rapide par la bouche, puis nouvelle glycémie 15 minutes après",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q06-S-C2",
+          "text": "Rien par la bouche, et vous attendez simplement que l'équipe médicale vienne lui injecter du glucose",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q06-S-C3",
+          "text": "Une dose d'insuline de réserve, pour prévenir la hausse brutale du sucre qui va suivre",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Conscient et capable d'avaler : le sucre rapide par la bouche (comprimés, gel, boisson sucrée) est votre geste, suivi d'un contrôle à 15 minutes et d'un sucre lent. S'il ne peut plus avaler : plus rien par la bouche, PLS et médecin du PMA. Signalez l'absence d'insuline : elle devra être remplacée.",
+        "incorrect": "❌ Tant qu'il avale, ne pas attendre : le cerveau manque de sucre. L'insuline ferait baisser encore la glycémie — et aucun médicament ne s'administre sans ordre médical.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {

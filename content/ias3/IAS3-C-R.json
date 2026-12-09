@@ -1,7 +1,7 @@
 {
   "id": "IAS3-C-R",
   "mode": "ias3",
-  "status": "draft",
+  "status": "published",
   "title": "Urgences respiratoires — Adulte asthmatique + enfant en détresse",
   "difficulty": null,
   "location": null,
@@ -142,10 +142,54 @@
       },
       "domains": [],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q03-S",
+      "text": "Elle ne respire plus que 6 fois par minute, pouls présent. Le médecin, au téléphone, vous demande d'assister sa respiration. Comment procédez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 56,
+        "spo2": 70,
+        "bp": {
+          "systolic": 86,
+          "diastolic": 54
+        },
+        "rr": 6,
+        "gcs": 9,
+        "ecg": "sinusal_brady",
+        "state": "épuisée"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q03-S-C1",
+          "text": "Masque de poche bien appliqué, insufflations lentes et douces, une toutes les 5 à 6 secondes",
+          "correct": true
+        },
+        {
+          "id": "IAS3-C-R-Q03-S-C2",
+          "text": "Insufflations rapides et fortes au masque, pour faire entrer le maximum d'air le plus vite possible",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q03-S-C3",
+          "text": "Vous attendez l'arrivée du médecin, car toute ventilation est un acte qui lui est réservé",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Ventilation lente et douce sur un asthme : laisser l'air ressortir complètement avant l'insufflation suivante. Le masque de poche fait partie de la réanimation de base ; ventiler vite et fort peut provoquer une rupture pulmonaire.",
+        "incorrect": "❌ Ventiler vite et fort sur un asthme est dangereux (barotraumatisme). Assister la respiration au masque est un geste de réanimation de base, dans vos compétences : on n'attend pas.",
+        "naca": "NACA VI"
+      },
+      "domains": [],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {

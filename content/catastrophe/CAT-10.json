@@ -47,10 +47,47 @@
         "gestion-de-l-airway-et-spo"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q01-S",
+      "text": "Vous êtes sur le quai d'Ouchy. Eau à 11°C. Les premiers naufragés arrivent. Quelle est la priorité médicale immédiate ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q01-S-C1",
+          "text": "Hypothermie : retirer les vêtements mouillés, isoler du sol, couvrir, manipuler doucement",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q01-S-C2",
+          "text": "Attendre que tous les naufragés soient sortis de l'eau avant de commencer les soins",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q01-S-C3",
+          "text": "Priorité aux blessures dues aux chocs : l'hypothermie, elle, évolue lentement et attendra",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Dans une eau à 11 °C, l'hypothermie s'installe vite et tue silencieusement. Vêtements mouillés retirés, isolation du sol, couvertures. Les victimes très froides se manipulent avec douceur et restent allongées : un mouvement brusque peut déclencher un arrêt cardiaque. Le DAE reste à portée.",
+        "incorrect": "❌ Attendre, c'est laisser la température centrale baisser. Les blessures d'impact sont réelles, mais l'hypothermie menace la vie dès les premières minutes.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -94,10 +131,55 @@
         "reanimation-cardiopulmonaire-src-2021"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q02-S",
+      "text": "Homme 55 ans sorti de l'eau après 35 min d'exposition, T° estimée 24 °C. Il est inconscient et ne respire pas normalement. Que faites-vous ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": null,
+        "spo2": null,
+        "rr": 4,
+        "gcs": 3,
+        "ecg": "fv",
+        "state": "noyade, hypothermie profonde, arrêt cardiaque"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q02-S-C1",
+          "text": "RCP immédiate, DAE posé et ses consignes suivies, sans interruption jusqu'à la relève",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q02-S-C2",
+          "text": "Pas de réanimation : à 24 °C après 35 minutes passées dans l'eau, il ne peut plus être sauvé",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q02-S-C3",
+          "text": "Le réchauffer d'abord avec des bouillottes sur les bras et les jambes, la RCP ensuite",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ « Personne n'est mort tant qu'il n'est pas chaud et mort » : l'hypothermie protège le cerveau, et des survivants sans séquelles après des réanimations très longues sont documentés. RCP et DAE selon le SRC : le DAE décide des chocs. Signalez l'hypothermie : l'orientation vers un hôpital capable de réchauffer par circulation extracorporelle est décisive.",
+        "incorrect": "❌ On ne renonce pas sur une hypothermie profonde. Réchauffer les membres en premier renvoie le sang froid vers le cœur et peut aggraver la situation : la RCP ne se diffère pas.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {

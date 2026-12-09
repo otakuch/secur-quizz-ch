@@ -29,7 +29,7 @@
       "choices": [
         {
           "id": "IAS3-07-Q01-C1",
-          "text": "Sublimaze voies aériennes, BAVU O₂ 15L/min, VVP, antidote naloxone IV sur ordre médical",
+          "text": "Libérer les voies aériennes, BAVU O₂ 15L/min, VVP, antidote naloxone IV sur ordre médical",
           "correct": true
         },
         {
@@ -52,10 +52,56 @@
         "gestion-de-l-airway-et-spo"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-07-Q01-S",
+      "text": "Triade opioïde (myosis + dépression respi + coma). FR 4/min. Première action ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 52,
+        "spo2": 78,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 52
+        },
+        "rr": 4,
+        "gcs": 5,
+        "ecg": "sinusal_brady",
+        "state": "inconscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-07-Q01-S-C1",
+          "text": "Libérer les voies aériennes et ventiler au masque de poche relié à l'O₂, alarme 144",
+          "correct": true
+        },
+        {
+          "id": "IAS3-07-Q01-S-C2",
+          "text": "PLS et surveillance : avec 4 respirations par minute, il respire encore suffisamment",
+          "correct": false
+        },
+        {
+          "id": "IAS3-07-Q01-S-C3",
+          "text": "Chercher dans l'appartement un antidote qu'il aurait chez lui, et le lui administrer vous-même",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ À 4 respirations par minute, l'oxygène n'arrive plus au cerveau : c'est la ventilation qui sauve, immédiatement, au masque de poche. L'antidote (naloxone) relève de l'équipe médicale. Si la respiration s'arrête et que le pouls est absent : RCP et DAE.",
+        "incorrect": "❌ La PLS ne suffit pas quand la respiration est aussi lente : il faut ventiler. Administrer un médicament trouvé sur place n'est pas dans vos compétences, même un antidote.",
+        "naca": "NACA V-VI"
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
