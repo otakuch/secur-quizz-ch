@@ -28,21 +28,21 @@ Une question dont la bonne réponse sort du champ IAS 3 n'est pas simplement ret
 
 | | Questions servies |
 |---|---|
-| Secouriste IAS 3 | 200 (dont 25 variantes) |
-| Professionnel de la santé | 223 |
+| Secouriste IAS 3 | 307 (dont 45 variantes) |
+| Professionnel de la santé | 310 |
 
 Les questions sur la *limite* de compétence (« ne pas donner d'aspirine sans ordre médical ») restent au niveau secouriste : c'est précisément ce qu'il doit savoir.
 
-Les adaptations vivent dans `content/adaptations/niveaux.json` (variantes, niveaux imposés, corrections, cas publiés), appliquées par `npm run content:adapt`. `npm run content:audit` — exécuté par la CI — échoue si une question servie aux secouristes attend un geste hors champ, ou si son énoncé suppose de lire un ECG. ⚠️ Les 25 variantes sont à relire par un instructeur (`reviewed: false`).
+Les adaptations vivent dans `content/adaptations/` — `niveaux.json` (variantes, niveaux imposés, corrections, cas publiés) et `catastrophe-15.json` (87 questions ajoutées pour porter chaque cas catastrophe à 15) — appliquées par `npm run content:adapt`. `npm run content:audit` — exécuté par la CI — échoue si une question servie aux secouristes attend un geste hors champ, ou si son énoncé suppose de lire un ECG. ⚠️ Les 45 variantes et les 87 questions ajoutées sont à relire par un instructeur (`reviewed: false`).
 
 ## 📊 Contenu
 
 | | Cas | Questions |
 |---|---|---|
 | IAS 3 publiés | 12 | 119 (dont 19 variantes secouriste) |
-| Catastrophe publiés | 14 | 129 (dont 6 variantes secouriste) |
+| Catastrophe publiés | 14 | 236 — 15 questions par cas à chaque niveau (87 ajoutées, 26 variantes secouriste) |
 | **Récupérés** (statut `draft`) | 4 | 60 |
-| **Total** | **30** | **308** |
+| **Total** | **30** | **415** |
 
 Les cas récupérés proviennent de jeux de données présents dans la v3 mais **jamais chargés par l'application**. Les quatre cas IAS 3 récupérés (A à D) sont écrits au niveau réel d'un secouriste d'entreprise — alarme 144, X-ABCDE, DAE, garrot, oxymètre, limites de compétence : ils sont **publiés**. Les quatre cas catastrophe récupérés (`CAT-0x-R`) doublonnent les cas publiés et restent hors rotation.
 
@@ -142,6 +142,17 @@ En IAS 3, l'interface le dit explicitement (« Aide facultative », bouton secon
 **Réévaluation.** Quand un patient déjà vu revient (« Réévaluation Patient A après 15 min »), l'écart avec le relevé précédent s'affiche. La flèche donne le sens de la variation, la couleur son interprétation clinique — les deux ne coïncident pas : une FC qui descend de 144 à 88 baisse (▼) et c'est une amélioration.
 
 Le rapprochement repose sur `patientRef`, extrait de l'énoncé à la migration. Non identifié → `null`, et la comparaison est simplement désactivée : mieux vaut aucune tendance qu'un rapprochement entre deux patients différents.
+
+## 👥 Sessions multiples et séance de groupe
+
+**Sessions conservées.** Chaque session est enregistrée sur l'appareil : plusieurs peuvent être en cours en même temps (reprendre, abandonner), et les sessions terminées forment un historique (50 au plus) dont on peut rouvrir le débriefing. Un rechargement de page ne perd plus rien.
+
+**Séance de groupe, sans serveur.** Le site reste 100 % statique ; la comparaison passe par deux codes :
+
+1. **Code de séance** (9 caractères, ex. `44K-MVP-69Y`) : le formateur le crée et le projette. Il fixe le module, le niveau et la graine du tirage — tous les participants jouent exactement le même scénario, dans le même ordre.
+2. **Code de résultat** (~40 caractères) : chaque participant l'obtient en fin de session (pseudo, réussite question par question, durée) et le transmet au formateur, qui le colle dans le **tableau comparatif** : classement, détail par question, questions les plus échouées pour le débriefing, export CSV.
+
+Les deux codes portent un contrôle de saisie (une faute de frappe est détectée), **pas une signature** : un participant déterminé peut fabriquer un code. Le dispositif convient à l'entraînement entre pairs, pas à une évaluation certificative. Rien ne quitte l'appareil sans que le participant le transmette lui-même. Code : `src/engine/seance.ts`, `src/engine/store.ts`, `src/routes/Seance.tsx`.
 
 ## 🖼 Illustrations de cas
 

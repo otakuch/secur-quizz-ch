@@ -229,6 +229,392 @@
       "reviewed": false
     },
     {
+      "id": "CAT-09-Q07",
+      "text": "Forte odeur de gaz près des décombres où vous travaillez. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-09-Q07-C1",
+          "text": "Aucune flamme ni interrupteur, éloigner victimes et équipe, signaler aux pompiers",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q07-C2",
+          "text": "Ouvrir les fenêtres encore accessibles de l'immeuble pour aérer avant de continuer",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q07-C3",
+          "text": "Continuer les soins sur place : l'odeur seule ne prouve pas une concentration dangereuse",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une fuite de gaz après un séisme est un danger d'explosion : aucune source d'ignition (flamme, cigarette, interrupteur, appareil non protégé), évacuation de la zone et signalement immédiat aux pompiers, qui couperont l'alimentation.",
+        "incorrect": "❌ Entrer dans un bâtiment fragilisé pour aérer ajoute un risque d'effondrement. Rester sur place, c'est parier sur une concentration qu'on ne mesure pas.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q08",
+      "text": "Homme 30 ans, s'est dégagé seul des gravats, marche, plaie de l'avant-bras qui saigne modérément. Catégorie et geste ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 98,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 130,
+          "diastolic": 80
+        },
+        "state": "conscient, marche"
+      },
+      "choices": [
+        {
+          "id": "CAT-09-Q08-C1",
+          "text": "VERT : pansement compressif, puis orientation vers la zone VERT pour réévaluation",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q08-C2",
+          "text": "ROUGE, car toute victime sortie des décombres d'un séisme doit être considérée comme un blessé grave",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q08-C3",
+          "text": "JAUNE, et garrot préventif au bras en attendant l'avis du médecin du PMA",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Il marche : VERT selon le START. Un saignement modéré se contrôle par un pansement compressif ; le garrot est réservé aux hémorragies massives que la compression n'arrête pas.",
+        "incorrect": "❌ Le mécanisme ne classe pas à lui seul : le START s'applique. Un garrot posé sans indication expose à des lésions du membre.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q09",
+      "text": "Femme 70 ans, ne peut pas se lever après une chute, douleur de hanche. Consciente, obéit aux ordres, FR 20, pouls radial présent. Catégorie START ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 92,
+        "spo2": 95,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 142,
+          "diastolic": 84
+        },
+        "state": "consciente, douleur hanche"
+      },
+      "choices": [
+        {
+          "id": "CAT-09-Q09-C1",
+          "text": "JAUNE : elle ne marche pas, mais respiration, circulation et conscience sont conservées",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q09-C2",
+          "text": "VERT, car une douleur de hanche isolée ne met pas sa vie en danger dans l'immédiat, elle peut attendre",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q09-C3",
+          "text": "ROUGE, car toute personne âgée qui ne marche pas doit être évacuée en priorité",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ START : ne marche pas → on évalue. FR < 30, pouls radial présent, obéit aux ordres simples : JAUNE. Elle sera immobilisée en position de confort et protégée du froid (sol gelé).",
+        "incorrect": "❌ Une victime qui ne marche pas ne peut pas être VERT. L'âge seul ne classe pas ROUGE : ce sont les critères respiratoires, circulatoires et neurologiques.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q10",
+      "text": "Homme 45 ans, jambe coincée sous une dalle depuis deux heures. Les SAR s'apprêtent à soulever la charge. Que faites-vous avant ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 95,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 74
+        },
+        "state": "conscient, jambe incarcérée depuis 2 h"
+      },
+      "choices": [
+        {
+          "id": "CAT-09-Q10-C1",
+          "text": "Prévenir le médecin (risque d'arrêt à la libération), DAE prêt, surveillance continue",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q10-C2",
+          "text": "Rien de particulier : une fois la jambe libérée, l'état du patient s'améliore toujours",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q10-C3",
+          "text": "Demander aux SAR d'attendre l'hélicoptère, pour ne libérer la jambe qu'à l'hôpital",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après une compression prolongée, la levée de la charge libère dans le sang des toxines musculaires (potassium) qui peuvent provoquer un arrêt cardiaque dans les minutes qui suivent. Le médecin doit être présent ou prévenu, le DAE prêt, la surveillance continue.",
+        "incorrect": "❌ La libération est le moment le plus dangereux du syndrome d'écrasement. Retarder indéfiniment l'extraction n'est pas une option non plus : on prépare, on ne renonce pas.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q11",
+      "text": "Garçon 9 ans, indemne, séparé de ses parents. Il pleure à l'entrée du PMA. Quelle prise en charge ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-09-Q11-C1",
+          "text": "Un adulte référent reste avec lui, il est enregistré et signalé au point de regroupement des familles",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q11-C2",
+          "text": "Il attend seul sur une chaise près de l'entrée du PMA, pour que ses parents le voient bien en arrivant",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q11-C3",
+          "text": "Vous le confiez au premier adulte du quartier qui affirme connaître la famille",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un enfant non accompagné ne reste jamais seul et n'est confié qu'à une personne dont le lien est vérifié. Enregistrement (identité, description, heure) et signalement à la police ou au point de regroupement des familles permettent la réunification.",
+        "incorrect": "❌ Seul, un enfant peut s'éloigner ou se mettre en danger. Le confier à un adulte non vérifié expose à une erreur, voire pire.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q12",
+      "text": "Le PMA est installé au pied d'un immeuble fissuré. Une réplique est annoncée comme possible. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-09-Q12-C1",
+          "text": "Déplacer le PMA en terrain dégagé, à une distance supérieure à la hauteur des bâtiments",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q12-C2",
+          "text": "Rester sur place : les patients sont installés, un déplacement serait plus dangereux",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q12-C3",
+          "text": "Rentrer le PMA dans le hall de l'immeuble, pour protéger les blessés du froid et de la pluie",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après un séisme, la sécurité du PMA prime : un bâtiment fissuré peut s'effondrer lors d'une réplique. Terrain dégagé, à distance supérieure à la hauteur des façades voisines. Le froid se combat par les couvertures, les tentes et les véhicules.",
+        "incorrect": "❌ Un PMA sous une façade fragilisée expose patients et soignants à un second événement. Entrer dans un bâtiment touché est encore plus dangereux.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q13",
+      "text": "Homme 60 ans, douleur thoracique serrante et sueurs depuis la secousse. Conscient, FR 22, pouls radial présent. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 108,
+        "spo2": 94,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 152,
+          "diastolic": 92
+        },
+        "state": "conscient, douleur thoracique, sueurs"
+      },
+      "choices": [
+        {
+          "id": "CAT-09-Q13-C1",
+          "text": "Demi-assis, au repos, O₂ selon consignes, médecin prévenu, DAE à portée, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q13-C2",
+          "text": "Le faire marcher jusqu'à la zone VERT : il est conscient, et ses paramètres restent tout à fait corrects",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q13-C3",
+          "text": "Douleur liée au stress du séisme : un peu de repos et une boisson chaude devraient suffire",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le stress aigu d'une catastrophe peut déclencher un syndrome coronarien. Douleur thoracique serrante avec sueurs : repos strict, position demi-assise, signalement au médecin, DAE à portée, évacuation prioritaire même si le START seul le classerait JAUNE.",
+        "incorrect": "❌ Faire marcher un patient suspect d'infarctus augmente le travail du cœur. Attribuer la douleur au stress sans évaluation fait manquer l'infarctus.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q14",
+      "text": "Il fait 8 °C, le sol est gelé, les blessés attendent allongés. Quel risque surveillez-vous en priorité ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-09-Q14-C1",
+          "text": "L'hypothermie : isoler du sol, couvrir, abriter — elle aggrave saignements et pronostic",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q14-C2",
+          "text": "Aucun particulier : le froid ralentit le métabolisme et protège plutôt les blessés graves",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q14-C3",
+          "text": "La déshydratation : faire boire régulièrement chaque blessé, y compris les plus graves",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un blessé allongé sur un sol gelé perd sa chaleur très vite. Chez le traumatisé, l'hypothermie aggrave les troubles de la coagulation et le pronostic. Isoler du sol (couverture, matelas), couvrir, abriter : c'est un soin, pas un confort.",
+        "incorrect": "❌ Le froid n'est protecteur que dans des circonstances très particulières (noyade en eau froide), pas chez un blessé qui saigne. Faire boire un blessé grave expose à l'inhalation si son état se dégrade.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q15",
+      "text": "Vous découvrez une victime décédée dans les décombres accessibles. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-09-Q15-C1",
+          "text": "Ne pas la déplacer sans nécessité, signaler l'emplacement, informer la police (identification)",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q15-C2",
+          "text": "La transporter immédiatement au PMA, pour que les familles puissent la reconnaître sur place plus vite",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q15-C3",
+          "text": "Récupérer ses papiers et objets personnels, pour les remettre vous-même à la famille",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'identification des victimes décédées est une procédure de police (DVI) : la position du corps, les objets et les papiers sont des éléments d'identification. Sauf nécessité (danger, accès aux vivants), on ne déplace pas, on signale et on balise.",
+        "incorrect": "❌ Déplacer un corps ou retirer ses effets compromet l'identification. Un PMA est un lieu de soins pour les vivants, pas un lieu de reconnaissance.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-09-Q06",
       "text": "Le sol est gelé, les hôpitaux de Sion sont partiellement endommagés. L'hôpital cantonal valaisan active son plan blanc. Quelle est la capacité de réponse du système de santé valaisan en cas d'IMV sismique ?",
       "phase": "pma",

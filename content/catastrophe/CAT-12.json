@@ -234,6 +234,439 @@
       ],
       "patientRef": null,
       "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q06",
+      "text": "Femme 50 ans, entorse de cheville en bas du toboggan, marche avec difficulté. Catégorie START et geste ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 90,
+        "spo2": 98,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 134,
+          "diastolic": 82
+        },
+        "state": "consciente, marche avec difficulté"
+      },
+      "choices": [
+        {
+          "id": "CAT-12-Q06-C1",
+          "text": "VERT : elle marche ; immobilisation de la cheville, froid local, réévaluation en zone VERT",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q06-C2",
+          "text": "JAUNE, car toute blessure d'un membre inférieur empêche l'évacuation autonome du site",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q06-C3",
+          "text": "ROUGE, car une chute depuis le toboggan est un mécanisme violent qu'il faut toujours considérer comme grave",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Elle marche, même difficilement : VERT. Une immobilisation simple et du froid soulagent ; la réévaluation en zone VERT détectera une lésion associée.",
+        "incorrect": "❌ Le START classe sur la marche, la respiration, la circulation et la conscience, pas sur le mécanisme seul.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q07",
+      "text": "Homme 65 ans, douleur thoracique et sueurs après l'évacuation en courant. Conscient, FR 22. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 112,
+        "spo2": 94,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 158,
+          "diastolic": 94
+        },
+        "state": "conscient, douleur thoracique, sueurs"
+      },
+      "choices": [
+        {
+          "id": "CAT-12-Q07-C1",
+          "text": "Demi-assis au repos, O₂ selon consignes, médecin prévenu, DAE à portée, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q07-C2",
+          "text": "Le faire marcher jusqu'au bus des passagers VERT : il est conscient et respire normalement",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q07-C3",
+          "text": "C'est l'effort et la peur : une couverture, un verre d'eau, et il rejoint les autres passagers au terminal",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Effort brutal et stress intense peuvent déclencher un syndrome coronarien. Douleur thoracique + sueurs : repos strict, position demi-assise, signalement au médecin, DAE à portée.",
+        "incorrect": "❌ Faire marcher un patient suspect d'infarctus augmente le travail du cœur. Rassurer sans évaluer fait manquer l'infarctus.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q08",
+      "text": "Dans le brouillard, des passagers se dispersent sur le tarmac. Comment les regrouper et les compter ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-12-Q08-C1",
+          "text": "Point de rassemblement balisé et éclairé, comptage croisé avec la liste des passagers de la compagnie",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q08-C2",
+          "text": "Les laisser rejoindre seuls le terminal à pied : ils connaissent le chemin depuis la porte de l'avion",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q08-C3",
+          "text": "Attendre que le brouillard se lève pour organiser le regroupement et le comptage",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Sur un tarmac, dans le brouillard, un passager isolé risque d'être percuté par un véhicule. Un point de rassemblement balisé et un comptage nominatif croisé avec la liste des passagers permettent de savoir qui manque.",
+        "incorrect": "❌ Laisser les passagers se déplacer seuls sur les pistes est dangereux et empêche le décompte. Attendre la météo n'est pas une option.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q09",
+      "text": "Plusieurs passagers ont laissé leurs médicaments dans les bagages en soute (insuline, antiépileptiques). Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-12-Q09-C1",
+          "text": "Recenser ces besoins et les signaler au médecin, qui organise la continuité des traitements",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q09-C2",
+          "text": "Demander aux pompiers d'aller récupérer les bagages en soute, dans l'avion encore chaud, avant le départ",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q09-C3",
+          "text": "Rien : ce sont des passagers indemnes, leurs traitements ne relèvent pas du dispositif",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un passager indemne peut décompenser une maladie chronique s'il manque une dose. Le recensement (nom, médicament, heure de la dernière prise) permet au médecin d'organiser la continuité. L'avion reste interdit d'accès.",
+        "incorrect": "❌ Envoyer quelqu'un dans un avion accidenté pour des bagages expose au danger. Ignorer les traitements expose à des urgences évitables.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q10",
+      "text": "Homme 40 ans, vêtements imprégnés de kérosène, peau rouge et irritée sur le bras. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 94,
+        "spo2": 98,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 132,
+          "diastolic": 80
+        },
+        "state": "conscient, irritation cutanée"
+      },
+      "choices": [
+        {
+          "id": "CAT-12-Q10-C1",
+          "text": "Retirer les vêtements imprégnés, laver la peau à l'eau et au savon, loin de toute flamme",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q10-C2",
+          "text": "Le laisser habillé pour le protéger du froid, et rincer seulement la zone rouge du bras avec un peu d'eau",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q10-C3",
+          "text": "Nettoyer la peau avec de l'alcool désinfectant, qui dissout bien le carburant",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le kérosène irrite la peau et ses vapeurs sont inflammables : on retire les vêtements imprégnés, on lave à l'eau et au savon, à l'écart de toute source d'ignition. Le patient est ensuite couvert de vêtements secs.",
+        "incorrect": "❌ Des vêtements imprégnés continuent d'exposer la peau et restent un risque d'incendie. L'alcool aggrave l'irritation et est lui-même inflammable.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q11",
+      "text": "Passagère enceinte de 34 semaines, a glissé sur le toboggan, dit ne rien ressentir de particulier. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 98,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 72
+        },
+        "state": "consciente, enceinte 34 SA"
+      },
+      "choices": [
+        {
+          "id": "CAT-12-Q11-C1",
+          "text": "Évaluation obstétricale systématique : décubitus latéral gauche, surveillance, médecin informé",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q11-C2",
+          "text": "Elle peut rejoindre les passagers VERT, puisqu'elle ne ressent aucune douleur abdominale pour le moment",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q11-C3",
+          "text": "La faire marcher un peu pour vérifier que tout va bien avant de la laisser repartir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après un traumatisme, même mineur, une femme enceinte au 3e trimestre doit bénéficier d'une évaluation obstétricale : un décollement placentaire peut être d'abord silencieux. En attendant : couchée sur le côté gauche, surveillance, médecin informé.",
+        "incorrect": "❌ L'absence de douleur n'exclut pas une complication obstétricale. La surveillance médicale est la règle après tout traumatisme pendant la grossesse.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q12",
+      "text": "Homme 30 ans, plaie profonde de l'avant-bras par un débris : le sang gicle malgré une compression directe ferme. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 122,
+        "spo2": 97,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 104,
+          "diastolic": 64
+        },
+        "state": "conscient, saignement en jet"
+      },
+      "choices": [
+        {
+          "id": "CAT-12-Q12-C1",
+          "text": "Garrot 5 à 7 cm au-dessus de la plaie, hors du coude, heure de pose notée — ROUGE",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q12-C2",
+          "text": "Garrot posé sur le coude, plus facile à serrer et plus efficace grâce au relief osseux",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q12-C3",
+          "text": "Compression maintenue et attente du médecin, le garrot étant un geste trop risqué ici",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hémorragie massive qui résiste à la compression : garrot, sans attendre. Au-dessus de la plaie, jamais sur une articulation, heure de pose écrite sur le garrot et sur la fiche TRACER.",
+        "incorrect": "❌ Un garrot sur une articulation ne comprime pas efficacement l'axe vasculaire. Attendre face à une hémorragie massive coûte un volume de sang que le patient n'a pas.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q13",
+      "text": "Un passager blessé ne parle que japonais et semble ne rien comprendre. Comment communiquez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-12-Q13-C1",
+          "text": "Interprète via le CARE team ou un autre passager adulte, pictogrammes, gestes simples",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q13-C2",
+          "text": "Vous lui parlez plus fort et plus lentement en français, il finira par comprendre l'essentiel",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q13-C3",
+          "text": "Vous demandez à son fils de 9 ans, qui parle anglais, de traduire les questions médicales",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un interprète (CARE team, personnel de la compagnie, passager adulte) et des supports visuels permettent l'anamnèse et le consentement. On évite de faire traduire des informations médicales par un enfant.",
+        "incorrect": "❌ Parler plus fort n'aide pas à comprendre. Un enfant interprète est exposé à des informations qui ne lui sont pas destinées, et la traduction est peu fiable.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q14",
+      "text": "Des passagers toussent après avoir traversé la fumée de l'aile en feu. Quel piège devez-vous garder en tête ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-12-Q14-C1",
+          "text": "Fumées toxiques (CO, cyanures) : une SpO₂ normale ne les exclut pas, surveiller les symptômes",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q14-C2",
+          "text": "Une toux à l'air libre est sans gravité : le vent a dispersé les fumées dangereuses",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q14-C3",
+          "text": "Seuls les passagers brûlés peuvent être intoxiqués : les autres n'ont pas besoin d'évaluation",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les fumées d'un incendie d'avion contiennent du CO et des cyanures. L'oxymètre ne détecte ni l'un ni l'autre. Maux de tête, confusion, nausées, toux persistante : évaluation et avis médical.",
+        "incorrect": "❌ L'intoxication par les fumées n'épargne pas les passagers indemnes de brûlures. Le plein air n'élimine pas l'exposition déjà subie.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q15",
+      "text": "Où sont notés l'heure de départ et la destination de chaque ambulance quittant le PMA ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-12-Q15-C1",
+          "text": "Sur la fiche TRACER du patient et sur le tableau de régulation du PMA",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q15-C2",
+          "text": "Seulement dans la tête du chef des secours, qui les communiquera ensuite aux hôpitaux",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q15-C3",
+          "text": "Sur le bon de transport de l'ambulance, que l'équipe remettra au PMA le lendemain",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Double trace : la fiche TRACER suit le patient, le tableau de régulation du PMA garde la vue d'ensemble (qui est parti, quand, où). C'est ce qui permet de répondre aux familles et de répartir les patients entre hôpitaux sans en saturer un.",
+        "incorrect": "❌ Une information non écrite se perd au premier changement d'équipe. Un document récupéré le lendemain ne sert plus à la régulation.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
     }
   ]
 }

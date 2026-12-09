@@ -42,6 +42,84 @@ async function openTraining(user: ReturnType<typeof userEvent.setup>) {
   await waitFor(() => screen.getByLabelText('Code de session'));
 }
 
+/** Répond à toutes les questions de la session ouverte, jusqu'au débriefing. */
+async function answerAll(user: ReturnType<typeof userEvent.setup>) {
+  for (let i = 0; i < 40; i++) {
+    const choices = screen
+      .getAllByRole('button')
+      .filter((b) => b.className.includes('choice') && !(b as HTMLButtonElement).disabled);
+    if (choices.length === 0) break;
+    await user.click(choices[0]);
+    const validate = screen.queryByRole('button', { name: /^Valider/ });
+    if (validate) await user.click(validate);
+    const next = screen.queryByRole('button', { name: /Question suivante|Voir le débriefing/ });
+    if (!next) break;
+    await user.click(next);
+  }
+  await waitFor(() => screen.getByText(/Débriefing ·/));
+}
+
+describe('sessions multiples et séance de groupe', () => {
+  it('conserve une session en cours après un rechargement', async () => {
+    const user = userEvent.setup();
+    const first = render(<App />);
+    await pickLevel(user);
+    await startIas3(user);
+    const choices = screen.getAllByRole('button').filter((b) => b.className.includes('choice'));
+    await user.click(choices[0]);
+    first.unmount();
+
+    render(<App />);
+    expect(screen.getByRole('button', { name: 'Reprendre' })).toBeDefined();
+    expect(screen.getByText(/1 réponse\(s\) sur/)).toBeDefined();
+  });
+
+  it('mène deux sessions de front sans que l’une écrase l’autre', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await startIas3(user);
+    await user.click(screen.getAllByRole('button', { name: /^Accueil$/ })[0]);
+    await user.click(screen.getByText('Afflux de victimes'));
+    await waitFor(() => screen.getByText('Engager'));
+    await user.click(screen.getAllByRole('button', { name: /^Accueil$/ })[0]);
+    expect(screen.getAllByRole('button', { name: 'Reprendre' })).toHaveLength(2);
+  });
+
+  it('séance : le formateur crée, le participant joue, le tableau classe', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+
+    // Formateur
+    await user.click(screen.getAllByRole('button', { name: /^Séance$/ })[0]);
+    await user.click(screen.getByRole('tab', { name: 'Animer' }));
+    await user.click(screen.getByRole('radio', { name: 'Urgence individuelle' }));
+    await user.click(screen.getByRole('button', { name: 'Créer la séance' }));
+    const seanceCode = document.querySelector('.sq-board__seance')!.textContent!;
+    expect(seanceCode).toMatch(/^[2-9A-Z]{3}-[2-9A-Z]{3}-[2-9A-Z]{3}$/);
+
+    // Participant (même appareil pour le test)
+    await user.click(screen.getByRole('tab', { name: 'Rejoindre' }));
+    await user.type(screen.getByLabelText('Code de séance'), seanceCode);
+    await user.type(screen.getByLabelText('Pseudo'), 'Léa');
+    await user.click(screen.getByRole('button', { name: 'Rejoindre la séance' }));
+    await waitFor(() => screen.getByText('Engager'));
+    await user.click(screen.getByText('Engager'));
+    await answerAll(user);
+    const resultCode = screen.getByTestId('result-code').textContent!;
+    expect(resultCode.length).toBeGreaterThan(20);
+
+    // Retour au tableau du formateur
+    await user.click(screen.getAllByRole('button', { name: /^Séance$/ })[0]);
+    await user.click(screen.getByRole('tab', { name: 'Animer' }));
+    await user.type(screen.getByLabelText('Codes de résultat reçus'), resultCode);
+    await user.click(screen.getByRole('button', { name: 'Ajouter au tableau' }));
+    await waitFor(() => expect(screen.getByRole('rowheader', { name: 'Léa' })).toBeDefined());
+    expect(screen.queryByText(/code\(s\) écarté/)).toBeNull();
+  });
+});
+
 describe('parcours utilisateur', () => {
   it('demande le niveau de pratique avant toute chose', () => {
     render(<App />);
@@ -273,8 +351,14 @@ describe('parcours utilisateur', () => {
     expect(screen.getByText(/Prise en charge ·/)).toBeDefined();
     expect(document.querySelector('.briefing__desc')!.textContent!.length).toBeGreaterThan(40);
     expect(screen.queryByRole('progressbar')).toBeNull();
+    // Jamais de briefing sans image : celle du cas, sinon celle du module,
+    // annoncée comme telle.
     const img = document.querySelector('.briefing__scene img');
-    if (img) expect(img.getAttribute('alt')).toBeTruthy();
+    expect(img).not.toBeNull();
+    expect(img!.getAttribute('alt')).toBeTruthy();
+    const note = document.querySelector('.briefing__scene .sq-photo-note')!.textContent;
+    if (document.querySelector('.briefing__scene--module')) expect(note).toMatch(/Illustration · Urgence individuelle/);
+    else expect(note).toBe('Illustration');
   });
 
   it('affiche la famille et le niveau cognitif sur la carte', async () => {
@@ -386,7 +470,7 @@ describe('parcours utilisateur', () => {
 
     // On quitte la question APRÈS avoir répondu, AVANT « Question suivante ».
     await user.click(screen.getAllByRole('button', { name: /^Accueil$/ })[0]);
-    await user.click(screen.getByRole('button', { name: 'Reprendre la session' }));
+    await user.click(screen.getByRole('button', { name: 'Reprendre' }));
 
     // La question s'ouvre verrouillée sur la réponse déjà donnée…
     await waitFor(() => screen.getByText(/Conduite (adaptée|à revoir)/));
@@ -427,5 +511,6 @@ describe('parcours utilisateur', () => {
     await user.click(screen.getByText('Afflux de victimes'));
     await waitFor(() => expect(screen.getByText('Engager')).toBeDefined());
     expect(screen.getByText(/Victimes estimées/i)).toBeDefined();
+    expect(document.querySelector('.briefing__scene img')).not.toBeNull();
   });
 });

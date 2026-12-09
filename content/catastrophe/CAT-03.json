@@ -146,6 +146,57 @@
       "reviewed": false
     },
     {
+      "id": "CAT-03-Q03-S",
+      "text": "Victime 01 (Rémi, 29 ans) : agité, respiration difficile, FR 36, SpO₂ 85 %, pouls rapide, TA 85/50. Triage START ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 140,
+        "spo2": 85,
+        "bp": {
+          "systolic": 85,
+          "diastolic": 50
+        },
+        "rr": 36,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "agité, détresse respiratoire"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q03-S-C1",
+          "text": "ROUGE : FR supérieure à 30 — signalement immédiat au médecin, O₂ selon consignes",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q03-S-C2",
+          "text": "JAUNE : il est conscient et parle, il peut attendre au PMA sans intervention urgente",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q03-S-C3",
+          "text": "VERT : agité mais il se déplace seul, il doit d'abord être calmé avant toute évaluation",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ START : une fréquence respiratoire au-dessus de 30 classe ROUGE, quel que soit l'état de conscience. Agitation, SpO₂ basse et tension basse après une compression thoracique évoquent une lésion grave du thorax : le médecin doit le voir sans délai.",
+        "incorrect": "❌ Être conscient et parler ne protège pas d'un classement ROUGE : c'est la respiration qui décide ici. L'agitation peut être un signe de manque d'oxygène, pas un trouble du comportement.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": "01",
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-03-Q04",
       "text": "Victime 03 (Marc, 40 ans) : inconscient après compression thoracique par la foule. GCS 7, purpura cervico-facial, hémorragies conjonctivales, épistaxis. Apnéique. Après libération des voies aériennes : toujours apnéique. Triage START ?",
       "phase": "ambulance",
@@ -297,6 +348,56 @@
         "sante"
       ],
       "patientRef": "07",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q06-S",
+      "text": "Victime 07 (Patrick, 45 ans) : piétiné, le cou comprimé par une barrière. Voix rauque, bruit aigu à l'inspiration, SpO₂ 86 %, GCS 13. Que retenez-vous et comment l'installez-vous ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 120,
+        "spo2": 86,
+        "bp": {
+          "systolic": 95,
+          "diastolic": 60
+        },
+        "rr": 18,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient, voix rauque"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q06-S-C1",
+          "text": "Voies aériennes menacées (gonflement du larynx) : assis, au calme, médecin alerté en urgence",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q06-S-C2",
+          "text": "Simple contusion du cou : allongé à plat sur le dos, et surveillance habituelle au prochain tour",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q06-S-C3",
+          "text": "Position latérale de sécurité, car un patient à la voix rauque risque toujours de vomir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Voix rauque et bruit à l'inspiration (stridor) après une compression du cou : le larynx gonfle et peut se fermer. Le patient conscient garde la position qui l'aide à respirer, généralement assis ; l'alerte au médecin est immédiate.",
+        "incorrect": "❌ Un stridor n'est jamais une contusion banale. Allonger un patient dont les voies aériennes se rétrécissent aggrave la gêne.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": "07",
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -599,6 +700,57 @@
       "reviewed": false
     },
     {
+      "id": "CAT-03-Q12-S",
+      "text": "Julie, 32 ans : en sueurs, cyanose, hypoxie sévère suite à une compression thoracique prolongée. SpO₂ 82%, TA 85/50, GCS 12. Comment optimisez-vous son oxygénation au PMA ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 130,
+        "spo2": 82,
+        "bp": {
+          "systolic": 85,
+          "diastolic": 50
+        },
+        "rr": 28,
+        "gcs": 12,
+        "ecg": "sinusal_tachy",
+        "state": "semi-consciente, cyanosée, sueurs profuses"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q12-S-C1",
+          "text": "O₂ à haute concentration au masque selon les consignes, sans attendre, médecin prévenu",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q12-S-C2",
+          "text": "O₂ à 2 L/min aux lunettes : plus d'oxygène serait dangereux chez une personne non BPCO",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q12-S-C3",
+          "text": "Pas d'oxygène au PMA : elle doit seulement être transportée au plus vite vers l'hôpital",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ SpO₂ à 82 % et cyanose : l'hypoxie est sévère, l'oxygène à haute concentration s'impose, selon la délégation médicale de votre service. Le médecin est prévenu : la cause (compression thoracique) relève d'un traitement médical.",
+        "incorrect": "❌ Un faible débit est insuffisant sur une hypoxie sévère ; le risque lié à l'oxygène concerne certains BPCO, pas cette patiente. Le transport ne remplace pas l'oxygène immédiat.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "approche-c-abcde-et-hemorragies",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": "Julie",
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-03-Q13",
       "text": "Le système SINUS (Système d'Information Numérique Unifié des Secours) est activé pour tracer les victimes. Quelles informations doivent obligatoirement figurer sur chaque fiche SINUS au moment de l'enregistrement au PMA ? (plusieurs réponses)",
       "phase": "pma",
@@ -720,6 +872,43 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q15-S",
+      "text": "50 victimes VERT déambulent dans le festival, dont plusieurs avec des signes de stress post-traumatique aigu (tremblements, dissociation, pleurs). La cellule psychologique UPCPP est activée. Quelle organisation mettez-vous en place ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-Q15-S-C1",
+          "text": "Zone VERT-PSY à l'écart des blessés, encadrée par l'équipe de soutien psychologique",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q15-S-C2",
+          "text": "Les laisser rentrer chez eux : ils ne sont pas blessés, ils iront mieux une fois seuls au calme",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q15-S-C3",
+          "text": "Leur demander de raconter en détail ce qu'ils ont vu, pour qu'ils vident leur sac tout de suite",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une zone dédiée, calme et encadrée par des intervenants formés, offre le premier soutien psychologique et repère les réactions qui demandent un suivi. Elle évite aussi que ces victimes encombrent la zone de soins somatiques.",
+        "incorrect": "❌ Renvoyer seules des personnes en réaction aiguë de stress les prive de soutien et de suivi. Forcer le récit détaillé à chaud peut aggraver le traumatisme.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     }
   ]

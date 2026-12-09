@@ -1,22 +1,35 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import type { Case, Level, Mode, Question } from './content/schema';
-import { caseIndex, domainLabel, loadCase, publishedCases } from './content/loader';
-import { codeToSeed, createRng, randomSeed, seedToCode } from './engine/rng';
+import { domainLabel, loadCase, publishedCases } from './content/loader';
+import { codeToSeed, randomSeed, seedToCode } from './engine/rng';
 import {
   advance,
   answerQuestion,
   applyLevel,
-  hasQuestionsForLevel,
   previousReading,
   scopeRequired,
   scopePersists,
-  pickNextCase,
   presentQuestion,
   startSession,
   summarize,
   type PresentedQuestion,
   type SessionState,
 } from './engine/session';
+import {
+  caseHistory,
+  completed as completedRecords,
+  inProgress as inProgressRecords,
+  loadRecords,
+  newRecordId,
+  removeRecord,
+  saveRecords,
+  upsertRecord,
+  type SeanceLink,
+  type SessionRecord,
+} from './engine/store';
+import { caseHash, decodeSeance, encodeResult, formatResult, formatSeance, type Seance as SeanceParams } from './engine/seance';
+import { drawCase } from './content/draw';
+import { Seance } from './routes/Seance';
 import { Scope } from './components/Scope';
 import { Flashcards } from './routes/Flashcards';
 import { AppShell, useOnline, type Section } from './ui/AppShell';
@@ -46,6 +59,7 @@ type Screen =
   | 'quiz'
   | 'results'
   | 'practice'
+  | 'seance'
   | 'flashcards';
 
 /** Rubrique de navigation active pour chaque écran. */
@@ -57,6 +71,7 @@ const SECTION_OF: Record<Screen, Section> = {
   quiz: 'training',
   results: 'training',
   practice: 'practice',
+  seance: 'seance',
   flashcards: 'flashcards',
 };
 
@@ -193,20 +208,142 @@ function LevelPicker({ current, onPick }: { current: Level | null; onPick: (leve
    atelier, accès rapides. Sur grand écran, la grille les replace
    en trois colonnes sans changer cet ordre de lecture.
 ═══════════════════════════════════════════════════════════════ */
+const shortDate = (t: number) =>
+  new Date(t).toLocaleDateString('fr-CH', { day: 'numeric', month: 'short' }) +
+  ' · ' +
+  new Date(t).toLocaleTimeString('fr-CH', { hour: '2-digit', minute: '2-digit' });
+
+/**
+ * Sessions conservées sur l'appareil : plusieurs peuvent être en cours, les
+ * terminées forment l'historique. Rien n'est inventé pour remplir le
+ * panneau : vide, il le dit.
+ */
+function SessionsPanel({
+  records,
+  level,
+  onOpen,
+  onDelete,
+  onTraining,
+}: {
+  records: SessionRecord[];
+  level: Level;
+  onOpen: (id: string) => void;
+  onDelete: (id: string) => void;
+  onTraining: () => void;
+}) {
+  const [showAll, setShowAll] = useState(false);
+  const [confirm, setConfirm] = useState<string | null>(null);
+  const open = inProgressRecords(records);
+  const done = completedRecords(records);
+  const shown = showAll ? done : done.slice(0, 4);
+
+  const badges = (r: SessionRecord) => (
+    <>
+      {r.level !== level && <span className="sq-tag">{LEVEL_LABEL[r.level]}</span>}
+      {r.seance && (
+        <span className="sq-tag sq-tag--seance">
+          <Icon name="groups" size={12} /> {r.seance.pseudo}
+        </span>
+      )}
+    </>
+  );
+
+  return (
+    <section className="sq-panel sq-dash-session" aria-labelledby="session-title">
+      <header className="sq-panel__head">
+        <h2 id="session-title" className="sq-panel__title">
+          Sessions
+        </h2>
+        {done.length > 0 && <span className="sq-panel__meta">{done.length} terminée(s)</span>}
+      </header>
+
+      {open.length === 0 ? (
+        <div className="sq-empty">
+          <p>Aucune session en cours.</p>
+          <button className="sq-btn sq-btn--primary sq-btn--block" onClick={onTraining}>
+            Démarrer un scénario
+          </button>
+        </div>
+      ) : (
+        <ul className="sq-sessions" aria-label="Sessions en cours">
+          {open.map((r) => (
+            <li key={r.id} className="sq-session">
+              <p className="sq-session__mode">
+                {MODE_LABEL[r.state.mode]} {badges(r)}
+              </p>
+              <p className="sq-session__title">{r.caseTitle}</p>
+              <p className="sq-session__meta">
+                <Icon name="progress" size={16} />
+                {r.state.answers.length} réponse(s) sur {r.total}
+                <span aria-hidden="true">·</span>
+                <span className="sq-mono">{r.state.caseId}</span>
+              </p>
+              <div className="sq-session__actions">
+                <button className="sq-btn sq-btn--primary" onClick={() => onOpen(r.id)}>
+                  Reprendre
+                </button>
+                {confirm === r.id ? (
+                  <button className="sq-btn sq-btn--secondary" onClick={() => onDelete(r.id)}>
+                    Confirmer l'abandon
+                  </button>
+                ) : (
+                  <button className="sq-btn sq-btn--ghost" onClick={() => setConfirm(r.id)}>
+                    Abandonner
+                  </button>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {done.length > 0 && (
+        <div className="sq-history">
+          <h3 className="sq-history__title">Historique</h3>
+          <ul className="sq-history__list">
+            {shown.map((r) => (
+              <li key={r.id}>
+                <button className="sq-history__item" onClick={() => onOpen(r.id)}>
+                  <span className="sq-history__case">
+                    {r.caseTitle} {badges(r)}
+                  </span>
+                  <span className="sq-history__meta">
+                    {shortDate(r.state.finishedAt!)} ·{' '}
+                    <span className="sq-mono">
+                      {r.state.answers.filter((a) => a.correct).length}/{r.state.answers.length}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {done.length > 4 && (
+            <button className="sq-link" onClick={() => setShowAll(!showAll)}>
+              {showAll ? 'Afficher moins' : `Afficher tout (${done.length})`}
+            </button>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
 function Home({
   level,
-  session,
+  records,
   onStart,
-  onResume,
+  onOpen,
+  onDelete,
   onChangeLevel,
   onRevise,
   onPractice,
   onTraining,
 }: {
   level: Level;
-  session: { kase: Case; state: SessionState } | null;
+  records: SessionRecord[];
   onStart: (mode: Mode) => void;
-  onResume: () => void;
+  onOpen: (id: string) => void;
+  onDelete: (id: string) => void;
   onChangeLevel: () => void;
   onRevise: () => void;
   onPractice: (exercise?: ExerciseId) => void;
@@ -222,7 +359,6 @@ function Home({
   const total = (mode: Mode) =>
     counts[mode].reduce((n, c) => n + (c.levelCounts?.[level] ?? c.questionCount), 0);
 
-  const inProgress = session && session.state.finishedAt === null ? session : null;
   const offlineReady =
     typeof navigator !== 'undefined' && 'serviceWorker' in navigator && !!navigator.serviceWorker.controller;
 
@@ -242,37 +378,14 @@ function Home({
       </header>
 
       <div className="sq-dashboard" data-practice={FEATURES.practice ? 'on' : 'off'}>
-        {/* ── Session en cours ── */}
-        <section className="sq-panel sq-dash-session" aria-labelledby="session-title">
-          <header className="sq-panel__head">
-            <h2 id="session-title" className="sq-panel__title">
-              Session en cours
-            </h2>
-          </header>
-          {inProgress ? (
-            <div className="sq-session">
-              <p className="sq-session__mode">{MODE_LABEL[inProgress.state.mode]}</p>
-              <p className="sq-session__title">{inProgress.kase.title}</p>
-              <p className="sq-session__meta">
-                <Icon name="progress" size={16} />
-                Question {inProgress.state.questionIndex + 1} sur {inProgress.kase.questions.length}
-                <span aria-hidden="true">·</span>
-                <span className="sq-mono">{inProgress.kase.id}</span>
-              </p>
-              <button className="sq-btn sq-btn--primary sq-btn--block" onClick={onResume}>
-                Reprendre la session
-              </button>
-            </div>
-          ) : (
-            // État vide honnête : aucune statistique inventée pour remplir le panneau.
-            <div className="sq-empty">
-              <p>Aucune session en cours.</p>
-              <button className="sq-btn sq-btn--primary sq-btn--block" onClick={onTraining}>
-                Démarrer un scénario
-              </button>
-            </div>
-          )}
-        </section>
+        {/* ── Sessions : en cours et historique ── */}
+        <SessionsPanel
+          records={records}
+          level={level}
+          onOpen={onOpen}
+          onDelete={onDelete}
+          onTraining={onTraining}
+        />
 
         {/* ── Modules ── */}
         <section className="sq-panel sq-dash-modules" aria-labelledby="modules-title">
@@ -507,6 +620,10 @@ function Training({ onStart }: { onStart: (mode: Mode, seed?: number) => void })
 /* ═══════════════════════════════════════════════════════════════
    BRIEFING
 ═══════════════════════════════════════════════════════════════ */
+/** Illustration de repli par module : la même que sur l'écran Entraînement. */
+const MODULE_PHOTO = { ias3: 'intervention', catastrophe: 'pma' } as const;
+const MODULE_LABEL = { ias3: 'Urgence individuelle', catastrophe: 'Afflux de victimes' } as const;
+
 function Briefing({ kase, onGo }: { kase: Case; onGo: () => void }) {
   const b = kase.briefing;
   const image = caseIllustration(kase.id, 'briefing');
@@ -525,8 +642,18 @@ function Briefing({ kase, onGo }: { kase: Case; onGo: () => void }) {
       </p>
       <h1 className="sq-pagehead__title">{kase.title}</h1>
 
-      {image && (
+      {/* Illustration propre au cas si elle existe ; sinon celle du module,
+          annoncée comme telle pour qu'on n'y lise pas la scène du cas. */}
+      {image ? (
         <CaseFigure image={image} eager sizes="(min-width: 760px) 720px, 100vw" className="briefing__scene" />
+      ) : (
+        <Photo
+          name={MODULE_PHOTO[kase.mode]}
+          eager
+          sizes="(min-width: 760px) 720px, 100vw"
+          className="briefing__scene briefing__scene--module"
+          caption={`Illustration · ${MODULE_LABEL[kase.mode]}`}
+        />
       )}
 
       {b.kind === 'incident' && (
@@ -764,17 +891,79 @@ function Quiz({
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   CODE DE RÉSULTAT — séance de groupe
+═══════════════════════════════════════════════════════════════ */
+function ResultCode({
+  seance,
+  state,
+  kase,
+  durationMs,
+}: {
+  seance: SeanceLink;
+  state: SessionState;
+  kase: Case;
+  durationMs: number;
+}) {
+  const [copied, setCopied] = useState(false);
+  const code = useMemo(
+    () =>
+      formatResult(
+        encodeResult({
+          seance: decodeSeance(seance.code),
+          caseHash: caseHash(kase.id),
+          pseudo: seance.pseudo,
+          answers: state.answers.map((a) => a.correct),
+          durationSec: Math.round(durationMs / 1000),
+        })
+      ),
+    [seance, state, kase, durationMs]
+  );
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <section className="sq-panel sq-resultcode" aria-labelledby="resultcode-title">
+      <h2 id="resultcode-title" className="sq-panel__title">
+        Code de résultat · séance {formatSeance(seance.code)}
+      </h2>
+      <p className="sq-field__hint">
+        Transmettez ce code au formateur : il contient votre pseudo ({seance.pseudo}), vos réponses
+        justes ou fausses et la durée. Rien n'est envoyé automatiquement.
+      </p>
+      <p className="sq-resultcode__value" data-testid="result-code">
+        {code}
+      </p>
+      <div className="actions">
+        <button className="sq-btn sq-btn--secondary" onClick={copy}>
+          {copied ? 'Copié' : 'Copier le code'}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════
    RÉSULTATS — fragilités avant score
 ═══════════════════════════════════════════════════════════════ */
 function Results({
   state,
   kase,
+  seance,
   onRestart,
   onHome,
   onRevise,
 }: {
   state: SessionState;
   kase: Case;
+  /** Session jouée dans une séance de groupe : affiche le code de résultat. */
+  seance: SeanceLink | null;
   onRestart: () => void;
   onHome: () => void;
   /** Passerelle vers un paquet de cartes filtré sur le domaine fragile. */
@@ -865,10 +1054,14 @@ function Results({
         </p>
       </div>
 
-      <div className="seed-note">
-        Code de cette session : <span className="seed-code">{seedToCode(state.seed)}</span> — le
-        partager rejoue exactement le même tirage.
-      </div>
+      {seance ? (
+        <ResultCode seance={seance} state={state} kase={kase} durationMs={summary.durationMs} />
+      ) : (
+        <div className="seed-note">
+          Code de cette session : <span className="seed-code">{seedToCode(state.seed)}</span> — le
+          partager rejoue exactement le même tirage.
+        </div>
+      )}
 
       <div className="actions">
         <button className="sq-btn sq-btn--primary" onClick={onRestart}>
@@ -893,8 +1086,21 @@ export default function App() {
     localStorage.getItem('sq_level') ? 'home' : 'level'
   );
   const [kase, setCase] = useState<Case | null>(null);
-  const [state, setState] = useState<SessionState | null>(null);
-  const [history, setHistory] = useState<string[]>([]);
+  /** Toutes les sessions de l'appareil : en cours et terminées. */
+  const [records, setRecords] = useState<SessionRecord[]>(() => loadRecords());
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const active = records.find((r) => r.id === activeId) ?? null;
+  const state = active?.state ?? null;
+
+  useEffect(() => {
+    saveRecords(records);
+  }, [records]);
+
+  const setState = (next: SessionState) =>
+    setRecords((rs) => {
+      const current = rs.find((r) => r.id === activeId);
+      return current ? upsertRecord(rs, { ...current, state: next, updatedAt: Date.now() }) : rs;
+    });
   /** Domaine transmis au mode révision depuis un débriefing. */
   const [reviseDomain, setReviseDomain] = useState<string | null>(null);
   /** Exercice ouvert directement depuis le mannequin ou un accès rapide. */
@@ -918,45 +1124,72 @@ export default function App() {
     }
   }, [screen]);
 
+  /**
+   * Démarre une NOUVELLE session, sans toucher aux sessions en cours.
+   * `hist` vide = tirage pur de la graine (rejeu, séance de groupe) ;
+   * sinon la rotation évite de resservir les cas déjà joués.
+   */
   const begin = useCallback(
-    async (mode: Mode, seed = randomSeed(), hist: string[] = history) => {
-      if (!level) return;
+    async (
+      mode: Mode,
+      seed = randomSeed(),
+      opts: { hist?: string[]; level?: Level; seance?: SeanceLink } = {}
+    ) => {
+      const lvl = opts.level ?? level;
+      if (!lvl) return;
       setError(null);
       try {
-        // Un cas peut n'avoir aucune question au niveau choisi : on retire
-        // les cas épuisés du tirage plutôt que d'ouvrir un scénario vide.
-        let attempts = 0;
-        let hist2 = hist;
-        let loaded: Case | null = null;
-        let chosenId = '';
-
-        while (attempts < caseIndex.length) {
-          const entry = pickNextCase(caseIndex, mode, hist2, createRng(seed + attempts));
-          const candidate = await loadCase(mode, entry.id);
-          if (hasQuestionsForLevel(candidate, level)) {
-            loaded = applyLevel(candidate, level);
-            chosenId = entry.id;
-            break;
-          }
-          hist2 = [...hist2, entry.id];
-          attempts++;
-        }
-
+        const hist = opts.hist ?? caseHistory(records, mode);
+        const loaded = await drawCase(mode, seed, hist, lvl);
         if (!loaded) {
           setError("Aucun scénario disponible pour ce niveau. Essayez l'autre mode.");
           return;
         }
-
+        const now = Date.now();
+        const record: SessionRecord = {
+          id: newRecordId(now),
+          level: lvl,
+          caseTitle: loaded.title,
+          total: loaded.questions.length,
+          state: startSession(mode, loaded.id, seed, hist, now),
+          seance: opts.seance ?? null,
+          updatedAt: now,
+        };
+        setRecords((rs) => upsertRecord(rs, record));
+        setActiveId(record.id);
         setCase(loaded);
-        setState(startSession(mode, chosenId, seed, hist));
-        setHistory([...hist, chosenId]);
         setScreen('briefing');
       } catch (e) {
         setError(e instanceof Error ? e.message : 'Chargement du scénario impossible.');
       }
     },
-    [history, level]
+    [level, records]
   );
+
+  /** Rouvre une session de l'appareil : reprise, ou débriefing si terminée. */
+  async function openRecord(id: string) {
+    const record = records.find((r) => r.id === id);
+    if (!record) return;
+    setError(null);
+    try {
+      const loaded = applyLevel(await loadCase(record.state.mode, record.state.caseId), record.level);
+      setCase(loaded);
+      setActiveId(id);
+      setScreen(
+        record.state.finishedAt !== null ? 'results' : record.state.answers.length === 0 ? 'briefing' : 'quiz'
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Session illisible.');
+    }
+  }
+
+  function deleteRecord(id: string) {
+    setRecords((rs) => removeRecord(rs, id));
+    if (id === activeId) {
+      setActiveId(null);
+      setCase(null);
+    }
+  }
 
   const presented = useMemo(
     () => (state && kase && screen === 'quiz' ? presentQuestion(state, kase) : null),
@@ -984,17 +1217,12 @@ export default function App() {
       if (!FEATURES.practice) return;
       setPracticeTarget(null);
     }
-    // « Entraînement » ramène à la session en cours s'il y en a une.
+    // « Entraînement » ramène à la session active si elle est en cours.
     if (section === 'training' && state && kase && state.finishedAt === null) {
       setScreen(state.answers.length === 0 ? 'briefing' : 'quiz');
       return;
     }
     setScreen(section);
-  }
-
-  function resume() {
-    if (!state || !kase) return;
-    setScreen(state.answers.length === 0 ? 'briefing' : 'quiz');
   }
 
   const results = state?.answers.map((a) => a.correct) ?? [];
@@ -1026,9 +1254,10 @@ export default function App() {
       {screen === 'home' && level && (
         <Home
           level={level}
-          session={kase && state ? { kase, state } : null}
-          onStart={(m) => begin(m, randomSeed(), [])}
-          onResume={resume}
+          records={records}
+          onStart={(m) => begin(m)}
+          onOpen={openRecord}
+          onDelete={deleteRecord}
           onChangeLevel={() => setScreen('level')}
           onRevise={() => {
             setReviseDomain(null);
@@ -1042,7 +1271,7 @@ export default function App() {
         />
       )}
       {screen === 'training' && level && (
-        <Training onStart={(m, s) => begin(m, s ?? randomSeed(), [])} />
+        <Training onStart={(m, s) => (s === undefined ? begin(m) : begin(m, s, { hist: [] }))} />
       )}
       {screen === 'practice' && Practice && (
         <Suspense
@@ -1058,6 +1287,14 @@ export default function App() {
             onExit={() => setScreen('home')}
           />
         </Suspense>
+      )}
+      {screen === 'seance' && level && (
+        <Seance
+          level={level}
+          onJoin={(params: SeanceParams, code: string, pseudo: string) =>
+            begin(params.mode, params.seed, { hist: [], level: params.level, seance: { code, pseudo } })
+          }
+        />
       )}
       {screen === 'flashcards' && level && (
         <Flashcards level={level} initialDomain={reviseDomain} onExit={() => setScreen('home')} />
@@ -1078,7 +1315,8 @@ export default function App() {
         <Results
           state={state}
           kase={kase}
-          onRestart={() => begin(state.mode, randomSeed(), history)}
+          seance={active?.seance ?? null}
+          onRestart={() => begin(state.mode)}
           onHome={() => setScreen('home')}
           onRevise={(domain) => {
             setReviseDomain(domain);

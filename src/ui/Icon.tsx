@@ -43,11 +43,14 @@ export function Photo({
   sizes,
   eager = false,
   className,
+  caption = 'Illustration',
 }: {
   name: PhotoName;
   sizes: string;
   eager?: boolean;
   className?: string;
+  /** Mention affichée sur l'image (« Illustration » par défaut). */
+  caption?: string;
 }) {
   const { src, srcSet } = photoSources(name);
   return (
@@ -64,7 +67,7 @@ export function Photo({
         decoding="async"
       />
       {/* Les photos sont générées : le dire évite qu'on y lise une doctrine. */}
-      <figcaption className="sq-photo-note">Illustration</figcaption>
+      <figcaption className="sq-photo-note">{caption}</figcaption>
     </figure>
   );
 }

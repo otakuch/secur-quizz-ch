@@ -11,6 +11,9 @@
  *   publish      cas à servir (contenu récupéré relu pour le niveau secouriste)
  *   levels       niveaux imposés à une question existante
  *   corrections  remplacements de texte ciblés (coquilles du legacy)
+ *   additions    questions nouvelles (content/adaptations/*.json, clé
+ *                « additions »), insérées avant une question donnée ou en
+ *                fin de cas
  *   variants     version secouriste d'une question hors champ IAS 3 : la
  *                variante est insérée juste après l'original, au même rang
  *                dans le déroulé du cas ; l'original passe au niveau `sante`.
@@ -26,6 +29,12 @@ import path from 'node:path';
 const DIR = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'content';
 const APPLY = process.argv.includes('--apply');
 const spec = JSON.parse(fs.readFileSync(path.join(DIR, 'adaptations/niveaux.json'), 'utf8'));
+// Questions ajoutées : tout fichier d'adaptation peut en déclarer.
+const additions = fs
+  .readdirSync(path.join(DIR, 'adaptations'))
+  .filter((f) => f.endsWith('.json'))
+  .sort()
+  .flatMap((f) => JSON.parse(fs.readFileSync(path.join(DIR, 'adaptations', f), 'utf8')).additions ?? []);
 
 const files = ['ias3', 'catastrophe'].flatMap((mode) =>
   fs
@@ -40,7 +49,40 @@ for (const c of cases) for (const q of c.data.questions) byQuestion.set(q.id, { 
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
-const stats = { publish: 0, levels: 0, corrections: 0, variants: 0 };
+const stats = { publish: 0, levels: 0, corrections: 0, variants: 0, additions: 0 };
+
+// 0. Questions ajoutées — avant les variantes, qui peuvent les viser.
+for (const a of additions) {
+  const c = cases.find((k) => k.data.id === a.case);
+  if (!c) {
+    fail(`addition : cas inconnu ${a.case}`);
+    continue;
+  }
+  const list = c.data.questions;
+  const existing = list.findIndex((x) => x.id === a.id);
+  if (existing >= 0) list.splice(existing, 1);
+  const correct = a.choices.filter((ch) => ch.correct).length;
+  if (correct === 0) fail(`${a.id} : aucune réponse correcte`);
+  const question = {
+    id: a.id,
+    text: a.text,
+    ...(a.phase ? { phase: a.phase } : {}),
+    multiSelect: correct > 1,
+    ...(a.vitals ? { vitals: a.vitals } : {}),
+    choices: a.choices.map((ch, i) => ({ id: `${a.id}-C${i + 1}`, text: ch.text, correct: ch.correct })),
+    feedback: { correct: a.feedback.correct, incorrect: a.feedback.incorrect, naca: a.feedback.naca ?? null },
+    domains: a.domains,
+    patientRef: a.patientRef ?? null,
+    levels: a.levels ?? ['secouriste', 'sante'],
+    reviewed: false,
+  };
+  const at = a.before ? list.findIndex((x) => x.id === a.before) : -1;
+  if (a.before && at < 0) fail(`${a.id} : question « ${a.before} » introuvable pour l'insertion`);
+  if (at >= 0) list.splice(at, 0, question);
+  else list.push(question);
+  byQuestion.set(question.id, { c, q: question });
+  stats.additions++;
+}
 
 // 1. Publication
 for (const id of spec.publish ?? []) {
@@ -146,6 +188,6 @@ if (APPLY) {
 console.log(
   `${APPLY ? '✓ appliqué' : 'simulation (--apply pour écrire)'} : ` +
     `${stats.publish} cas publiés, ${stats.variants} variantes secouriste, ` +
-    `${stats.levels} niveaux imposés, ${stats.corrections} corrections`
+    `${stats.levels} niveaux imposés, ${stats.corrections} corrections, ${stats.additions} questions ajoutées`
 );
 console.log(`  questions servies — secouriste : ${count('secouriste')}, santé : ${count('sante')}`);
