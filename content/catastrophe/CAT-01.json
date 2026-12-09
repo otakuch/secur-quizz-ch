@@ -409,10 +409,70 @@
         "triage-pediatrique-et-specificites-enfant"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q09-S",
+      "text": "Premier ROUGE au PMA : enfant 10 ans, FR 38, SpO₂ 88%, TA 82/48, GCS 9. Quelles sont vos TROIS premières actions ? (plusieurs réponses possibles)",
+      "phase": "pma",
+      "multiSelect": true,
+      "vitals": {
+        "hr": 134,
+        "spo2": 88,
+        "bp": {
+          "systolic": 82,
+          "diastolic": 48
+        },
+        "rr": 38,
+        "gcs": 9,
+        "ecg": "sinusal_tachy",
+        "state": "semi-conscient"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q09-S-C1",
+          "text": "Ouvrir une fiche TRACER et identifier le patient (bracelet couleur rouge)",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q09-S-C2",
+          "text": "O₂ selon les consignes du médecin du PMA, oxymètre et tension en surveillance continue",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q09-S-C3",
+          "text": "Signaler immédiatement ce ROUGE pédiatrique au médecin du PMA, avec les constantes",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q09-S-C4",
+          "text": "Commencer la réanimation sans fiche TRACER — la paperasse peut attendre",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q09-S-C5",
+          "text": "Poser vous-même une voie veineuse pour gagner du temps avant l'arrivée du médecin",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Excellent. Traçabilité (TRACER), surveillance et oxygène selon les consignes médicales, alerte immédiate du médecin : c'est l'accueil d'un ROUGE dans votre rôle. La voie veineuse et les traitements reviennent à l'équipe médicale.",
+        "incorrect": "Incomplet. Au PMA, tout patient est tracé dès son arrivée, surveillé, et un ROUGE pédiatrique est signalé sans délai au médecin. Les gestes invasifs ne sont pas de votre ressort.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -460,7 +520,6 @@
         "triage-pediatrique-et-specificites-enfant"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": "A",
@@ -511,10 +570,59 @@
         "protocole-brulures-bsc-geneve"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": "B",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q11-S",
+      "text": "Patient B : adulte 35 ans, brûlures 35% (abdomen, cuisses), conscient. Soins brûlés au PMA ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 92,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 56
+        },
+        "rr": 32,
+        "gcs": 10,
+        "ecg": "sinusal_tachy",
+        "state": "obnubilé"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q11-S-C1",
+          "text": "Eau à ~15 °C moins de 20 min, pansement non adhérent, cloques intactes, protéger du froid",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q11-S-C2",
+          "text": "Refroidir avec la neige disponible sur place, bien plus froide et donc plus efficace que l'eau",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q11-S-C3",
+          "text": "Percer les phlyctènes pour soulager la tension de la peau, puis couvrir d'une compresse",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Sur 35 % de surface brûlée, le refroidissement est bref et localisé (moins de 20 minutes) : le risque d'hypothermie est réel. Pansement non adhérent, cloques intactes, couverture. Le remplissage et l'antalgie sont prescrits par le médecin du PMA, à qui vous signalez le patient.",
+        "incorrect": "❌ La neige est bien trop froide : elle aggrave les lésions et expose à l'hypothermie. Percer les cloques augmente le risque d'infection.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "patientRef": "B",
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {

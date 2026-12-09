@@ -176,6 +176,10 @@ export const CaseIndexEntrySchema = z.object({
   status: z.enum(['published', 'draft', 'archived']),
   title: z.string(),
   questionCount: z.number().int().positive(),
+  /** Questions servies par niveau (renseigné par scripts/adapt-levels.mjs). */
+  levelCounts: z
+    .object({ secouriste: z.number().int().nonnegative(), sante: z.number().int().nonnegative() })
+    .optional(),
   domains: z.array(z.string()),
 });
 

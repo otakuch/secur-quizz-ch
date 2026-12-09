@@ -55,10 +55,59 @@
         "protocoles-traumatologie-et-immobilisation"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-06-Q01-S",
+      "text": "Mécanisme à haute énergie. HR 130, TA 86/50, GCS 8. Quelle est votre évaluation C-ABCDE initiale ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 130,
+        "spo2": 89,
+        "bp": {
+          "systolic": 86,
+          "diastolic": 50
+        },
+        "rr": 28,
+        "gcs": 8,
+        "ecg": "sinusal_tachy",
+        "state": "semi-conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-06-Q01-S-C1",
+          "text": "<C> saignement stoppé, A voies libres et tête maintenue, B O₂ sur délégation, C recherche du choc",
+          "correct": true
+        },
+        {
+          "id": "IAS3-06-Q01-S-C2",
+          "text": "Retirer d'abord le casque, seul et rapidement, pour pouvoir dégager les voies aériennes du motard",
+          "correct": false
+        },
+        {
+          "id": "IAS3-06-Q01-S-C3",
+          "text": "Commencer par réaligner la jambe déformée, car la douleur de la fracture aggrave fortement le choc",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ <C>ABCDE : on arrête d'abord l'hémorragie massive, puis on ouvre les voies aériennes en protégeant la colonne cervicale, on assure la respiration (oxygène sur délégation médicale) et on recherche les signes de choc — pouls rapide, peau pâle et froide, tension basse. Ici, TA 86/50 et pouls à 130 : choc probable, alarme 144 en urgence.",
+        "incorrect": "❌ Le retrait du casque se fait à deux, tête maintenue dans l'axe, et seulement si nécessaire. Une fracture de membre peut attendre : le choc hémorragique, lui, menace la vie immédiatement.",
+        "naca": "NACA V-VI"
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -242,7 +291,6 @@
       },
       "domains": [],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,

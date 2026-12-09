@@ -15,9 +15,11 @@
     "content:migrate": "node scripts/migrate.mjs legacy/index.html content",
     "content:lint": "node scripts/lint-content.mjs content",
     "content:lint:strict": "node scripts/lint-content.mjs content --strict",
-    "ci": "npm run typecheck && npm run test && npm run content:lint",
+    "ci": "npm run typecheck && npm run test && npm run content:lint && npm run content:audit",
     "content:balance": "node scripts/balance-choices.mjs content --apply",
-    "content:rebuild": "npm run content:migrate && npm run content:balance && npm run content:lint",
+    "content:adapt": "node scripts/adapt-levels.mjs content --apply",
+    "content:audit": "node scripts/audit-levels.mjs content",
+    "content:rebuild": "npm run content:migrate && npm run content:balance && npm run content:adapt && npm run content:lint && npm run content:audit",
     "anatomy:build": "node scripts/build-anatomy.mjs"
   },
   "dependencies": {

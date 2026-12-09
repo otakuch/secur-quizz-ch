@@ -4,109 +4,141 @@
     "mode": "ias3",
     "status": "published",
     "title": "Douleur thoracique — Homme 58 ans",
-    "questionCount": 5,
+    "questionCount": 10,
     "domains": [
       "approche-c-abcde-et-hemorragies",
       "gestion-de-l-airway-et-spo",
       "protocole-methane-et-transmission-imv",
       "reanimation-cardiopulmonaire-src-2021"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 5,
+      "sante": 5
+    }
   },
   {
     "id": "IAS3-02",
     "mode": "ias3",
     "status": "published",
     "title": "Traumatisme crânien — Cycliste 34 ans",
-    "questionCount": 5,
+    "questionCount": 8,
     "domains": [
       "approche-c-abcde-et-hemorragies",
       "gestion-de-l-airway-et-spo",
       "protocole-methane-et-transmission-imv",
       "protocoles-traumatologie-et-immobilisation",
       "reanimation-cardiopulmonaire-src-2021"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 5,
+      "sante": 5
+    }
   },
   {
     "id": "IAS3-03",
     "mode": "ias3",
     "status": "published",
     "title": "Asthme aigu grave — Femme 27 ans",
-    "questionCount": 5,
+    "questionCount": 8,
     "domains": [
       "ethique-medicale-et-consentement",
       "gestion-de-l-airway-et-spo",
       "reanimation-cardiopulmonaire-src-2021",
       "score-naca-et-classification-de-gravite"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 5,
+      "sante": 5
+    }
   },
   {
     "id": "IAS3-04",
     "mode": "ias3",
     "status": "published",
     "title": "Hypoglycémie sévère — Homme 44 ans",
-    "questionCount": 5,
+    "questionCount": 8,
     "domains": [
       "approche-c-abcde-et-hemorragies",
       "inhalation-de-fumee-et-co",
       "protocole-methane-et-transmission-imv"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 5,
+      "sante": 5
+    }
   },
   {
     "id": "IAS3-05",
     "mode": "ias3",
     "status": "published",
     "title": "Noyade — Enfant 6 ans",
-    "questionCount": 5,
+    "questionCount": 6,
     "domains": [
       "inhalation-de-fumee-et-co",
       "protocole-brulures-bsc-geneve",
       "protocole-methane-et-transmission-imv",
       "reanimation-cardiopulmonaire-src-2021",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 5,
+      "sante": 5
+    }
   },
   {
     "id": "IAS3-06",
     "mode": "ias3",
     "status": "published",
     "title": "AVP — Moto vs. camion, Homme 31 ans",
-    "questionCount": 5,
+    "questionCount": 6,
     "domains": [
       "approche-c-abcde-et-hemorragies",
       "gestion-de-l-airway-et-spo",
       "protocoles-traumatologie-et-immobilisation",
       "reanimation-cardiopulmonaire-src-2021"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 3,
+      "sante": 5
+    }
   },
   {
     "id": "IAS3-07",
     "mode": "ias3",
     "status": "published",
     "title": "Intoxication aux opioïdes — Homme 29 ans",
-    "questionCount": 5,
+    "questionCount": 6,
     "domains": [
       "gestion-de-l-airway-et-spo",
       "protocole-methane-et-transmission-imv"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 4,
+      "sante": 5
+    }
   },
   {
     "id": "IAS3-08",
     "mode": "ias3",
     "status": "published",
     "title": "Brûlures — Homme 52 ans, incendie appartement",
-    "questionCount": 5,
+    "questionCount": 6,
     "domains": [
       "gestion-de-l-airway-et-spo",
       "inhalation-de-fumee-et-co",
       "protocole-brulures-bsc-geneve"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 5,
+      "sante": 5
+    }
   },
   {
     "id": "CAT-01",
     "mode": "catastrophe",
     "status": "published",
     "title": "Carambolage car scolaire — Route du Grand-Saint-Bernard",
-    "questionCount": 15,
+    "questionCount": 17,
     "domains": [
       "algorithme-start-et-triage-imv",
       "approche-c-abcde-et-hemorragies",
@@ -118,14 +150,18 @@
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 14,
+      "sante": 15
+    }
   },
   {
     "id": "CAT-02",
     "mode": "catastrophe",
     "status": "published",
     "title": "Explosion de gaz — Immeuble 4 étages, Berne",
-    "questionCount": 15,
+    "questionCount": 16,
     "domains": [
       "algorithme-start-et-triage-imv",
       "gestion-de-l-airway-et-spo",
@@ -138,7 +174,11 @@
       "score-naca-et-classification-de-gravite",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 13,
+      "sante": 15
+    }
   },
   {
     "id": "CAT-03",
@@ -159,7 +199,11 @@
       "score-naca-et-classification-de-gravite",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 11,
+      "sante": 15
+    }
   },
   {
     "id": "CAT-04",
@@ -176,7 +220,11 @@
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 11,
+      "sante": 15
+    }
   },
   {
     "id": "CAT-05",
@@ -194,14 +242,18 @@
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 8,
+      "sante": 10
+    }
   },
   {
     "id": "CAT-06",
     "mode": "catastrophe",
     "status": "published",
     "title": "Inondation soudaine — Quartier des Îles, Sion",
-    "questionCount": 8,
+    "questionCount": 9,
     "domains": [
       "algorithme-start-et-triage-imv",
       "gestion-psychologique-des-victimes-et-collegues",
@@ -210,7 +262,11 @@
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 7,
+      "sante": 8
+    }
   },
   {
     "id": "CAT-07",
@@ -226,7 +282,11 @@
       "protocole-methane-et-transmission-imv",
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 8,
+      "sante": 8
+    }
   },
   {
     "id": "CAT-08",
@@ -240,7 +300,11 @@
       "protocole-brulures-bsc-geneve",
       "protocole-methane-et-transmission-imv",
       "tracer-et-suivi-des-victimes-au-pma"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 4,
+      "sante": 6
+    }
   },
   {
     "id": "CAT-09",
@@ -255,14 +319,18 @@
       "protocole-methane-et-transmission-imv",
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 6,
+      "sante": 6
+    }
   },
   {
     "id": "CAT-10",
     "mode": "catastrophe",
     "status": "published",
     "title": "Naufrage CGN — Lac Léman, Lausanne–Ouchy",
-    "questionCount": 5,
+    "questionCount": 7,
     "domains": [
       "algorithme-start-et-triage-imv",
       "ethique-medicale-et-consentement",
@@ -271,7 +339,11 @@
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 5,
+      "sante": 5
+    }
   },
   {
     "id": "CAT-11",
@@ -286,7 +358,11 @@
       "inhalation-de-fumee-et-co",
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 3,
+      "sante": 5
+    }
   },
   {
     "id": "CAT-12",
@@ -303,7 +379,11 @@
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 5,
+      "sante": 5
+    }
   },
   {
     "id": "CAT-13",
@@ -314,7 +394,11 @@
     "domains": [
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 4,
+      "sante": 5
+    }
   },
   {
     "id": "CAT-14",
@@ -330,12 +414,16 @@
       "protocoles-traumatologie-et-immobilisation",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 4,
+      "sante": 5
+    }
   },
   {
     "id": "IAS3-A-R",
     "mode": "ias3",
-    "status": "draft",
+    "status": "published",
     "title": "Accident de voiture — Polytraumatisé, 38 ans",
     "questionCount": 15,
     "domains": [
@@ -347,12 +435,16 @@
       "protocoles-traumatologie-et-immobilisation",
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 15,
+      "sante": 15
+    }
   },
   {
     "id": "IAS3-B-R",
     "mode": "ias3",
-    "status": "draft",
+    "status": "published",
     "title": "Malaise — Homme 64 ans, ancienne entreprise",
     "questionCount": 15,
     "domains": [
@@ -360,23 +452,31 @@
       "protocole-methane-et-transmission-imv",
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 15,
+      "sante": 15
+    }
   },
   {
     "id": "IAS3-C-R",
     "mode": "ias3",
-    "status": "draft",
+    "status": "published",
     "title": "Urgences respiratoires — Adulte asthmatique + enfant en détresse",
-    "questionCount": 15,
+    "questionCount": 16,
     "domains": [
       "algorithme-start-et-triage-imv",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 15,
+      "sante": 15
+    }
   },
   {
     "id": "IAS3-D-R",
     "mode": "ias3",
-    "status": "draft",
+    "status": "published",
     "title": "Randonnée en montagne — Bilan de fin de journée difficile",
     "questionCount": 15,
     "domains": [
@@ -385,7 +485,11 @@
       "gestion-psychologique-des-victimes-et-collegues",
       "protocole-brulures-bsc-geneve",
       "tracer-et-suivi-des-victimes-au-pma"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 15,
+      "sante": 15
+    }
   },
   {
     "id": "CAT-01-R",
@@ -404,7 +508,11 @@
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 15,
+      "sante": 15
+    }
   },
   {
     "id": "CAT-02-R",
@@ -424,7 +532,11 @@
       "score-naca-et-classification-de-gravite",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 13,
+      "sante": 15
+    }
   },
   {
     "id": "CAT-03-R",
@@ -444,7 +556,11 @@
       "score-naca-et-classification-de-gravite",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 14,
+      "sante": 15
+    }
   },
   {
     "id": "CAT-04-R",
@@ -463,6 +579,10 @@
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma",
       "triage-pediatrique-et-specificites-enfant"
-    ]
+    ],
+    "levelCounts": {
+      "secouriste": 13,
+      "sante": 15
+    }
   }
 ]

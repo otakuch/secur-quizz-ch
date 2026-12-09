@@ -53,10 +53,57 @@
         "inhalation-de-fumee-et-co"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-04-Q01-S",
+      "text": "Patient confus, agité, sudorifère. GCS 12. Vous suspectez une hypoglycémie. Que mesurez-vous immédiatement ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 112,
+        "spo2": 98,
+        "bp": {
+          "systolic": 148,
+          "diastolic": 86
+        },
+        "rr": 18,
+        "gcs": 12,
+        "ecg": "sinusal_tachy",
+        "state": "confus"
+      },
+      "choices": [
+        {
+          "id": "IAS3-04-Q01-S-C1",
+          "text": "La glycémie au glucomètre, puis le reste du bilan X-ABCDE et les constantes",
+          "correct": true
+        },
+        {
+          "id": "IAS3-04-Q01-S-C2",
+          "text": "Rien pour l'instant : vous lui donnez directement du sucre, le diagnostic est évident",
+          "correct": false
+        },
+        {
+          "id": "IAS3-04-Q01-S-C3",
+          "text": "Sa température, car une infection explique le plus souvent une confusion soudaine",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La mesure de la glycémie fait partie de vos compétences IAS 3 : elle prend quelques secondes et confirme ou écarte l'hypoglycémie. Le bilan X-ABCDE reste complet : une confusion a d'autres causes possibles (AVC, intoxication, traumatisme).",
+        "incorrect": "❌ Mesurez avant d'agir : la confusion d'un diabétique peut aussi venir d'une hyperglycémie ou d'une autre urgence. La glycémie capillaire est rapide et dans votre champ de compétence.",
+        "naca": "NACA IV"
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "inhalation-de-fumee-et-co"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -99,10 +146,54 @@
       },
       "domains": [],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-04-Q02-S",
+      "text": "Glycémie : 1.8 mmol/L (32 mg/dL). Le patient est semi-conscient, mais le réflexe de déglutition est présent. Que lui donnez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 116,
+        "spo2": 97,
+        "bp": {
+          "systolic": 144,
+          "diastolic": 88
+        },
+        "rr": 18,
+        "gcs": 10,
+        "ecg": "sinusal_tachy",
+        "state": "semi-conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-04-Q02-S-C1",
+          "text": "Du gel de glucose appliqué contre la joue, par petites doses, en le gardant sous surveillance",
+          "correct": true
+        },
+        {
+          "id": "IAS3-04-Q02-S-C2",
+          "text": "Un grand verre de jus d'orange à boire d'un seul trait, pour remonter la glycémie le plus vite possible",
+          "correct": false
+        },
+        {
+          "id": "IAS3-04-Q02-S-C3",
+          "text": "Rien par la bouche : vous attendez l'ambulance, qui posera une voie veineuse sur place",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Réflexe de déglutition présent : un apport de sucre par la bouche est possible, par petites quantités, patient sous surveillance. Le gel de glucose s'applique contre la muqueuse de la joue. S'il perd connaissance ou ne déglutit plus : plus rien par la bouche, PLS, et signalement au 144.",
+        "incorrect": "❌ Un patient semi-conscient qui boit d'un trait risque de s'étouffer ou d'inhaler. Attendre sans rien faire laisse le cerveau en manque de sucre : tant qu'il déglutit, le sucre par petites doses est votre geste.",
+        "naca": "NACA IV"
+      },
+      "domains": [],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -145,10 +236,54 @@
       },
       "domains": [],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-04-Q03-S",
+      "text": "La glycémie remonte à 4.2 mmol/L après le gel de glucose. Le patient reprend ses esprits. Peut-il rester seul et reprendre le volant ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 98,
+        "bp": {
+          "systolic": 138,
+          "diastolic": 82
+        },
+        "rr": 16,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-04-Q03-S-C1",
+          "text": "Non : risque de rebond hypoglycémique dans l'heure.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-04-Q03-S-C2",
+          "text": "Oui : glycémie normalisée = sécurité restaurée, autoriser la conduite",
+          "correct": false
+        },
+        {
+          "id": "IAS3-04-Q03-S-C3",
+          "text": "Laisser le patient décider seul : il est adulte et connait sa maladie",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une glycémie à 4,2 mmol/L reste à la limite, et le sucre rapide s'épuise vite : la récidive est fréquente, surtout sous insuline. Il mange un sucre lent, reste accompagné et ne conduit pas ; un avis médical est nécessaire.",
+        "incorrect": "❌ Conduire après une hypoglycémie avec troubles de la conscience met en danger le patient et les autres. Il peut refuser des soins, mais il doit être clairement informé du risque — et vous le documentez.",
+        "naca": "NACA III"
+      },
+      "domains": [],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {

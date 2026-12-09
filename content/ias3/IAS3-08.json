@@ -54,6 +54,7 @@
         "gestion-de-l-airway-et-spo"
       ],
       "levels": [
+        "secouriste",
         "sante"
       ],
       "patientRef": null,
@@ -198,10 +199,57 @@
         "inhalation-de-fumee-et-co"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-08-Q04-S",
+      "text": "Le patient souffre énormément de ses brûlures et vous supplie de le soulager. Que faites-vous en attendant le médecin ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 124,
+        "spo2": 92,
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "rr": 22,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-08-Q04-S-C1",
+          "text": "Refroidir selon le protocole, couvrir sans serrer, rassurer, et signaler sa douleur au médecin",
+          "correct": true
+        },
+        {
+          "id": "IAS3-08-Q04-S-C2",
+          "text": "Lui donner deux comprimés d'antidouleur de votre trousse, puisque la douleur est intense",
+          "correct": false
+        },
+        {
+          "id": "IAS3-08-Q04-S-C3",
+          "text": "Appliquer de la glace sur les brûlures les plus douloureuses pour anesthésier la peau rapidement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le refroidissement à l'eau (15 °C, 20 minutes au plus) et un pansement non adhérent soulagent réellement. Le traitement de la douleur par médicament relève de l'équipe médicale : votre rôle est de lui transmettre l'intensité de la douleur et son évolution.",
+        "incorrect": "❌ Aucun médicament sans ordre médical, même un antidouleur courant. La glace aggrave les lésions et expose à l'hypothermie chez un grand brûlé.",
+        "naca": "NACA V"
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve",
+        "inhalation-de-fumee-et-co"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {

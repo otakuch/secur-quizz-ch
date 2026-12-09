@@ -19,21 +19,32 @@ Simulateur d'entraînement pour secouristes **IAS 3** et intervenants en **méde
 
 Au lancement, l'utilisateur déclare son cadre d'intervention. Ce n'est pas un réglage de difficulté :
 
-- **Secouriste (IAS 3)** — les questions exigeant un acte médical délégué sont écartées. Le programme IAS 3 s'exerce *sans acte médical professionnel* ; entraîner un secouriste sur une intubation ou une posologie serait trompeur sur son cadre légal d'intervention.
+- **Secouriste (IAS 3)** — questions ramenées au champ de compétence défini par le [règlement IAS niveau 3](https://www.144.ch/wp-content/uploads/2023/04/First-Aid-IVR-Doc.-30-Kursreglement-IVR-Stufe-3-f.pdf) : évaluation X-ABCDE, surveillance au tensiomètre, thermomètre et oxymètre, glycémie capillaire, oxygène **sur délégation médicale**, BLS-AED SRC, garrot, immobilisation des extrémités, assistance aux professionnels. Aucun médicament de son propre chef, ni voie veineuse, ni ballon de ventilation, ni lecture d'ECG.
 - **Professionnel de la santé** — corpus complet, gestes délégués et thérapeutiques compris.
 
-Le niveau `sante` est un sur-ensemble : 26 questions sur 283 lui sont réservées. Les questions portant sur la *limite* de compétence (« ne pas administrer sans ordre médical ») restent au niveau secouriste — c'est précisément ce qu'il doit savoir.
+### Comment le corpus est adapté
+
+Une question dont la bonne réponse sort du champ IAS 3 n'est pas simplement retirée aux secouristes : elle reçoit une **variante secouriste** (`…-S`), même patient, même moment du scénario, avec la conduite attendue d'un secouriste — alerter, positionner, surveiller, ventiler au masque de poche, transmettre. L'original est réservé au niveau santé, et la variante prend sa place dans le déroulé du cas.
+
+| | Questions servies |
+|---|---|
+| Secouriste IAS 3 | 200 (dont 25 variantes) |
+| Professionnel de la santé | 223 |
+
+Les questions sur la *limite* de compétence (« ne pas donner d'aspirine sans ordre médical ») restent au niveau secouriste : c'est précisément ce qu'il doit savoir.
+
+Les adaptations vivent dans `content/adaptations/niveaux.json` (variantes, niveaux imposés, corrections, cas publiés), appliquées par `npm run content:adapt`. `npm run content:audit` — exécuté par la CI — échoue si une question servie aux secouristes attend un geste hors champ, ou si son énoncé suppose de lire un ECG. ⚠️ Les 25 variantes sont à relire par un instructeur (`reviewed: false`).
 
 ## 📊 Contenu
 
 | | Cas | Questions |
 |---|---|---|
-| IAS 3 publiés | 8 | 40 |
-| Catastrophe publiés | 14 | 123 |
-| **Récupérés** (statut `draft`) | 8 | 120 |
-| **Total** | **30** | **283** |
+| IAS 3 publiés | 12 | 119 (dont 19 variantes secouriste) |
+| Catastrophe publiés | 14 | 129 (dont 6 variantes secouriste) |
+| **Récupérés** (statut `draft`) | 4 | 60 |
+| **Total** | **30** | **308** |
 
-Les cas `draft` proviennent de jeux de données présents dans la v3 mais **jamais chargés par l'application** — 120 questions écrites puis perdues. Ils sont conservés hors rotation tant qu'un instructeur ne les a pas relus (`reviewed: true`).
+Les cas récupérés proviennent de jeux de données présents dans la v3 mais **jamais chargés par l'application**. Les quatre cas IAS 3 récupérés (A à D) sont écrits au niveau réel d'un secouriste d'entreprise — alarme 144, X-ABCDE, DAE, garrot, oxymètre, limites de compétence : ils sont **publiés**. Les quatre cas catastrophe récupérés (`CAT-0x-R`) doublonnent les cas publiés et restent hors rotation.
 
 ## 🏗 Architecture
 
@@ -93,7 +104,7 @@ La CI utilise un **cliquet** (`content/.length-bias-baseline.json`) : elle écho
 ⚠️ `content:migrate` régénère depuis le monolithe v3 et **écrase le contenu curé**. Ne jamais le lancer seul :
 
 ```bash
-npm run content:rebuild   # migrate → balance → lint, dans cet ordre
+npm run content:rebuild   # migrate → balance → adapt → lint → audit, dans cet ordre
 ```
 
 ## 🗂 Mode révision (cartes)

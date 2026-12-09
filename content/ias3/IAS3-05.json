@@ -98,10 +98,53 @@
         "triage-pediatrique-et-specificites-enfant"
       ],
       "levels": [
-        "secouriste",
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-05-Q02-S",
+      "text": "Après 2 minutes de RCP, le DAE analyse et annonce « pas de choc conseillé ». Continuez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 0,
+        "spo2": 0,
+        "rr": 0,
+        "gcs": 3,
+        "ecg": "asystolie",
+        "state": "arrêt"
+      },
+      "choices": [
+        {
+          "id": "IAS3-05-Q02-S-C1",
+          "text": "Oui — compressions et insufflations reprises sans délai, jusqu'à la relève par les secours",
+          "correct": true
+        },
+        {
+          "id": "IAS3-05-Q02-S-C2",
+          "text": "Non — si le DAE ne conseille aucun choc, c'est que l'enfant est décédé et la RCP inutile",
+          "correct": false
+        },
+        {
+          "id": "IAS3-05-Q02-S-C3",
+          "text": "Vous attendez l'avis du 144 avant de poursuivre, puisque l'appareil ne recommande plus rien",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ « Pas de choc conseillé » signifie que le rythme n'est pas choquable — pas que la réanimation est vaine. On reprend immédiatement les compressions. Sur une noyade d'enfant, surtout en eau froide, la RCP se poursuit jusqu'à la relève : des enfants ont survécu après des réanimations prolongées.",
+        "incorrect": "❌ Le DAE ne choque que certains rythmes : l'absence de choc n'est jamais une raison d'arrêter. Chaque pause dans les compressions réduit les chances de survie.",
+        "naca": "NACA VII – ACR"
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {

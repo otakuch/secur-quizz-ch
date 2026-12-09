@@ -215,7 +215,10 @@ function Home({
     () => ({ ias3: publishedCases('ias3'), catastrophe: publishedCases('catastrophe') }),
     []
   );
-  const total = (mode: Mode) => counts[mode].reduce((n, c) => n + c.questionCount, 0);
+  // Par niveau : une variante secouriste et son original « santé » ne
+  // doivent pas être comptés deux fois.
+  const total = (mode: Mode) =>
+    counts[mode].reduce((n, c) => n + (c.levelCounts?.[level] ?? c.questionCount), 0);
 
   const inProgress = session && session.state.finishedAt === null ? session : null;
   const offlineReady =
