@@ -138,7 +138,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Carambolage car scolaire — Route du Grand-Saint-Bernard",
-    "questionCount": 18,
+    "questionCount": 23,
     "domains": [
       "algorithme-start-et-triage-imv",
       "approche-c-abcde-et-hemorragies",
@@ -152,8 +152,8 @@
       "triage-pediatrique-et-specificites-enfant"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -161,7 +161,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Explosion de gaz — Immeuble 4 étages, Berne",
-    "questionCount": 18,
+    "questionCount": 23,
     "domains": [
       "algorithme-start-et-triage-imv",
       "gestion-de-l-airway-et-spo",
@@ -176,8 +176,8 @@
       "triage-pediatrique-et-specificites-enfant"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -185,7 +185,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Mouvement de foule — Festival Paléo, Nyon",
-    "questionCount": 19,
+    "questionCount": 24,
     "domains": [
       "algorithme-start-et-triage-imv",
       "approche-c-abcde-et-hemorragies",
@@ -201,8 +201,8 @@
       "triage-pediatrique-et-specificites-enfant"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -210,7 +210,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Évacuation hospitalière — CHUV Lausanne, SI & IMSC",
-    "questionCount": 19,
+    "questionCount": 24,
     "domains": [
       "algorithme-start-et-triage-imv",
       "gestion-de-l-airway-et-spo",
@@ -222,8 +222,8 @@
       "triage-pediatrique-et-specificites-enfant"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -231,7 +231,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Déraillement CFF — Tunnel de base du Gothard",
-    "questionCount": 17,
+    "questionCount": 22,
     "domains": [
       "algorithme-start-et-triage-imv",
       "approche-c-abcde-et-hemorragies",
@@ -244,8 +244,8 @@
       "triage-pediatrique-et-specificites-enfant"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -253,7 +253,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Inondation soudaine — Quartier des Îles, Sion",
-    "questionCount": 17,
+    "questionCount": 22,
     "domains": [
       "algorithme-start-et-triage-imv",
       "gestion-psychologique-des-victimes-et-collegues",
@@ -264,8 +264,8 @@
       "triage-pediatrique-et-specificites-enfant"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -273,7 +273,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Attentat — Zurich Hauptbahnhof",
-    "questionCount": 15,
+    "questionCount": 20,
     "domains": [
       "algorithme-start-et-triage-imv",
       "approche-c-abcde-et-hemorragies",
@@ -284,8 +284,8 @@
       "tracer-et-suivi-des-victimes-au-pma"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -293,7 +293,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Accident chimique — Zone portuaire, Bâle",
-    "questionCount": 17,
+    "questionCount": 22,
     "domains": [
       "algorithme-start-et-triage-imv",
       "gestion-de-l-airway-et-spo",
@@ -302,8 +302,8 @@
       "tracer-et-suivi-des-victimes-au-pma"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -311,7 +311,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Séisme Mw 5.8 — Sierre, Valais",
-    "questionCount": 15,
+    "questionCount": 20,
     "domains": [
       "algorithme-start-et-triage-imv",
       "approche-c-abcde-et-hemorragies",
@@ -321,8 +321,8 @@
       "tracer-et-suivi-des-victimes-au-pma"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -330,7 +330,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Naufrage CGN — Lac Léman, Lausanne–Ouchy",
-    "questionCount": 17,
+    "questionCount": 22,
     "domains": [
       "algorithme-start-et-triage-imv",
       "ethique-medicale-et-consentement",
@@ -341,8 +341,8 @@
       "triage-pediatrique-et-specificites-enfant"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -350,7 +350,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Incendie EMS — Les Hirondelles, Vernier",
-    "questionCount": 17,
+    "questionCount": 22,
     "domains": [
       "algorithme-start-et-triage-imv",
       "ethique-medicale-et-consentement",
@@ -360,8 +360,8 @@
       "tracer-et-suivi-des-victimes-au-pma"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -369,7 +369,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Incident aérien — Aéroport de Genève-Cointrin",
-    "questionCount": 15,
+    "questionCount": 20,
     "domains": [
       "algorithme-start-et-triage-imv",
       "approche-c-abcde-et-hemorragies",
@@ -381,8 +381,8 @@
       "triage-pediatrique-et-specificites-enfant"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -390,14 +390,14 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Intoxication collective — Stade de Berne, Wankdorf",
-    "questionCount": 16,
+    "questionCount": 21,
     "domains": [
       "reanimation-cardiopulmonaire-src-2021",
       "tracer-et-suivi-des-victimes-au-pma"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {
@@ -405,7 +405,7 @@
     "mode": "catastrophe",
     "status": "published",
     "title": "Glissement de terrain — Brienz/Brinzauls, GR",
-    "questionCount": 16,
+    "questionCount": 21,
     "domains": [
       "algorithme-start-et-triage-imv",
       "gestion-de-l-airway-et-spo",
@@ -416,8 +416,8 @@
       "triage-pediatrique-et-specificites-enfant"
     ],
     "levelCounts": {
-      "secouriste": 15,
-      "sante": 15
+      "secouriste": 20,
+      "sante": 20
     }
   },
   {

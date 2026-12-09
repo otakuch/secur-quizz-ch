@@ -817,6 +817,222 @@
       "reviewed": false
     },
     {
+      "id": "CAT-01-Q16",
+      "text": "Réévaluation du patient B (brûlures 35 %) après 30 minutes : il grelotte, T° 35,4 °C, pouls à 118. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 95,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 104,
+          "diastolic": 66
+        },
+        "state": "conscient, grelotte"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q16-C1",
+          "text": "Arrêter le refroidissement, le couvrir et le garder au chaud, rester prioritaire pour le transport",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q16-C2",
+          "text": "Poursuivre l'eau courante sur toutes les brûlures, car le refroidissement doit durer au moins une heure",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q16-C3",
+          "text": "Le passer en VERT : il est conscient et parle, ses frissons montrent seulement qu'il a eu peur",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un grand brûlé perd sa chaleur par la peau détruite : au-delà des premières minutes, le refroidissement devient dangereux, surtout chez un patient étendu ou un enfant. On refroidit la brûlure, on réchauffe le patient. Couvrir avec un pansement propre ou un film, puis une couverture, et garder sa priorité de transport.",
+        "incorrect": "❌ L'hypothermie aggrave le pronostic du brûlé (troubles de coagulation, choc). Le refroidissement à l'eau sert dans les premières minutes et sur des surfaces limitées ; à 35 % de surface, il se paie en degrés. Des frissons chez un brûlé ne sont jamais à mettre sur le compte de la peur.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "B",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q17",
+      "text": "L'enseignante accompagnante annonce 39 élèves inscrits sur la liste de la course. Le suivi TRACER du PMA en compte 38. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-01-Q17-C1",
+          "text": "Signaler aussitôt l'écart au responsable du PMA, qui lance une recherche avec la police et les pompiers",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q17-C2",
+          "text": "Partir vous-même fouiller les abords du car accidenté, puisque chaque minute compte pour un enfant isolé",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q17-C3",
+          "text": "Attendre la fin de l'évacuation pour refaire le compte, l'écart vient sans doute d'une erreur de liste",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un écart de comptage est une alerte, pas une erreur administrative : un enfant peut être resté dans le car, dans un fossé, ou parti seul. L'information remonte immédiatement par la voie de conduite, qui engage les moyens de recherche. Vous restez à votre poste au PMA.",
+        "incorrect": "❌ Quitter le PMA seul désorganise la prise en charge et vous expose en zone de danger. Attendre la fin, c'est perdre le temps où l'enfant est le plus facile à retrouver. La bonne réponse : faire remonter tout de suite, laisser la conduite engager la recherche.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-methane-et-transmission-imv",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q18",
+      "text": "Enfant A, réévalué en attendant son ambulance, 20 minutes après son amélioration : pouls à 132, TA 86/50, pâle, moins réactif. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 132,
+        "spo2": 95,
+        "rr": 28,
+        "gcs": 13,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 86,
+          "diastolic": 50
+        },
+        "state": "pâle, moins réactif"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q18-C1",
+          "text": "Le reclasser ROUGE, prévenir le médecin du PMA et le remettre en tête des évacuations",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q18-C2",
+          "text": "Le garder JAUNE, car il a déjà été amélioré une fois et la tendance générale reste bonne pour lui",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q18-C3",
+          "text": "Le faire asseoir et lui donner à boire, pour corriger la soif et la pâleur liées à la longue attente",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le triage n'est pas une étiquette définitive. Un enfant avec un traumatisme abdominal peut se dégrader brutalement après une période calme : le pouls qui remonte et la tension qui baisse signent un saignement qui reprend. Reclasser, alerter, réordonner les départs.",
+        "incorrect": "❌ Une amélioration passée ne protège pas d'une aggravation. Chez l'enfant, la tension se maintient longtemps puis chute d'un coup : quand elle baisse, le choc est déjà avancé. Rien à boire chez un blessé de l'abdomen qui peut nécessiter une intervention.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "triage-pediatrique-et-specificites-enfant",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "A",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q19",
+      "text": "La centrale 144 répartit les blessés graves entre plusieurs hôpitaux au lieu de les envoyer tous au plus proche. Pourquoi ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-01-Q19-C1",
+          "text": "Pour ne saturer aucun hôpital et adapter chaque destination à la lésion",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q19-C2",
+          "text": "Parce que l'hôpital le plus proche n'a pas le droit d'accueillir plus de deux blessés graves à la fois",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q19-C3",
+          "text": "Pour répartir équitablement les frais d'hospitalisation entre les cantons concernés par l'accident",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un afflux massif dans un seul hôpital y recrée la situation de catastrophe. La régulation répartit selon les capacités annoncées et le type de lésion (pédiatrie, brûlés, neurochirurgie). Le PMA annonce les patients ; la destination vient de la régulation.",
+        "incorrect": "❌ Il n'existe pas de quota légal par hôpital, et la répartition ne répond pas à une logique financière. C'est une logique de capacité : chaque service a un nombre limité de salles, d'équipes et de lits de soins intensifs.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q20",
+      "text": "Le dernier enfant VERT va être remis à un adulte qui se présente comme son père. Que vérifiez-vous avant de le laisser partir ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-01-Q20-C1",
+          "text": "Son identité et son lien avec l'enfant, puis la remise est notée dans le suivi",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q20-C2",
+          "text": "Rien de particulier : l'enfant l'a reconnu et le père est pressé de rentrer, c'est suffisant pour partir",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q20-C3",
+          "text": "Que le père signe une décharge déclarant qu'il renonce à toute réclamation contre les services de secours",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un enfant remis à la mauvaise personne est un incident grave, et la confusion règne sur un site d'accident. On vérifie l'identité de l'adulte et son lien avec l'enfant (liste de l'école, enseignant), puis on note à qui et quand l'enfant a été remis : c'est ce qui permet de répondre ensuite à toute famille qui le cherche.",
+        "incorrect": "❌ La reconnaissance par un enfant choqué ne suffit pas, et la pression de l'adulte ne change rien à la règle. Une décharge de responsabilité n'a pas d'objet ici : ce qui compte est la traçabilité de la remise.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "triage-pediatrique-et-specificites-enfant",
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-01-Q15",
       "text": "Fin d'intervention. Le responsable SMUR demande votre bilan IMV pour le rapport ORCA. Quels éléments sont OBLIGATOIRES dans ce bilan ? (plusieurs réponses possibles)",
       "phase": "pma",

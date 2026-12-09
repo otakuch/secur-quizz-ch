@@ -96,10 +96,10 @@ describe('variantes secouriste', () => {
 });
 
 describe('médecine de catastrophe', () => {
-  it('chaque cas publié compte 15 questions, à chaque niveau', () => {
+  it('chaque cas publié compte 20 questions, à chaque niveau', () => {
     for (const c of published.filter((k) => k.id.startsWith('CAT-'))) {
       for (const level of ['secouriste', 'sante']) {
-        expect(c.questions.filter((q) => q.levels.includes(level)).length, `${c.id} ${level}`).toBe(15);
+        expect(c.questions.filter((q) => q.levels.includes(level)).length, `${c.id} ${level}`).toBe(20);
       }
     }
   });
@@ -112,6 +112,21 @@ describe('médecine de catastrophe', () => {
       const late = c.questions.filter((_q, i) => i > firstPma && phases[i] === 'ambulance').map((q) => q.id);
       // Seule exception héritée du legacy : CAT-02-Q12 (retour sur le terrain).
       expect(late.filter((id) => id !== 'CAT-02-Q12'), c.id).toEqual([]);
+    }
+  });
+
+  it('chaque cas réévalue au PMA un patient déjà vu, à chaque niveau, pour afficher la tendance', () => {
+    type V = Q & { patientRef?: string | null; vitals?: unknown; phase?: string };
+    for (const c of published.filter((k) => k.id.startsWith('CAT-'))) {
+      for (const level of ['secouriste', 'sante']) {
+        const seen = new Map<string, number>();
+        for (const q of c.questions as V[]) {
+          if (!q.levels.includes(level) || !q.patientRef || !q.vitals) continue;
+          seen.set(q.patientRef, (seen.get(q.patientRef) ?? 0) + 1);
+        }
+        const reassessed = [...seen.values()].some((n) => n >= 2);
+        expect(reassessed, `${c.id} ${level} : aucune réévaluation d'un même patient avec constantes`).toBe(true);
+      }
     }
   });
 });

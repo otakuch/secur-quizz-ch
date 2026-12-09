@@ -910,6 +910,220 @@
         "secouriste"
       ],
       "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q16",
+      "text": "Réévaluation de Sébastien (victime 04), garrot posé il y a 45 minutes : le saignement reprend légèrement sous le pansement. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 108,
+        "spo2": 97,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 112,
+          "diastolic": 70
+        },
+        "state": "conscient, garrot en place"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q16-C1",
+          "text": "Resserrer le garrot ou en poser un second au-dessus, noter l'heure",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q16-C2",
+          "text": "Desserrer le garrot quelques minutes pour laisser respirer la jambe, puis le resserrer ensuite",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q16-C3",
+          "text": "Retirer le garrot et le remplacer par un simple pansement compressif, puisqu'il saigne déjà moins",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un garrot efficace arrête le saignement. S'il saigne à nouveau, le garrot n'est plus assez serré (le membre a pu gonfler ou la victime être déplacée) : on resserre, ou on pose un second garrot juste au-dessus. L'heure de pose reste notée et transmise. Seule l'équipe hospitalière le retire.",
+        "incorrect": "❌ Desserrer un garrot pour « faire respirer » le membre fait perdre du sang à chaque fois, et c'est une idée reçue abandonnée. Le retirer sur place expose à une reprise brutale de l'hémorragie.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": "04",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q17",
+      "text": "Réévaluation de Sandrine (enceinte de 24 SA), allongée à plat sur le dos depuis 20 minutes : malaise, pâleur, TA 84/50. Que faites-vous en premier ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 96,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 84,
+          "diastolic": 50
+        },
+        "state": "pâle, malaise"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q17-C1",
+          "text": "La tourner sur le côté gauche, puis réévaluer",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q17-C2",
+          "text": "Surélever ses jambes à plat dos pour faire remonter la tension artérielle",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q17-C3",
+          "text": "La faire asseoir bien droite pour faciliter sa respiration et son confort",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ À partir de 20 semaines environ, l'utérus comprime la veine cave quand la femme est sur le dos, et le retour du sang au cœur chute : malaise et hypotension. Le décubitus latéral gauche (ou caler la hanche droite) libère la veine cave. Si la tension ne remonte pas, il faut penser à une hémorragie interne et alerter.",
+        "incorrect": "❌ Surélever les jambes à plat dos laisse la compression en place. L'asseoir en hypotension aggrave le malaise. Le geste simple et immédiat est le côté gauche.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Sandrine",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q18",
+      "text": "MétéoSuisse annonce un orage violent dans 20 minutes. Le PMA est sous tente, au milieu du terrain. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-Q18-C1",
+          "text": "Préparer avec le responsable du PMA le repli vers un bâtiment en dur, les plus fragiles d'abord",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q18-C2",
+          "text": "Rester sous la tente : elle protège de la pluie et déplacer les blessés serait trop risqué pour eux",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q18-C3",
+          "text": "Évacuer tous les blessés vers les ambulances disponibles, sans destination, pour les abriter",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un orage expose au vent, à la foudre et au froid de la pluie ; une tente ne protège pas d'une rafale violente. Le repli se prépare avant l'orage, sur décision de la conduite, vers un lieu en dur identifié, en commençant par les patients les plus fragiles. Le suivi TRACER suit les patients.",
+        "incorrect": "❌ Rester sous une tente en plein orage expose patients et équipes. Entasser les blessés dans les ambulances sans destination bloque l'évacuation et fait perdre la trace des patients.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q19",
+      "text": "Léa, 5 ans, part en ambulance. Sa mère est toujours introuvable dans le festival. Que faites-vous pour qu'elles se retrouvent ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-Q19-C1",
+          "text": "Transmettre l'identité et la destination de Léa à la cellule de recherche des proches",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q19-C2",
+          "text": "Garder Léa au PMA jusqu'au retour de sa mère, même si son état demande un transport rapide",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q19-C3",
+          "text": "Faire annoncer par le speaker le nom de Léa et l'hôpital où elle part, pour que sa mère l'entende",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'état de l'enfant décide du départ, pas la présence du parent. Ce qui permet les retrouvailles, c'est la traçabilité : la fiche TRACER indique la destination, et la cellule de recherche des proches (police, organisateurs) reçoit cette information pour orienter la mère dès qu'elle se présente. L'absence de parent est notée sur la fiche.",
+        "incorrect": "❌ Retarder le transport d'une enfant blessée met sa vie en jeu. Diffuser son nom et sa destination à des milliers de personnes viole sa vie privée et peut attirer n'importe qui à l'hôpital.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "triage-pediatrique-et-specificites-enfant",
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": "Léa",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q20",
+      "text": "L'intervention est levée à 3 h du matin, après 7 heures d'engagement. Avant que votre équipe rentre, que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-Q20-C1",
+          "text": "Un court temps d'échange, repérer qui va mal, et pas de conduite si épuisé",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q20-C2",
+          "text": "Renvoyer tout le monde chez soi immédiatement, chacun gérera ses émotions de son côté demain",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q20-C3",
+          "text": "Un débriefing complet de deux heures sur place, obligatoire pour tous, avant de pouvoir partir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Juste après l'engagement, un échange bref (souvent appelé « defusing ») permet de dire ce qui s'est passé, de repérer un collègue en difficulté et de rappeler où trouver de l'aide. La fatigue est un risque réel sur la route : un collègue épuisé ne conduit pas. Le débriefing approfondi vient plus tard, à froid.",
+        "incorrect": "❌ Renvoyer chacun seul laisse passer les signes de détresse. Imposer un long débriefing à chaud à des équipes épuisées n'aide pas et peut nuire.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
     }
   ]
 }

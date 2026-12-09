@@ -744,6 +744,220 @@
         "sante"
       ],
       "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q16",
+      "text": "M. Rochat, 90 ans, sous anticoagulant, est tombé pendant l'évacuation : bosse au front, conscient, GCS 15. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 84,
+        "spo2": 95,
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 152,
+          "diastolic": 88
+        },
+        "state": "conscient, bosse frontale"
+      },
+      "choices": [
+        {
+          "id": "CAT-11-Q16-C1",
+          "text": "JAUNE, transport pour bilan, surveillance neurologique en attendant",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q16-C2",
+          "text": "VERT : il est parfaitement conscient, il peut suivre les autres résidents vers le nouvel EMS",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q16-C3",
+          "text": "Lui appliquer de la glace et le coucher, puis le laisser dormir jusqu'au lendemain",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Sous anticoagulant, un choc à la tête peut provoquer un saignement intracrânien qui se révèle plusieurs heures plus tard. Même avec une conscience normale, il doit être vu à l'hôpital. En attendant : surveillance de la conscience, des pupilles et du comportement, et ses médicaments l'accompagnent.",
+        "incorrect": "❌ Une conscience normale au départ ne protège pas d'une hémorragie retardée sous anticoagulant. Le laisser dormir sans surveillance fait manquer l'aggravation.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": "M. Rochat",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q17",
+      "text": "Une aide-soignante, après trois allers-retours dans la fumée pour sortir des résidents, tousse et a la voix rauque. Elle veut retourner aider. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-11-Q17-C1",
+          "text": "La prendre en charge comme victime : fiche, évaluation, elle reste",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q17-C2",
+          "text": "La laisser retourner aider : elle connaît les résidents mieux que personne",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q17-C3",
+          "text": "Lui proposer un verre d'eau fraîche et la laisser reprendre dans dix minutes",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une voix rauque après une exposition à la fumée fait craindre une atteinte des voies aériennes, qui peut gonfler dans l'heure, et une intoxication au CO. Elle devient une patiente, avec sa fiche. Sa connaissance des résidents reste précieuse : elle peut renseigner l'équipe depuis le PMA.",
+        "incorrect": "❌ Renvoyer une intervenante intoxiquée dans la fumée ajoute une victime. Un verre d'eau ne traite ni le CO ni l'œdème des voies aériennes.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q18",
+      "text": "Réévaluation de M. Rochat une heure plus tard : somnolent, il a vomi, GCS 13. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 62,
+        "spo2": 95,
+        "rr": 14,
+        "gcs": 13,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 178,
+          "diastolic": 96
+        },
+        "state": "somnolent, a vomi"
+      },
+      "choices": [
+        {
+          "id": "CAT-11-Q18-C1",
+          "text": "ROUGE : alerter le médecin, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q18-C2",
+          "text": "JAUNE inchangé : les personnes âgées s'endorment souvent après une nuit agitée",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q18-C3",
+          "text": "Lui donner un médicament contre les nausées et le laisser se reposer",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Somnolence et vomissements chez un patient anticoagulé qui s'est cogné la tête : un saignement intracrânien progresse. Il devient ROUGE, le médecin est alerté et son évacuation est prioritaire. L'hôpital doit savoir qu'il est sous anticoagulant.",
+        "incorrect": "❌ Mettre une baisse de conscience sur le compte de l'âge ou de la fatigue fait manquer l'aggravation. Un secouriste ne donne aucun médicament de son propre chef.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": "M. Rochat",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q19",
+      "text": "Un résident part à l'hôpital. Quels documents de l'EMS doivent l'accompagner ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-11-Q19-C1",
+          "text": "Liste des traitements, directives anticipées, personne de contact",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q19-C2",
+          "text": "Aucun : l'hôpital contactera l'EMS le lendemain pour obtenir son dossier",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q19-C3",
+          "text": "Son dossier complet papier, à remettre à l'ambulancier sans le photocopier",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un résident âgé est souvent incapable de dire ses traitements ou ses volontés. La liste des médicaments (anticoagulants, insuline), les directives anticipées et le représentant thérapeutique permettent à l'hôpital de soigner selon ses souhaits dès l'arrivée.",
+        "incorrect": "❌ Attendre le lendemain prive l'hôpital d'informations vitales la nuit même. Le dossier complet papier risque de se perdre et n'est pas nécessaire : l'essentiel doit suivre le patient.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q20",
+      "text": "Les familles des résidents arrivent sur le parking. Comment les accueillir ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-11-Q20-C1",
+          "text": "Dans un point d'accueil séparé, informées par la direction ou la police",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q20-C2",
+          "text": "Les laisser entrer au PMA pour qu'elles retrouvent elles-mêmes leur proche",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q20-C3",
+          "text": "Leur donner l'état de santé de chaque résident à voix haute, sur le parking",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un point d'accueil distinct évite que le PMA soit envahi et permet une information fiable, au calme. La direction de l'EMS et la police s'appuient sur la liste de suivi pour dire à chaque famille où se trouve son proche. Les informations médicales se donnent individuellement, dans le respect du secret.",
+        "incorrect": "❌ Les familles au PMA gênent les soins et ajoutent de la détresse. Annoncer des états de santé en public viole le secret médical.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
     }
   ]
 }

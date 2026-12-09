@@ -28,21 +28,21 @@ Une question dont la bonne réponse sort du champ IAS 3 n'est pas simplement ret
 
 | | Questions servies |
 |---|---|
-| Secouriste IAS 3 | 307 (dont 45 variantes) |
-| Professionnel de la santé | 310 |
+| Secouriste IAS 3 | 377 (dont 45 variantes) |
+| Professionnel de la santé | 380 |
 
 Les questions sur la *limite* de compétence (« ne pas donner d'aspirine sans ordre médical ») restent au niveau secouriste : c'est précisément ce qu'il doit savoir.
 
-Les adaptations vivent dans `content/adaptations/` — `niveaux.json` (variantes, niveaux imposés, corrections, cas publiés) et `catastrophe-15.json` (87 questions ajoutées pour porter chaque cas catastrophe à 15) — appliquées par `npm run content:adapt`. `npm run content:audit` — exécuté par la CI — échoue si une question servie aux secouristes attend un geste hors champ, ou si son énoncé suppose de lire un ECG. ⚠️ Les 45 variantes et les 87 questions ajoutées sont à relire par un instructeur (`reviewed: false`).
+Les adaptations vivent dans `content/adaptations/` — `niveaux.json` (variantes, niveaux imposés, corrections, cas publiés) `catastrophe-15.json` (87 questions ajoutées pour porter chaque cas catastrophe à 15) et `catastrophe-20.json` (70 questions qui prolongent chaque cas à 20 : réévaluations au PMA, rebondissements, régulation et transport, levée du dispositif) — appliquées par `npm run content:adapt`. `npm run content:audit` — exécuté par la CI — échoue si une question servie aux secouristes attend un geste hors champ, ou si son énoncé suppose de lire un ECG. ⚠️ Les 45 variantes et les 157 questions ajoutées sont à relire par un instructeur (`reviewed: false`).
 
 ## 📊 Contenu
 
 | | Cas | Questions |
 |---|---|---|
 | IAS 3 publiés | 12 | 119 (dont 19 variantes secouriste) |
-| Catastrophe publiés | 14 | 236 — 15 questions par cas à chaque niveau (87 ajoutées, 26 variantes secouriste) |
+| Catastrophe publiés | 14 | 306 — 20 questions par cas à chaque niveau (157 ajoutées, 26 variantes secouriste) |
 | **Récupérés** (statut `draft`) | 4 | 60 |
-| **Total** | **30** | **415** |
+| **Total** | **30** | **485** |
 
 Les cas récupérés proviennent de jeux de données présents dans la v3 mais **jamais chargés par l'application**. Les quatre cas IAS 3 récupérés (A à D) sont écrits au niveau réel d'un secouriste d'entreprise — alarme 144, X-ABCDE, DAE, garrot, oxymètre, limites de compétence : ils sont **publiés**. Les quatre cas catastrophe récupérés (`CAT-0x-R`) doublonnent les cas publiés et restent hors rotation.
 

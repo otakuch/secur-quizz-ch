@@ -694,6 +694,218 @@
         "sante"
       ],
       "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q16",
+      "text": "Thomas, 34 ans : diarrhée, crampes abdominales, pouls à 104, TA 112/70. Il boit sans vomir. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 98,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 112,
+          "diastolic": 70
+        },
+        "state": "conscient, crampes"
+      },
+      "choices": [
+        {
+          "id": "CAT-13-Q16-C1",
+          "text": "Boire par petites gorgées fréquentes, puis réévaluer",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q16-C2",
+          "text": "Lui faire boire un litre d'eau d'un coup pour compenser les pertes rapidement",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q16-C3",
+          "text": "Lui interdire de boire pour laisser son intestin se reposer quelques heures",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Tant qu'il boit sans vomir, la réhydratation par la bouche est le traitement de base : petites quantités, souvent, idéalement une solution de réhydratation. On réévalue pouls, tension, vertiges et quantité de pertes.",
+        "incorrect": "❌ Un grand volume d'un coup déclenche souvent des vomissements. Interdire de boire aggrave la déshydratation.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Thomas",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q17",
+      "text": "Vous apprenez que le stand incriminé continue de vendre des repas. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-13-Q17-C1",
+          "text": "Faire cesser la vente via la conduite, et conserver les aliments pour analyse",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q17-C2",
+          "text": "Jeter vous-même tous les aliments du stand pour empêcher toute nouvelle contamination",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q17-C3",
+          "text": "Rien : c'est aux autorités sanitaires de décider, elles viendront dans quelques jours",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Arrêter l'exposition est la mesure la plus efficace : chaque repas vendu peut créer de nouveaux malades. La conduite fait intervenir l'organisateur et la police. Les aliments sont conservés, pas jetés : leur analyse permettra d'identifier l'agent et de confirmer la source.",
+        "incorrect": "❌ Jeter les aliments détruit les preuves nécessaires à l'enquête. Attendre laisse la contamination continuer.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q18",
+      "text": "Réévaluation de Thomas une heure plus tard : il ne garde plus rien, vertiges en se levant, pouls à 124, TA 92/56. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 124,
+        "spo2": 98,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 92,
+          "diastolic": 56
+        },
+        "state": "vertiges, vomit"
+      },
+      "choices": [
+        {
+          "id": "CAT-13-Q18-C1",
+          "text": "Il s'aggrave : allongé, transport à demander, médecin informé",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q18-C2",
+          "text": "Continuer à le faire boire de grands verres, car il finira par les garder",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q18-C3",
+          "text": "Le faire marcher un peu pour qu'il récupère de ses vertiges",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Vomissements qui empêchent de boire, pouls qui monte, tension qui baisse, vertiges au lever : la déshydratation dépasse ce que l'eau par la bouche peut compenser. Il reste allongé, le médecin est informé et un transport est demandé pour une réhydratation à l'hôpital.",
+        "incorrect": "❌ Insister pour le faire boire relance les vomissements. Le faire marcher l'expose à une chute.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": "Thomas",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q19",
+      "text": "Les VERT rentrent chez eux. Quelles consignes leur remettre par écrit ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-13-Q19-C1",
+          "text": "Boire, laver ses mains, et quand reconsulter",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q19-C2",
+          "text": "Prendre des antibiotiques en réserve dès les premiers symptômes, sans avis médical",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q19-C3",
+          "text": "Aucune : les symptômes disparaîtront d'eux-mêmes en quelques heures",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les consignes écrites sont retenues bien mieux qu'un conseil oral dans la confusion. Elles indiquent : boire régulièrement ; se laver les mains, car l'infection peut se transmettre aux proches ; reconsulter en cas de fièvre élevée, de sang dans les selles, d'absence d'urine pendant 8 heures ou de confusion.",
+        "incorrect": "❌ Des antibiotiques sans avis médical peuvent aggraver certaines intoxications. Partir sans consignes fait manquer une aggravation à domicile.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q20",
+      "text": "Deux jours plus tard, un membre de votre équipe souffre de diarrhées. Que doit-il faire ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-13-Q20-C1",
+          "text": "Le signaler, et ne plus cuisiner ni soigner jusqu'à guérison",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q20-C2",
+          "text": "Continuer ses gardes normalement, puisque ses symptômes restent légers",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q20-C3",
+          "text": "Ne rien dire, car cela pourrait inquiéter inutilement le reste de l'équipe",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un intervenant peut s'être contaminé au PMA. Le signaler permet l'enquête (cas lié ou non) et protège patients et collègues. Il évite de manipuler des aliments ou de soigner jusqu'à guérison, et respecte une hygiène des mains stricte.",
+        "incorrect": "❌ Travailler malade expose les patients et l'équipe à une transmission. Se taire empêche de relier son cas à l'épidémie.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
     }
   ]
 }
