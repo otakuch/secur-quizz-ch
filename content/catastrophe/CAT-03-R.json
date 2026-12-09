@@ -1,0 +1,607 @@
+{
+  "id": "CAT-03-R",
+  "mode": "catastrophe",
+  "status": "draft",
+  "title": "Mouvement de foule — Paléo Festival, Nyon",
+  "difficulty": "hard",
+  "location": "Nyon, Canton de Vaud (VD) — frontalier Haute-Savoie (F)",
+  "briefing": {
+    "kind": "incident",
+    "time": "Non précisé",
+    "weather": "Non précisé",
+    "incident": "Mouvement de foule — Paléo Festival, Nyon",
+    "estimatedVictims": "Non précisé",
+    "description": "Samedi soir, 23h15. La scène principale du Paléo Festival de Nyon (VD) vient d'accueillir 50 000 spectateurs pour le concert de clôture. À la sortie, une bousculade éclate dans le goulet d'étranglement de la porte Nord (passage de 4 m de large pour 12 000 personnes). Des cris, des chutes en cascade, des personnes piétinées et comprimées contre les barrières métalliques. Votre équipe SMUR 144 Vaud est la première à arriver sur les lieux, 8 minutes après l'appel. La Centrale CECAL 144 signale plusieurs dizaines de victimes au sol. La gendarmerie vaudoise (117) et les sapeurs-pompiers de Nyon (118) sont en route. Des spectateurs français (Haute-Savoie) font partie des victimes — la frontière est à 5 km."
+  },
+  "questions": [
+    {
+      "id": "CAT-03-R-Q01",
+      "text": "Vous êtes le premier équipier SMUR sur zone. Quelle est votre PREMIÈRE action avant toute prise en charge de victime ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q01-C1",
+          "text": "Sécuriser votre propre équipe, évaluer les dangers",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q01-C2",
+          "text": "Commencer immédiatement le triage START sur les victimes les plus proches",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q01-C3",
+          "text": "Contacter la famille des victimes visibles",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(foule encore en mouvement, barrières instables, accès véhicules) et baliser un périmètre de sécurité avant toute action médicale)\n\n✅ La règle d'or : ne pas faire de nouvelle victime. En IMV mouvement de foule, la foule résiduelle, les barrières et les accès représentent des dangers actifs. L'équipe SMUR ne s'engage qu'après sécurisation minimale du périmètre.",
+        "incorrect": "❌ Engager une équipe SMUR sans sécurisation préalable est une faute tactique. En mouvement de foule, la foule peut encore être en mouvement, les barrières instables. Une équipe blessée aggrave le bilan.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q02",
+      "text": "Vous activez le message METHANE. Que signifie chaque lettre dans ce contexte ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q02-C1",
+          "text": "M=Major incident (IMV confirmé), E=Exact location (Paléo Festival Porte Nord, Nyon VD), T=Type of incident (mouvement de foule, piétinement), H=Hazards (foule, barrières, nuit), A=Access (route de St-Cergue, côté scène Nord), N=Number of casualties (estimé 25-35), E=Emergency services (SMUR, police, pompiers)",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q02-C2",
+          "text": "M=Médical, E=Équipe, T=Triage, H=Hôpital, A=Alerte, N=Nombre, E=Évacuation",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q02-C3",
+          "text": "METHANE est un protocole français non utilisé en Suisse romande",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ METHANE est le standard international de compte-rendu d'incident majeur, utilisé en Suisse romande et en coordination transfrontalière avec la France. Il permet à la Centrale 144 de dimensionner la réponse.",
+        "incorrect": "❌ METHANE (Major incident / Exact location / Type / Hazards / Access / Number / Emergency services) est utilisé en Suisse romande. C'est le format attendu par la Centrale CECAL 144 pour déclencher les ressources complémentaires.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q03",
+      "text": "Combien de zones de sécurité définissez-vous et quelle est leur logique sur ce site festivalier ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q03-C1",
+          "text": "Zone rouge (chaud) = zone de triage immédiat au pied des barrières",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q03-C2",
+          "text": "Une seule zone de triage centralisée pour maintenir la cohésion des équipes",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q03-C3",
+          "text": "Deux zones : urgence et non-urgence, délimitées par la sécurité du festival",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "zone orange (tiède) = PMA à 50 m en espace dégagé ; zone verte (froide) = PRV parking Est pour victimes autonomes et familles\n\n✅ Les 3 zones (chaude/tiède/froide) sont le standard IMV suisse. En contexte festivalier, la topographie du site impose leur adaptation : espace scénique dégagé pour le PMA, parking pour le PRV, accès pompiers réservé côté Est.",
+        "incorrect": "❌ Sans zonage strict, les équipes se mélangent, les véhicules bloquent les accès et les victimes valides perturbent les prises en charge critiques. Le tri en 3 zones est impératif.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q04",
+      "text": "Triage START : quelle est la classification de cette victime et justifiez la décision en contexte IMV ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q04-C1",
+          "text": "NOIR (décédée ou survivabilité nulle en contexte IMV) — en IMV, l'absence de ventilation après LVA et l'absence de pouls impose la classification NOIR pour préserver les ressources pour les victimes sauvables",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q04-C2",
+          "text": "ROUGE — débuter RCP immédiatement",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q04-C3",
+          "text": "ORANGE — attendre des ressources supplémentaires pour tenter la RCP",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ En contexte IMV, la RCP sur un arrêt cardiaque primaire non traumatique sans ressources disponibles est classé NOIR selon START. La RCP mobilise 2 personnes pendant 30 minutes — en IMV avec 30 victimes, c'est inacceptable. L'exception : ACR traumatique direct chez enfant.",
+        "incorrect": "❌ En situation normale hors IMV, la RCP serait initiée. En IMV avec ressources limitées, le protocole START classe NOIR tout arrêt cardio-respiratoire sans ventilation spontanée après LVA, afin de sauver le maximum de victimes sauvables.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant",
+        "score-naca-et-classification-de-gravite"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q05",
+      "text": "Triage START : quelle classification et quelle action prioritaire ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q05-C1",
+          "text": "ROUGE — détresse respiratoire + état de choc (TA<90, FC>120) + Sat 85% + GCS altéré. Libération des voies aériennes, oxygénothérapie haute concentration, pose d'une VVP, transfert PMA immédiat",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q05-C2",
+          "text": "ORANGE — état stable pour l'instant, surveillance",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q05-C3",
+          "text": "VERT — victime consciente et marchante",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Critères ROUGE réunis : FR altérée, TA<90, FC>120, Sat<90%, GCS<15. En compression thoracique (crush syndrome), l'hypoxie et le choc sont liés. L'oxygène haute concentration et la VVP sont les premières actions au PMA.",
+        "incorrect": "❌ Ne pas sous-estimer une Sat à 85% avec FC à 140 et TA à 85. Ces chiffres signent un état de choc compensé avec détresse respiratoire — classification ROUGE impérative.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo",
+        "score-naca-et-classification-de-gravite"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q06",
+      "text": "Triage START et orientation : comment gérez-vous cette victime ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q06-C1",
+          "text": "JAUNE (retardé) — fracture isolée stable, orientation vers PRV (zone verte) avec immobilisation provisoire et antalgique. Réorientation vers Hôpital de la Tour ou HUG pédiatrie secondairement.",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q06-C2",
+          "text": "ROUGE — douleur intense, priorité absolue",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q06-C3",
+          "text": "VERT — victime marchante, pas de prise en charge nécessaire",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Fracture isolée sans critère de gravité = JAUNE. L'immobilisation provisoire (attelle) et l'antalgique suffisent en première intention. Les ressources PMA sont préservées pour les ROUGE. Mineur : contact avec les parents et signalement au Médecin Directeur de l'Intervention.",
+        "incorrect": "❌ La douleur seule ne classe pas en ROUGE. Sans instabilité hémodynamique ni atteinte vitale, une fracture isolée est JAUNE. Les ROUGE sont les urgences vitales immédiates.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "score-naca-et-classification-de-gravite"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q07",
+      "text": "Coordination transfrontalière : plusieurs victimes sont des ressortissants français de Haute-Savoie. Le SAMU 74 (Annemasse) demande à envoyer des renforts. Quelle est la procédure correcte ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q07-C1",
+          "text": "Informer la Centrale CECAL 144 qui active les accords bilatéraux franco-suisses (Accord de Karlsruhe).",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q07-C2",
+          "text": "Refuser les renforts français — les ressources suisses sont suffisantes",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q07-C3",
+          "text": "Transférer immédiatement toutes les victimes françaises au SAMU 74 sans tri préalable",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Le SAMU 74 peut envoyer des SMUR en renfort sous coordination du Médecin Directeur d'Intervention suisse. Les victimes françaises peuvent être redirigées vers l'Hôpital d'Annemasse si saturation des HUG/CHUV.\n\n✅ L'Accord de Karlsruhe (1996) organise la coopération transfrontalière entre France et Suisse pour les secours. En IMV à Nyon (5 km de la frontière), les SMUR de Haute-Savoie peuvent renforcer sous commandement unifié 144. Les victimes françaises stables peuvent être évacuées vers Annemasse/Annecy pour désaturer les hôpitaux vaudois.",
+        "incorrect": "❌ En IMV transfrontalier, le refus des renforts ou le transfert non coordonné sont des erreurs graves. L'Accord de Karlsruhe prévoit exactement ce type de coopération — la Centrale 144 est le point de coordination.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q08",
+      "text": "Vous devez établir un PMA (Poste Médical Avancé). Quels sont les critères de positionnement idéal dans ce contexte festivalier ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q08-C1",
+          "text": "Zone sécurisée hors couloir d'évacuation foule, accessible ambulances",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q08-C2",
+          "text": "Le plus proche possible des victimes pour réduire les temps de transport",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q08-C3",
+          "text": "Dans le poste de sécurité du festival déjà équipé",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(≥2 voies entrée/sortie), à couvert si possible (tente festival disponible), éclairage suffisant, espace pour triage/traitement/évacuation séparés, loin des médias)\n\n✅ Le PMA doit être accessible, sécurisé, spacieux et organisé en flux unidirectionnel (arrivée triage → traitement → évacuation). En festival, les tentes VIP ou espaces logistiques offrent souvent des infrastructures adaptables. L'éloignement des médias protège les victimes.",
+        "incorrect": "❌ Un PMA trop proche de la zone chaude est dangereux. Un PMA dans le poste de sécurité est trop petit et nuit à la gestion du site. Le PMA doit être en zone tiède, accessible ambulances.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q09",
+      "text": "Vous suspectez un syndrome de compression thoracique (traumatisme de Perthes). Quelle est votre prise en charge au PMA ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q09-C1",
+          "text": "O2 haute concentration (15L/min), position demi-assise, deux VVP, analgésie IV titrée (morphine), surveillance Sat/FC/TA continue, ECG 12 dérivations, transport médicalisé SMUR vers centre de traumatologie (HUG ou CHUV), alerte préalable du service receveur",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q09-C2",
+          "text": "Antalgiques per os et retour à domicile si amélioration",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q09-C3",
+          "text": "Intubation orotrachéale immédiate sur le terrain",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le syndrome de Perthes (compression thoracique prolongée) associe contusions pulmonaires, risque de pneumothorax et choc. O2 + demi-assise + analgésie IV + transport médicalisé sont les piliers. L'alerte préalable au centre receveur est impérative en IMV.",
+        "incorrect": "❌ Le syndrome de compression thoracique est potentiellement grave avec risque évolutif rapide. Les antalgiques seuls sont insuffisants. L'IOT d'emblée sans détresse respiratoire franche est disproportionnée et dangereuse sur le terrain.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "approche-c-abcde-et-hemorragies",
+        "protocole-brulures-bsc-geneve",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q10",
+      "text": "Gestion des familles et des témoins : plusieurs centaines de personnes cherchent leurs proches sur zone. Que mettez-vous en place ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q10-C1",
+          "text": "Point Regroupement Victimes",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q10-C2",
+          "text": "Laisser les familles accéder librement à la zone de triage pour identifier leurs proches",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q10-C3",
+          "text": "Ne pas gérer les familles — c'est le rôle de la sécurité privée du festival",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(PRV) éloigné de la zone de soins avec personnel dédié (CRS/protection civile), liste nominative tenue à jour, coordination avec la police (117) pour identification, cellule psychologique (UMSPC) activée, numéro d'information famille communiqué via haut-parleurs du festival)\n\n✅ Le PRV est une composante essentielle de la gestion IMV. En Suisse, la Protection Civile et la Croix-Rouge Suisse (CRS) appuient la gestion des victimes non blessées. L'UMSPC (Unité Mobile de Soutien Psychologique Cantonal) intervient pour les témoins traumatisés et les familles.",
+        "incorrect": "❌ Les familles non encadrées entrent dans la zone de soins, gênent les équipes et peuvent être traumatisées. La gestion des familles est une responsabilité médicale et sécuritaire intégrée au dispositif IMV.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q11",
+      "text": "Vous suspectez un traumatisme du rachis avec signe neurologique. Comment procédez-vous au triage et à la prise en charge ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q11-C1",
+          "text": "Classification ROUGE — signes neurologiques déficitaires.",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q11-C2",
+          "text": "Classification JAUNE — victime consciente et hémodynamique stable",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q11-C3",
+          "text": "Mobilisation rapide sans immobilisation pour libérer la place au PMA",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Immobilisation rachidienne stricte (collier cervical + matelas coquille), manœuvres de déplacement à 4 mains minimum, transport SMUR vers centre neurochirurgical (CHUV Lausanne ou HUG Genève) avec alerte préalable\n\n✅ Tout déficit neurologique sous-lésionnel (paraplégie) en traumatisme rachidien = ROUGE et immobilisation stricte. En IMV, même sous pression, le rachis ne se mobilise pas sans protection. Transport médicalisé vers neurochirurgie impératif.",
+        "incorrect": "❌ La mobilisation sans immobilisation rachidienne peut transformer une lésion incomplète en lésion complète définitive. Les signes neurologiques déficitaires classent en ROUGE malgré une hémodynamique stable.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve",
+        "score-naca-et-classification-de-gravite",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q12",
+      "text": "Régulation médicale : la Centrale CECAL 144 vous demande le bilan de situation après 30 minutes. Quel format utilisez-vous ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q12-C1",
+          "text": "Bilan IMV standardisé : nombre total victimes triées",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q12-C2",
+          "text": "Rapport verbal libre sans structure particulière",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q12-C3",
+          "text": "Attendre la fin de l'intervention pour faire un bilan global",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(ROUGE/JAUNE/VERT/NOIR), ressources engagées sur place, PMA opérationnel (oui/non), évacuations en cours (nombre/destination), besoins supplémentaires (sang, SMUR, hélicoptère Rega), estimation heure de fin d'intervention)\n\n✅ Le bilan intermédiaire structuré toutes les 20-30 minutes est obligatoire en IMV. Il permet à la Centrale 144 de moduler les ressources, de pré-alerter les hôpitaux et d'organiser les EVASAN héliportées (Rega Base de Lausanne ou Genève).",
+        "incorrect": "❌ Sans bilan structuré régulier, la Centrale 144 ne peut pas anticiper les besoins. Le bilan verbal libre perd des informations critiques. Attendre la fin est inacceptable — la régulation se fait en temps réel.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q13",
+      "text": "EVASAN héliportée : la Rega envoie deux hélicoptères. Quelles sont vos responsabilités pour sécuriser l'hélitreuillage ou l'atterrissage ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q13-C1",
+          "text": "Désigner une zone LZ (Landing Zone) dégagée (min.",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q13-C2",
+          "text": "Laisser les pilotes Rega choisir leur zone d'atterrissage seuls",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q13-C3",
+          "text": "Utiliser le parking central du festival éclairé — plus simple pour les hélicoptères",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "30×30 m), balisée avec feux de balisage ou torches, libre de câbles aériens et obstacles, communiquer les coordonnées GPS à la Centrale 144, désigner un guide sol, éloigner les curieux à 100 m minimum, couper les éclairages fixes dirigés vers la LZ\n\n✅ La sécurisation de la LZ est une responsabilité de l'équipe sol. Les pilotes Rega coordonnent avec la Centrale mais les équipes terrestres balisent et sécurisent. Le parking éclairé peut être utilisé si dégagé de câbles et d'obstacles verticaux.",
+        "incorrect": "❌ Un atterrissage non préparé en milieu festivalier (câbles, structures scéniques, foule) est extrêmement dangereux. La LZ doit être préparée par les équipes sol avant l'arrivée des hélicoptères.",
+        "naca": null
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q14",
+      "text": "Répartition hospitalière : vous avez 8 victimes ROUGE à évacuer. Les HUG (Genève) signalent être en tension. Quelle est votre stratégie de répartition ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q14-C1",
+          "text": "Contactez la Centrale CECAL 144 qui coordonne avec les hôpitaux de la région : CHUV Lausanne, Hôpital de la Tour (Meyrin), EHC Morges, et si accord transfrontalier activé : Centre Hospitalier Annecy-Genevois (CHANGE). Répartir selon capacité déclarée et spécialité requise (neurochirurgie, thoracique, trauma).",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q14-C2",
+          "text": "Envoyer toutes les victimes au centre le plus proche — Hôpital de Nyon — par défaut",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q14-C3",
+          "text": "Attendre l'accord de chaque service avant d'évacuer",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La régulation médicale multi-sites est le rôle de la Centrale CECAL 144. En tension hospitalière, la répartition géographique sur plusieurs établissements (CHUV, Hôpital de la Tour, EHC Morges, CHANGE Annecy si accord transfrontalier) est la solution. L'hôpital de Nyon n'a pas de plateau technique pour les ROUGE complexes.",
+        "incorrect": "❌ Saturer un seul hôpital déjà en tension aggrave la situation. L'hôpital de Nyon n'a pas les ressources pour 8 polytraumatisés. Attendre les accords avant évacuation retarde des soins vitaux.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-R-Q15",
+      "text": "Débriefing post-intervention : 2 heures après, l'intervention est levée. Bilan : 2 décès (NOIR), 6 ROUGE évacués, 11 JAUNE traités, 14 VERT pris en charge. Quelle est la priorité immédiate pour votre équipe ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-R-Q15-C1",
+          "text": "Débriefing opérationnel immédiat",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-R-Q15-C2",
+          "text": "Retourner immédiatement en service normal sans débriefing — l'équipe est rodée",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-R-Q15-C3",
+          "text": "Signaler uniquement les décès aux autorités et oublier le reste",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(hot debrief) : reconstitution chronologique, identification des points critiques, soutien émotionnel de l'équipe, activation de l'UMSPC si besoin, transmission du rapport d'intervention à la Centrale 144 et documentation des décisions de triage NOIR)\n\n✅ Le débriefing post-IMV (hot debrief dans les 2h, cold debrief sous 72h) est obligatoire en médecine de catastrophe suisse. Il combine analyse opérationnelle et soutien psychologique. La documentation des décisions de triage NOIR a une valeur médico-légale. L'UMSPC est disponible pour les équipes.",
+        "incorrect": "❌ Les interventions IMV avec décès génèrent un stress aigu dans les équipes. L'absence de débriefing favorise le syndrome de stress post-traumatique. La documentation des décisions protège légalement les intervenants.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

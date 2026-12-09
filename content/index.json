@@ -1,0 +1,468 @@
+[
+  {
+    "id": "IAS3-01",
+    "mode": "ias3",
+    "status": "published",
+    "title": "Douleur thoracique — Homme 58 ans",
+    "questionCount": 5,
+    "domains": [
+      "approche-c-abcde-et-hemorragies",
+      "gestion-de-l-airway-et-spo",
+      "protocole-methane-et-transmission-imv",
+      "reanimation-cardiopulmonaire-src-2021"
+    ]
+  },
+  {
+    "id": "IAS3-02",
+    "mode": "ias3",
+    "status": "published",
+    "title": "Traumatisme crânien — Cycliste 34 ans",
+    "questionCount": 5,
+    "domains": [
+      "approche-c-abcde-et-hemorragies",
+      "gestion-de-l-airway-et-spo",
+      "protocole-methane-et-transmission-imv",
+      "protocoles-traumatologie-et-immobilisation",
+      "reanimation-cardiopulmonaire-src-2021"
+    ]
+  },
+  {
+    "id": "IAS3-03",
+    "mode": "ias3",
+    "status": "published",
+    "title": "Asthme aigu grave — Femme 27 ans",
+    "questionCount": 5,
+    "domains": [
+      "ethique-medicale-et-consentement",
+      "gestion-de-l-airway-et-spo",
+      "reanimation-cardiopulmonaire-src-2021",
+      "score-naca-et-classification-de-gravite"
+    ]
+  },
+  {
+    "id": "IAS3-04",
+    "mode": "ias3",
+    "status": "published",
+    "title": "Hypoglycémie sévère — Homme 44 ans",
+    "questionCount": 5,
+    "domains": [
+      "approche-c-abcde-et-hemorragies",
+      "inhalation-de-fumee-et-co",
+      "protocole-methane-et-transmission-imv"
+    ]
+  },
+  {
+    "id": "IAS3-05",
+    "mode": "ias3",
+    "status": "published",
+    "title": "Noyade — Enfant 6 ans",
+    "questionCount": 5,
+    "domains": [
+      "inhalation-de-fumee-et-co",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "reanimation-cardiopulmonaire-src-2021",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "IAS3-06",
+    "mode": "ias3",
+    "status": "published",
+    "title": "AVP — Moto vs. camion, Homme 31 ans",
+    "questionCount": 5,
+    "domains": [
+      "approche-c-abcde-et-hemorragies",
+      "gestion-de-l-airway-et-spo",
+      "protocoles-traumatologie-et-immobilisation",
+      "reanimation-cardiopulmonaire-src-2021"
+    ]
+  },
+  {
+    "id": "IAS3-07",
+    "mode": "ias3",
+    "status": "published",
+    "title": "Intoxication aux opioïdes — Homme 29 ans",
+    "questionCount": 5,
+    "domains": [
+      "gestion-de-l-airway-et-spo",
+      "protocole-methane-et-transmission-imv"
+    ]
+  },
+  {
+    "id": "IAS3-08",
+    "mode": "ias3",
+    "status": "published",
+    "title": "Brûlures — Homme 52 ans, incendie appartement",
+    "questionCount": 5,
+    "domains": [
+      "gestion-de-l-airway-et-spo",
+      "inhalation-de-fumee-et-co",
+      "protocole-brulures-bsc-geneve"
+    ]
+  },
+  {
+    "id": "CAT-01",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Carambolage car scolaire — Route du Grand-Saint-Bernard",
+    "questionCount": 15,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "approche-c-abcde-et-hemorragies",
+      "gestion-de-l-airway-et-spo",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "inhalation-de-fumee-et-co",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "CAT-02",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Explosion de gaz — Immeuble 4 étages, Berne",
+    "questionCount": 15,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "gestion-de-l-airway-et-spo",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "inhalation-de-fumee-et-co",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "protocoles-traumatologie-et-immobilisation",
+      "reanimation-cardiopulmonaire-src-2021",
+      "score-naca-et-classification-de-gravite",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "CAT-03",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Mouvement de foule — Festival Paléo, Nyon",
+    "questionCount": 15,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "approche-c-abcde-et-hemorragies",
+      "gestion-de-l-airway-et-spo",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "inhalation-de-fumee-et-co",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "protocoles-traumatologie-et-immobilisation",
+      "reanimation-cardiopulmonaire-src-2021",
+      "score-naca-et-classification-de-gravite",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "CAT-04",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Évacuation hospitalière — CHUV Lausanne, SI & IMSC",
+    "questionCount": 15,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "gestion-de-l-airway-et-spo",
+      "inhalation-de-fumee-et-co",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "CAT-05",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Déraillement CFF — Tunnel de base du Gothard",
+    "questionCount": 10,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "approche-c-abcde-et-hemorragies",
+      "ethique-medicale-et-consentement",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "CAT-06",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Inondation soudaine — Quartier des Îles, Sion",
+    "questionCount": 8,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "CAT-07",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Attentat — Zurich Hauptbahnhof",
+    "questionCount": 8,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "approche-c-abcde-et-hemorragies",
+      "gestion-de-l-airway-et-spo",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "protocole-methane-et-transmission-imv",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma"
+    ]
+  },
+  {
+    "id": "CAT-08",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Accident chimique — Zone portuaire, Bâle",
+    "questionCount": 6,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "gestion-de-l-airway-et-spo",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "tracer-et-suivi-des-victimes-au-pma"
+    ]
+  },
+  {
+    "id": "CAT-09",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Séisme Mw 5.8 — Sierre, Valais",
+    "questionCount": 6,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "approche-c-abcde-et-hemorragies",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma"
+    ]
+  },
+  {
+    "id": "CAT-10",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Naufrage CGN — Lac Léman, Lausanne–Ouchy",
+    "questionCount": 5,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "ethique-medicale-et-consentement",
+      "gestion-de-l-airway-et-spo",
+      "protocole-brulures-bsc-geneve",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "CAT-11",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Incendie EMS — Les Hirondelles, Vernier",
+    "questionCount": 5,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "ethique-medicale-et-consentement",
+      "gestion-de-l-airway-et-spo",
+      "inhalation-de-fumee-et-co",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma"
+    ]
+  },
+  {
+    "id": "CAT-12",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Incident aérien — Aéroport de Genève-Cointrin",
+    "questionCount": 5,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "approche-c-abcde-et-hemorragies",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "inhalation-de-fumee-et-co",
+      "protocoles-traumatologie-et-immobilisation",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "CAT-13",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Intoxication collective — Stade de Berne, Wankdorf",
+    "questionCount": 5,
+    "domains": [
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma"
+    ]
+  },
+  {
+    "id": "CAT-14",
+    "mode": "catastrophe",
+    "status": "published",
+    "title": "Glissement de terrain — Brienz/Brinzauls, GR",
+    "questionCount": 5,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "gestion-de-l-airway-et-spo",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "protocole-methane-et-transmission-imv",
+      "protocoles-traumatologie-et-immobilisation",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "IAS3-A-R",
+    "mode": "ias3",
+    "status": "draft",
+    "title": "Accident de voiture — Polytraumatisé, 38 ans",
+    "questionCount": 15,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "approche-c-abcde-et-hemorragies",
+      "ethique-medicale-et-consentement",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "protocole-methane-et-transmission-imv",
+      "protocoles-traumatologie-et-immobilisation",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma"
+    ]
+  },
+  {
+    "id": "IAS3-B-R",
+    "mode": "ias3",
+    "status": "draft",
+    "title": "Malaise — Homme 64 ans, ancienne entreprise",
+    "questionCount": 15,
+    "domains": [
+      "approche-c-abcde-et-hemorragies",
+      "protocole-methane-et-transmission-imv",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma"
+    ]
+  },
+  {
+    "id": "IAS3-C-R",
+    "mode": "ias3",
+    "status": "draft",
+    "title": "Urgences respiratoires — Adulte asthmatique + enfant en détresse",
+    "questionCount": 15,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "IAS3-D-R",
+    "mode": "ias3",
+    "status": "draft",
+    "title": "Randonnée en montagne — Bilan de fin de journée difficile",
+    "questionCount": 15,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "approche-c-abcde-et-hemorragies",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "protocole-brulures-bsc-geneve",
+      "tracer-et-suivi-des-victimes-au-pma"
+    ]
+  },
+  {
+    "id": "CAT-01-R",
+    "mode": "catastrophe",
+    "status": "draft",
+    "title": "Carambolage car scolaire — Route du Grand-Saint-Bernard",
+    "questionCount": 15,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "approche-c-abcde-et-hemorragies",
+      "gestion-de-l-airway-et-spo",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "inhalation-de-fumee-et-co",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "CAT-02-R",
+    "mode": "catastrophe",
+    "status": "draft",
+    "title": "Explosion de gaz — Immeuble 4 étages, Berne",
+    "questionCount": 15,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "gestion-de-l-airway-et-spo",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "inhalation-de-fumee-et-co",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "protocoles-traumatologie-et-immobilisation",
+      "reanimation-cardiopulmonaire-src-2021",
+      "score-naca-et-classification-de-gravite",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "CAT-03-R",
+    "mode": "catastrophe",
+    "status": "draft",
+    "title": "Mouvement de foule — Paléo Festival, Nyon",
+    "questionCount": 15,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "approche-c-abcde-et-hemorragies",
+      "gestion-de-l-airway-et-spo",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "protocoles-traumatologie-et-immobilisation",
+      "reanimation-cardiopulmonaire-src-2021",
+      "score-naca-et-classification-de-gravite",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  },
+  {
+    "id": "CAT-04-R",
+    "mode": "catastrophe",
+    "status": "draft",
+    "title": "Évacuation hospitalière — HUG Genève (REA/USC/MCO/Néonat)",
+    "questionCount": 15,
+    "domains": [
+      "algorithme-start-et-triage-imv",
+      "approche-c-abcde-et-hemorragies",
+      "gestion-de-l-airway-et-spo",
+      "gestion-psychologique-des-victimes-et-collegues",
+      "inhalation-de-fumee-et-co",
+      "protocole-brulures-bsc-geneve",
+      "protocole-methane-et-transmission-imv",
+      "reanimation-cardiopulmonaire-src-2021",
+      "tracer-et-suivi-des-victimes-au-pma",
+      "triage-pediatrique-et-specificites-enfant"
+    ]
+  }
+]

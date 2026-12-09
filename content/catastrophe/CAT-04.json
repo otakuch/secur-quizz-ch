@@ -1,0 +1,699 @@
+{
+  "id": "CAT-04",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Évacuation hospitalière — CHUV Lausanne, SI & IMSC",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 12 min",
+    "weather": "Nuit, 4°C, pluie fine",
+    "incident": "Incendie technique en chaufferie sous-sol Bâtiment principal CHUV. Fumée envahissant progressivement les corridors. Évacuation partielle ordonnée par la direction médicale. Panne électrique partielle (groupe électrogène activé).",
+    "estimatedVictims": "50 patients prioritaires (SI + IMSC), 50 patients MCO, 12 nouveau-nés et prématurés en néonatologie. Aucun blessé pour l'instant.",
+    "description": "Le plan de protection interne ORCA-Blanc du CHUV est activé. Le médecin-chef de garde coordinate avec le 144 la demande de renforts SMUR et ambulances. Les services de soins intensifs (SI), soins intermédiaires (IMSC), et médecine interne doivent être évacués vers des hôpitaux receveurs vaudois et romands. La néonatologie prépare le transport des prématurés."
+  },
+  "questions": [
+    {
+      "id": "CAT-04-Q01",
+      "text": "Le plan ORCA-Blanc du CHUV est déclenché. La centrale 144 Vaud vous envoie en renfort. Quels sont les principes de fonctionnement d'un plan blanc hospitalier suisse et quelle est votre rôle en arrivant sur place ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-Q01-C1",
+          "text": "Le plan blanc ORCA hospitalier active : recensement des patients à évacuer par priorité",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q01-C2",
+          "text": "Vous commencez immédiatement à prendre en charge les patients les plus graves sans attendre les ordres — l'urgence ne supporte pas la bureaucratie",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q01-C3",
+          "text": "Le plan blanc est géré uniquement par l'hôpital — les ambulances de renfort attendent à l'extérieur jusqu'à ce qu'on leur amène les patients",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(P1/P2/P3/P4), coordination avec les hôpitaux receveurs via SIRIO (outil cantonal de régulation), pré-alerte des SMUR régionaux. En arrivant : vous vous présentez au PC de crise hospitalier, vous recevez vos missions et vous ne prenez aucune initiative autonome.)\n\n✅ Plan blanc ORCA : commandement unifié (médecin-chef de garde + directeur de garde), PC de crise identifié, liste des patients priorisés par service. SIRIO (Système d'Information Régional pour les Intervenants Opérationnels) coordonne la répartition dans les hôpitaux romands. Arrivée sur place = intégration dans la chaîne de commandement. Agir seul crée des doublons et des conflits de ressources.",
+        "incorrect": "❌ Agir sans coordination dans une évacuation hospitalière crée des chaos : double transport, patients laissés sans suivi, hôpitaux receveurs saturés. Attendre passivement à l'extérieur laisse des patients P1 sans transport médicalisé pendant que des ambulances sont disponibles.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q02",
+      "text": "Le médecin-chef de garde vous présente la liste des patients à évacuer. Dans quel ordre de priorité les transportez-vous et selon quel critère ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-Q02-C1",
+          "text": "P1 (SI) = en premier : instables, dépendants de machines (ventilation, amines).",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q02-C2",
+          "text": "Les plus âgés d'abord — ils sont les plus vulnérables à la fumée et au froid",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q02-C3",
+          "text": "Les patients dont la chambre est la plus proche de l'incendie, indépendamment de leur état médical",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "P2 (IMSC) = deuxièmement : semi-stables, surveillance rapprochée. P3 = MCO stables, peuvent attendre un transport simple. P4 = ambulatoires, peuvent se déplacer seuls ou en ambulance légère.\n\n✅ Triage d'évacuation hospitalière basé sur la dépendance aux soins, pas sur la proximité du danger. P1 = sous ventilation mécanique, amines vasopressives, monitoring invasif — ne peuvent pas être déplacés sans SMUR. P2 = peuvent tolérer un transport avec surveillance infirmière. P3/P4 = ambulance standard ou véhicule logistique. Ce classement est établi en amont par le médecin responsable de service.",
+        "incorrect": "❌ L'âge seul ne définit pas la priorité d'évacuation médicale. La proximité de l'incendie est un critère pompiers (évacuation d'urgence), pas médical (évacuation programmée). La dépendance aux machines et à la surveillance est le seul critère valide.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "inhalation-de-fumee-et-co"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q03",
+      "text": "Patient P1 : Patrick Serrano, 50 ans (Fribourg), choc septique, sédaté, intubé-ventilé sous amines vasopressives, obèse (bariatrique). Quel vecteur de transport et quelles précautions spécifiques ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 116,
+        "spo2": 94,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 52
+        },
+        "rr": 18,
+        "gcs": 8,
+        "ecg": "sinusal_tachy",
+        "state": "sédaté, intubé, sous amines"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q03-C1",
+          "text": "SMUR médicalisé obligatoire (médecin + infirmier).",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q03-C2",
+          "text": "Ambulance IAS3 standard — l'essentiel est de le sortir rapidement du bâtiment fumeux",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q03-C3",
+          "text": "Le laisser en place, l'incendie est en sous-sol — il ne risque rien dans les SI au 3ème étage",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Vérification de la disponibilité du respirateur de transport (compatible avec les paramètres de ventilation actuels). Seringues auto-pousseuses (SAP) pour les amines : batterie chargée, quantité suffisante. Brancardage bariatrique. Destination : Inselspital Berne ou HFR Fribourg selon disponibilité SIRIO.\n\n✅ Choc septique sous amines + intubé = dépendance totale aux machines. Interruption des amines = mort en minutes. Panne du respirateur = mort en minutes. Transport médicalisé SMUR obligatoire avec matériel de réanimation complet. Bariatrique = brancard spécial, ascenseur de charge, portière ambulance adaptée. Pré-alerte SIRIO pour disponibilité lit SI dans l'hôpital receveur.",
+        "incorrect": "❌ Une ambulance standard ne dispose pas des compétences ni du matériel pour gérer une défaillance sous amines pendant le transport. 'Il ne risque rien' = raisonnement dangereux — la fumée envahit progressivement TOUS les corridors et le risque d'extension est réel.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": "P1",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q04",
+      "text": "Émilie Bernard, 62 ans (Sion), COVID actif confirmé, curarisée en décubitus ventral (position visage vers le bas) depuis 48h, hémodynamique stable. Quelles précautions spécifiques de transport ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": 95,
+        "bp": {
+          "systolic": 114,
+          "diastolic": 72
+        },
+        "rr": 16,
+        "gcs": 3,
+        "ecg": "sinusal",
+        "state": "curarisée, en décubitus ventral, isolement contact"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q04-C1",
+          "text": "Transport médicalisé avec équipement EPI complet (masque FFP2 + gants + surblouse + lunettes) pour toute l'équipe.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q04-C2",
+          "text": "Remettre en décubitus dorsal pour faciliter le transport — le decubitus ventral est une position de confort non urgente",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q04-C3",
+          "text": "Masque chirurgical standard suffit — COVID n'est plus une urgence de protection",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Maintien du décubitus ventral si la logistique le permet (brancard à retournement). Ambulance dédiée isolée avec décontamination post-transport. Destination : SZO Zweisimmen ou HNE Neuchâtel (lit d'isolement confirmé).\n\n✅ Décubitus ventral = position thérapeutique active pour SDRA/COVID sévère — la remettre sur le dos peut provoquer une désaturation brutale. EPI complet obligatoire (aérosols possibles). Ambulance dédiée à isolement strict. SIRIO confirme le lit d'isolement avant départ. Décontamination de l'ambulance après transport.",
+        "incorrect": "❌ Le décubitus ventral sur COVID avec hypoxémie sévère est thérapeutique, pas de confort. La remettre dos = risque de désaturation grave. COVID reste une infection à prévention stricte lors des transports médicalisés avec gestes proches des voies aériennes (aspiration, intubation).",
+        "naca": null
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "Émilie",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q05",
+      "text": "Rosa Cordero, 51 ans, enceinte de 28 SA (grossesse à risque élevé), sous Optiflow (oxygène à haut débit humidifié) FiO₂ 70%. Consciente et stable. Quelle est la complexité spécifique de ce transport ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 96,
+        "bp": {
+          "systolic": 118,
+          "diastolic": 74
+        },
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente, enceinte 28 SA, oxygène haut débit Optiflow"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q05-C1",
+          "text": "Double urgence mère-enfant.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q05-C2",
+          "text": "Enceinte = priorité absolue, elle passe avant tous les autres P1 — le fœtus à 28 SA est viable",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q05-C3",
+          "text": "L'Optiflow peut être maintenu pendant le transport en ambulance avec un adaptateur standard",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Optiflow = matériel non transportable standard → passage à masque HC 15L/min pour le transport avec surveillance SpO₂ stricte (accepter perte de quelques % transitoire). Transport médicalisé SMUR. Destination avec maternité de niveau III : CHUV Lausanne saturé → HFME Genève ou Maternité de l'Inselspital Berne.\n\n✅ 28 SA = grand prématuré si accouchement déclenché = SMUR pédiatrique / néonatal à alerter. Optiflow = débit de 40-60L/min d'O₂ humidifié → impossible en ambulance standard (débit max ambulance = 15L/min, humidification absente). Masque HC de transition avec SpO₂ vigilante. Maternité de niveau III obligatoire (réanimation néonatale possible). SIRIO confirme disponibilité.",
+        "incorrect": "❌ Enceinte ne signifie pas automatiquement priorité #1 absolue sur tous les autres — l'évaluation par le médecin SMUR établit la priorité relative. L'Optiflow est un équipement de service hospitalier non transportable en ambulance standard sans adaptation spécifique.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "Rosa",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q06",
+      "text": "Anaïs Simon, 60 ans, Epalinges, SCA ST+ traité hier (stent actif posé à J+1). Consciente, stable, voies aériennes libres. Quel niveau de transport est requis ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 72,
+        "spo2": 98,
+        "bp": {
+          "systolic": 122,
+          "diastolic": 76
+        },
+        "rr": 14,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente, SCA J+1, stent posé, voies aériennes libres"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q06-C1",
+          "text": "Transport médicalisé avec surveillance cardiaque (scope + défibrillateur embarqué) et infirmier formé.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q06-C2",
+          "text": "Transport en ambulance légère standard — elle est consciente et stable, pas besoin de médecin",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q06-C3",
+          "text": "Elle peut rentrer chez elle provisoirement et revenir après l'incendie — elle est stable",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Un stent actif à J+1 = risque de spasme coronaire ou thrombose aiguë dans les premières 24-48h. Pas de transport ambulatoire simple. Destination : cardiologie hôpital receveur avec capacité de recathétérisation si complication.\n\n✅ SCA J+1 = période à haut risque de rethrombose du stent (thrombose de stent précoce). Stent actif = double antiagrégation en cours, risque hémorragique si procédure invasive. Même si stable, le scope continu et la présence d'un infirmier qualifié sont obligatoires pour détecter un re-IDM ou une arythmie peritransport. Service cardiologie receveur avec capacité cath-lab.",
+        "incorrect": "❌ Conscient et stable ne signifie pas que le risque cardique est nul. J+1 stent = le risque de complication coronarienne est maximal dans les 30 premiers jours. Rentrer chez elle sans surveillance = risque de mort subite sans possibilité d'intervention.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "Anaïs",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q07",
+      "text": "Clara Rousseau, 63 ans, Yverdon-les-Bains, en dialyse pour hyperkaliémie maligne (K⁺ > 7 mmol/L). La dialyse est interrompue par l'évacuation. Quel est le risque principal et quelle surveillance ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": 96,
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente, dialyse en cours pour hyperkaliémie maligne"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q07-C1",
+          "text": "L'hyperkaliémie maligne non traitée = arythmies ventriculaires potentiellement fatales (fibrillation ventriculaire).",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q07-C2",
+          "text": "Dialyse peut être interrompue sans risque immédiat — le K⁺ met des heures à remonter à des niveaux dangereux",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q07-C3",
+          "text": "Transport standard — elle est consciente et ses constantes de base sont normales",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Dialyse interrompue = K⁺ qui remonte. Scope ECG continu obligatoire pendant le transport, défibrillateur disponible. Transport médicalisé vers hôpital avec unité de dialyse/néphro. Scope attenif aux signes ECG d'hyperkaliémie (ondes T pointues, QRS élargis).\n\n✅ Hyperkaliémie maligne = urgence vitale. K⁺ > 7 mmol/L peut provoquer une fibrillation ventriculaire à tout moment. La dialyse en cours est le seul traitement définitif — son interruption = remontée du K⁺. Signes ECG précurseurs : ondes T pointues et symétriques (premières), puis élargissement QRS, puis ACFA ou FV. Scope continu + défibrillateur impératifs. Destination néphro ou dialyse.",
+        "incorrect": "❌ Le K⁺ peut provoquer une FV dans les minutes suivant l'interruption de dialyse si le taux est déjà à 7+. 'Constantes normales' = TA/FC normales, mais l'ECG peut déjà montrer des signes d'hyperkaliémie sans signe clinique visible.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "Clara",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q08",
+      "text": "Mason Rousseau, nouveau-né prématuré à 30 SA, 7 jours de vie, en incubateur de néonatologie. Poids 1,4 kg. Stable pour l'instant. Quelles sont les exigences de transport de ce nourrisson ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 155,
+        "spo2": 96,
+        "rr": 42,
+        "gcs": null,
+        "ecg": "sinusal",
+        "state": "prématuré 30 SA, incubateur, stable"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q08-C1",
+          "text": "SMUR néonatal (SMUR-N) obligatoire avec couveuse de transport (incubateur portable chauffant), ventilation néonatale, dextro et monitoring adapté néonatal.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q08-C2",
+          "text": "Couverture chauffante et ambulance rapide — les prématurés résistent bien au transport si c'est bref",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q08-C3",
+          "text": "Maintenir Mason en néonatologie et le protéger in situ — le déplacer représente plus de risques que l'incendie lointain",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Température = urgence chez le prématuré (thermorégulation absente). Destination : unité de néonatologie de niveau III (CHUV, HUG ou UKBB Bâle). Pré-alerte obligatoire.\n\n✅ Prématuré 30 SA = thermorégulation quasi absente. Hypothermie en quelques minutes si non couvert. Incubateur de transport chauffant = non-négociable. SMUR-N avec pédiatre néonatologiste ou infirmier néonatal spécialisé. Dextro = risque hypoglycémie permanente. Destination néonatologie niveau III (soins intensifs néonataux). La Rega peut assurer ce transport si distance importante.",
+        "incorrect": "❌ Un prématuré de 1,4 kg perd sa chaleur corporelle en quelques minutes sans incubateur — hypothermie = bradycardie + arrêt respiratoire. Les prématurés ne 'résistent pas bien' — ils sont parmi les patients les plus fragiles. Un incendie 'lointain' peut devenir proche en 10-15 minutes.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q09",
+      "text": "Patricia Rey, 62 ans (Sion), BPCO sévère en exacerbation, sous VNI (ventilation non invasive masque facial). SpO₂ 91% sous VNI. Que faites-vous si le transport VNI n'est pas disponible immédiatement ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 86,
+        "spo2": 91,
+        "bp": {
+          "systolic": 136,
+          "diastolic": 84
+        },
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente, BPCO exacerbée sous VNI"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q09-C1",
+          "text": "Transition temporaire O₂ masque HC 2-4L/min (pas plus — BPCO = risque d'hypercapnie si O₂ trop élevé), surveillance SpO₂ et état de conscience.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q09-C2",
+          "text": "15L/min masque HC pour compenser l'arrêt de la VNI — plus d'O₂ compense l'absence de VNI",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q09-C3",
+          "text": "Attendre que la VNI de transport soit disponible — ne pas la déplacer sans équipement adapté",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Si SpO₂ < 88% ou aggravation = décision SMUR : intubation de sauvetage ou transport VNI en urgence. Ne pas interrompre le transport pour attendre la VNI si l'incendie se propage.\n\n✅ BPCO sévère = hypoxémie chronique avec hypercapnie adaptative. O₂ trop élevé supprime la commande ventilatoire résiduelle (drive hypoxique) → narcose CO₂. 2-4L/min max en transition. SpO₂ cible = 88-92% (pas 98%!). Si dégradation → intubation de sauvetage ou VNI de transport en urgence. La décision d'interrompre le transport ou d'intuber appartient au médecin SMUR.",
+        "incorrect": "❌ 15L/min sur BPCO = risque d'arrêt ventilatoire par dépression du drive hypoxique. Attendre la VNI si l'incendie se propage = exposer le patient à la fumée pour attendre un matériel qui peut prendre 20-30 minutes.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": "Patricia",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q10",
+      "text": "Camille Dupont, 49 ans, Lausanne, SDRA curarisé intubé-ventilé (IOT/VAC). Hémodynamique stable. Le respirateur de transport disponible est de génération ancienne. Comment évaluez-vous la compatibilité ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 82,
+        "spo2": 96,
+        "bp": {
+          "systolic": 118,
+          "diastolic": 72
+        },
+        "rr": 14,
+        "gcs": 3,
+        "ecg": "sinusal",
+        "state": "curarisé, IOT/VAC, SDRA, stable"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q10-C1",
+          "text": "Vérifier les paramètres actuels du ventilateur (FiO₂, PEEP, mode VCV/PCV, fréquence, volume courant) et les comparer aux capacités du respirateur de transport. SDRA = PEEP élevée (8-15 cmH₂O) et volumes protecteurs (6 mL/kg). Si le respirateur de transport ne gère pas PEEP >8 ou FiO₂ >60% → appel urgent pour SMUR avec respirateur adapté.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q10-C2",
+          "text": "Tous les respirateurs de transport sont identiques — brancher et transporter sans vérification préalable",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q10-C3",
+          "text": "Mettre en ventilation manuelle (ballon) pour le transport si le respirateur pose problème",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ SDRA = ventilation protectrice spécifique (PEEP élevée + volumes bas + FiO₂ élevée). Un respirateur de transport inadapté peut : déprogrammer la PEEP → collapsus alvéolaire → désaturation brutale. Vérification obligatoire avant connexion. Si incompatibilité → SMUR avec respirateur Hamilton-T1 ou Oxylog 3000+ qui gèrent les hautes PEEP.",
+        "incorrect": "❌ Les respirateurs de transport varient considérablement en capacités : certains ne gèrent pas PEEP > 5 ou FiO₂ > 40%. La ventilation manuelle au ballon est physiquement intenable sur un transport de plus de 10 minutes et ne reproduit pas les paramètres protecteurs du SDRA.",
+        "naca": null
+      },
+      "domains": [],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": "Camille",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q11",
+      "text": "L'outil SIRIO (Suisse romande) et POLYPOINT (coordination nationale) doivent être utilisés pour trouver des lits dans les hôpitaux receveurs. Comment fonctionne la régulation de destination pour 50 patients P1-P2 simultanément ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-Q11-C1",
+          "text": "La centrale 144 interroge SIRIO en temps réel : disponibilité des lits SI, IMSC, soins néonataux et chirurgie par hôpital.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q11-C2",
+          "text": "On appelle chaque hôpital individuellement pour demander leur disponibilité — SIRIO est un outil bureaucratique trop lent pour les urgences",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q11-C3",
+          "text": "Le CHUV régule lui-même ses propres transferts sans passer par la centrale 144 — c'est plus rapide",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Les hôpitaux actualisent leur capacité en direct. La régulation répartit les patients selon pathologie + disponibilité + temps de transport. Chaque transfert confirmé = décompte automatique des lits disponibles.\n\n✅ SIRIO = base de données en temps réel des capacités hospitalières romandes (Vaud, Genève, Valais, Fribourg, Neuchâtel). La centrale 144 centralise toutes les demandes et répartit intelligemment selon la spécialité requise et la distance. Un appel téléphonique individuel par hôpital pour 50 patients = 2-3 heures de coordination. SIRIO = 15 minutes. Le CHUV évacué ne peut pas se réguler lui-même.",
+        "incorrect": "❌ Les appels individuels pour 50 patients prendraient des heures avec des informations non synchronisées (même lit proposé à deux patients simultanément). Le CHUV en évacuation est en mode crise et ne peut pas assurer sa propre régulation externe.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q12",
+      "text": "Marion Dubois, 56 ans, Montreux, patiente en fin de vie sous PCA morphine (pompe d'analgésie contrôlée par le patient). Son médecin référent est injoignable. Qui décide de son évacuation et selon quels critères éthiques ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 78,
+        "spo2": 98,
+        "bp": {
+          "systolic": 120,
+          "diastolic": 76
+        },
+        "rr": 14,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente, fin de vie sous PCA morphine"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q12-C1",
+          "text": "Le médecin de garde du CHUV prend la décision dans le cadre du plan d'urgence, en tenant compte des directives anticipées du patient si disponibles.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q12-C2",
+          "text": "Une patiente en fin de vie n'est pas prioritaire — on s'occupe d'abord de ceux qui peuvent guérir",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q12-C3",
+          "text": "Interrompre la PCA morphine pour le transport — les médicaments de transport ne doivent pas se mélanger avec ceux de l'hôpital",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Le confort et la dignité priment. Transport en ambulance calme, PCA maintenue, accompagnement infirmier. Destination préférentiellement soins palliatifs ou EMS avec compétences palliatives.\n\n✅ La fin de vie n'exclut pas la protection et la dignité lors d'une évacuation. Le médecin de garde a autorité pour décider en cas d'urgence. Les directives anticipées du patient (document légal suisse) doivent être consultées si disponibles dans le dossier ICCA/SOARIAN. PCA maintenue = prévention d'un syndrome de sevrage aigu et d'une douleur intense. Transport calme, digne, vers des soins palliatifs.",
+        "incorrect": "❌ 'Pas prioritaire' ne signifie pas 'abandonnée'. La fin de vie est une priorité de dignité, pas de guérison. Interrompre une PCA morphine brutalement = douleur aiguë + syndrome de sevrage = augmentation de la souffrance sans bénéfice.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "Marion",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q13",
+      "text": "Joëlle Favre, 22 ans, Renens, MAP (menace d'accouchement prématuré) à 32 SA. Elle a des contractions irrégulières. Quel est le risque spécifique du transport et vers où l'orienter ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 94,
+        "spo2": 99,
+        "bp": {
+          "systolic": 128,
+          "diastolic": 84
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente, MAP (menace accouchement prématuré) 32 SA"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q13-C1",
+          "text": "Risque d'accouchement pendant le transport.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q13-C2",
+          "text": "Transport ambulance standard — 32 SA est bien avancé, le bébé sera viable même sans soins spéciaux",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q13-C3",
+          "text": "Accouchement sur place si les contractions s'accélèrent — l'hôpital n'est de toute façon pas sûr",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "MAP 32 SA = prématuré viable mais requiert néonatologie de niveau II minimum. Transport médicalisé SMUR ou sage-femme + médecin. Destination : maternité avec néonatologie de niveau II ou III (HRC Nyon si proche, CHUV saturé → HFME Genève ou Inselspital). Tocolytiques si prescrits maintenus pendant le transport.\n\n✅ MAP = risque d'accouchement pendant le transport. 32 SA = prématuré modéré : viable mais nécessite incubateur, surfactant potentiellement, surveillance neurologique. Sage-femme ou SMUR obstétrical pour gérer un accouchement inopiné en ambulance. Destination maternité de niveau II (néonatologie) confirmée disponible via SIRIO avant départ. Ne pas emmener vers un hôpital sans néonatologie.",
+        "incorrect": "❌ 'Viable sans soins spéciaux' est faux : 32 SA = risque de détresse respiratoire, hypothermie, hypoglycémie sans soins néonataux adaptés. Accoucher dans un bâtiment en cours d'évacuation avec fumée et stress = conditions maximalement défavorables.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "Joëlle",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q14",
+      "text": "Le service communication du CHUV doit informer les familles des patients évacués. Quelles sont les obligations légales et les bonnes pratiques suisses en matière d'information des proches lors d'une évacuation hospitalière ? (plusieurs réponses correctes)",
+      "phase": "pma",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-04-Q14-C1",
+          "text": "Informer les proches désignés dans le dossier patient dès que possible, en indiquant l'hôpital de destination",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q14-C2",
+          "text": "Ne communiquer aucune information médicale sans l'accord préalable du patient (sauf s'il est inconscient)",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q14-C3",
+          "text": "Ouvrir une ligne téléphonique d'information dédiée (numéro d'urgence familles) pour éviter de saturer le 144 et les unités de soins",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q14-C4",
+          "text": "Contacter les médias locaux immédiatement pour éviter les rumeurs sur les réseaux sociaux",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q14-C5",
+          "text": "Communiquer la liste complète des patients évacués aux familles qui appellent pour identification rapide",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Les 3 pratiques correctes : information des proches désignés, respect du secret médical (même en crise), et ligne famille dédiée. Contacter les médias = risque de panique publique et de fausses informations. Communiquer une liste complète de patients par téléphone = violation de la LPD (Loi sur la Protection des Données) et du secret médical suisse.",
+        "incorrect": "Les médias sont informés par le service communication institutionnel du CHUV avec validation de la direction — jamais en direct par les équipes médicales. La liste des patients est une information protégée par la LPD et le secret médical.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q15",
+      "text": "L'incendie est maîtrisé par les pompiers après 2 heures. Le CHUV peut être réintégré partiellement. Comment organisez-vous le retour des patients évacués vers les services d'origine ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-Q15-C1",
+          "text": "Le retour n'est pas une urgence — les patients sont stabilisés dans leurs hôpitaux receveurs.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q15-C2",
+          "text": "Rapatrier immédiatement tous les patients dès que les pompiers ont quitté les lieux — l'hôpital d'origine est toujours le meilleur endroit",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q15-C3",
+          "text": "Rapatrier les P1 en premier car ils sont les plus dépendants des équipements du CHUV",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Il faut d'abord valider la sécurité du bâtiment (rapport pompiers + médecine du travail), puis rapatrier par priorités inverses (P4 d'abord, P1 en dernier quand les SI sont opérationnels et sécurisés). Coordination SIRIO pour gérer les lits libérés.\n\n✅ La réintégration est une deuxième opération complexe. Bâtiment doit être certifié sûr (gaz, structure, courant). P4 d'abord (les moins dépendants, les plus faciles à transporter). P1 en DERNIER car les SI doivent être entièrement opérationnels et testés avant de re-accueillir des patients sous amines/ventilés. SIRIO dégage les lits au fur et à mesure. Un rapatriement précipité de P1 dans un SI non-opérationnel = risque mortel.",
+        "incorrect": "❌ Rapatrier immédiatement sans certification du bâtiment = risque de second incident. Rapatrier les P1 en premier = risque maximal si les SI ne sont pas encore opérationnels à 100%. L'ordre d'évacuation inverse (P4 puis P3 puis P2 puis P1) est la règle.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

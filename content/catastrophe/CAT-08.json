@@ -1,0 +1,271 @@
+{
+  "id": "CAT-08",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Accident chimique — Zone portuaire, Bâle",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 7 min",
+    "weather": "Vent SW 15 km/h, ciel couvert, 16°C",
+    "incident": "Rupture d'un réservoir de chlore gazeux (Cl₂) dans la zone portuaire rhénane de Bâle. Nuage toxique visible dérivant vers les quartiers résidentiels nord. 3 travailleurs exposés directement.",
+    "estimatedVictims": "3 victimes immédiates (exposition haute dose). Risque population exposée: ~500 personnes dans le couloir de diffusion.",
+    "description": "Le plan HAZMAT de Bâle-Ville est activé. Les sapeurs-pompiers CBRN déploient le périmètre d'exclusion. La centrale 144 Bâle coordonne. Le vent pousse le nuage vers le quartier Kleinhüningen."
+  },
+  "questions": [
+    {
+      "id": "CAT-08-Q01",
+      "text": "Chlore gazeux, vent SW. Vous arrivez par le nord. Où vous positionnez-vous et pourquoi ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-08-Q01-C1",
+          "text": "Zone froide, EN AMONT du vent (nord-ouest ou nord, selon direction réelle).",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q01-C2",
+          "text": "Le plus proche du réservoir pour prendre en charge les 3 victimes immédiates rapidement.",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q01-C3",
+          "text": "Dans la zone tiède, le chlore se dilue rapidement dans l'air — le danger diminue vite.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Le chlore est plus lourd que l'air : il s'accumule dans les zones basses. Ne jamais se positionner sous le vent ni en contrebas. PMA en zone froide surélevée, dos au vent.\n\n✅ Le chlore (densité 2.5 vs air = 1) s'accumule en bas. Zone froide UPWIND (amont du vent). Ne jamais en contrebas (souterrains, sous-sols exposés). PMA sur terrain surélevé ou en zone ventilée naturellement. Identification de la direction du vent = premier geste sur tout accident chimique.",
+        "incorrect": "❌ Approcher le réservoir sans EPI NRBC = intoxication certaine. Le chlore ne se dilue pas rapidement dans l'air calme — sa densité le maintient bas et concentré.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q02",
+      "text": "Victime directe, travailleur 42 ans, exposition 5 min à haute concentration de Cl₂. SpO₂ 74%, FR 38, brûlures oculaires. Il n'a pas pu fuir immédiatement. Premiers soins après décontamination ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 124,
+        "spo2": 74,
+        "bp": {
+          "systolic": 92,
+          "diastolic": 58
+        },
+        "rr": 38,
+        "gcs": 12,
+        "ecg": "sinusal_tachy",
+        "state": "brûlures trachéobronchiques, yeux rouges, larmoiement"
+      },
+      "choices": [
+        {
+          "id": "CAT-08-Q02-C1",
+          "text": "Décontamination préalable obligatoire (douche pompiers CBRN).",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q02-C2",
+          "text": "O₂ et traitement immédiatement sans décontamination — l'état est trop grave pour attendre.",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q02-C3",
+          "text": "L'irrigation oculaire attendra l'hôpital — priorité respiratoire.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Ensuite : O₂ 15L/min masque HC, irrigation oculaire abondante 20 min NaCl 0.9%, surveillance spasme bronchique (bronchodilatateurs si bronchospasme). OAP toxique possible 4-24h après. Hospitalisation soins intensifs obligatoire.\n\n✅ La décontamination prime sur les soins : un patient non décontaminé contamine l'ambulance et l'équipe. Chlore sur peau humide = acide hypochloreux brûlant. Après douche : O₂ haut débit, rinçage oculaire 20 min (retirer lentilles). OAP toxique différé jusqu'à 24h = hospitalisation obligatoire même si amélioration.",
+        "incorrect": "❌ Traiter avant décontamination = contaminer l'équipe de soins et l'ambulance. L'irrigation oculaire dans les 10 premières minutes réduit significativement les lésions cornéennes irréversibles.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q03",
+      "text": "500 habitants du quartier Kleinhüningen doivent être évacués. Quels sont les messages d'alerte corrects à diffuser ? (plusieurs réponses correctes)",
+      "phase": "pma",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-08-Q03-C1",
+          "text": "Fermer toutes les fenêtres et portes hermétiquement si évacuation immédiate impossible (confinement)",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q03-C2",
+          "text": "Ne pas utiliser les sous-sols, caves ou garages — le chlore s'y accumule en priorité",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q03-C3",
+          "text": "Évacuer perpendiculairement au vent (pas dans l'axe du nuage) vers la zone haute",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q03-C4",
+          "text": "En cas de contact avec les yeux : rincer 20 min à l'eau du robinet avant d'appeler le 144",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q03-C5",
+          "text": "Mettre un masque FFP2 — il protège efficacement contre le chlore gazeux",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Le confinement, l'évacuation transversale au vent, et le rinçage oculaire immédiat sont les 3 messages corrects. Les sous-sols accumulent le chlore (densité). Le FFP2 est un masque à particules — il ne filtre PAS les gaz toxiques (il faudrait un masque à cartouches gaz chlore).",
+        "incorrect": "Les sous-sols sont les zones les plus dangereuses avec le chlore. Le FFP2 ne filtre pas les gaz — il protège contre les particules uniquement.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q04",
+      "text": "Femme 67 ans asthmatique exposée à faible dose de Cl₂ pendant 30 secondes. Bronchospasme sévère, SpO₂ 88% sous air. Traitement ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 108,
+        "spo2": 88,
+        "bp": {
+          "systolic": 128,
+          "diastolic": 78
+        },
+        "rr": 28,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "bronchospasme sévère, inhalation faible dose"
+      },
+      "choices": [
+        {
+          "id": "CAT-08-Q04-C1",
+          "text": "Bronchodilatateurs en urgence : salbutamol nébulisation (2.5-5 mg) ou aérosol.",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q04-C2",
+          "text": "O₂ 15L/min masque HC — plus d'oxygène = mieux sur SpO₂ 88%.",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q04-C3",
+          "text": "Adrénaline IM — traitement de l'anaphylaxie chimique au chlore.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "O₂ 2L/min d'abord (BPCO/asthme chronique), ajuster selon SpO₂ cible 92-95%. VNI si SpO₂ < 88% malgré bronchodilatateurs. Corticoïdes IV (méthylprednisolone 80 mg) si bronchospasme réfractaire. Surveillance OAP différé.\n\n✅ Le bronchospasme sur asthme + Cl₂ = double bronchospasme. Salbutamol nébulisé = 1ère ligne. O₂ prudent sur asthme chronique (drive hypoxique). VNI si SpO₂ < 88% malgré bronchodilatateurs. Corticoïdes pour réduire l'inflammation. OAP toxique différé = hospitalisation 24h.",
+        "incorrect": "❌ 15L/min sur asthmatique chronique = risque de narcose CO₂ (dépression du drive ventilatoire). L'adrénaline est pour l'anaphylaxie — le bronchospasme sur Cl₂ n'est pas une anaphylaxie.",
+        "naca": null
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q05",
+      "text": "L'industrie chimique bâloise (NOVARTIS, ROCHE, CLARIANT) a des plans d'intervention chimique internes. Comment se coordonnent-ils avec les secours publics ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-08-Q05-C1",
+          "text": "Les services internes de sécurité chimique d'entreprise (SUVA-certified) coordonnent avec les pompiers cantonaux.",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q05-C2",
+          "text": "L'industrie gère seule ses accidents — les secours publics n'interviennent pas dans les zones privées.",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q05-C3",
+          "text": "Aucune coordination préalable — chaque acteur agit de son côté puis fait le bilan.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "En cas de dépassement, le plan MINERVAL cantonal (Bâle-Ville) active les ressources fédérales. Le Rapport de notification SSTAP (Substances et Situations dangereuses) est transmis à l'OFEV et au DDPS dans les 2h.\n\n✅ La Suisse a des protocoles inter-agences pour les accidents chimiques industriels. MINERVAL = plan cantonal bâlois spécifique aux accidents du Rhin et de l'industrie chimique (héritage de Sandoz 1986). SSTAP = système fédéral de notification des accidents majeurs. La coordination police-pompiers-industrie est exercée annuellement.",
+        "incorrect": "❌ Les zones industrielles privées ne sont PAS hors d'atteinte des secours publics lors d'accidents affectant la population. L'absence de coordination préalable est précisément ce qui a aggravé la catastrophe Sandoz 1986.",
+        "naca": null
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q06",
+      "text": "6 heures après l'accident, un des 3 travailleurs initialement bien portant présente une SpO₂ à 81% et une détresse respiratoire sévère. Explication et prise en charge ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-08-Q06-C1",
+          "text": "OAP toxique différé (Syndrome de Détresse Respiratoire Aiguë - SDRA chimique).",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q06-C2",
+          "text": "Réaction allergique tardive au chlore — antihistaminiques et corticoïdes suffisent.",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q06-C3",
+          "text": "Impossible — il était asymptomatique donc pas de lésion. C'est une coïncidence.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Le Cl₂ en haute dose détruit les alvéoles pulmonaires avec un délai de 4-24h. Intubation et ventilation mécanique en SI. Aucun antidote spécifique au chlore — traitement de support (PEEP élevée, ventilation protectrice).\n\n✅ L'OAP toxique différé est LE piège classique des intoxications au Cl₂ haute dose. La lésion alvéolaire progresse silencieusement pendant 4-24h (syndrome de Looser). Tout travailleur exposé à haute dose DOIT être surveillé en milieu hospitalier 24h minimum même si asymptomatique. Aucun antidote au chlore : ventilation protectrice SDRA.",
+        "incorrect": "❌ Ce n'est pas allergique — c'est toxique direct. L'asymptomatologie initiale est précisément la traîtrise de l'intoxication au Cl₂ haute dose. La surveillance 24h aurait dû être faite dès le début.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

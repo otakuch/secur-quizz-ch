@@ -1,0 +1,363 @@
+{
+  "id": "CAT-07",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Attentat — Zurich Hauptbahnhof",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 5 min (Kantonspolizei Zurich sur place)",
+    "weather": "Vendredi 18h30, rush hour, 1200 personnes dans le hall principal",
+    "incident": "Explosion d'un engin artisanal dans le hall principal du HB Zurich, suivi de tirs d'armes légères. Situation tactique non clarifiée. Tireur toujours actif possible.",
+    "estimatedVictims": "~50 blessés immédiats visibles, nombre incertain, beaucoup fuient",
+    "description": "La Kantonspolizei Zürich active son unité d'intervention (KTA). Code SUUS déclenché. La centrale 144 Zürich coordonne les secours médicaux. Vous êtes dans la première ambulance ZRZ, 200m du hall."
+  },
+  "questions": [
+    {
+      "id": "CAT-07-Q01",
+      "text": "Situation tactique non clarifiée. Où positionnez-vous votre ambulance et dans quelle zone pouvez-vous opérer ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-07-Q01-C1",
+          "text": "Zone froide uniquement (> 300m).",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q01-C2",
+          "text": "Zone tiède immédiatement — les blessés ne peuvent pas attendre la police.",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q01-C3",
+          "text": "Entrer en zone chaude avec un gilet vert 'Médecin' — la neutralité médicale est reconnue dans tous les conflits.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Zone chaude = police uniquement. Zone tiède = pompiers et SMUR après sécurisation partielle par police. Vous attendez le feu vert de la police pour avancer vers la zone tiède. En aucun cas vous n'entrez dans le hall.\n\n✅ TCCC (Tactical Combat Casualty Care) civil suisse : en situation SUUS (Schusswaffeneinsatz-Übergangsszenario Unter Schuss), la zone chaude est réservée à la police. Les secouristes médicaux entrent en zone tiède SEULEMENT après sécurisation partielle confirmée par la police. 'Médecin' ne vous protège pas d'un tireur actif.",
+        "incorrect": "❌ En attentat avec tireur actif, la neutralité médicale n'existe pas. La zone tiède précoce a tué des secouristes dans des attentats européens récents. Attendre la sécurisation = frustrant mais vital.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q02",
+      "text": "Premier blessé extrait par la police en zone tiède : homme 28 ans, plaie balistique thoracique droite, saignement actif, SpO₂ 84%, TA 70/40. Actions ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 148,
+        "spo2": 84,
+        "bp": {
+          "systolic": 70,
+          "diastolic": 40
+        },
+        "rr": 32,
+        "gcs": 12,
+        "ecg": "sinusal_tachy",
+        "state": "blessure par balle thoracique, hémorragie"
+      },
+      "choices": [
+        {
+          "id": "CAT-07-Q02-C1",
+          "text": "Pansement d'étanchéité (Asherman seal ou équivalent) sur la plaie soufflante, pression directe sur toute hémorragie externe.",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q02-C2",
+          "text": "Garrot sur le thorax pour contrôler le saignement — le garrot s'applique à tous les membres et zones.",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q02-C3",
+          "text": "Examen complet ABCDE avant tout geste — l'évaluation primaire est prioritaire sur les gestes.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "O₂ 15L/min, VVP large calibre, remplissage prudent (cible TA syst 80-90 mmHg). Scope ECG (tamponnade?). Évacuation immédiate vers HUS Zurich (trauma center).\n\n✅ Plaie thoracique soufflante = pneumothorax ouvert. Pansement 3 côtés (Asherman) pour prévenir le pneumothorax à valve. Hémostase externe. Le garrot thoracique n'existe pas (anatomiquement impossible). Remplissage permissif : cible TA 80-90 sur trauma hémorragique non contrôlé. HUS = Trauma Center niveau I Zurich.",
+        "incorrect": "❌ Le garrot s'applique aux membres uniquement — impossible sur le thorax. L'ABCDE 'complet' avant tout geste = retarder l'arrêt d'hémorragie, qui tue en 3-5 minutes.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q03",
+      "text": "Après sécurisation partielle, vous entrez en zone tiède. Le hall présente : explosion + tirs. Quels risques secondaires devez-vous évaluer AVANT d'avancer ? (plusieurs réponses)",
+      "phase": "ambulance",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-07-Q03-C1",
+          "text": "Deuxième engin explosif potentiel (VBIED ou IED secondaire ciblant les secouristes)",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q03-C2",
+          "text": "Contamination NRBC (chimique ou radiologique dans l'engin)",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q03-C3",
+          "text": "Tireur ou complice encore actif non neutralisé",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q03-C4",
+          "text": "Foule en panique pouvant piétiner les secouristes et les victimes",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q03-C5",
+          "text": "Risque d'incendie des fontaines du hall — l'eau sous pression est inflammable",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Les 4 risques réels : IED secondaire (fréquent dans les attentats visant les primo-intervenants), NRBC (les engins peuvent contenir du chlore, radionucléides), tireur non confirmé neutralisé, foule en panique. Chaque entrée en zone tiède post-attentat nécessite un briefing police sur ces 4 points.",
+        "incorrect": "L'eau n'est pas inflammable. Les 4 autres risques sont documentés dans les attentats de Paris (2015), Manchester (2017), et Stockholm (2017).",
+        "naca": null
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q04",
+      "text": "Femme 34 ans, amputation traumatique de la jambe gauche par l'explosion. Moignon actif. GCS 10, TA 62/38. Première action absolue ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 160,
+        "spo2": 86,
+        "bp": {
+          "systolic": 62,
+          "diastolic": 38
+        },
+        "rr": 38,
+        "gcs": 10,
+        "ecg": "sinusal_tachy",
+        "state": "choc hémorragique massif, jambe arrachée"
+      },
+      "choices": [
+        {
+          "id": "CAT-07-Q04-C1",
+          "text": "Garrot tourniquet immédiat à la racine du membre, le plus haut possible.",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q04-C2",
+          "text": "A-B-C classique : vérifier les voies aériennes d'abord, puis contrôle hémorragique.",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q04-C3",
+          "text": "Remplissage vasculaire massif en urgence avant le garrot pour stabiliser la pression.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Serré jusqu'à arrêt du saignement (vérification du moignon). Heure inscrite. C-A-B (Circulation avant Airway) : l'hémorragie cataclysmique tue en 2-3 minutes, avant l'obstruction des voies aériennes.\n\n✅ C-A-B (Circulation first) sur hémorragie cataclysmique externe. Une amputation de cuisse saigne mortellement en < 3 minutes. ABC classique = retarder de 60-90 secondes le garrot = mort. Garrot tourniquet en 30 secondes, puis ABCDE. Remplissage sans hémostase = pousser le sang vers la plaie.",
+        "incorrect": "❌ L'ABC classique (Airway first) a été révisé en C-ABC pour les traumatismes avec hémorragie externe massive. Le remplissage avant garrot aggrave le saignement par augmentation de la pression artérielle.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q05",
+      "text": "80 victimes VERT ont des plaies balistiques ou d'explosion superficielles. Vous devez les orienter rapidement. Quel est le risque spécifique des blessures d'explosion ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-07-Q05-C1",
+          "text": "Blast injury : l'onde de surpression peut provoquer des lésions pulmonaires, intestinales et tympaniques invisibles extérieurement. Un VERT 'sans blessure visible' peut avoir une rupture intestinale ou un pneumothorax différé. Tous doivent être vus médicalement sous 2h.",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q05-C2",
+          "text": "Les blessures d'explosion sont toujours visibles — si pas de plaie, pas de lésion.",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q05-C3",
+          "text": "Le blast affecte uniquement les victimes proches de l'explosion (< 1m).",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Primary blast injury : lésions des organes creux (oreilles, poumons, intestins) par l'onde de pression, sans plaie visible. Distance effective du blast selon l'engin : jusqu'à 10-15m pour les explosifs artisanaux. Tous les présents doivent être évalués médicalement, pas seulement ceux avec plaies visibles. Perforation intestinale se manifeste parfois 6-12h après.",
+        "incorrect": "❌ Le blast tue sans laisser de trace visible externe. C'est précisément le danger : les victimes 'sans blessure' partent chez elles et décompensent à domicile.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q06",
+      "text": "La police annonce un NRBC potentiel (poudre blanche trouvée près de l'engin). Comment adaptez-vous la gestion du PMA ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-07-Q06-C1",
+          "text": "Suspension temporaire des admissions, équipement EPI niveau 2 obligatoire pour toute l'équipe.",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q06-C2",
+          "text": "Continuer normalement — la police vérifiera plus tard si c'est dangereux.",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q06-C3",
+          "text": "Évacuer tout le PMA immédiatement — le risque NRBC rend toute intervention impossible.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Zone de décontamination en amont du PMA (douches pompiers NRBC). Les victimes non décontaminées restent en zone extérieure. Alerte LABOR SPIEZ (laboratoire fédéral suisse d'analyse NRBC).\n\n✅ Suspicion NRBC = arrêt des admissions jusqu'à clarification + décontamination. LABOR SPIEZ est le laboratoire fédéral suisse qui analyse les agents NRBC en urgence (résultat en 2-4h). EPI niveau 2 = combinaison étanche + masque à gaz. La zone de décontamination (champignon NRBC des pompiers) est établie AVANT le PMA.",
+        "incorrect": "❌ Continuer sans EPI = risque de contamination de toute l'équipe (incident Salisbury 2018 : 2 policiers contaminés après contact avec l'agent). Évacuer entièrement = abandonner 50+ blessés sans soins.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q07",
+      "text": "La cellule UPCPP zurichoise gère le soutien psychologique pour ~1200 personnes présentes. Quelles sont les priorités de la prise en charge psychologique post-attentat ? (plusieurs réponses correctes)",
+      "phase": "pma",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-07-Q07-C1",
+          "text": "Identifier les personnes avec réaction aiguë de stress (stupeur, agitation, dissociation) pour suivi prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q07-C2",
+          "text": "Informer toutes les personnes présentes des ressources de soutien psychologique disponibles (numéro 147, CAS cantonal)",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q07-C3",
+          "text": "Débriefing collectif immédiat sur les événements — verbaliser aide à traiter le choc",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q07-C4",
+          "text": "Protéger les enfants présents de toute information sur l'événement — la vérité est traumatisante",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q07-C5",
+          "text": "Mettre en contact les témoins directs avec des proches le plus rapidement possible",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "L'identification des personnes à risque, l'information sur les ressources et le retour vers les proches sont les 3 piliers du soutien psychologique immédiat. Le débriefing collectif précoce (Debriefing Mitchell) a été invalidé par les études scientifiques — il peut aggraver le PTSD. Les enfants ont besoin d'informations adaptées à leur âge, pas de silence total qui alimente l'imagination.",
+        "incorrect": "Le débriefing collectif Mitchell a été retiré des bonnes pratiques (Cochrane Review 2019). Les enfants sans information développent des fantasmes parfois plus traumatisants que la réalité présentée avec soin.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q08",
+      "text": "Bilan 2h après : 3 décès, 11 ROUGE, 22 JAUNE, 45 VERT, tireur neutralisé, 0 NRBC confirmé. La direction de l'opération est reprise par le Regierungsrat zurichois. Quel est le rôle du médecin cantonal dans la phase de sortie de crise ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-07-Q08-C1",
+          "text": "Coordination du suivi médical des blessés",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q08-C2",
+          "text": "Le médecin cantonal n'intervient pas dans les attentats — compétence police et parquet.",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q08-C3",
+          "text": "Seulement communication avec les médias — pas de rôle médical direct en post-attentat.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(liaisons avec hôpitaux), activation du programme de soutien PTSD post-attentat (offre cantonale), information médicale vers les autorités, rédaction du rapport médical de l'événement pour le OFSP (Office Fédéral de la Santé Publique).)\n\n✅ Le médecin cantonal zurichois coordonne le suivi médical (qui est où, quel état), déclenche le programme cantonal de soutien psychologique pour les victimes et les familles, et alimente le rapport fédéral vers l'OFSP (Bern) qui compile les données nationales de médecine de catastrophe.",
+        "incorrect": "❌ Le médecin cantonal a un rôle pivot en post-événement IMV : suivi des blessés, soutien psychologique organisé, et interface avec les autorités de santé fédérale. Ce n'est pas seulement un rôle de communication.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

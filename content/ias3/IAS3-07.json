@@ -1,0 +1,249 @@
+{
+  "id": "IAS3-07",
+  "mode": "ias3",
+  "status": "published",
+  "title": "Intoxication aux opioïdes — Homme 29 ans",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "clinical",
+    "description": "Studio Pâquis, Genève. 02h15. Jeune homme retrouvé par coloc. Seringue au bras, respiration agonique, cyanose, myosis bilatéral."
+  },
+  "questions": [
+    {
+      "id": "IAS3-07-Q01",
+      "text": "Triade opioïde (myosis + dépression respi + coma). FR 4/min. Première action ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 52,
+        "spo2": 78,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 52
+        },
+        "rr": 4,
+        "gcs": 5,
+        "ecg": "sinusal_brady",
+        "state": "inconscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-07-Q01-C1",
+          "text": "Sublimaze voies aériennes, BAVU O₂ 15L/min, VVP, antidote naloxone IV sur ordre médical",
+          "correct": true
+        },
+        {
+          "id": "IAS3-07-Q01-C2",
+          "text": "Naloxone 0.4mg IV immédiat sans ordre médical — urgence vitale",
+          "correct": false
+        },
+        {
+          "id": "IAS3-07-Q01-C3",
+          "text": "PLS et surveillance : la dépression respi va se lever naturellement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Priorité : ABC. La ventilation au BAVU corrige l'hypoxie immédiatement. La naloxone est l'antidote mais son administration nécessite ordre médical en Suisse (IAS 3). VVP pour la voie d'administration. La PLS seule est insuffisante sur FR 4/min.",
+        "incorrect": "❌ En Suisse, la naloxone IV par l'IAS 3 nécessite une délégation médicale ou un protocole cantonal. La ventilation est l'urgence immédiate, pas le médicament. PLS seule = insuffisante sur FR 4/min.",
+        "naca": "NACA V-VI"
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-07-Q02",
+      "text": "Après naloxone (sur ordre médical), le patient se réveille agité et arrache sa VVP. Il veut partir. Que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 60,
+        "spo2": 92,
+        "bp": {
+          "systolic": 96,
+          "diastolic": 60
+        },
+        "rr": 10,
+        "gcs": 9,
+        "ecg": "sinusal",
+        "state": "obnubilé"
+      },
+      "choices": [
+        {
+          "id": "IAS3-07-Q02-C1",
+          "text": "Expliquer le risque de re-sédation",
+          "correct": true
+        },
+        {
+          "id": "IAS3-07-Q02-C2",
+          "text": "Le laisser partir : il est conscient, c'est sa liberté",
+          "correct": false
+        },
+        {
+          "id": "IAS3-07-Q02-C3",
+          "text": "Re-administrer naloxone immédiatement pour le maintenir éveillé",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(demi-vie naloxone < demi-vie opioïdes), proposer surveillance 4h minimum aux urgences, contention si danger pour lui-même)\n\n✅ La demi-vie de la naloxone (30-90 min) est souvent inférieure à celle de l'opioïde consommé — risque de re-sédation réel à 1-2h. Information claire, surveillance obligatoire. Re-doser la naloxone doit être prescrit.",
+        "incorrect": "❌ Un patient conscient après antidote peut re-sédater rapidement. Le laisser partir = risque vital. Re-doser sans prescription dépasse la compétence IAS 3.",
+        "naca": "NACA IV"
+      },
+      "domains": [],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-07-Q03",
+      "text": "Le patient révèle avoir pris du fentanyl de rue mélangé à autre chose. Comment évaluez-vous le risque de polytoxicomanie ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 64,
+        "spo2": 94,
+        "bp": {
+          "systolic": 100,
+          "diastolic": 62
+        },
+        "rr": 12,
+        "gcs": 12,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-07-Q03-C1",
+          "text": "Anamnèse ouverte sans jugement : substances prises, voie, quantité, heure, autres substances associées (alcool, benzo).",
+          "correct": true
+        },
+        {
+          "id": "IAS3-07-Q03-C2",
+          "text": "Ignorer les détails : l'overdose est traitée, le reste ne regarde pas le service médical d'urgence",
+          "correct": false
+        },
+        {
+          "id": "IAS3-07-Q03-C3",
+          "text": "Refuser de soigner sans information complète sur les substances",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Transmission complète au médecin.\n\n✅ Le fentanyl de rue est souvent adulteré (nitazènes, xylazine — résistant à la naloxone). Connaitre le cocktail consommé oriente la prise en charge médicale. Anamnèse sans jugement = meilleur résultat clinique.",
+        "incorrect": "❌ Les informations sur les substances sont critiques pour la réanimation. Xylazine (tranquillisant vétérinaire) mélangé au fentanyl ne répond pas à la naloxone — le médecin urgentiste doit le savoir.",
+        "naca": "NACA IV"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "R",
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-07-Q04",
+      "text": "La police veut interroger le patient sur ses fournisseurs. Quelle est votre position ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 68,
+        "spo2": 95,
+        "bp": {
+          "systolic": 102,
+          "diastolic": 64
+        },
+        "rr": 14,
+        "gcs": 13,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-07-Q04-C1",
+          "text": "Les soins médicaux sont prioritaires.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-07-Q04-C2",
+          "text": "Autoriser la police à interroger maintenant — coopération avec les autorités obligatoire",
+          "correct": false
+        },
+        {
+          "id": "IAS3-07-Q04-C3",
+          "text": "Refuser catégoriquement toute présence policière : secret médical absolu",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Informer la police qu'elle peut interroger le patient une fois médicalement autorisé, pas pendant les soins.\n\n✅ Les soins primés sur l'enquête. Le secret médical protège les informations confiées dans le cadre des soins. La police peut être informée que le patient sera disponible pour audition après stabilisation médicale.",
+        "incorrect": "❌ Interrompre les soins pour une audition policière viole l'éthique médicale et met en danger le patient. Le secret médical ne couvre pas l'identité du patient (déjà connue) mais les informations de santé.",
+        "naca": "NACA IV"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-07-Q05",
+      "text": "Le patient révèle une pensée suicidaire active (il voulait mourir). Comment adaptez-vous la prise en charge ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 72,
+        "spo2": 96,
+        "bp": {
+          "systolic": 108,
+          "diastolic": 68
+        },
+        "rr": 14,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-07-Q05-C1",
+          "text": "Écoute active, ne pas minimiser, documenter, transport psychiatrique en urgence",
+          "correct": true
+        },
+        {
+          "id": "IAS3-07-Q05-C2",
+          "text": "L'overdose est traitée, la question psychiatrique n'est pas du ressort du SMUR",
+          "correct": false
+        },
+        {
+          "id": "IAS3-07-Q05-C3",
+          "text": "Le rassurer que tout ira bien et le laisser rentrer avec le coloc",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(article 431 CPC si risque grave pour autrui/soi), informer médecin urgentiste)\n\n✅ L'overdose sur intention suicidaire = double urgence médicale et psychiatrique. Écoute sans minimisation. L'art. 431 CPC (Suisse) permet le placement à des fins d'assistance si risque grave. Transmission psychiatrique urgente.",
+        "incorrect": "❌ Renvoyer un patient avec idéation suicidaire active = faute médicale et éthique. L'intention suicidaire rend la sortie contre-indiquée sans évaluation psychiatrique formelle.",
+        "naca": "NACA V"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "R",
+      "reviewed": false
+    }
+  ]
+}

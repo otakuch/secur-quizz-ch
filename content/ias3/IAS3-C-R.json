@@ -1,0 +1,691 @@
+{
+  "id": "IAS3-C-R",
+  "mode": "ias3",
+  "status": "draft",
+  "title": "Urgences respiratoires — Adulte asthmatique + enfant en détresse",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "clinical",
+    "description": "Lausanne, garderie associée à une entreprise. 16h40. Deux urgences simultanées. Salle A : une employée de 29 ans asthmatique en crise grave. Couloir : une enfant de 3 ans amenée par son père qui respire bizarrement depuis ce matin et a de la fièvre."
+  },
+  "questions": [
+    {
+      "id": "IAS3-C-R-Q01",
+      "text": "L'employée asthmatique est penchée en avant, ne peut plus parler en phrases entières, 36 respirations par minute. Son spray n'a pas aidé. Que faites-vous en premier ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 130,
+        "spo2": 85,
+        "bp": {
+          "systolic": 138,
+          "diastolic": 88
+        },
+        "rr": 36,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "consciente"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q01-C1",
+          "text": "Masque à oxygène à 15 L/min, vous la laissez dans sa position (c'est la meilleure pour elle), alerte au 144 immédiate",
+          "correct": true
+        },
+        {
+          "id": "IAS3-C-R-Q01-C2",
+          "text": "Vous l'allongez à plat pour l'aider à récupérer et lui proposez de respirer lentement par le nez",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q01-C3",
+          "text": "Vous lui donnez deux nouvelles bouffées de spray — peut-être qu'elle n'en a pas pris assez la première fois",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Position spontanée = meilleure position (ne pas la changer). Oxygène à plein débit immédiat sur saturation à 85%. Alerte 144 urgente. Son spray est inefficace après plusieurs utilisations sans effet.",
+        "incorrect": "L'allonger aggrave la respiration. Sa position penchée est la meilleure — la changer nuit. Un spray supplémentaire sans effet est inutile.",
+        "naca": "NACA V"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q02",
+      "text": "Les sifflements dans sa poitrine s'arrêtent soudainement alors qu'elle n'est pas mieux. Est-ce bon signe ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 134,
+        "spo2": 83,
+        "bp": {
+          "systolic": 140,
+          "diastolic": 90
+        },
+        "rr": 38,
+        "gcs": 14,
+        "ecg": "sinusal_tachy",
+        "state": "épuisée"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q02-C1",
+          "text": "Oui — ses bronches s'ouvrent, la crise se termine",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q02-C2",
+          "text": "Non — la disparition des sifflements signifie que presque plus d'air passe.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-C-R-Q02-C3",
+          "text": "C'est neutre — les sifflements peuvent disparaître puis revenir pendant une crise",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "C'est un signe de danger extrême. Rappel 144 en urgence absolue.\n\nSilence dans la poitrine sur asthme grave = danger immédiat. Le sifflement a besoin d'air pour exister — plus de sifflement signifie plus (presque) d'air. Rappel 144 en urgence maximale et ballon de ventilation prêt.",
+        "incorrect": "C'est une erreur classique. Le silence n'est pas une amélioration — c'est le signe que l'asphyxie est proche.",
+        "naca": "NACA VI"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q03",
+      "text": "Elle ne respire plus que 6 fois par minute. Le médecin par téléphone vous demande de ventiler avec le ballon. Comment procédez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 56,
+        "spo2": 70,
+        "bp": {
+          "systolic": 86,
+          "diastolic": 54
+        },
+        "rr": 6,
+        "gcs": 9,
+        "ecg": "sinusal_brady",
+        "state": "épuisée"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q03-C1",
+          "text": "Vous comprimez le ballon rapidement et fort — c'est urgent, il faut envoyer le maximum d'air le plus vite possible",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q03-C2",
+          "text": "Vous attendez que le médecin arrive pour ventiler — c'est un acte médical",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q03-C3",
+          "text": "Insufflations lentes (2 secondes), pas trop fortes, une toutes les 5-6 secondes.",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "Vous laissez l'air sortir complètement entre chaque insufflation. Masque bien appliqué sur le visage.\n\nVentilation lente et douce sur asthme : insufflations lentes, basses pression, laisser sortir complètement avant la suivante. Ventiler vite et fort sur asthme peut provoquer une rupture pulmonaire. L'ordre téléphonique du médecin autorise l'acte.",
+        "incorrect": "Ventiler vite et fort sur asthme est dangereux — risque de barotraumatisme. L'ordre médical téléphonique est une délégation valide pour cet acte.",
+        "naca": "NACA VI"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q04",
+      "text": "Après l'arrivée du médecin et un traitement, elle va mieux. Pendant ces soins, quel est votre rôle actif ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 94,
+        "bp": {
+          "systolic": 124,
+          "diastolic": 78
+        },
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "consciente"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q04-C1",
+          "text": "Vous continuez à surveiller la saturation, la respiration, et l'état de conscience, et vous signalez immédiatement au médecin tout changement observé",
+          "correct": true
+        },
+        {
+          "id": "IAS3-C-R-Q04-C2",
+          "text": "Vous attendez à l'écart pour ne pas gêner le médecin qui travaille",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q04-C3",
+          "text": "Vous rangez votre matériel pendant que le médecin travaille pour gagner du temps",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Pendant les soins médicaux, le secouriste continue de surveiller activement. Vous êtes les yeux du médecin concentré sur un geste. Signaler tout changement (saturation qui baisse, agitation, arrêt respiratoire) est votre rôle.",
+        "incorrect": "S'effacer ou ranger le matériel pendant les soins est une erreur. Votre surveillance reste critique jusqu'à la stabilisation complète.",
+        "naca": "NACA IV"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q05",
+      "text": "Dans le couloir, le père vous amène sa fille de 3 ans. Elle respire avec un bruit rauque et aigu à l'inspiration, comme un aboiement de chien, et a 39°C de fièvre depuis ce matin. Que suspectez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 112,
+        "spo2": 97,
+        "bp": {
+          "systolic": 122,
+          "diastolic": 76
+        },
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "consciente — enfant"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q05-C1",
+          "text": "Une crise d'asthme — les enfants peuvent avoir des crises comme les adultes",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q05-C2",
+          "text": "Un faux croup (laryngite sous-glottique) — fièvre + bruit rauque 'comme un aboiement' + début progressif depuis le matin sont les signes caractéristiques",
+          "correct": true
+        },
+        {
+          "id": "IAS3-C-R-Q05-C3",
+          "text": "Un corps étranger dans la gorge — le bruit rauque indique probablement qu'elle a avalé quelque chose",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Le faux croup chez l'enfant se caractérise par : fièvre, bruit rauque inspiratoire en 'aboiement de chien', début progressif. C'est une inflammation sous la corde vocale. À différencier d'un corps étranger (début soudain, pas de fièvre).",
+        "incorrect": "L'asthme donne des sifflements à l'expiration, pas un bruit rauque à l'inspiration. Un corps étranger commence brutalement sans fièvre. L'aboiement + fièvre + progressif = faux croup.",
+        "naca": "NACA IV"
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q06",
+      "text": "L'enfant de 3 ans avec le faux croup est consciente et respire encore sans trop d'effort. Comment la prenez-vous en charge ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 116,
+        "spo2": 96,
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "consciente — enfant"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q06-C1",
+          "text": "Vous la couchez à plat sur une couverture et attendez les secours en la surveillant",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q06-C2",
+          "text": "Vous lui mettez directement le masque adulte à oxygène — c'est plus important que la position",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q06-C3",
+          "text": "Vous la gardez dans les bras de son père",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "(position assise confortable), l'oxygène humidifié si disponible, l'appelez le 144, et vous surveillez que la respiration ne se détériore pas)\n\nL'enfant en faux croup respire mieux dans les bras d'un parent (position assise, moins d'anxiété = moins d'effort respiratoire). L'air frais ou l'oxygène humidifié aide. Ne pas forcer un masque sur un enfant agité — l'agitation aggrave l'obstruction.",
+        "incorrect": "Coucher aggrave la respiration. Forcer un masque adulte sur un enfant qui pleure augmente son agitation et son travail respiratoire. La position dans les bras du parent est la priorité.",
+        "naca": "NACA IV"
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q07",
+      "text": "Comment évaluez-vous la sévérité de la détresse respiratoire chez ce petit enfant ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 120,
+        "spo2": 94,
+        "rr": 28,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "consciente — enfant"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q07-C1",
+          "text": "Vous observez : est-ce qu'elle creuse sous les côtes ou dans le cou à chaque inspiration ? Est-ce qu'elle arrive à parler ou pleurer ? Sa couleur est-elle normale ? La saturation si disponible.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-C-R-Q07-C2",
+          "text": "Vous lui demandez de souffler dans un morceau de papier — si elle peut le déplacer c'est que sa respiration est suffisante",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q07-C3",
+          "text": "Vous mesurez sa tension artérielle — une tension basse indique une détresse sévère",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Évaluation pédiatrique : creusement sous les côtes ou dans le cou (tirage intercostal/sus-sternal), capacité à parler ou pleurer, couleur (pâleur, cyanose aux lèvres), saturation. Ces signes visuels sont plus fiables qu'une mesure de tension chez un enfant agité.",
+        "incorrect": "Souffler dans du papier n'est pas une technique validée. La tension artérielle est difficile à mesurer correctement chez un jeune enfant agité et n'évalue pas la détresse respiratoire.",
+        "naca": "NACA IV"
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q08",
+      "text": "L'enfant de 3 ans a 39°C de fièvre. Le père demande si vous pouvez lui donner quelque chose pour faire baisser la fièvre. Que répondez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 94,
+        "rr": 26,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "consciente — enfant"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q08-C1",
+          "text": "Vous lui donnez un comprimé de paracétamol adulte en le cassant en deux — c'est la dose appropriée pour un enfant",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q08-C2",
+          "text": "Vous ne lui administrez aucun médicament — sauf si vous avez un ordre médical explicite et le bon médicament à la bonne dose pour son âge et son poids.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-C-R-Q08-C3",
+          "text": "Vous lui appliquez des compresses d'eau froide sur le front — c'est un remède naturel efficace et sans risque",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Vous lui conseillez d'appeler le médecin.\n\nAdministrer un médicament à un enfant sans ordre médical et sans connaître le bon dosage (calculé selon le poids) est interdit et dangereux. Les compresses froides ne font pas baisser la fièvre en profondeur. Conseiller le médecin traitant.",
+        "incorrect": "Une demi-dose adulte n'est pas une dose pédiatrique calculée. Les doses pédiatriques se calculent au poids. Les compresses froides peuvent provoquer des frissons qui maintiennent la fièvre.",
+        "naca": "NACA III"
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q09",
+      "text": "Une autre enfant de 5 ans s'étouffe sur un bonbon. Elle est rouge, tousse fort et peut encore faire des bruits. Que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 78,
+        "spo2": 98,
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente — enfant 5 ans"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q09-C1",
+          "text": "Vous commencez les compressions abdominales (manœuvre de Heimlich) immédiatement car chaque seconde compte",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q09-C2",
+          "text": "Vous la couchez à plat et lui tapez dans le dos en position allongée",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q09-C3",
+          "text": "Vous l'encouragez à continuer de tousser — la toux efficace est le moyen le plus puissant pour expulser un corps étranger",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "Si l'enfant tousse fort et fait des bruits (obstruction partielle), la toux est le meilleur mécanisme d'expulsion. On ne l'interrompt pas, on l'encourage. Les compressions abdominales ou les claques dans le dos s'appliquent seulement si la toux devient inefficace ou silencieuse.",
+        "incorrect": "Les compressions abdominales sur obstruction partielle avec toux efficace peuvent aggraver la situation. La position allongée n'est pas indiquée pour un étouffement.",
+        "naca": "NACA IV"
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q10",
+      "text": "L'enfant s'effondre, perd connaissance et ne respire plus. Quelle est la séquence de réanimation pour un enfant de 5 ans ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 0,
+        "spo2": 0,
+        "rr": 0,
+        "gcs": 3,
+        "ecg": "asystolie",
+        "state": "inconscient — enfant 5 ans"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q10-C1",
+          "text": "Cinq souffles d'abord pour apporter de l'oxygène, puis compressions 15:2 (15 compressions pour 2 souffles)",
+          "correct": true
+        },
+        {
+          "id": "IAS3-C-R-Q10-C2",
+          "text": "Vous démarrez immédiatement les compressions thoraciques 30:2 comme pour un adulte — la rapidité prime",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q10-C3",
+          "text": "Uniquement des souffles de bouche-à-bouche sans compressions — les compressions peuvent blesser un enfant",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Réanimation pédiatrique : 5 souffles initiaux (cause respiratoire fréquente chez l'enfant), puis 15 compressions pour 2 souffles. La profondeur des compressions est environ 1/3 du thorax. Ne jamais exclure les compressions.",
+        "incorrect": "30:2 est le ratio adulte hors contexte pédiatrique. Les souffles seuls sont insuffisants sans compressions. La réanimation pédiatrique débute toujours par 5 souffles.",
+        "naca": "NACA VII"
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "S",
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q11",
+      "text": "L'enfant reprend conscience après la réanimation. Elle pleure. Comment la prenez-vous en charge ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": 95,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente — enfant 5 ans"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q11-C1",
+          "text": "Vous lui donnez à boire pour qu'elle reprenne ses forces",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q11-C2",
+          "text": "Vous l'installez en position demi-assise dans les bras de son père, oxygène maintenu, surveillance de la respiration et de la conscience. Rien à boire ni à manger avant l'évaluation médicale.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-C-R-Q11-C3",
+          "text": "Vous pouvez la laisser se lever et marcher — si elle pleure, c'est qu'elle respire bien",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Après une réanimation, même réussie, surveillance étroite : oxygène maintenu, position confortable, rien à boire, médecin impératif. Un enfant qui pleure respire — mais le corps étranger a peut-être migré ou causé une blessure.",
+        "incorrect": "Donner à boire après un étouffement est risqué — corps étranger possible encore en place, lésion des voies aériennes. La laisser marcher seule est prématuré.",
+        "naca": "NACA V"
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q12",
+      "text": "Le père de l'enfant de 3 ans (faux croup) est très anxieux et commence à paniquer. Comment le gérez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 92,
+        "spo2": 96,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente — enfant 3 ans"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q12-C1",
+          "text": "Vous l'éloignez de l'enfant — son anxiété est contagieuse et aggrave l'état de l'enfant",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q12-C2",
+          "text": "Vous lui demandez d'appeler lui-même le 144 pour le garder occupé",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q12-C3",
+          "text": "Vous lui expliquez brièvement la situation de façon calme, vous lui donnez un rôle concret",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "(tenir l'enfant, parler doucement), et vous restez vous-même calme pour le rassurer)\n\nUn parent calme aide l'enfant à être moins agité — et moins d'agitation = moins d'effort respiratoire. Lui donner un rôle concret l'implique positivement. Votre calme est une technique à part entière.",
+        "incorrect": "Éloigner le parent d'un jeune enfant aggrave souvent l'anxiété de l'enfant. L'envoyer téléphoner peut le mettre dans un état de panique plus intense s'il doit décrire l'urgence.",
+        "naca": "NACA III"
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q13",
+      "text": "L'état de l'enfant de 3 ans s'améliore légèrement en attendant les secours. Le père demande si c'est maintenant terminé et s'il peut rentrer à la maison. Que lui dites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 90,
+        "spo2": 97,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente — enfant 3 ans"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q13-C1",
+          "text": "Vous lui expliquez que le faux croup peut s'aggraver brutalement la nuit et que l'enfant doit être évaluée par un médecin même si elle va un peu mieux",
+          "correct": true
+        },
+        {
+          "id": "IAS3-C-R-Q13-C2",
+          "text": "Vous lui dites que si la saturation est bonne il peut rentrer et surveiller à la maison",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q13-C3",
+          "text": "Vous lui demandez d'attendre votre accord avant de partir — vous avez une responsabilité légale sur lui",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Le faux croup est connu pour s'aggraver la nuit. Une amélioration temporelle ne signifie pas que c'est terminé. L'évaluation médicale est obligatoire. Informer le père de ce risque fait partie de votre devoir de conseil.",
+        "incorrect": "La saturation normale ne garantit pas la suite. Vous n'avez pas de responsabilité légale pour retenir quelqu'un — vous informez, vous ne retenez pas.",
+        "naca": "NACA III"
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q14",
+      "text": "L'employée asthmatique, maintenant stabilisée, vous demande si elle peut vous poser des questions sur ses médicaments. Quelle est votre réponse ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": 97,
+        "bp": {
+          "systolic": 126,
+          "diastolic": 78
+        },
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente — employée"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q14-C1",
+          "text": "Vous lui expliquez les médicaments contre l'asthme en détail — vous avez les connaissances pour ça en IAS3",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q14-C2",
+          "text": "Vous lui expliquez que vous pouvez lui parler de son traitement d'urgence",
+          "correct": true
+        },
+        {
+          "id": "IAS3-C-R-Q14-C3",
+          "text": "Vous refusez toute discussion sur les médicaments — c'est strictement du domaine médical",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(spray en cas de crise), mais que les questions sur ses médicaments habituels doivent être posées à son médecin ou pharmacien)\n\nLe secouriste de niveau 3 connaît les formes d'application des médicaments et peut expliquer le rôle d'un spray d'urgence. Pour les ajustements de traitement ou les questions approfondies, le médecin ou pharmacien est la bonne référence.",
+        "incorrect": "Expliquer en détail tous les médicaments dépasse votre rôle. Refuser toute discussion est également excessif. Vous pouvez expliquer ce que vous connaissez et orienter pour le reste.",
+        "naca": "NACA II"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-C-R-Q15",
+      "text": "Vous avez géré deux urgences simultanément. L'entreprise veut savoir comment améliorer la prévention. Quelle information essentielle manquait dans cet environnement ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 86,
+        "spo2": 97,
+        "bp": {
+          "systolic": 124,
+          "diastolic": 76
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente"
+      },
+      "choices": [
+        {
+          "id": "IAS3-C-R-Q15-C1",
+          "text": "Un médecin de garde en permanence dans l'entreprise",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q15-C2",
+          "text": "Aucune — un secouriste de niveau 3 est suffisant pour toutes les urgences",
+          "correct": false
+        },
+        {
+          "id": "IAS3-C-R-Q15-C3",
+          "text": "Un défibrillateur accessible, des bouteilles d'oxygène à jour, un kit de premiers secours complet, et la connaissance de l'emplacement de ce matériel par tous les employés",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "La prévention et la préparation incluent : matériel accessible et entretenu (défibrillateur, oxygène, trousse), formations régulières du personnel, et organisation claire (qui fait quoi). Un secouriste seul sans matériel est limité.",
+        "incorrect": "Un médecin permanent n'est pas réaliste pour toutes les entreprises. Un seul secouriste sans matériel est insuffisant. La combinaison matériel + formation + organisation est la réponse.",
+        "naca": "NACA I"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

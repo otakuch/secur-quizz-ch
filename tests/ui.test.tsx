@@ -1,0 +1,437 @@
+// @vitest-environment jsdom
+import { describe, it, expect, beforeAll, afterEach } from 'vitest';
+import { render, screen, waitFor, cleanup } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import App from '../src/App';
+
+beforeAll(() => {
+  // jsdom ne fournit ni canvas 2D, ni ResizeObserver, ni matchMedia :
+  // le scope doit se dégrader sans planter.
+  (globalThis as any).ResizeObserver = class {
+    observe() {} unobserve() {} disconnect() {}
+  };
+  window.matchMedia = ((q: string) => ({
+    matches: false, media: q, onchange: null,
+    addListener() {}, removeListener() {}, addEventListener() {},
+    removeEventListener() {}, dispatchEvent: () => false,
+  })) as any;
+});
+
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
+
+/** Franchit l'écran de niveau, préalable à tout parcours. */
+async function pickLevel(user: ReturnType<typeof userEvent.setup>, label = 'Secouriste') {
+  await user.click(screen.getByRole('button', { name: new RegExp(label) }));
+}
+
+
+/** Ouvre l'écran Entraînement, où vit le rejeu par code de session. */
+async function openTraining(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole('button', { name: /^Entraînement$/ }));
+  await waitFor(() => screen.getByLabelText('Code de session'));
+}
+
+describe('parcours utilisateur', () => {
+  it('demande le niveau de pratique avant toute chose', () => {
+    render(<App />);
+    expect(screen.getByText(/cadre d'intervention/i)).toBeDefined();
+    expect(screen.getByText('Secouriste')).toBeDefined();
+    expect(screen.getByText('Professionnel de la santé')).toBeDefined();
+  });
+
+  it('mémorise le niveau et n’en redemande pas au lancement suivant', async () => {
+    const user = userEvent.setup();
+    const first = render(<App />);
+    await pickLevel(user);
+    expect(screen.getByText(/Décider vite/i)).toBeDefined();
+    first.unmount();
+    render(<App />);
+    expect(screen.getByText(/Décider vite/i)).toBeDefined();
+  });
+
+  it('affiche l’accueil avec les deux modes', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    expect(screen.getByText(/Décider vite/i)).toBeDefined();
+    expect(screen.getByText('Urgence individuelle')).toBeDefined();
+    expect(screen.getByText('Afflux de victimes')).toBeDefined();
+  });
+
+  it('lance un scénario IAS 3 et affiche une question avec ses propositions', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Urgence individuelle'));
+    await waitFor(() => expect(screen.getByRole('progressbar')).toBeDefined());
+    const choices = screen.getAllByRole('button').filter(b => b.className.includes('choice'));
+    expect(choices.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('corrige la réponse et propose de continuer', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Urgence individuelle'));
+    await waitFor(() => screen.getByRole('progressbar'));
+    const choices = screen.getAllByRole('button').filter(b => b.className.includes('choice'));
+    await user.click(choices[0]);
+    await waitFor(() => {
+      expect(screen.getByText(/Conduite (adaptée|à revoir)/)).toBeDefined();
+    });
+    expect(screen.getByText(/Question suivante|Voir le débriefing/)).toBeDefined();
+  });
+
+  it('n’affiche aucune constante tant que le scope n’est pas posé', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Urgence individuelle'));
+    await waitFor(() => screen.getByRole('progressbar'));
+    expect(screen.getByText('Poser le scope')).toBeDefined();
+    expect(screen.queryByText('FC')).toBeNull();
+    await user.click(screen.getByText('Poser le scope'));
+    expect(screen.getByText('FC')).toBeDefined();
+  });
+
+  it('applique un code de session aux deux modes', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await openTraining(user);
+    await user.type(screen.getByLabelText('Code de session'), '2222223');
+    await user.click(screen.getByRole('button', { name: /Appliquer le code/ }));
+    expect(screen.getByText(/Code appliqué/)).toBeDefined();
+    // Le code n'impose pas le mode : la catastrophe reste accessible.
+    await user.click(screen.getByRole('button', { name: /Lancer un scénario catastrophe/ }));
+    await waitFor(() => expect(screen.getByText('Engager')).toBeDefined());
+  });
+
+  it('signale un code de session invalide', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await openTraining(user);
+    await user.type(screen.getByLabelText('Code de session'), 'AAA1AAA');
+    await user.click(screen.getByRole('button', { name: /Appliquer le code/ }));
+    expect(screen.getByRole('alert')).toBeDefined();
+  });
+
+  it('permet de revenir changer de niveau depuis l’accueil', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Changer de niveau'));
+    expect(screen.getByText(/cadre d'intervention/i)).toBeDefined();
+  });
+
+  it('verrouille les réponses au PMA tant que le patient n’est pas évalué', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user, 'Professionnel');
+
+    // Graine fixée : sans elle, le scénario tiré varie et le test devient
+    // instable selon la structure du cas.
+    await openTraining(user);
+    await user.type(screen.getByLabelText('Code de session'), '2222223');
+    await user.click(screen.getByRole('button', { name: /Appliquer le code/ }));
+    await user.click(screen.getByRole('button', { name: /Lancer un scénario catastrophe/ }));
+    await waitFor(() => screen.getByText('Engager'));
+    await user.click(screen.getByText('Engager'));
+    await waitFor(() => screen.getByRole('progressbar'));
+
+    // Avance jusqu'à la première question PMA avec patient.
+    for (let i = 0; i < 20; i++) {
+      if (screen.queryByText('Évaluer le patient')) break;
+
+      // Un scope facultatif peut être présent : on l'ignore et on répond.
+      const choices = screen.getAllByRole('button').filter((b) => b.className.includes('choice'));
+      const active = choices.filter((b) => !(b as HTMLButtonElement).disabled);
+      if (active.length === 0) break;
+      await user.click(active[0]);
+
+      // Les questions à réponses multiples demandent une validation explicite.
+      const validate = screen.queryByRole('button', { name: /^Valider/ });
+      if (validate) await user.click(validate);
+
+      const next = screen.queryByRole('button', { name: /Question suivante|Voir le débriefing/ });
+      if (!next) break;
+      await user.click(next);
+    }
+
+    expect(screen.getByText('Évaluer le patient')).toBeDefined();
+
+    // Les propositions existent mais sont inertes.
+    const locked = screen.getAllByRole('button').filter((b) => b.className.includes('choice'));
+    expect(locked.length).toBeGreaterThan(0);
+    expect(locked.every((b) => (b as HTMLButtonElement).disabled)).toBe(true);
+    expect(screen.getByText(/Évaluez le patient avant de décider/)).toBeDefined();
+
+    // Après évaluation, la décision redevient possible.
+    await user.click(screen.getByText('Évaluer le patient'));
+    const unlocked = screen.getAllByRole('button').filter((b) => b.className.includes('choice'));
+    expect(unlocked.every((b) => !(b as HTMLButtonElement).disabled)).toBe(true);
+  });
+
+  it('ouvre la révision et retourne une carte', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Cartes'));
+    await waitFor(() => expect(screen.getByText(/Restituer, pas reconnaître/)).toBeDefined());
+
+    await user.click(screen.getByRole('button', { name: /Commencer/ }));
+    await waitFor(() => expect(screen.getByText('Retourner la carte')).toBeDefined());
+
+    // Les deux faces coexistent dans le DOM — c'est ce qui permet la
+    // rotation. Ce qui compte est que le verso soit inaccessible tant que
+    // la carte n'est pas retournée : masqué aux lecteurs d'écran et hors
+    // d'atteinte du clavier.
+    const back = document.querySelector('.card-flip__face--back')!;
+    expect(back.getAttribute('aria-hidden')).toBe('true');
+    // `aria-hidden` sort ces boutons de l'arbre d'accessibilité : on les
+    // interroge donc via le DOM, et non par rôle.
+    const backButtons = [...back.querySelectorAll('button')];
+    expect(backButtons.length).toBeGreaterThan(0);
+    expect(backButtons.every((b) => b.disabled)).toBe(true);
+    expect(document.querySelector('.card-flip')!.getAttribute('data-face')).toBe('front');
+
+    await user.click(screen.getByText('Retourner la carte'));
+    expect(document.querySelector('.card-flip')!.getAttribute('data-face')).toBe('back');
+    expect(back.getAttribute('aria-hidden')).toBe('false');
+    expect([...back.querySelectorAll('button')].every((b) => b.disabled)).toBe(false);
+    expect(screen.getByRole('button', { name: /Acquis/ })).toBeDefined();
+  });
+
+  it('relance l’animation à chaque retournement', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Cartes'));
+    await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(screen.getByRole('button', { name: /Commencer/ }));
+    await waitFor(() => screen.getByText('Retourner la carte'));
+
+    const flip = () => document.querySelector('.card-flip')!;
+
+    // Aucune animation avant le premier retournement : sinon le reflet
+    // jouerait à l'affichage de chaque carte, sans que rien ne tourne.
+    expect(flip().getAttribute('data-turn')).toBeNull();
+
+    await user.click(screen.getByText('Retourner la carte'));
+    const first = flip().getAttribute('data-turn');
+    expect(first).toBe('a');
+
+    // Carte suivante puis retournement : le nom d'animation doit CHANGER,
+    // faute de quoi le navigateur ne relance pas l'effet.
+    await user.click(screen.getByRole('button', { name: /Acquis/ }));
+    await waitFor(() => expect(flip().getAttribute('data-turn')).toBeNull());
+    await user.click(screen.getByText('Retourner la carte'));
+    expect(flip().getAttribute('data-turn')).toBe('a');
+  });
+
+  it('montre l’épaisseur du paquet et l’amincit vers la fin', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Cartes'));
+    await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(screen.getByRole('button', { name: /Commencer/ }));
+    await waitFor(() => screen.getByText('Retourner la carte'));
+
+    const depth = document.querySelector('.card-flip')!.getAttribute('data-depth');
+    expect(Number(depth)).toBeGreaterThan(0);
+    expect(Number(depth)).toBeLessThanOrEqual(3);
+  });
+
+  it('ouvre les exercices pratiques et se replie sans WebGL', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Exercices de placement'));
+
+    // Le module 3D est chargé paresseusement : il faut attendre.
+    await waitFor(() => expect(screen.getByText('Brancher un scope 3 brins')).toBeDefined(), {
+      timeout: 5000,
+    });
+    await user.click(screen.getByText('Brancher un scope 3 brins'));
+
+    // jsdom ne fournit pas de contexte WebGL : c'est exactement la
+    // situation d'un appareil sans 3D. L'exercice doit se replier sur
+    // les repères textuels, jamais planter ni afficher un cadre vide.
+    await waitFor(() => expect(screen.getByText(/Visualisation 3D indisponible/)).toBeDefined());
+    expect(screen.getByText(/Sous la clavicule droite/)).toBeDefined();
+    expect(screen.getByText(/Flanc gauche/)).toBeDefined();
+  });
+
+  it('affiche la famille et le niveau cognitif sur la carte', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Cartes'));
+    await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(screen.getByRole('button', { name: /Commencer/ }));
+    await waitFor(() => screen.getByText('Retourner la carte'));
+
+    const flip = document.querySelector('.card-flip')!;
+    expect(flip.getAttribute('data-family')).toBeTruthy();
+    // Numérotation de carte au pied du recto, façon carte de collection.
+    expect(document.querySelector('.card__index')!.textContent).toMatch(/^N° \d{3}\/\d{3}$/);
+  });
+
+  it('ouvre le débriefing sur les fragilités, pas sur le score', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Urgence individuelle'));
+    await waitFor(() => screen.getByRole('progressbar'));
+
+    // Répondre à toutes les questions jusqu'au débriefing.
+    for (let i = 0; i < 30; i++) {
+      const choices = screen
+        .getAllByRole('button')
+        .filter((b) => b.className.includes('choice') && !(b as HTMLButtonElement).disabled);
+      if (choices.length === 0) break;
+      await user.click(choices[0]);
+      const validate = screen.queryByRole('button', { name: /^Valider/ });
+      if (validate) await user.click(validate);
+      const next = screen.queryByRole('button', {
+        name: /Question suivante|Voir le débriefing/,
+      });
+      if (!next) break;
+      await user.click(next);
+    }
+
+    await waitFor(() => expect(screen.getByText(/Débriefing ·/)).toBeDefined());
+
+    // Le dossier de conception l'exige : le score ne doit pas ouvrir la page.
+    const lede = document.querySelector('.results__lede')!;
+    expect(lede).toBeTruthy();
+    const scoreBlock = document.querySelector('.score-block')!;
+    expect(scoreBlock).toBeTruthy();
+
+    // Le total apparaît APRÈS la maîtrise par domaine dans l'ordre du document.
+    const position = lede.compareDocumentPosition(scoreBlock);
+    expect(position & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('retourne la carte au clic sur la carte elle-même', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Cartes'));
+    await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(screen.getByRole('button', { name: /Commencer/ }));
+    await waitFor(() => screen.getByText('Retourner la carte'));
+
+    const flip = document.querySelector('.card-flip') as HTMLElement;
+    expect(flip.getAttribute('data-face')).toBe('front');
+
+    // Un clic sur le corps de la carte suffit — pas seulement sur le bouton.
+    await user.click(document.querySelector('.card__prompt') as HTMLElement);
+    expect(flip.getAttribute('data-face')).toBe('back');
+  });
+
+  it('ne retourne pas la carte quand on actionne un bouton', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Cartes'));
+    await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(screen.getByRole('button', { name: /Commencer/ }));
+    await waitFor(() => screen.getByText('Retourner la carte'));
+
+    const flip = document.querySelector('.card-flip') as HTMLElement;
+    await user.click(screen.getByText('Retourner la carte'));
+    expect(flip.getAttribute('data-face')).toBe('back');
+
+    // « Acquis » passe à la carte suivante : le clic ne doit pas être
+    // intercepté par le retournement.
+    await user.click(screen.getByRole('button', { name: /Acquis/ }));
+    await waitFor(() => expect(flip.getAttribute('data-face')).toBe('front'));
+  });
+
+  it('signale la rubrique active dans la navigation', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    const accueil = screen.getAllByRole('button', { name: /^Accueil$/ });
+    expect(accueil.length).toBeGreaterThan(0);
+    expect(accueil.every((b) => b.getAttribute('aria-current') === 'page')).toBe(true);
+  });
+
+  it('reprend une session en cours sans réenregistrer la réponse', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Urgence individuelle'));
+    await waitFor(() => screen.getByRole('progressbar'));
+
+    const first = screen
+      .getAllByRole('button')
+      .filter((b) => b.className.includes('choice') && !(b as HTMLButtonElement).disabled)[0];
+    await user.click(first);
+    await waitFor(() => screen.getByText(/Conduite (adaptée|à revoir)/));
+
+    // On quitte la question APRÈS avoir répondu, AVANT « Question suivante ».
+    await user.click(screen.getAllByRole('button', { name: /^Accueil$/ })[0]);
+    await user.click(screen.getByRole('button', { name: 'Reprendre la session' }));
+
+    // La question s'ouvre verrouillée sur la réponse déjà donnée…
+    await waitFor(() => screen.getByText(/Conduite (adaptée|à revoir)/));
+    const choices = screen.getAllByRole('button').filter((b) => b.className.includes('choice'));
+    expect(choices.every((b) => (b as HTMLButtonElement).disabled)).toBe(true);
+
+    // …et une seule réponse est comptée.
+    const answered = document.querySelectorAll(
+      '.triage-band__seg[data-state="correct"], .triage-band__seg[data-state="wrong"]'
+    );
+    expect(answered).toHaveLength(1);
+  });
+
+  it('le mannequin n’ouvre que des exercices qui existent', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+
+    const regions = screen.getAllByRole('button', { name: /ouvrir l'exercice/ });
+    expect(regions).toHaveLength(2);
+
+    await user.click(screen.getByRole('button', { name: /Cuisse — ouvrir l'exercice Garrot/ }));
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Poser un garrot' })).toBeDefined(), {
+      timeout: 5000,
+    });
+  });
+
+  it('filtre les cartes par niveau', async () => {
+    const user = userEvent.setup();
+    const first = render(<App />);
+    await pickLevel(user, 'Secouriste');
+    await user.click(screen.getByText('Cartes'));
+    await waitFor(() => screen.getByText(/carte.* pour ce filtre/));
+    const secouriste = screen.getByText(/carte.* pour ce filtre/).textContent!;
+    first.unmount();
+    localStorage.clear();
+
+    render(<App />);
+    await pickLevel(user, 'Professionnel');
+    await user.click(screen.getByText('Cartes'));
+    await waitFor(() => screen.getByText(/carte.* pour ce filtre/));
+    const sante = screen.getByText(/carte.* pour ce filtre/).textContent!;
+
+    const n = (s: string) => parseInt(s.match(/\d+/)![0], 10);
+    expect(n(sante)).toBeGreaterThan(n(secouriste));
+  });
+
+  it('affiche le briefing d’incident avant un scénario catastrophe', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Afflux de victimes'));
+    await waitFor(() => expect(screen.getByText('Engager')).toBeDefined());
+    expect(screen.getByText(/Victimes estimées/i)).toBeDefined();
+  });
+});

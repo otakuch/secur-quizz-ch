@@ -1,0 +1,728 @@
+{
+  "id": "IAS3-A-R",
+  "mode": "ias3",
+  "status": "draft",
+  "title": "Accident de voiture — Polytraumatisé, 38 ans",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "clinical",
+    "description": "Autoroute A1, sortie Morges. 07h15. Une voiture a percuté le rail de sécurité à grande vitesse. Le conducteur, 38 ans, est coincé dans l'habitacle, conscient. Il saigne abondamment de la cuisse droite, se plaint du dos et ne sent plus ses jambes. Des témoins ont dégagé la voie."
+  },
+  "questions": [
+    {
+      "id": "IAS3-A-R-Q01",
+      "text": "En approchant du véhicule accidenté, vous voyez que le conducteur saigne beaucoup de la cuisse et dit ne plus sentir ses jambes. Quelle est votre toute première priorité ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 128,
+        "spo2": 94,
+        "bp": {
+          "systolic": 96,
+          "diastolic": 58
+        },
+        "rr": 28,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q01-C1",
+          "text": "Contrôler le gros saignement de la cuisse — un saignement d'artère peut tuer en moins de 3 minutes",
+          "correct": true
+        },
+        {
+          "id": "IAS3-A-R-Q01-C2",
+          "text": "Vérifier s'il est conscient et lui parler pour le rassurer pendant que vous évaluez la situation",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q01-C3",
+          "text": "Ne pas toucher au blessé et attendre les secours médicaux — il faut d'abord sécuriser la scène",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Sur un polytraumatisme, les saignements importants sont traités avant tout le reste. Un saignement artériel peut être fatal en 2 à 3 minutes. Contrôle de l'hémorragie d'abord, évaluation de la conscience ensuite.",
+        "incorrect": "Le rassurer verbalement est bien, mais pas au détriment du contrôle d'un saignement qui peut tuer en quelques minutes. La sécurité de la scène est importante, mais le saignement actif ne peut pas attendre.",
+        "naca": "NACA V-VI"
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q02",
+      "text": "Le sang de la cuisse droite gicle en jets au rythme du cœur. La compression directe avec vos mains ne suffit pas. Que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 132,
+        "spo2": 93,
+        "bp": {
+          "systolic": 92,
+          "diastolic": 54
+        },
+        "rr": 30,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q02-C1",
+          "text": "Vous surélevez la jambe à 45° et doublez les compresses — la surélévation ralentit le débit",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q02-C2",
+          "text": "Vous posez un garrot tourniquet à la racine de la cuisse droite, le plus haut possible, et vous notez l'heure exacte de pose sur le garrot",
+          "correct": true
+        },
+        {
+          "id": "IAS3-A-R-Q02-C3",
+          "text": "Vous attendez l'arrivée des secours médicaux pour le garrot — vous pourriez couper la circulation et nécroser la jambe",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Quand la compression ne suffit pas sur un saignement qui gicle, le garrot est posé immédiatement le plus haut possible sur la cuisse. L'heure de pose est obligatoire — les médecins doivent savoir depuis combien de temps le garrot est en place.",
+        "incorrect": "Sur une artère sectionnée, la surélévation et les compresses supplémentaires ne suffisent pas. Attendre peut être fatal. Le garrot est précisément votre outil pour cette urgence.",
+        "naca": "NACA VI"
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q03",
+      "text": "Le blessé dit ne plus sentir ses jambes depuis l'impact. Que suspectez-vous et quel geste faites-vous en priorité ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 130,
+        "spo2": 93,
+        "bp": {
+          "systolic": 90,
+          "diastolic": 54
+        },
+        "rr": 26,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q03-C1",
+          "text": "Vous le sortez rapidement du véhicule pour l'allonger confortablement sur le sol",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q03-C2",
+          "text": "Vous lui demandez d'essayer de bouger les jambes pour évaluer l'étendue de la paralysie",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q03-C3",
+          "text": "Vous suspectez une blessure de la colonne vertébrale.",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "Vous maintenez sa tête dans l'axe du corps avec vos deux mains et vous ne le bougez pas sans aide\n\nPerte de sensibilité après impact = blessure possible de la colonne. Premier geste : maintenir la tête dans l'axe du corps (axe tête-cou-tronc) sans bouger le patient. Toute mobilisation non contrôlée peut aggraver irréversiblement une paralysie.",
+        "incorrect": "Le sortir sans maintien de la colonne peut transformer une paralysie partielle en paralysie totale définitive. Lui demander de bouger les jambes peut aussi aggraver la blessure.",
+        "naca": "NACA V-VI"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q04",
+      "text": "Le blessé est pâle, transpire, son pouls est très rapide et sa tension est basse. Quels sont les signes d'un état de choc et que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 126,
+        "spo2": 92,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 52
+        },
+        "rr": 28,
+        "gcs": 12,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q04-C1",
+          "text": "Ces signes peuvent indiquer un état de choc dû à la perte de sang.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-A-R-Q04-C2",
+          "text": "Ce sont des signes de stress normal après un accident. Vous le rassurez verbalement et attendez qu'il se calme",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q04-C3",
+          "text": "L'essentiel est de lui donner à boire pour compenser la perte de sang",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Vous l'allongez (jambes légèrement surélevées si pas de blessure au dos), maintenez l'oxygène et alertez le 144 en urgence\n\nPouls rapide + tension basse + pâleur + transpiration = signes d'un choc par manque de sang. Position allongée jambes légèrement surélevées (si pas de suspicion de blessure vertébrale), oxygène maintenu, alerte urgente au 144.",
+        "incorrect": "Ces signes ne sont pas du stress — c'est un choc sévère qui peut mener à la mort sans action rapide. Donner à boire à quelqu'un en choc est contre-indiqué avant les soins médicaux.",
+        "naca": "NACA V-VI"
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q05",
+      "text": "Son avant-bras gauche est tordu dans une position anormale, probablement cassé. Comment l'immobilisez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 124,
+        "spo2": 93,
+        "bp": {
+          "systolic": 90,
+          "diastolic": 56
+        },
+        "rr": 24,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q05-C1",
+          "text": "Vous remettez l'os en place délicatement avant de le bander pour éviter que la peau ne soit comprimée",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q05-C2",
+          "text": "Vous immobilisez le bras dans la position où il se trouve, avec une attelle ou en utilisant l'écharpe triangulaire, sans chercher à corriger la forme",
+          "correct": true
+        },
+        {
+          "id": "IAS3-A-R-Q05-C3",
+          "text": "Vous n'immobilisez pas — les fractures du bras ne sont pas urgentes comparées aux autres blessures",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Une fracture s'immobilise dans la position où elle se trouve, jamais on ne cherche à corriger l'axe. L'attelle ou l'écharpe maintient le membre sans mobilisation supplémentaire.",
+        "incorrect": "Remettre un os en place sans équipement et sans anesthésie aggrave la blessure et peut sectionner un vaisseau. Ignorer une fracture laisse le patient souffrir inutilement.",
+        "naca": "NACA IV"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q06",
+      "text": "Pour sortir le blessé du véhicule en maintenant la colonne vertébrale, quel matériel utilisez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 120,
+        "spo2": 94,
+        "bp": {
+          "systolic": 94,
+          "diastolic": 58
+        },
+        "rr": 22,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q06-C1",
+          "text": "Le matelas à dépression seul suffit — vous le faites glisser dedans directement depuis le siège",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q06-C2",
+          "text": "Vous utilisez une couverture de survie roulée sous lui comme rampe de glissement",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q06-C3",
+          "text": "Vous utilisez d'abord le collier cervical pour protéger la nuque, puis vous extrayez avec une planche de sauvetage, deux secouristes minimum",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "Séquence correcte : collier cervical d'abord (maintient la nuque), puis extraction sur planche de sauvetage avec au minimum deux personnes maintenant l'axe tête-cou-tronc. C'est la technique standard pour les suspicions de blessure vertébrale.",
+        "incorrect": "Le matelas à dépression s'utilise après l'extraction, pas pour extraire. Une couverture ne maintient pas la colonne.",
+        "naca": "NACA V"
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q07",
+      "text": "Une fois sorti du véhicule, vous devez transporter le blessé sur 50 mètres jusqu'à l'ambulance. Quel matériel est le mieux adapté ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 116,
+        "spo2": 95,
+        "bp": {
+          "systolic": 96,
+          "diastolic": 60
+        },
+        "rr": 20,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q07-C1",
+          "text": "Le matelas à dépression (matelas coquille) : il épouse la forme du corps et maintient tout l'axe (tête, cou, dos, membres) immobile pendant le transport",
+          "correct": true
+        },
+        {
+          "id": "IAS3-A-R-Q07-C2",
+          "text": "La civière portée par deux secouristes — c'est le moyen de transport standard",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q07-C3",
+          "text": "Le brancard rigide plat — il est plus rapide à installer et transporte correctement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Pour un patient avec suspicion de blessure vertébrale, le matelas à dépression est idéal : il prend la forme exacte du corps, maintient tout l'axe immobile et peut être utilisé pour le transport. La planche rigide sert à l'extraction, pas au transport prolongé.",
+        "incorrect": "La civière seule ne maintient pas l'axe vertébral. Le brancard rigide est inconfortable pour de longs transports et ne maintient pas bien les membres.",
+        "naca": "NACA V"
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q08",
+      "text": "Comment mesurez-vous correctement la tension artérielle avec un brassard (tensiomètre) ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 114,
+        "spo2": 95,
+        "bp": {
+          "systolic": 98,
+          "diastolic": 62
+        },
+        "rr": 20,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q08-C1",
+          "text": "Le brassard peut se mettre sur la veste — l'isolation n'a pas d'importance. Un seul chiffre suffit.",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q08-C2",
+          "text": "Le brassard s'installe sur le bras nu, au niveau du cœur.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-A-R-Q08-C3",
+          "text": "Vous gonflez le brassard le plus possible puis relâchez d'un coup — c'est la technique la plus rapide",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Vous gonflez jusqu'à ce que le pouls disparaît puis relâchez lentement. Vous notez les deux chiffres (haute/basse) et l'heure\n\nLe brassard se place sur la peau nue du bras, au niveau du cœur. On note toujours les deux chiffres (tension maximale / tension minimale) et l'heure. La technique de gonflage-déflation lente est la seule qui donne un résultat fiable.",
+        "incorrect": "Mettre le brassard sur les vêtements fausse la mesure. Un seul chiffre est insuffisant. Relâcher d'un coup empêche une lecture correcte.",
+        "naca": "NACA III"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q09",
+      "text": "Pendant votre surveillance, vous mesurez les constantes toutes les 5 minutes. Que devez-vous noter systématiquement à chaque mesure ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 110,
+        "spo2": 96,
+        "bp": {
+          "systolic": 100,
+          "diastolic": 64
+        },
+        "rr": 18,
+        "gcs": 14,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q09-C1",
+          "text": "Uniquement les chiffres qui ont changé depuis la dernière mesure pour ne pas noter des redondances",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q09-C2",
+          "text": "Les chiffres dans votre mémoire suffisent — vous les transmettrez verbalement aux secours",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q09-C3",
+          "text": "L'heure de la mesure, tous les chiffres mesurés",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "(pouls, saturation, tension, fréquence respiratoire, état de conscience) et tout changement observé)\n\nLa documentation complète à chaque mesure est obligatoire : heure, tous les paramètres, observations. L'évolution dans le temps est aussi importante que les chiffres actuels. Les secours médicaux ont besoin de cette traçabilité.",
+        "incorrect": "Ne noter que les changements perd l'image globale. Garder en mémoire est insuffisant et non traçable — une fiche écrite est obligatoire.",
+        "naca": "NACA IV"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q10",
+      "text": "L'équipe médicale arrive. Que leur transmettez-vous dans quel ordre ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 108,
+        "spo2": 96,
+        "bp": {
+          "systolic": 102,
+          "diastolic": 66
+        },
+        "rr": 18,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q10-C1",
+          "text": "D'abord l'état actuel et l'urgence la plus critique, puis le mécanisme de l'accident, comment il était à votre arrivée, l'évolution, vos gestes effectués avec les heures",
+          "correct": true
+        },
+        {
+          "id": "IAS3-A-R-Q10-C2",
+          "text": "Uniquement les chiffres du dernier relevé de constantes — c'est ce que le médecin demande en priorité",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q10-C3",
+          "text": "Vous laissez le patient tout expliquer lui-même — votre rôle s'arrête à l'arrivée des secours médicaux",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Transmission structurée : urgence actuelle → mécanisme → état initial → évolution → gestes (avec heures). Vous êtes le seul à avoir vu le début — votre témoignage complet est irremplaçable. Le médecin ne peut pas se baser uniquement sur les chiffres finaux.",
+        "incorrect": "Les chiffres seuls sans contexte sont insuffisants. Le patient peut ne pas se souvenir des détails. Votre rôle inclut une transmission complète.",
+        "naca": "NACA IV"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q11",
+      "text": "Le blessé est maintenant stabilisé et conscient. Il vous dit qu'il ne veut pas aller à l'hôpital. Que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 106,
+        "spo2": 97,
+        "bp": {
+          "systolic": 104,
+          "diastolic": 68
+        },
+        "rr": 16,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q11-C1",
+          "text": "Vous le retenez de force — il a subi un trauma grave et n'est pas en état de décider",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q11-C2",
+          "text": "Vous lui expliquez calmement les risques",
+          "correct": true
+        },
+        {
+          "id": "IAS3-A-R-Q11-C3",
+          "text": "Vous respectez sa décision sans rien faire — un adulte conscient peut toujours refuser les soins",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(saignement interne possible, blessure vertébrale), lui faites signer un refus de transport et informez les secours médicaux)\n\nUn adulte conscient et lucide a le droit de refuser les soins. Votre obligation : l'informer clairement des risques (saignement interne non visible, blessure vertébrale pouvant s'aggraver), faire signer le document de refus et en informer le médecin.",
+        "incorrect": "Le retenir de force est illégal. Mais partir sans rien noter ni informer le médecin vous expose légalement. L'information, la signature et la traçabilité sont obligatoires.",
+        "naca": "NACA III"
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "ethique-medicale-et-consentement"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q12",
+      "text": "Après l'intervention, vous devez nettoyer et désinfecter le matériel utilisé (compresses souillées, garrot). Quelle est la procédure correcte ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 100,
+        "spo2": 97,
+        "bp": {
+          "systolic": 108,
+          "diastolic": 70
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q12-C1",
+          "text": "Vous rincez tout à l'eau claire — c'est suffisant pour un usage d'urgence",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q12-C2",
+          "text": "Vous nettoyez tout avec du gel antibactérien pour les mains — c'est un désinfectant polyvalent",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q12-C3",
+          "text": "Vous séparez le matériel jetable du réutilisable.",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "Le jetable va dans les déchets spéciaux (sac jaune si contaminé par du sang). Le réutilisable est désinfecté selon le protocole\n\nTri obligatoire : matériel souillé par du sang dans les déchets spéciaux (biohazard), jamais dans la poubelle normale. Le matériel réutilisable doit être désinfecté selon le protocole de l'organisation. Le gel pour les mains n'est pas adapté pour le matériel.",
+        "incorrect": "L'eau claire ne désinfecte pas. Le gel pour les mains n'est pas prévu pour désinfecter le matériel de sauvetage. Les déchets sanglants ont un circuit spécifique.",
+        "naca": "NACA I"
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q13",
+      "text": "En dégageant les débris du véhicule, vous vous blessez légèrement la main et entrez en contact avec le sang du blessé. Que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 98,
+        "spo2": 97,
+        "bp": {
+          "systolic": 110,
+          "diastolic": 72
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q13-C1",
+          "text": "Vous rincez abondamment la plaie à l'eau courante, la désinfectez immédiatement, mettez des gants et signalez cet incident à votre responsable pour suivi médical",
+          "correct": true
+        },
+        {
+          "id": "IAS3-A-R-Q13-C2",
+          "text": "Vous finissez votre intervention puis vous désinfectez la plaie — la priorité reste le blessé",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q13-C3",
+          "text": "Un contact ponctuel avec du sang ne présente aucun risque — seuls les piqûres par aiguille sont dangereuses",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Contact sang sur plaie ouverte = accident d'exposition au sang. Rinçage immédiat à l'eau courante, désinfection, gants, et signalement obligatoire. Un suivi médical dans les 48h est nécessaire pour évaluer le risque et décider d'un traitement préventif.",
+        "incorrect": "Le sang sur une plaie ouverte représente un risque réel de contamination. Reporter la désinfection augmente le risque. Tout contact sang-plaie doit être signalé.",
+        "naca": "NACA I"
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q14",
+      "text": "Un passant filme la scène de l'accident avec son téléphone depuis 5 mètres. Quels sont vos droits et devoirs en matière de protection du patient ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 98,
+        "bp": {
+          "systolic": 112,
+          "diastolic": 72
+        },
+        "rr": 14,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q14-C1",
+          "text": "Vous ne pouvez rien faire — filmer sur la voie publique est légal",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q14-C2",
+          "text": "Vous pouvez demander à la personne d'arrêter de filmer pour protéger la dignité et la vie privée du patient blessé, et si besoin demander à la police d'intervenir",
+          "correct": true
+        },
+        {
+          "id": "IAS3-A-R-Q14-C3",
+          "text": "Vous saisissez le téléphone de la personne — c'est votre droit pour protéger le blessé",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "La protection de la dignité et de la vie privée du patient fait partie de vos devoirs. Vous pouvez demander fermement à la personne d'arrêter, alerter la police si elle refuse, mais vous ne pouvez pas vous emparer de son téléphone — c'est une voie de fait.",
+        "incorrect": "Rien faire laisse le patient exposé sans raison. Saisir le téléphone est illégal — vous vous exposeriez à des poursuites.",
+        "naca": "NACA I"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-A-R-Q15",
+      "text": "L'intervention est terminée. Vous devez rédiger un rapport d'intervention. Quelles informations sont obligatoires ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 94,
+        "spo2": 98,
+        "bp": {
+          "systolic": 114,
+          "diastolic": 74
+        },
+        "rr": 14,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-A-R-Q15-C1",
+          "text": "Seulement l'heure d'arrivée et de départ, et les constantes finales du patient",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q15-C2",
+          "text": "Le rapport n'est pas obligatoire pour un secouriste — c'est uniquement pour les ambulanciers professionnels",
+          "correct": false
+        },
+        {
+          "id": "IAS3-A-R-Q15-C3",
+          "text": "Heure d'alerte et d'arrivée, état initial du patient, gestes effectués avec horaires, évolution des constantes, transmission aux secours, et tout incident survenu (chute de matériel, accident d'exposition)",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "Le rapport d'intervention est obligatoire à tous les niveaux. Il doit être complet, horodaté et factuel. Il protège le patient (continuité des soins), protège le secouriste légalement, et permet l'analyse de la qualité des interventions.",
+        "incorrect": "Le rapport partiel est insuffisant. Les secouristes de niveau 3 ont une obligation de documentation complète. Un rapport incomplet peut exposer légalement.",
+        "naca": "NACA I"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

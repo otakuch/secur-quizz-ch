@@ -1,0 +1,227 @@
+{
+  "id": "CAT-11",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Incendie EMS — Les Hirondelles, Vernier",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 4 min",
+    "weather": "Nuit, 3°C, vent nul",
+    "incident": "Incendie déclaré dans l'aile Est d'un EMS de 78 résidents à Vernier. Départ de feu en salle de détente (problème électrique), fumée dense dans les corridors. Système anti-incendie enclenché, sprinklers partiellement actifs.",
+    "estimatedVictims": "78 résidents dont 45 en fauteuil roulant ou alitement, 8 en soins palliatifs",
+    "description": "Le plan d'évacuation interne de l'EMS est enclenché par la directrice de soins. Les soignants évacuent les résidents mobility-friendly en priorité. Les pompiers SIS Genève arrivent. La centrale 144 Genève coordonne."
+  },
+  "questions": [
+    {
+      "id": "CAT-11-Q01",
+      "text": "78 résidents, dont 45 ne peuvent pas se déplacer seuls. Comment priorisez-vous l'évacuation médicale avec les pompiers ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-11-Q01-C1",
+          "text": "Priorité 1 : résidents alitement/soins palliatifs proches du foyer d'incendie (évacuation immédiate par pompiers).",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q01-C2",
+          "text": "Évacuer les plus autonomes d'abord — ils sont plus rapides et libèrent les couloirs pour les équipes.",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q01-C3",
+          "text": "Évacuer tous les résidents vers l'extérieur immédiatement — il fera moins chaud dehors.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Priorité 2 : résidents fauteuil roulant, aile touchée. Priorité 3 : résidents ambulatoires. Priorité 4 : résidents fauteuil roulant, ailes non-touchées (après sécurisation). Le froid extérieur (3°C) = risque hypothermie pour tous.\n\n✅ L'évacuation EMS n'est pas 'les plus rapides d'abord' — c'est 'les plus proches du danger d'abord'. Les résidents en soins palliatifs proches du feu meurent d'intoxication aux fumées bien avant d'être emportés par les flammes. Le froid à 3°C sur des personnes âgées non habillées = hypothermie en 20-30 min : prévoir chauffage du point de rassemblement.",
+        "incorrect": "❌ Évacuer les autonomes d'abord = abandon des non-mobiles proches du feu. 'Moins chaud dehors' minimise le risque d'hypothermie chez des personnes âgées fragiles à 3°C.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q02",
+      "text": "Résident 84 ans, trouvé dans sa chambre. Inconscient partiel, lèvres rosées (signe classique du CO), SpO₂ 78%, FR 28. Traitement en urgence ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 114,
+        "spo2": 78,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 52
+        },
+        "rr": 28,
+        "gcs": 10,
+        "ecg": "sinusal_tachy",
+        "state": "intoxication CO + fumée, inconscient partiel"
+      },
+      "choices": [
+        {
+          "id": "CAT-11-Q02-C1",
+          "text": "O₂ pur 100% masque HC 15L/min immédiatement (demi-vie carboxyhémoglobine : 4h air ambiant → 60-90 min avec O₂ 100%). Extraction de la zone fumée. Scope ECG (arythmies CO). GCS en surveillance. Hospitalisation caisson hyperbare si disponible (HUG Genève) pour intoxication grave.",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q02-C2",
+          "text": "O₂ 2L/min standard — plus que cela est dangereux chez un sujet âgé.",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q02-C3",
+          "text": "Intubation immédiate — lèvres rosées = ACR imminent.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ CO + Hb = carboxyhémoglobine = transport d'O₂ bloqué. Lèvres rosées = signe de l'intoxication CO (la carboxyhémoglobine est rose-rouge). O₂ 100% = compétition avec CO sur les sites d'Hb = élimination 4x plus rapide du CO. Caisson hyperbare HUG (Genève) pour intoxication grave (perte de conscience, ECG anormal).",
+        "incorrect": "❌ 2L/min est insuffisant — il faut saturer les sites d'hémoglobine avec O₂. Lèvres rosées = signe CO, pas d'ACR imminent. L'intubation est réservée aux cas ne répondant pas à l'O₂ masque.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "inhalation-de-fumee-et-co",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q03",
+      "text": "8 résidents en soins palliatifs ont des directives anticipées limitant les soins. L'un d'eux présente un arrêt cardiorespiratoire lors de l'évacuation. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-11-Q03-C1",
+          "text": "Vérifier si les directives anticipées sont accessibles (bracelet, dossier de soins portable).",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q03-C2",
+          "text": "RCP systématique — en urgence, les directives anticipées ne s'appliquent pas.",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q03-C3",
+          "text": "Appeler le médecin référent de l'EMS avant toute décision — trop complexe pour une ambulance.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Si DNR (Do Not Resuscitate) documenté et applicable : ne pas pratiquer la RCP. Dignity in death : maintenir la dignité, informer les proches, rédiger le constat de décès. Si incertitude sur les DA : RCP jusqu'à confirmation.\n\n✅ En Suisse, les directives anticipées des patients (Art. 370-373 CCS) sont juridiquement contraignantes pour les professionnels de santé. Un bracelet DNR ou un document de DA portable dans le dossier de soins EMS = décision valide. La RCP systématique sur un patient DNR documenté est une violation du droit du patient. Si doute = RCP jusqu'à confirmation.",
+        "incorrect": "❌ 'En urgence les DA ne s'appliquent pas' est juridiquement faux en Suisse depuis la révision du Code Civil 2013. Appeler le médecin sans RCP déjà décidée = perte de temps si la décision est de pratiquer la RCP.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q04",
+      "text": "78 résidents sont dans le froid (3°C) depuis 30 min sur le parking. Le bus de transport prévu n'est pas encore là. Quelle organisation médicale provisoire ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-11-Q04-C1",
+          "text": "Chauffage d'urgence : couvertures ISO pour tous, demander aux pompiers d'ouvrir leurs véhicules comme zones chaudes, contacter les EMS voisins pour accueil temporaire. Surveillance spécifique des résidents <50 kg (hypothermie plus rapide). Alerte SIRIO Genève pour placements d'urgence.",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q04-C2",
+          "text": "30 min à 3°C est acceptable pour des adultes — l'hypothermie clinique prend des heures.",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q04-C3",
+          "text": "Ramener les résidents dans les zones non-touchées de l'EMS — plus chaud qu'à l'extérieur.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les résidents en EMS sont majoritairement âgés, avec une thermorégulation déficiente, parfois sous benzodiazépines (altèrent encore plus la thermorégulation). 30 min à 3°C pour un résident de 80 kg cachectique peut induire une hypothermie légère à modérée. Les véhicules pompiers comme zones chaudes temporaires est une pratique validée. EMS voisins = solution de placement d'urgence via SIRIO Genève.",
+        "incorrect": "❌ L'hypothermie légère peut survenir en 30-60 min chez une personne âgée fragile à 3°C. Réintégrer dans l'EMS même partiellement indemne = risque de fuite de fumée résiduelle (CO persistant).",
+        "naca": null
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q05",
+      "text": "Résident 91 ans avec démence Alzheimer sévère, indemne physiquement mais désorienté, agité, tente de retourner dans le bâtiment en feu pour 'aller dormir'. Comment gérez-vous cette situation ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": 96,
+        "bp": {
+          "systolic": 122,
+          "diastolic": 74
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "désorienté, agité, cherche à rentrer dans le bâtiment en feu"
+      },
+      "choices": [
+        {
+          "id": "CAT-11-Q05-C1",
+          "text": "Contention douce (accompagnement physique non-forcé), environnement sécurisé, présence d'un soignant connu si disponible. Ne pas entrer dans une logique de 'convaincre' (la cognition ne fonctionne pas). Sédation légère uniquement si agitation met en danger sa vie ou celle d'autrui, sur décision médicale. Notation dans le dossier.",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q05-C2",
+          "text": "Le laisser partir — s'il veut rentrer c'est son droit et son autonomie.",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q05-C3",
+          "text": "Sédation immédiate au midazolam — plus rapide et plus sûr pour tout le monde.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Alzheimer sévère = incapacité à évaluer le danger par lui-même. La protection des personnes incapables de discernement (art. 388 CCS) justifie une contention douce temporaire pour éviter une mise en danger de vie. Aucune logique rationnelle ne fonctionne avec une démence avancée. Sédation = dernier recours médical après échec de toutes les approches douces.",
+        "incorrect": "❌ Laisser un Alzheimer retourner dans un bâtiment en feu = abandon délibéré d'une personne incapable de discernement. Sédation systématique sans tentative d'approche douce = sur-médicalisation non-éthique.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

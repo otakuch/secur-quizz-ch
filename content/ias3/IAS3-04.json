@@ -1,0 +1,251 @@
+{
+  "id": "IAS3-04",
+  "mode": "ias3",
+  "status": "published",
+  "title": "Hypoglycémie sévère — Homme 44 ans",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "clinical",
+    "description": "Parking Migros, Nyon. 12h35. Homme retrouvé dans sa voiture, agité puis prostré. Badge diabétique type 1 visible. Dernier repas inconnu."
+  },
+  "questions": [
+    {
+      "id": "IAS3-04-Q01",
+      "text": "Patient confus, agité, sudorifère. GCS 12. Vous suspectez une hypoglycémie. Que mesurez-vous immédiatement ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 112,
+        "spo2": 98,
+        "bp": {
+          "systolic": 148,
+          "diastolic": 86
+        },
+        "rr": 18,
+        "gcs": 12,
+        "ecg": "sinusal_tachy",
+        "state": "confus"
+      },
+      "choices": [
+        {
+          "id": "IAS3-04-Q01-C1",
+          "text": "Glycémie capillaire (glucomètre), compléter bilan ABCDE, scope",
+          "correct": true
+        },
+        {
+          "id": "IAS3-04-Q01-C2",
+          "text": "Commencer directement glucose IV sans mesure préalable",
+          "correct": false
+        },
+        {
+          "id": "IAS3-04-Q01-C3",
+          "text": "Attendre qu'il soit à jeun depuis 8h pour mesure fiable",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le glucomètre est l'outil diagnostic ici. Mesure immédiate avant toute intervention glycémique. ABCDE : confusion = D (Disability) perturbée. Scope pour exclure cause cardiaque co-existante.",
+        "incorrect": "❌ Administrer glucose sans mesure peut masquer une hyperglycémie (coma hyperosmolaire). La mesure prend 5 secondes et oriente le traitement.",
+        "naca": "NACA IV"
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "inhalation-de-fumee-et-co"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-04-Q02",
+      "text": "Glycémie : 1.8 mmol/L (32 mg/dL). Patient encore semi-conscient mais avec réflexe de déglutition présent. Quelle voie d'administration ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 116,
+        "spo2": 97,
+        "bp": {
+          "systolic": 144,
+          "diastolic": 88
+        },
+        "rr": 18,
+        "gcs": 10,
+        "ecg": "sinusal_tachy",
+        "state": "semi-conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-04-Q02-C1",
+          "text": "Gel de glucose (Glucogel) en sublingual/gingival si déglutition présente, sinon VVP + glucosé 30% sur ordre médical",
+          "correct": true
+        },
+        {
+          "id": "IAS3-04-Q02-C2",
+          "text": "Faire boire du jus d'orange immédiatement",
+          "correct": false
+        },
+        {
+          "id": "IAS3-04-Q02-C3",
+          "text": "Attendre perte de conscience pour poser la VVP sereinement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ GCS 10 = déglutition compromise. Gel gingival absorbe par la muqueuse sans déglutition — sécurisé. La VVP prépare la voie pour glucosé IV si dégradation. Jamais de voie orale sur GCS <12 sans évaluation de la déglutition.",
+        "incorrect": "❌ Donner à boire à un patient avec GCS 10 = risque d'inhalation. Attendre la perte de conscience aggrave l'hypoglycémie cérébrale — chaque minute compte.",
+        "naca": "NACA IV"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-04-Q03",
+      "text": "Glycémie remonte à 4.2 mmol/L après Glucogel + glucosé IV. Patient reprend conscience. Peut-il rester seul et conduire ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 98,
+        "bp": {
+          "systolic": 138,
+          "diastolic": 82
+        },
+        "rr": 16,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-04-Q03-C1",
+          "text": "Non : risque de rebond hypoglycémique dans l'heure.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-04-Q03-C2",
+          "text": "Oui : glycémie normalisée = sécurité restaurée, autoriser la conduite",
+          "correct": false
+        },
+        {
+          "id": "IAS3-04-Q03-C3",
+          "text": "Laisser le patient décider seul : il est adulte et connait sa maladie",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Faire manger (sucre lent + protéines), convoyer aux urgences ou médecin traitant urgent\n\n✅ L'hypoglycémie sur insuline longue durée rebondit fréquemment. Glycémie 4.2 mmol/L est limite. Repas glucido-protéiné, surveillance médicale et INTERDICTION DE CONDUITE (Code de la route suisse) jusqu'à bilan.",
+        "incorrect": "❌ Conduire après une hypoglycémie ayant entraîné une perte de conscience est légalement et médicalement contre-indiqué. Le risque de récidive en conduisant est une menace pour autrui.",
+        "naca": "NACA III"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-04-Q04",
+      "text": "Le patient révèle avoir modifié sa dose d'insuline lui-même et n'avoir rien mangé depuis 18h. Quelle attitude adoptez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 100,
+        "spo2": 98,
+        "bp": {
+          "systolic": 134,
+          "diastolic": 80
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-04-Q04-C1",
+          "text": "Écoute non-jugeante, questions ouvertes sur les raisons du changement de dose, transmission aux urgences avec contexte complet",
+          "correct": true
+        },
+        {
+          "id": "IAS3-04-Q04-C2",
+          "text": "Rappeler fermement qu'il ne doit jamais modifier ses doses sans médecin",
+          "correct": false
+        },
+        {
+          "id": "IAS3-04-Q04-C3",
+          "text": "Documenter uniquement les paramètres vitaux, pas les facteurs contextuels",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les modifications de traitement non supervisées révèlent souvent un problème sous-jacent (accès aux soins, compréhension, déni). Écoute active sans jugement + transmission contextuelle enrichit la prise en charge médicale.",
+        "incorrect": "❌ Les réprimandes à chaud sont contre-productives et nuisent à la relation thérapeutique. Le contexte social et comportemental est cliniquement pertinent et doit être transmis.",
+        "naca": "NACA III"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "R",
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-04-Q05",
+      "text": "Aux urgences, le médecin vous demande de compléter votre rapport ABCDE. Quel élément est le plus souvent omis dans ce type de cas ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 98,
+        "bp": {
+          "systolic": 130,
+          "diastolic": 78
+        },
+        "rr": 14,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-04-Q05-C1",
+          "text": "Le mécanisme et contexte",
+          "correct": true
+        },
+        {
+          "id": "IAS3-04-Q05-C2",
+          "text": "La fréquence cardiaque initiale",
+          "correct": false
+        },
+        {
+          "id": "IAS3-04-Q05-C3",
+          "text": "Le nom du médicament administré",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(jeûne 18h + modification insuline auto-prescrite) et la cinétique d'évolution du GCS)\n\n✅ Le contexte décisionnel (pourquoi l'hypoglycémie s'est produite) est souvent absent des transmissions. Pourtant il oriente l'équipe médicale sur le plan d'éducation thérapeutique et les ajustements insuliniques.",
+        "incorrect": "❌ La FC et le médicament sont documentés systématiquement. Le manque dans les transmissions pré-hospitalières est le CONTEXTE : jeûne, automédication, isolement social. Ces éléments changent la prise en charge.",
+        "naca": "NACA III"
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

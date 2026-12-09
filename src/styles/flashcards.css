@@ -1,0 +1,492 @@
+/* ═══════════════════════════════════════════════════════════════
+   RÉVISION — carte de jeu 63:88
+   ───────────────────────────────────────────────────────────────
+   Gabarit : flashcards/frame-front.svg et frame-back.svg du pack
+   (viewBox 630 × 880). Le texte reste du texte HTML réel ; le SVG
+   n'est que le cadre.
+
+   Mécaniques conservées de la version précédente :
+     · rotation CSS 3D réelle (pas de WebGL) ;
+     · `data-turn` a/b pour relancer l'animation à chaque retour ;
+     · `data-depth` pour l'épaisseur du paquet ;
+     · face cachée `aria-hidden` + boutons `disabled` (côté JSX) ;
+     · mouvement réduit respecté.
+
+   Dimensionnement : la largeur décide, le ratio 63:88 fixe la hauteur.
+   La largeur est plafonnée par la hauteur d'écran disponible, pour que
+   la carte entière reste visible sans défilement de page. Jamais de
+   `flex: 1` ni de colonne à 100dvh : la carte ne s'étire pas.
+═══════════════════════════════════════════════════════════════ */
+
+.flashcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sq-space-4);
+  /* Hauteur réservée hors carte : barre supérieure, progression,
+     étiquettes, bouton de sortie et barre de navigation mobile. */
+  --fc-reserve: 300px;
+}
+@media (min-width: 768px) {
+  .flashcard {
+    --fc-reserve: 230px;
+  }
+}
+
+.flashcard .quiz__status {
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.flashcard__exit {
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Objet carte ─────────────────────────────────────────────── */
+.card-flip {
+  position: relative;
+  /* 14 px réservés à droite : la pile esquissée est décalée de 12 px et
+     débordait de l'écran à 360 et 390 px. */
+  width: min(calc(100% - 14px), clamp(260px, calc((100dvh - var(--fc-reserve)) * 63 / 88), 380px));
+  aspect-ratio: 63 / 88;
+  perspective: 1800px;
+  perspective-origin: 50% 35%;
+}
+@media (min-width: 1440px) {
+  .card-flip {
+    width: min(calc(100% - 14px), clamp(260px, calc((100dvh - var(--fc-reserve)) * 63 / 88), 420px));
+  }
+}
+
+.card-flip[data-face='front'] {
+  cursor: pointer;
+}
+
+.card-flip__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 560ms cubic-bezier(0.36, 0.66, 0.2, 1);
+}
+.card-flip[data-face='back'] .card-flip__inner {
+  transform: rotateY(180deg);
+}
+
+.card-flip__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.card-flip__face--back {
+  transform: rotateY(180deg);
+}
+
+/* ── Paquet : deux cartes esquissées derrière la carte active ──── */
+.card-flip::before,
+.card-flip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 5.24% / 3.75%;
+  background: var(--sq-surface);
+  border: 1px solid var(--sq-border);
+  box-shadow: var(--sq-shadow-sm);
+  transition:
+    transform 400ms var(--ease),
+    opacity 400ms var(--ease);
+}
+.card-flip::before {
+  transform: translate(6px, 6px) rotate(1.2deg);
+}
+.card-flip::after {
+  transform: translate(12px, 12px) rotate(2.4deg);
+  opacity: 0.7;
+}
+.card-flip[data-depth='1']::before,
+.card-flip[data-depth='1']::after,
+.card-flip[data-depth='2']::after {
+  opacity: 0;
+  transform: none;
+}
+
+/* ── Face ───────────────────────────────────────────────────── */
+.card {
+  /* La carte est un objet « papier » : ses couleurs ne suivent pas le
+     thème sombre. Sans ce verrou, un texte clair finirait sur un cadre
+     clair. */
+  --card-ink: #292c30;
+  --card-ink-soft: #62676b;
+
+  container-type: inline-size;
+  height: 100%;
+  display: grid;
+  /* Séparateurs du gabarit SVG : y = 100 et y = 780 sur 880. */
+  grid-template-rows: minmax(0, 100fr) minmax(0, 680fr) minmax(0, 100fr);
+  /* Rayon du cadre (rx 33 sur 630 × 880), en pourcentages elliptiques
+     pour suivre exactement le tracé à toute taille. */
+  border-radius: 5.24% / 3.75%;
+  background: url('/assets/secur-quiz/flashcards/frame-front.svg') center / 100% 100% no-repeat;
+  color: var(--card-ink);
+  box-shadow: var(--sq-shadow-md);
+  overflow: hidden;
+  position: relative;
+}
+
+.card[data-face='back'] {
+  /* Le verso se distingue d'un coup d'œil par une teinte clinique. Il
+     reprend le cadre du recto : la réglure de frame-back.svg (y 505–640)
+     traversait le texte de la justification et gênait la lecture. */
+  background:
+    linear-gradient(color-mix(in srgb, #287a58 7%, transparent), color-mix(in srgb, #287a58 7%, transparent)),
+    url('/assets/secur-quiz/flashcards/frame-front.svg') center / 100% 100% no-repeat;
+}
+
+/* Bandeau — rangée 1 */
+.card__band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 7%;
+  min-width: 0;
+}
+
+.card__family {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.card__family-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  /* L'accent de famille colore le fond ; l'icône reste graphite :
+     elle ne dépend pas d'un contraste avec chaque couleur de famille. */
+  background: color-mix(in srgb, var(--family, #62676b) 16%, #fcfcfa);
+  color: var(--card-ink);
+}
+.card[data-face='back'] .card__family-icon {
+  background: color-mix(in srgb, #287a58 16%, #fcfcfa);
+}
+.card__family-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.card__family-name {
+  font-weight: 700;
+  font-size: clamp(0.85rem, 4.2cqi, 1rem);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card__level {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--card-ink-soft);
+}
+
+.card__ref {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex: none;
+}
+.card__mode {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border: 1px solid #85837f;
+  border-radius: var(--sq-radius-pill);
+  color: var(--card-ink);
+}
+.card__index {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--card-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Énoncé — rangée 2. Défilement interne si le texte est long : la
+   taille de police n'est jamais réduite pour faire tenir le contenu. */
+.card__body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6% 7%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Contenu court : centré. Contenu long : `safe` retombe en haut, sinon
+     le début du texte deviendrait inatteignable au défilement. */
+  justify-content: safe center;
+}
+
+.card__face-title,
+.card__why-head {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--card-ink-soft);
+}
+
+.card__prompt {
+  font-weight: 650;
+  font-size: clamp(1.1rem, 6.2cqi, 1.6rem);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.card__vitals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: #d8d6d1;
+  border: 1px solid #d8d6d1;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.card__vitals > div {
+  background: #fcfcfa;
+  padding: 6px 8px;
+}
+.card__vitals dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--card-ink-soft);
+}
+.card__vitals dd {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.card__answer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 1.1rem;
+  font-size: clamp(0.95rem, 4.6cqi, 1.1rem);
+  line-height: 1.4;
+}
+.card__answer-list li::marker {
+  color: #287a58;
+}
+.card__why {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--card-ink);
+  white-space: pre-line;
+}
+.card__naca {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border: 1px dashed #85837f;
+  border-radius: 6px;
+  color: var(--card-ink-soft);
+}
+
+/* Pied — rangée 3, zone du pouce */
+.card__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 5.5%;
+}
+
+.card__cta,
+.card__grade {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  max-height: 80%;
+  border-radius: var(--sq-radius-md);
+  font: 600 0.95rem/1 var(--font-body);
+  transition:
+    background var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.card__cta,
+.card__grade--known {
+  background: #b9402d; /* blanc sur corail foncé : 5,5:1 */
+  color: #fff;
+}
+.card__cta:hover:not(:disabled),
+.card__grade--known:hover:not(:disabled) {
+  background: #a3361f;
+}
+.card__grade--again {
+  background: transparent;
+  color: var(--card-ink);
+  border: 1px solid #85837f;
+}
+.card__grade--again:hover:not(:disabled) {
+  background: #efeeeb;
+}
+.card__cta:focus-visible,
+.card__grade:focus-visible {
+  outline: 3px solid var(--card-ink);
+  outline-offset: 2px;
+}
+.card__cta:disabled,
+.card__grade:disabled {
+  cursor: default;
+}
+
+/* ── Animation de retournement : décollement + reflet ─────────── */
+.card-flip[data-turn='a'] .card-flip__inner {
+  animation: card-turn-a 560ms var(--ease);
+}
+.card-flip[data-turn='b'] .card-flip__inner {
+  animation: card-turn-b 560ms var(--ease);
+}
+@keyframes card-turn-a {
+  0%,
+  100% {
+    filter: drop-shadow(0 2px 4px rgba(35, 40, 42, 0.08));
+  }
+  45% {
+    filter: drop-shadow(0 22px 30px rgba(35, 40, 42, 0.2));
+  }
+}
+@keyframes card-turn-b {
+  0%,
+  100% {
+    filter: drop-shadow(0 2px 4px rgba(35, 40, 42, 0.08));
+  }
+  45% {
+    filter: drop-shadow(0 22px 30px rgba(35, 40, 42, 0.2));
+  }
+}
+
+/* Reflet : une bande lumineuse traverse la face au retournement. */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    color-mix(in srgb, var(--hivis) 18%, transparent) 47%,
+    rgba(255, 255, 255, 0.5) 50%,
+    color-mix(in srgb, var(--hivis) 18%, transparent) 53%,
+    transparent 62%
+  );
+  background-size: 280% 100%;
+  background-position: 140% 0;
+  opacity: 0;
+}
+.card-flip[data-turn='a'] .card::after {
+  animation: card-sheen-a 560ms var(--ease);
+}
+.card-flip[data-turn='b'] .card::after {
+  animation: card-sheen-b 560ms var(--ease);
+}
+@keyframes card-sheen-a {
+  0% {
+    opacity: 0;
+    background-position: 140% 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: -60% 0;
+  }
+}
+@keyframes card-sheen-b {
+  0% {
+    opacity: 0;
+    background-position: 140% 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: -60% 0;
+  }
+}
+
+/* Soulèvement au survol, uniquement avec un vrai pointeur. */
+@media (hover: hover) {
+  .card-flip[data-face='front']:hover .card-flip__inner {
+    transform: translateY(-3px);
+  }
+}
+
+/* ── Raccourcis clavier ───────────────────────────────────────── */
+.kbd-hint--desktop {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+/* Aucun clavier au doigt : le raccourci n'a rien à y faire. */
+@media (hover: none), (pointer: coarse) {
+  .kbd-hint--desktop {
+    display: none;
+  }
+}
+
+/* ── Mobile ───────────────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .card__band {
+    padding: 0 6%;
+  }
+  .card__family-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .card__vitals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── Mouvement réduit : la carte bascule, l'information reste ─── */
+@media (prefers-reduced-motion: reduce) {
+  .card-flip__inner,
+  .card-flip[data-turn] .card-flip__inner {
+    transition: none;
+    animation: none;
+  }
+  .card::after {
+    display: none;
+  }
+  .card-flip::before,
+  .card-flip::after {
+    transition: none;
+  }
+  .card-flip[data-face='front']:hover .card-flip__inner {
+    transform: none;
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "id": "CAT-09",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Séisme Mw 5.8 — Sierre, Valais",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 12 min",
+    "weather": "Matin, 8°C, ciel couvert, sol gelé",
+    "incident": "Séisme de magnitude 5.8 à 08h15. Épicentre sous Sierre. Deux immeubles résidentiels effondrés partiellement. Ruptures de canalisations de gaz signalées. Pannes électriques généralisées.",
+    "estimatedVictims": "Inconnu — appels multiples de victimes sous les décombres. Estimations : 30-80 personnes.",
+    "description": "Le plan ORCA Valais est activé. Les équipes SAR (Search and Rescue) de Sion sont en route (ETA 25 min). La topographie alpine complique les accès. Répliques possibles. Risque d'effondrement secondaire des bâtiments fragilisés."
+  },
+  "questions": [
+    {
+      "id": "CAT-09-Q01",
+      "text": "Vous arrivez à T0+15 avant les équipes SAR. L'immeuble est partiellement effondré. Des voix appellent à l'intérieur. Que faites-vous ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-09-Q01-C1",
+          "text": "NE PAS entrer dans le bâtiment (risque d'effondrement secondaire post-séisme).",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q01-C2",
+          "text": "Entrer immédiatement pour extraire les victimes accessibles — chaque minute compte.",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q01-C3",
+          "text": "Entrer avec une lampe de poche et des cordes — avec prudence, c'est sécurisable.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Attendre les équipes SAR équipées. Établir le PMA à l'extérieur en zone dégagée. Recenser les victimes accessibles en périmètre extérieur. Alerter les victimes à l'intérieur de votre présence pour les rassurer.\n\n✅ Post-séisme, les répliques et l'instabilité structurelle rendent toute entrée non-SAR mortelle. Les secouristes non formés créent des sur-accidents (Turquie 2023 : 8 secouristes non-SAR décédés dans des répliques). SAR = équipes avec casques, protections, connaissance de la dynamique des effondrements. Votre rôle : PMA, triage des victimes sortantes, communication vocale de soutien.",
+        "incorrect": "❌ Entrer dans un bâtiment post-séisme = risque maximal d'effondrement sur les secouristes. Même avec prudence, la structure peut s'effondrer sans signal préalable.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q02",
+      "text": "Femme 58 ans dégagée après 45 min de compression des membres inférieurs sous une dalle. Anurique, urines 'thé foncé' à la sonde urinaire. Quel syndrome et danger immédiat ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 91,
+        "bp": {
+          "systolic": 96,
+          "diastolic": 58
+        },
+        "rr": 26,
+        "gcs": 13,
+        "ecg": "sinusal",
+        "state": "syndrome des loges, membres comprimés 45 min"
+      },
+      "choices": [
+        {
+          "id": "CAT-09-Q02-C1",
+          "text": "Syndrome de revascularisation / rhabdomyolyse (crush syndrome).",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q02-C2",
+          "text": "Hématurie traumatique — signe de rupture vésicale, surveiller sans urgence immédiate.",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q02-C3",
+          "text": "Déshydratation post-compression — remplissage standard 500 mL et observer.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "La myoglobine libérée des muscles comprimés obstrue les tubules rénaux = IRA aiguë. Remplissage intensif immédiat (NaCl 0.9% ou Ringer Lactate 1-2L/h) AVANT la libération complète si possible. Scope ECG (hyperkaliémie = FV imminente). Hospitalisation urgente néphro/dialyse.\n\n✅ Crush syndrome = urgence vitale après compression prolongée. Myoglobine = pigment musculaire → urines brun-thé. Hyperkaliémie mortelle libérée des cellules détruites (FV sur ECG). Remplissage agressif AVANT libération complète dilue la myoglobine. Alcalinisation des urines (bicarbonate) si disponible. Dialyse urgente si anurie persistante.",
+        "incorrect": "❌ Urines 'thé foncé' après compression longue = rhabdomyolyse, pas hématurie simple. Standard 500 mL est insuffisant — il faut 1-2L/h pour prévenir l'IRA.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q03",
+      "text": "Une réplique Mw 4.2 survient pendant votre prise en charge. Que faites-vous immédiatement ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-09-Q03-C1",
+          "text": "Couvrir et protéger les victimes au sol (triangle de survie impossible à pratiquer).",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q03-C2",
+          "text": "Continuer les soins — une réplique 4.2 est mineure et ne menace pas la zone extérieure.",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q03-C3",
+          "text": "Se réfugier dans l'ambulance — elle résiste aux tremblements.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Éloigner de tout mur ou structure. Attendre la fin de la réplique avant de reprendre les soins. Réévaluer la stabilité des bâtiments environnants. Pré-alerter le PMA de possibles nouvelles victimes.\n\n✅ Lors de toute réplique, même mineure : protection au sol (loin des murs et objets), arrêt temporaire des soins (chute possible du secouriste = sur-accident), réévaluation structurelle post-réplique (des bâtiments apparemment stables peuvent s'effondrer sur une réplique). L'ambulance peut être renversée par une réplique forte.",
+        "incorrect": "❌ Une réplique 4.2 peut déstabiliser des structures déjà fragilisées. L'ambulance n'est pas un refuge sismique — elle peut se renverser ou être touchée par des débris.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q04",
+      "text": "Les équipes SAR dégagent 15 victimes en 2 heures. Le contexte alpin complexifie l'évacuation. Lesquelles de ces ressources sont spécifiques à la Suisse alpine pour les IMV ? (plusieurs réponses correctes)",
+      "phase": "pma",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-09-Q04-C1",
+          "text": "La Rega (hélicoptères de sauvetage médicalisés) pour l'évacuation des ROUGE vers les hôpitaux de plaine",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q04-C2",
+          "text": "Air Zermatt ou Air Glacier pour les zones inaccessibles en route",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q04-C3",
+          "text": "Les équipes SAR cantonales valaisannes (Rettungsdienst / sécurité civile)",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q04-C4",
+          "text": "Les services de recherche de personnes disparues de l'armée suisse (Brigade de montagne 9)",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q04-C5",
+          "text": "Les robots DARPA de recherche sous décombres — disponibles via la CEDU",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Rega, Air Zermatt/Air Glacier, SAR cantonaux et l'armée suisse (militaires de montagne formés SAR) sont les 4 ressources réelles disponibles. Les robots DARPA sont américains et non disponibles en Suisse via la CEDU (Commission Européenne de Droit d'Urgence — entité fictive).",
+        "incorrect": "Les robots DARPA n'existent pas en Suisse et la CEDU est fictive dans ce contexte. L'armée suisse dispose de brigades de montagne formées aux opérations SAR alpines.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q05",
+      "text": "Après 6 heures, les SAR dégagent une victime encore vivante après 6h sous les décombres. Elle est en hypothermie (T° 32°C), déshydratée, GCS 10. Quel est le risque spécifique de la résurrection tardive ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-09-Q05-C1",
+          "text": "Syndrome de revascularisation post-compression longue + hypothermie = double urgence métabolique.",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q05-C2",
+          "text": "Elle est vivante donc stable — la prise en charge standard suffit.",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q05-C3",
+          "text": "Remplissage massif rapide pour compenser la déshydratation de 6h.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Réchauffement lent et progressif (hypothermie). Remplissage avant extraction si IV possible. Scope ECG pour FV hypothermique et hyperkaliémie. Hospitalisation soins intensifs.\n\n✅ La 'résurrection' après écrasement prolongé combine crush syndrome (myoglobine, hyperkaliémie) et hypothermie (bradycardie, risque FV). Le réchauffement brusque d'une hypothermie profonde cause la 'after-drop' cardiovasculaire. Remplissage avant extraction si possible (dilue la myoglobine avant la revascularisation). Ne jamais traiter ces patients comme 'juste déshydratés'.",
+        "incorrect": "❌ 'Vivante = stable' est une erreur critique. La déshydratation de 6h + crush syndrome + hypothermie = triade mortelle si non prise en charge correctement. Remplissage massif rapide sur hypothermie = vasodilatation brutale + choc.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q06",
+      "text": "Le sol est gelé, les hôpitaux de Sion sont partiellement endommagés. L'hôpital cantonal valaisan active son plan blanc. Quelle est la capacité de réponse du système de santé valaisan en cas d'IMV sismique ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-09-Q06-C1",
+          "text": "HVC Sion (hôpital principal) peut activer 50% de capacité supplémentaire en plan blanc.",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q06-C2",
+          "text": "Un seul hôpital par canton suffit pour n'importe quel IMV — le plan blanc couvre tout.",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q06-C3",
+          "text": "En cas de dommages à l'hôpital principal, l'évacuation vers France ou Italie est la seule solution.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Brig-Glis et Monthey en renfort. SIRIO cantonal répartit les victimes. La Rega évacue les cas nécessitant neurochirurgie/SI vers CHUV ou Inselspital. L'armée peut déployer un hôpital de campagne mobile (Feldspital) en 4-6h.\n\n✅ Le Valais a un plan de réponse sismique spécifique (risque documenté, faille du Rhône). HVC Sion + Brig + Monthey = capacité redistribuée. Le Feldspital de l'armée suisse est un hôpital de campagne certifié NATO, déployable en 4-6h sur n'importe quel terrain. SIRIO Valais coordonne avec cantons voisins (Vaud, Berne, Fribourg).",
+        "incorrect": "❌ Un seul hôpital ne suffit pas dans un séisme qui endommage potentiellement les bâtiments hospitaliers eux-mêmes. L'évacuation vers France/Italie est un dernier recours non une solution par défaut.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

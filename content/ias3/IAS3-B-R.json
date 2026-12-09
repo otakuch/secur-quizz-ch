@@ -1,0 +1,707 @@
+{
+  "id": "IAS3-B-R",
+  "mode": "ias3",
+  "status": "draft",
+  "title": "Malaise — Homme 64 ans, ancienne entreprise",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "clinical",
+    "description": "Carouge, salle de réunion. 14h30. Un homme de 64 ans s'est affaissé dans son fauteuil. Ses collègues disent qu'il a d'abord porté la main à la poitrine, puis son visage a 'changé' et il n'arrive plus à parler normalement. Il est conscient mais confus."
+  },
+  "questions": [
+    {
+      "id": "IAS3-B-R-Q01",
+      "text": "Ses collègues vous disent qu'il avait d'abord mal à la poitrine, puis soudainement son visage a changé et il n'arrive plus à parler. Que suspectez-vous et quel test faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 95,
+        "bp": {
+          "systolic": 196,
+          "diastolic": 118
+        },
+        "rr": 22,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient confus"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q01-C1",
+          "text": "Vous suspectez un AVC. Test FAST : son visage est-il asymétrique, peut-il lever les deux bras, peut-il répéter une phrase, et vous notez l'heure exacte du début",
+          "correct": true
+        },
+        {
+          "id": "IAS3-B-R-Q01-C2",
+          "text": "Vous lui prenez la tension artérielle — une tension élevée confirme l'AVC",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q01-C3",
+          "text": "Vous lui demandez de marcher — si ses jambes fonctionnent c'est que c'est moins grave",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Symptômes soudains (visage, bras, parole) = test FAST en priorité. L'heure exacte du début est cruciale : les traitements médicaux contre l'AVC ont une fenêtre de temps très limitée. La tension seule ne confirme pas un AVC.",
+        "incorrect": "La tension peut être élevée sur beaucoup d'urgences. Faire marcher quelqu'un en AVC peut provoquer une chute. FAST est le test validé pour les secouristes.",
+        "naca": "NACA IV-V"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q02",
+      "text": "Sa tension est très élevée (198/120). Un collègue veut lui donner un de ses propres médicaments pour la tension. Que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 98,
+        "spo2": 94,
+        "bp": {
+          "systolic": 198,
+          "diastolic": 120
+        },
+        "rr": 22,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient confus"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q02-C1",
+          "text": "Vous autorisez — c'est un médicament courant contre la tension, pas dangereux",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q02-C2",
+          "text": "Vous refusez catégoriquement.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-B-R-Q02-C3",
+          "text": "Vous lui donnez de l'eau pour avaler le médicament — l'hydratation est importante dans ces cas",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Sur un AVC, la tension élevée protège le cerveau. La baisser peut aggraver les dégâts. Et donner le médicament d'une autre personne est illégal.\n\nDeux raisons de refuser : médicalement, baisser la tension sur AVC peut aggraver les lésions cérébrales. Légalement, donner le médicament d'une tierce personne est interdit. Aucun médicament sans ordre médical explicite dans ce contexte.",
+        "incorrect": "Baisser la tension sur AVC est dangereux médicalement. Donner le médicament de quelqu'un d'autre est illégal. Donner à boire à quelqu'un qui peut avoir du mal à avaler risque l'étouffement.",
+        "naca": "NACA IV-V"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q03",
+      "text": "Il salive beaucoup et semble avoir du mal à avaler. Comment le positionnez-vous et pourquoi ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 100,
+        "spo2": 94,
+        "bp": {
+          "systolic": 194,
+          "diastolic": 116
+        },
+        "rr": 20,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient confus"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q03-C1",
+          "text": "Position à plat sur le dos, bras le long du corps, pour qu'il soit stable et confortable",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q03-C2",
+          "text": "Sur le côté gauche en position latérale de sécurité — c'est la position universelle pour tous les patients inconscients",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q03-C3",
+          "text": "Position demi-assise (30 à 45 degrés), tête légèrement inclinée vers le côté faible — et surtout rien à boire ni à manger",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "La difficulté à avaler signifie que du liquide peut partir dans les poumons. Position demi-assise, tête vers le côté atteint. Rien à boire ni à manger. La position latérale est pour les personnes inconscientes — il est conscient.",
+        "incorrect": "À plat, ses sécrétions risquent de partir dans les poumons. La position latérale est réservée aux personnes inconscientes. Donner à boire peut provoquer une pneumonie si l'avalement est difficile.",
+        "naca": "NACA IV"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q04",
+      "text": "Sa collègue proche dit qu'il prend un médicament 'contre la coagulation du sang' mais elle ne connaît pas le nom. Que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": 96,
+        "bp": {
+          "systolic": 188,
+          "diastolic": 112
+        },
+        "rr": 18,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q04-C1",
+          "text": "Vous cherchez dans ses affaires ou son téléphone",
+          "correct": true
+        },
+        {
+          "id": "IAS3-B-R-Q04-C2",
+          "text": "Sans le nom exact ce n'est pas utile — vous notez juste 'médicament contre la coagulation inconnu'",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q04-C3",
+          "text": "Cette information n'est pas urgente — les médecins à l'hôpital feront une prise de sang pour voir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(contact médecin traitant) pour trouver le nom précis, vous conservez la boîte si disponible et transmettez tout aux secours médicaux)\n\nLe nom exact du médicament peut changer toute la stratégie de traitement à l'hôpital. Chercher dans ses affaires (avec bienveillance), trouver la boîte ou le contact médecin traitant, et tout transmettre est votre rôle.",
+        "incorrect": "'Médicament contre la coagulation inconnu' est une information incomplète. Attendre l'hôpital peut faire perdre des minutes précieuses dans la décision de traitement.",
+        "naca": "NACA IV"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q05",
+      "text": "Soudainement il s'effondre, ne répond plus et ne respire plus normalement. Le défibrillateur indique 'choc conseillé'. Que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 0,
+        "spo2": 0,
+        "rr": 0,
+        "gcs": 3,
+        "ecg": "fv",
+        "state": "arrêt"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q05-C1",
+          "text": "Vous attendez les secours médicaux avant de donner le choc — un défibrillateur mal utilisé peut tuer",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q05-C2",
+          "text": "Vous vérifiez que personne ne touche le patient, vous annoncez 'choc en cours', vous donnez le choc, puis reprises des compressions immédiatement",
+          "correct": true
+        },
+        {
+          "id": "IAS3-B-R-Q05-C3",
+          "text": "Vous donnez le choc puis attendez pour voir si le cœur repart avant de reprendre les compressions",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Séquence correcte : vérifier que personne ne touche → annoncer → choc → compressions immédiatement après. Ne jamais attendre après le choc avant de reprendre — le cœur a besoin des compressions pour se stabiliser.",
+        "incorrect": "Le défibrillateur est conçu pour être utilisé par les secouristes — son analyse est automatique et sûre. Attendre après le choc sans reprendre les compressions réduit les chances de survie.",
+        "naca": "NACA VII"
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q06",
+      "text": "Il reprend conscience après 3 chocs. Il est conscient et parle normalement. Que faites-vous maintenant ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 78,
+        "spo2": 97,
+        "bp": {
+          "systolic": 120,
+          "diastolic": 76
+        },
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q06-C1",
+          "text": "Vous l'asseyez pour le rassurer — il est conscient et parle, c'est bon signe",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q06-C2",
+          "text": "Vous retirez les électrodes du défibrillateur — elles collent et doivent être inconfortables",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q06-C3",
+          "text": "Vous le maintenez allongé, gardez l'oxygène, le défibrillateur reste branché, et vous surveillez jusqu'à l'arrivée des secours médicaux",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "Après un arrêt cardiaque réanimé, le patient peut repartir en arrêt à tout moment. Position allongée, oxygène maintenu, défibrillateur toujours branché et prêt, surveillance constante.",
+        "incorrect": "Asseoir le patient peut provoquer un nouvel arrêt. Retirer les électrodes supprime la surveillance et la capacité de rechoc immédiat. Tout reste en place.",
+        "naca": "NACA VI"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q07",
+      "text": "Un des témoins vous dit qu'avant de s'effondrer, le patient a eu 'des convulsions pendant 2 minutes'. Que faites-vous avec cette information ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 82,
+        "spo2": 97,
+        "bp": {
+          "systolic": 124,
+          "diastolic": 78
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q07-C1",
+          "text": "Vous notez la durée exacte",
+          "correct": true
+        },
+        {
+          "id": "IAS3-B-R-Q07-C2",
+          "text": "Les convulsions avant un arrêt cardiaque ne sont pas pertinentes — vous vous concentrez sur la réanimation déjà effectuée",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q07-C3",
+          "text": "Vous demandez au témoin de réécrire le texte mot pour mot pour que ce soit précis — le témoignage verbal n'est pas fiable",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(2 minutes) et la description des convulsions, et vous transmettez cette information aux secours médicaux — ça peut changer le diagnostic)\n\nDes convulsions avant l'arrêt peuvent indiquer une crise d'épilepsie, un AVC avec arrêt secondaire, ou autre. La durée et la description précise sont des informations diagnostiques pour les médecins. Notez et transmettez.",
+        "incorrect": "Les convulsions avant un arrêt sont une information cruciale pour le diagnostic. Le témoin verbal est recevable — vous le notez dans votre rapport.",
+        "naca": "NACA V"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "A",
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q08",
+      "text": "Vous observez l'oxymètre sur son doigt. La valeur affichée est 97% et le signal lumineux clignote régulièrement. Que signifie ce clignotement ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 84,
+        "spo2": 97,
+        "bp": {
+          "systolic": 126,
+          "diastolic": 80
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q08-C1",
+          "text": "Le clignotement indique que la batterie est faible — vous devez changer les piles",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q08-C2",
+          "text": "Le clignotement confirme que l'appareil détecte bien le pouls à chaque battement du cœur — c'est le signal normal de fonctionnement",
+          "correct": true
+        },
+        {
+          "id": "IAS3-B-R-Q08-C3",
+          "text": "Le clignotement signifie que la valeur n'est pas fiable — il faut retirer et remettre le capteur",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Le clignotement régulier de l'oxymètre de pouls correspond à chaque battement cardiaque détecté — c'est le fonctionnement normal. Si le clignotement est irrégulier ou absent, la mesure n'est pas fiable.",
+        "incorrect": "Le clignotement régulier est le signe de bon fonctionnement. C'est l'absence de clignotement ou un clignotement irrégulier qui indique un problème.",
+        "naca": "NACA III"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q09",
+      "text": "Un collègue vous propose de donner de l'aspirine au patient avant l'arrivée des secours car 'c'est ce qu'on fait pour les crises cardiaques à la télé'. Que répondez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 86,
+        "spo2": 97,
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q09-C1",
+          "text": "Vous acceptez — l'aspirine est en vente libre et protège le cœur",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q09-C2",
+          "text": "Vous donnez l'aspirine mais seulement la moitié de la dose normale pour limiter les effets indésirables",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q09-C3",
+          "text": "Vous refusez — donner un médicament sans ordre médical n'est pas dans vos compétences, même l'aspirine.",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "Surtout sur un patient qui a aussi des signes neurologiques (AVC possible).\n\nDonner un médicament sans ordre médical explicite n'est pas dans les compétences du secouriste de niveau 3. De plus, si c'est un AVC avec saignement dans le cerveau, l'aspirine peut aggraver les dégâts. La décision appartient au médecin.",
+        "incorrect": "Même l'aspirine peut être dangereuse sur certains AVC. Et même en vente libre, vous n'êtes pas habilité à prescrire des médicaments à un patient. C'est une responsabilité légale.",
+        "naca": "NACA IV"
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q10",
+      "text": "Le patient est maintenant confiant et vous dit qu'il va 'très bien' et ne veut pas qu'on appelle sa famille. Que respectez-vous comme règle ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": 96,
+        "bp": {
+          "systolic": 130,
+          "diastolic": 82
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q10-C1",
+          "text": "Vous respectez son souhait — un patient conscient a le droit à la confidentialité sur sa santé.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-B-R-Q10-C2",
+          "text": "Vous appelez la famille quand même — pour un événement aussi grave, c'est votre devoir",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q10-C3",
+          "text": "Vous informez les collègues présents — ils sont témoins de l'événement et ont le droit de savoir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Vous pouvez informer les proches uniquement s'il vous y autorise expressément.\n\nLa confidentialité médicale est un droit du patient. Un adulte conscient décide qui est informé de son état de santé. Vous ne pouvez pas contacter la famille ou informer les collègues sans son autorisation explicite.",
+        "incorrect": "La famille et les collègues n'ont pas automatiquement le droit à l'information médicale. C'est le patient qui décide. Violer cette confidentialité vous expose légalement.",
+        "naca": "NACA III"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q11",
+      "text": "Quelques minutes plus tard, le patient commence à trembler, son regard est fixe et ses membres se mettent à secouer rythmiquement. Il perd connaissance. Qu'est-ce qui se passe et que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 90,
+        "spo2": 96,
+        "bp": {
+          "systolic": 132,
+          "diastolic": 82
+        },
+        "rr": 16,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q11-C1",
+          "text": "Vous lui mettez quelque chose entre les dents pour éviter qu'il se morde la langue — c'est le geste standard",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q11-C2",
+          "text": "Il fait une crise d'épilepsie.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-B-R-Q11-C3",
+          "text": "Vous lui maintenez les membres fermement pour stopper les convulsions — les mouvements peuvent provoquer des blessures",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Vous le sécurisez en éloignant les objets durs, le mettez sur le côté, notez l'heure de début et la durée. Vous ne mettez rien dans sa bouche.\n\nCrise convulsive : ne jamais mettre d'objet dans la bouche (risque de fractures dentaires, de blessure, et d'obstruction). On écarte les objets dangereux, position latérale dès que possible, on note l'heure et la durée. On ne retient pas les membres.",
+        "incorrect": "Mettre quelque chose entre les dents est une pratique obsolète et dangereuse. Retenir les membres risque des fractures. Laisser la crise se dérouler en protégeant l'environnement.",
+        "naca": "NACA IV"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q12",
+      "text": "La crise dure 4 minutes puis s'arrête. Il est confus et somnolent. Que faites-vous pendant cette phase post-crise ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": 95,
+        "bp": {
+          "systolic": 134,
+          "diastolic": 84
+        },
+        "rr": 18,
+        "gcs": 10,
+        "ecg": "sinusal",
+        "state": "post-crise confus"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q12-C1",
+          "text": "Vous le réveillez énergiquement — il est important qu'il reste conscient après une crise",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q12-C2",
+          "text": "Vous lui donnez à boire — il doit avoir la gorge sèche après une crise",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q12-C3",
+          "text": "Vous le maintenez en position latérale de sécurité, parlez-lui doucement, surveillez sa respiration et ne le laissez pas seul jusqu'à l'arrivée des secours",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "La phase post-crise (confusion, somnolence) est normale et peut durer plusieurs minutes. Position latérale pour protéger les voies respiratoires, parole rassurante, surveillance de la respiration. Ne jamais laisser seul.",
+        "incorrect": "Réveiller énergiquement ou donner à boire quelqu'un de somnolent peut provoquer des vomissements et un étouffement. La somnolence post-crise est normale.",
+        "naca": "NACA IV"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q13",
+      "text": "Un collègue paniqué vous dit qu'il veut aller acheter du sucre car 'les crises c'est quand on a pas assez de sucre'. Que lui répondez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 86,
+        "spo2": 96,
+        "bp": {
+          "systolic": 132,
+          "diastolic": 82
+        },
+        "rr": 16,
+        "gcs": 12,
+        "ecg": "sinusal",
+        "state": "confus"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q13-C1",
+          "text": "Vous lui expliquez qu'une crise convulsive peut avoir plein de causes différentes.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-B-R-Q13-C2",
+          "text": "Vous l'envoyez chercher du sucre — ça ne peut pas faire de mal d'essayer",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q13-C3",
+          "text": "Vous ne répondez pas — il n'y a pas de temps à perdre en explications",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Donner du sucre sans savoir si c'est une hypoglycémie peut être inutile ou retarder la prise en charge. Vous lui demandez plutôt d'accueillir les secours.\n\nLes crises convulsives ont des causes variées (épilepsie, AVC, manque de sucre, fièvre...). Donner du sucre au hasard n'est pas adapté sans mesure de glycémie. Orienter les proches vers une tâche utile (accueillir les secours) les implique positivement.",
+        "incorrect": "Donner du sucre sans indication peut retarder la recherche de la vraie cause. Ignorer le collègue laisse quelqu'un d'anxieux sans direction utile.",
+        "naca": "NACA III"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q14",
+      "text": "Vous êtes seul sur place depuis 18 minutes. Quelle est la fréquence minimale recommandée pour réévaluer les constantes sur un patient instable ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 84,
+        "spo2": 96,
+        "bp": {
+          "systolic": 130,
+          "diastolic": 80
+        },
+        "rr": 16,
+        "gcs": 13,
+        "ecg": "sinusal",
+        "state": "confus"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q14-C1",
+          "text": "Une seule fois à l'arrivée suffit — si rien n'a changé visuellement, les constantes restent stables",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q14-C2",
+          "text": "Toutes les 3 à 5 minutes sur un patient instable — avec notation de l'heure et des valeurs à chaque mesure",
+          "correct": true
+        },
+        {
+          "id": "IAS3-B-R-Q14-C3",
+          "text": "Toutes les 15 minutes — c'est la fréquence standard pour tous les patients",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Sur un patient instable (état neurologique variable, antécédent d'arrêt cardiaque, confusion fluctuante), les constantes doivent être réévaluées toutes les 3 à 5 minutes. L'évolution rapide nécessite une surveillance rapprochée.",
+        "incorrect": "Une seule mesure est insuffisante — l'état peut changer rapidement. 15 minutes est trop long sur un patient instable. 3 à 5 minutes est la fréquence adaptée.",
+        "naca": "NACA IV"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-B-R-Q15",
+      "text": "Les secours médicaux arrivent enfin. En combien de temps devez-vous leur faire votre transmission pour qu'ils puissent prendre en charge rapidement ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 84,
+        "spo2": 96,
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "rr": 16,
+        "gcs": 13,
+        "ecg": "sinusal",
+        "state": "confus"
+      },
+      "choices": [
+        {
+          "id": "IAS3-B-R-Q15-C1",
+          "text": "Pas de limite de temps — vous devez tout expliquer en détail même si ça prend 10 minutes",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q15-C2",
+          "text": "Vous n'avez pas à parler — votre fiche de relevé suffit, ils liront eux-mêmes",
+          "correct": false
+        },
+        {
+          "id": "IAS3-B-R-Q15-C3",
+          "text": "En 60 à 90 secondes maximum, de façon structurée et chronologique : état actuel, mécanisme, histoire, gestes, constantes",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "Une transmission efficace se fait en 60 à 90 secondes : état actuel (urgence) → mécanisme → évolution → gestes effectués → constantes. La fiche écrite complète la transmission verbale mais ne la remplace pas.",
+        "incorrect": "Une longue explication sans structure retarde la prise en charge. La fiche seule est insuffisante — le médecin a besoin des détails verbaux pour les points non documentés.",
+        "naca": "NACA III"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

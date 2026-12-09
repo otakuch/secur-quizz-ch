@@ -1,0 +1,231 @@
+{
+  "id": "CAT-10",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Naufrage CGN — Lac Léman, Lausanne–Ouchy",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 8 min",
+    "weather": "Bise forte 60 km/h, température eau 11°C, vagues 80 cm, visibilité réduite",
+    "incident": "Le bateau Belle Époque de la CGN avec 180 passagers chavire suite à une rafale de bise exceptionnelle à 800m de la rade d'Ouchy. Nombreux passagers à l'eau.",
+    "estimatedVictims": "~45 personnes à l'eau, bateaux de sauvetage insuffisants pour tous",
+    "description": "La police lacustre vaudoise et la SLRG (Société de Sauvetage Suisse) interviennent. Le bateau est partiellement coulé, une section de pont accessible. Eau à 11°C = incapacitation en 2-5 min, perte de conscience en 15-30 min."
+  },
+  "questions": [
+    {
+      "id": "CAT-10-Q01",
+      "text": "Vous êtes sur le quai d'Ouchy. Eau à 11°C. Les premiers naufragés arrivent. Quelle est la priorité médicale immédiate ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q01-C1",
+          "text": "Hypothermie urgente : déshabillage des vêtements mouillés, couverture iso-thermique, monitoring ECG (FV hypothermique).",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q01-C2",
+          "text": "Attendre que tous les naufragés soient récupérés avant de commencer les soins — cohérence de prise en charge.",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q01-C3",
+          "text": "La priorité est les traumatismes physiques (chutes, chocs) — l'hypothermie se traite lentement.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Triage par durée d'exposition estimée : > 30 min = hypothermie profonde probable. O₂ chaud humidifié si disponible. Voie IV difficile (vasoconstriction). Transport rapide en soins intensifs pour réchauffement actif.\n\n✅ 11°C = incapacitation en 2-5 min, inconscience en 15-30 min, décès en 30-90 min. La durée d'immersion est le critère triage principal. Déshabillage des vêtements mouillés (maintiennent le froid contre la peau). O₂ chaud et humidifié si disponible = réchauffement des voies aériennes. VVP difficile sur hypothermie sévère (vasoconstriction périphérique totale).",
+        "incorrect": "❌ L'hypothermie tue silencieusement pendant qu'on attend. Les traumatismes d'impact sont secondaires si la température centrale continue de baisser.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q02",
+      "text": "Homme 55 ans sorti de l'eau après 35 min d'exposition. GCS 4, FC 28, FR 4, T° estimée 24°C. L'ECG montre une fibrillation ventriculaire. Protocole ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 28,
+        "spo2": 72,
+        "rr": 4,
+        "gcs": 4,
+        "ecg": "sinusal",
+        "state": "noyade, hypothermie profonde, inconscient"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q02-C1",
+          "text": "RCP immédiate (compressions + ventilation).",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q02-C2",
+          "text": "3 chocs de défibrillation successifs immédiatement — le protocole ACLS standard.",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q02-C3",
+          "text": "Pas de RCP — FV + hypothermie profonde = non survivable.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "UNE seule tentative de défibrillation si FV. Si FV réfractaire sur hypothermie profonde < 28°C : continuer RCP sans chocs supplémentaires et évacuer vers hôpital avec CEC/ECMO pour réchauffement cardiaque. L'hypothermie est neuroprotectrice — continuer RCP jusqu'au réchauffement ('not dead until warm and dead').\n\n✅ 'Not dead until warm and dead' = règle fondamentale hypothermie profonde. La FV hypothermique est réfractaire aux chocs < 30°C. 1 tentative de défibrillation, puis RCP continue jusqu'au réchauffement actif sur CEC. Des survivants neurologiquement intacts après 90 min de RCP + hypothermie profonde sont documentés (Helsinki 2010). Évacuation d'urgence vers CHUV pour ECMO.",
+        "incorrect": "❌ 3 chocs successifs sur FV < 28°C = inefficaces et peuvent causer des arythmies additionnelles. Pas de RCP = abandon d'un patient potentiellement sauvable si réchauffé.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q03",
+      "text": "45 personnes à l'eau, bateaux de sauvetage limitants. Comment priorisez-vous le sauvetage aquatique avec la SLRG et la police lacustre ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q03-C1",
+          "text": "Priorité : 1) Inconscients à la surface (flottent face contre l'eau = noyade imminente).",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q03-C2",
+          "text": "Priorité aux adultes valides — ils ont plus de chances de survie dans l'eau froide.",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q03-C3",
+          "text": "Ordre géographique : les plus proches du bateau d'abord.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "2) Conscients mais ne nagent plus (épuisement). 3) Conscients qui nagent activement (peuvent tenir quelques minutes). Les enfants et les personnes âgées sont physiologiquement plus vulnérables à l'hypothermie.\n\n✅ Triage aquatique : inconscient flottant face vers le bas = apnée imminente (2-3 min). Épuisé mais conscient = 5-10 min max. Nageur actif = 10-20 min (selon âge et morphologie). Enfants et personnes âgées ont une surface cutanée proportionnellement plus grande = refroidissement plus rapide.",
+        "incorrect": "❌ Les adultes valides ne survivent pas mieux que les enfants dans l'eau froide — la survie dépend de la morphologie (masse grasse isolante) et de la condition physique, pas de l'âge adulte seul.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-brulures-bsc-geneve",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q04",
+      "text": "Enfant 8 ans, 25 min dans l'eau à 11°C. T° 29°C, GCS 7. Son père demande si 'son enfant va s'en sortir'. Comment gérez-vous la communication familiale en pleine action ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 52,
+        "spo2": 84,
+        "bp": {
+          "systolic": 62,
+          "diastolic": 38
+        },
+        "rr": 6,
+        "gcs": 7,
+        "ecg": "sinusal",
+        "state": "hypothermie stade III, semi-conscient"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q04-C1",
+          "text": "Désigner un soignant dédié pour communiquer avec le père (pas vous, occupé aux soins).",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q04-C2",
+          "text": "Dire au père 'tout va bien' pour le calmer — il ne peut pas aider et sa panique gêne les soins.",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q04-C3",
+          "text": "Ignorer le père maintenant — la communication se fera à l'hôpital.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Message honnête et calme : 'Nous faisons tout le nécessaire pour votre enfant. Il est en hypothermie sévère. Nous l'emmenons en urgence aux soins intensifs pédiatriques.' Ne pas promettre de résultats. Ne pas mentir.\n\n✅ La communication familiale en IMV est une compétence clé. Un soignant dédié à la famille pendant que l'équipe soigne. Message vrai, sans fausse promesse, sans brutalité. Les parents agités perturbent les soins SAUF s'ils se sentent informés et pris en compte. 'Tout va bien' = mensonge = perte de confiance si l'enfant décède.",
+        "incorrect": "❌ Mentir génère une crise secondaire plus grave (effondrement au moment de la révélation de la vérité). Ignorer totalement = père en crise qui peut tenter de s'interposer physiquement.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q05",
+      "text": "Un passager signale avoir pris de l'eau mais se 'sent bien'. Il veut rentrer chez lui. Quelle est votre obligation légale ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q05-C1",
+          "text": "L'informer des risques de noyade secondaire (OAP différé 2-24h) et lui expliquer les signes d'alarme.",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q05-C2",
+          "text": "Le forcer à aller à l'hôpital — son état ne lui permet pas de décider correctement.",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q05-C3",
+          "text": "Le laisser partir sans information — adulte capable, plein droit de refus.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "S'il refuse l'hospitalisation : faire signer une décharge de refus de soins (formulaire IAS3/SMUR), noter son identité, lui donner le numéro 144, recommander fortement à un proche de le surveiller 24h.\n\n✅ Le droit suisse (droit des patients, LPD, Code Civil) protège le droit au refus de soins d'un adulte capable. MAIS l'équipe a le devoir d'information complète sur les risques. Décharge signée = traçabilité médico-légale. La noyade secondaire est une urgence mortelle — l'information est un devoir éthique.",
+        "incorrect": "❌ Forcer une hospitalisation sans consentement = violation des droits du patient sauf urgence vitale immédiate (article 379 CCS pour majeur incapable). Laisser partir sans info = faute d'omission médicale.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant",
+        "ethique-medicale-et-consentement"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

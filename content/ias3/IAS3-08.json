@@ -1,0 +1,257 @@
+{
+  "id": "IAS3-08",
+  "mode": "ias3",
+  "status": "published",
+  "title": "Brûlures — Homme 52 ans, incendie appartement",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "clinical",
+    "description": "Appartement Rue du Conseil-Général, Genève. 03h30. Incendie cuisine. Homme sorti par pompiers. Brûlures face, cou, membres supérieurs. Cheveux roussis. Voix rauque."
+  },
+  "questions": [
+    {
+      "id": "IAS3-08-Q01",
+      "text": "Voix rauque, poils nasaux roussis, suie dans bouche. Quelle menace prioritaire identifiez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 91,
+        "bp": {
+          "systolic": 136,
+          "diastolic": 88
+        },
+        "rr": 24,
+        "gcs": 14,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-08-Q01-C1",
+          "text": "Inhalation de fumée avec œdème laryngé évolutif — airway menacé.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-08-Q01-C2",
+          "text": "Les brûlures cutanées sont la priorité absolue",
+          "correct": false
+        },
+        {
+          "id": "IAS3-08-Q01-C3",
+          "text": "SpO₂ 91% acceptable pour brûlé, continuer surveillance",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "O₂ 15L/min masque HC, intubation précoce à anticiper avec SMUR\n\n✅ Voix rauque + poils nasaux roussis + suie = inhalation de fumée avec risque d'œdème laryngé explosif. La fenêtre d'intubation se ferme en minutes. Alerte SMUR pour intubation précoce avant obstruction complète. C'est la menace n°1.",
+        "incorrect": "❌ Les brûlures cutanées sont importantes mais JAMAIS la priorité sur l'obstruction des voies aériennes. Une SpO₂ 91% avec CO potentiel signifie que le pulse-oxymètre surestime la saturation (il ne différencie pas HbO2 et HbCO).",
+        "naca": "NACA V – Inhalation fumée, brûlures profondes"
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve",
+        "inhalation-de-fumee-et-co",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-08-Q02",
+      "text": "Règle des 9 de Wallace : brûlures face (4.5%), cou (1%), 2 membres supérieurs (18%). Surface totale estimée ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 120,
+        "spo2": 92,
+        "bp": {
+          "systolic": 132,
+          "diastolic": 84
+        },
+        "rr": 22,
+        "gcs": 14,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-08-Q02-C1",
+          "text": "Environ 23-24% de la surface corporelle totale",
+          "correct": true
+        },
+        {
+          "id": "IAS3-08-Q02-C2",
+          "text": "9% (face seule)",
+          "correct": false
+        },
+        {
+          "id": "IAS3-08-Q02-C3",
+          "text": "Plus de 40% (surestimation fréquente)",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Règle des 9 : Tête+cou = 9% (face ≈ 4.5%, cou ≈ 1%), chaque membre supérieur = 9% × 2 = 18%. Total ≈ 23-24%. Dépasse le seuil de 20% = indication hospitalisation spécialisée (CHUV/USZ centre brûlés).",
+        "incorrect": "❌ La règle des 9 : tête+cou = 9%, bras = 9% chacun. Ici face + cou + 2 bras ≈ 23-24%. Ce calcul guide la réanimation liquidienne et l'orientation vers centre brûlés.",
+        "naca": "NACA V"
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-08-Q03",
+      "text": "Protocole BSC Genève brûlés : refroidissement des brûlures. Quelle règle appliquez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 122,
+        "spo2": 92,
+        "bp": {
+          "systolic": 130,
+          "diastolic": 82
+        },
+        "rr": 22,
+        "gcs": 14,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-08-Q03-C1",
+          "text": "Eau à 15°C, maximum 20 minutes, arrêter si hypothermie (<35°C), pas de glace.",
+          "correct": true
+        },
+        {
+          "id": "IAS3-08-Q03-C2",
+          "text": "Eau froide (5°C) le plus longtemps possible pour stopper la brûlure en profondeur",
+          "correct": false
+        },
+        {
+          "id": "IAS3-08-Q03-C3",
+          "text": "Pas de refroidissement — aggrave les lésions en vasoconstriction",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Brûlures >20% : refroidissement partiel localisé seulement.\n\n✅ Protocole PICA/BSC Genève : eau à 15°C exactement (ni froide ni tiède), 20 minutes max, surveiller température centrale. Sur >20% de surface, risque d'hypothermie systémique si refroidissement total — refroidissement localisé seulement.",
+        "incorrect": "❌ L'eau glacée (<10°C) aggrave les lésions tissulaires par vasoconstriction et risque d'hypothermie. Pas de refroidissement du tout est aussi une erreur — il réduit la profondeur de brûlure si appliqué dans les 30 min.",
+        "naca": "NACA V"
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-08-Q04",
+      "text": "Le patient souffre énormément. Morphine demandée par SMUR. Vous préparez 10mg dans 10cc. Quelle surveillance ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 124,
+        "spo2": 92,
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "rr": 22,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-08-Q04-C1",
+          "text": "FR, SpO₂ continue, niveau de conscience, analgésie (EVA), avoir naloxone prête",
+          "correct": true
+        },
+        {
+          "id": "IAS3-08-Q04-C2",
+          "text": "TA seule suffit comme surveillance post-morphine",
+          "correct": false
+        },
+        {
+          "id": "IAS3-08-Q04-C3",
+          "text": "La morphine est contre-indiquée sur brûlé inhalation — risque dépression respiratoire",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Surveillance morphine : dépression respiratoire (FR), SaO₂, sédation excessive (conscience), efficacité (EVA). Naloxone à portée. La morphine est indiquée sur brûlé avec l'inhalation — la douleur est réelle et la gestion de la FR est possible par ventilation assistée si nécessaire.",
+        "incorrect": "❌ La TA seule est insuffisante. La dépression respiratoire est le risque principal de la morphine, surtout avec inhalation de fumée déjà présente. La morphine reste indiquée (douleur brûlure justifie antalgique puissant).",
+        "naca": "NACA V"
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve",
+        "inhalation-de-fumee-et-co"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-08-Q05",
+      "text": "Centre brûlés : CHUV ou HUG ? Qu'est-ce qui guide l'orientation selon les protocoles BSC Genève ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 116,
+        "spo2": 93,
+        "bp": {
+          "systolic": 126,
+          "diastolic": 78
+        },
+        "rr": 20,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-08-Q05-C1",
+          "text": "Surface >20%, localisation face/mains/périnée, brûlures électriques/chimiques, inhalation : centre brûlés CHUV (Lausanne) ou USZ (Zurich) selon disponibilité et localisation géographique",
+          "correct": true
+        },
+        {
+          "id": "IAS3-08-Q05-C2",
+          "text": "HUG Genève pour tous les brûlés genevois — logique géographique",
+          "correct": false
+        },
+        {
+          "id": "IAS3-08-Q05-C3",
+          "text": "Toujours CHUV : seul centre brûlés suisse reconnu",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Protocole BSC Genève : critères de transfert centre brûlés — >20% SCB, localisation critique, brûlures spéciales, inhalation. CHUV et USZ sont les 2 centres suisses de référence. Régulation médicale SMUR choisit selon disponibilité lit et distance.",
+        "incorrect": "❌ HUG ne dispose pas d'unité de brûlés spécialisée. CHUV et USZ sont les centres de référence. Le patient ici cumule inhalation + >20% SCB + face = critères de transfert en centre spécialisé.",
+        "naca": "NACA V"
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve",
+        "inhalation-de-fumee-et-co"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

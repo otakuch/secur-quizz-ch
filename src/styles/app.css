@@ -1,0 +1,1062 @@
+@import './tokens.css';
+@import '../features/practice3d/practice3d.css';
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Focus visible et épais : l'app s'utilise au clavier en salle de formation,
+   et sur tablette avec des gants. */
+:focus-visible {
+  outline: 3px solid var(--hivis-deep);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ÉLÉMENTS TYPOGRAPHIQUES
+═══════════════════════════════════════════════════════════════ */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EN-TÊTE
+═══════════════════════════════════════════════════════════════ */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.app-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  height: 60px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: 1.1rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand__ch {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  padding: 0.1rem 0.3rem;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  transition: border-color 0.15s var(--ease);
+}
+.icon-btn:hover {
+  border-color: var(--ink-faint);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BANDE DE TRIAGE — dispositif de progression
+   Les quatre couleurs START portent un ordre réel : on s'en sert
+   comme échelle de progression plutôt que d'inventer une numérotation.
+═══════════════════════════════════════════════════════════════ */
+.triage-band {
+  display: flex;
+  height: 5px;
+  width: 100%;
+  gap: 2px;
+  background: var(--rule);
+}
+
+.triage-band__seg {
+  flex: 1;
+  background: var(--rule);
+  transition: background 0.35s var(--ease);
+}
+.triage-band__seg[data-state='correct'] {
+  background: var(--triage-green);
+}
+.triage-band__seg[data-state='wrong'] {
+  background: var(--triage-red);
+}
+.triage-band__seg[data-state='current'] {
+  background: var(--hivis);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ACCUEIL
+═══════════════════════════════════════════════════════════════ */
+.hero {
+  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem);
+}
+
+.hero__title {
+  font-size: var(--step-3);
+  max-width: 16ch;
+  text-transform: uppercase;
+  font-stretch: expanded;
+}
+
+.hero__lede {
+  margin-top: 1rem;
+  max-width: 54ch;
+  color: var(--ink-soft);
+  font-size: var(--step-1);
+}
+
+.mode-grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: var(--pad);
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+/* Le liseré hi-vis n'apparaît qu'à l'interaction : rétroréfléchissant,
+   il ne s'allume que lorsqu'on l'éclaire. */
+.mode-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--hivis);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.25s var(--ease);
+}
+.mode-card:hover,
+.mode-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--rule-strong);
+}
+.mode-card:hover::before,
+.mode-card:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.mode-card__title {
+  font-size: var(--step-2);
+}
+.mode-card__desc {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+.mode-card__meta {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-faint);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BRIEFING
+═══════════════════════════════════════════════════════════════ */
+.briefing {
+  padding: clamp(1.5rem, 4vw, 3rem) 0;
+  max-width: 760px;
+}
+.briefing__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  margin: 1.5rem 0;
+  overflow: hidden;
+}
+.briefing__cell {
+  background: var(--card);
+  padding: 0.85rem 1rem;
+}
+.briefing__cell dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+}
+.briefing__cell dd {
+  margin-top: 0.25rem;
+  font-weight: 600;
+}
+.briefing__desc {
+  font-size: var(--step-1);
+  color: var(--ink-soft);
+  border-left: 3px solid var(--signal);
+  padding-left: 1rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   QUIZ — décision à gauche, instrument à droite
+═══════════════════════════════════════════════════════════════ */
+.quiz {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  grid-template-columns: 1fr;
+  padding: clamp(1.25rem, 3vw, 2.25rem) 0 4rem;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .quiz {
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+  }
+  .quiz__instrument {
+    position: sticky;
+    top: 76px;
+  }
+}
+
+.quiz__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.22rem 0.5rem;
+  border-radius: 2px;
+  border: 1px solid currentColor;
+}
+.tag--phase {
+  color: var(--signal-text);
+}
+.tag--pma {
+  color: var(--triage-yellow);
+}
+.tag--id {
+  color: var(--ink-faint);
+}
+
+.question {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-2);
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+
+/* ── Propositions ── */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.choice {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  transition:
+    border-color 0.15s var(--ease),
+    background 0.15s var(--ease),
+    transform 0.12s var(--ease);
+}
+.choice:hover:not(:disabled) {
+  border-color: var(--ink-faint);
+  transform: translateX(2px);
+}
+.choice:disabled {
+  cursor: default;
+}
+
+.choice__key {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+.choice[data-selected='true'] .choice__key {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.choice[data-verdict='correct'] {
+  border-color: var(--triage-green);
+  background: color-mix(in srgb, var(--triage-green) 7%, var(--card));
+}
+.choice[data-verdict='correct'] .choice__key {
+  background: var(--triage-green);
+  border-color: var(--triage-green);
+  color: #fff;
+}
+.choice[data-verdict='missed'] {
+  border-color: var(--triage-green);
+  border-style: dashed;
+}
+.choice[data-verdict='wrong'] {
+  border-color: var(--triage-red);
+  background: color-mix(in srgb, var(--triage-red) 6%, var(--card));
+}
+.choice[data-verdict='wrong'] .choice__key {
+  background: var(--triage-red);
+  border-color: var(--triage-red);
+  color: #fff;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  transition:
+    transform 0.12s var(--ease),
+    opacity 0.15s var(--ease);
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+.btn--hivis {
+  background: var(--hivis);
+  border-color: var(--hivis);
+  color: var(--ink);
+}
+
+/* ── Débriefing ── */
+.verdict {
+  margin-top: 1.25rem;
+  border: 1px solid var(--rule);
+  border-left-width: 4px;
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: var(--pad);
+  animation: rise 0.3s var(--ease) both;
+}
+.verdict[data-ok='true'] {
+  border-left-color: var(--triage-green);
+}
+.verdict[data-ok='false'] {
+  border-left-color: var(--triage-red);
+}
+.verdict__head {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: var(--step--1);
+  margin-bottom: 0.5rem;
+}
+.verdict__naca {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  padding: 0.3rem 0.6rem;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 2px;
+  color: var(--ink-soft);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCOPE — l'instrument
+═══════════════════════════════════════════════════════════════ */
+.scope {
+  background: var(--scope-bg);
+  border: 1px solid #1c2b36;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+}
+
+.scope__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.7rem;
+  background: #030608;
+  border-bottom: 1px solid #16242e;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #9db3c0; /* remonté : #6b8797 passait sous le seuil AA sur fond moniteur */
+  text-transform: uppercase;
+}
+
+.scope__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--scope-ecg);
+}
+.scope__live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: beat 1s steps(2, end) infinite;
+}
+
+@keyframes beat {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.scope__traces {
+  display: grid;
+  gap: 1px;
+  background: #0f1a21;
+}
+
+.scope__trace {
+  position: relative;
+  background: var(--scope-bg);
+  height: 92px;
+}
+.scope__trace canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.scope__trace-label {
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  /* Pastille sous le libellé : le tracé peut passer dessous et le rendre
+     illisible à contre-jour. */
+  background: rgba(5, 9, 12, 0.75);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.scope__readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 1px;
+  background: #0f1a21;
+  border-top: 1px solid #16242e;
+}
+
+.readout {
+  background: var(--scope-bg);
+  padding: 0.5rem 0.7rem 0.6rem;
+}
+.readout__label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: #9db3c0;
+  text-transform: uppercase;
+}
+.readout__value {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.readout__unit {
+  font-size: 0.62rem;
+  color: #90a7b5;
+  margin-left: 0.15rem;
+}
+/* Valeur non mesurable : le moniteur affiche des tirets, jamais zéro. */
+.readout__value[data-na='true'] {
+  color: #6f8895;
+}
+
+.scope__gate {
+  padding: 2.2rem 1.25rem;
+  text-align: center;
+  color: #9db3c0;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RÉSULTATS
+═══════════════════════════════════════════════════════════════ */
+.results {
+  padding: clamp(1.5rem, 4vw, 3rem) 0 4rem;
+  max-width: 780px;
+}
+.score-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: clamp(3rem, 9vw, 5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.score-line__total {
+  font-size: 0.35em;
+  color: var(--ink-faint);
+}
+
+.domain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+.domain {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 1rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.domain__bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.domain__fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.6s var(--ease);
+}
+.domain__score {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.seed-note {
+  margin-top: 2rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+.seed-code {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  user-select: all;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+.disclaimer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--step--1);
+  color: var(--ink-faint);
+  max-width: 62ch;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOUVEMENT RÉDUIT
+   Le legacy animait les canvas en continu, même onglet masqué.
+   Ici : traces figées, transitions neutralisées.
+═══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PMA — évaluation préalable
+   Au poste médical avancé, le patient change à chaque décision et
+   arrive inconnu. Le relevé n'est pas une consultation optionnelle :
+   c'est le premier geste du triage.
+═══════════════════════════════════════════════════════════════ */
+.scope__patient {
+  color: var(--scope-ecg);
+  font-weight: 500;
+}
+
+.scope__recheck {
+  padding: 0.35rem 0.7rem;
+  background: #0a1520;
+  border-bottom: 1px solid #16242e;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--scope-rr);
+}
+
+.readout__trend {
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.assess-notice {
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.6rem;
+  border: 1px dashed var(--signal);
+  border-radius: var(--radius);
+  color: var(--signal-text);
+  font-size: var(--step--1);
+}
+
+/* Les propositions restent lisibles mais visiblement inertes : le
+   stagiaire doit voir ce qu'il devra trancher, sans pouvoir deviner. */
+.choices[data-awaiting-assessment='true'] {
+  opacity: 0.45;
+  filter: saturate(0.4);
+}
+.choices[data-awaiting-assessment='true'] .choice {
+  cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EXERCICES PRATIQUES
+   Poser un garrot ou brancher un scope ne se teste pas par QCM :
+   ces gestes se jouent sur un corps, pas dans une liste.
+═══════════════════════════════════════════════════════════════ */
+.exercise {
+  padding: clamp(1.25rem, 3vw, 2.25rem) 0 4rem;
+}
+
+.exercise__grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: 1fr;
+  margin-top: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .exercise__grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
+  }
+}
+
+.exercise__stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  min-height: 320px;
+  background: #0d151b;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  /* Le clic pose un repère : le curseur doit l'annoncer. */
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.exercise__loading,
+.exercise__fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 2rem;
+  text-align: center;
+  color: #9db3c0;
+  font-size: var(--step--1);
+}
+
+.exercise__panel {
+  padding: var(--pad);
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+}
+
+.marker-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  text-align: left;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  transition: border-color 0.15s var(--ease);
+}
+.marker[data-active='true'] {
+  border-color: var(--hivis-deep);
+  box-shadow: inset 3px 0 0 var(--hivis);
+}
+.marker[data-verdict='correct'] {
+  border-color: var(--triage-green);
+}
+.marker[data-verdict='wrong'] {
+  border-color: var(--triage-red);
+}
+
+.marker__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+.marker__label {
+  display: block;
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+.marker__state {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-faint);
+}
+
+.exercise__hint {
+  margin-top: 0.9rem;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCOPE — statut selon la phase
+   En intervention individuelle, le patient est sous les yeux depuis
+   le début : le scope est un appui, jamais un préalable. Le libellé
+   doit le dire, sinon le stagiaire croit devoir le poser à chaque
+   question et prend l'habitude d'attendre l'instrument.
+═══════════════════════════════════════════════════════════════ */
+.scope__flag {
+  font-family: var(--font-mono);
+  color: var(--scope-label);
+}
+.scope__flag--required {
+  color: var(--signal);
+  font-weight: 500;
+}
+
+.scope__hint {
+  padding: 0.35rem 0.7rem;
+  border-bottom: 1px solid #16242e;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--scope-label);
+}
+
+/* Bouton d'appui : présent, mais visiblement secondaire face au
+   hi-vis réservé aux relevés réellement exigés. */
+.btn--scope-ghost {
+  background: transparent;
+  color: var(--scope-chrome);
+  border-color: #2a3f4c;
+}
+.btn--scope-ghost:hover {
+  border-color: var(--scope-ecg);
+  color: var(--scope-ecg);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RÉVISION — cartes
+═══════════════════════════════════════════════════════════════ */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--gap);
+  margin-top: 1.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+}
+.field select {
+  font: inherit;
+  padding: 0.6rem 0.7rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+}
+
+.kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  opacity: 0.65;
+}
+
+/* La carte de révision traverse la grille : c'est un mode d'usage
+   distinct des scénarios, pas une troisième option de même nature. */
+.mode-card--wide {
+  grid-column: 1 / -1;
+}
+.mode-card--wide::before {
+  background: var(--triage-yellow);
+}
+
+/* ── Scope : aide facultative vs relevé exigé ─────────────────────── */
+.scope__hint {
+  font-size: 0.78rem;
+  color: var(--scope-muted);
+  line-height: 1.45;
+}
+
+/* Hors PMA le panneau ne doit pas réclamer l'attention : pas de fond
+   d'alerte, hauteur réduite, bouton en retrait. */
+.scope__gate[data-required='false'] {
+  padding: 1.3rem 1.25rem;
+}
+
+.btn--onscope {
+  background: transparent;
+  color: var(--scope-text);
+  border-color: #2b4250;
+}
+.btn--onscope:hover {
+  border-color: var(--scope-ecg);
+  color: var(--scope-ecg);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   DÉBRIEFING — fragilités avant score
+   ───────────────────────────────────────────────────────────────
+   Un score en tête de page devient la seule chose retenue. Ce qui
+   fait progresser, c'est de savoir quoi reprendre : les fragilités
+   ouvrent la page, le total la referme.
+═══════════════════════════════════════════════════════════════ */
+.results__lede {
+  font-size: var(--step-2);
+  margin: 0.4rem 0 1.25rem;
+  text-wrap: balance;
+}
+
+.results__section {
+  font-size: var(--step-1);
+  margin-top: 2.5rem;
+}
+
+.results__note {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  margin-top: 0.3rem;
+}
+
+.weak-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.weak {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  /* Le rouge intervention porte la fragilité sans l'écrire deux fois. */
+  border-left: 4px solid var(--triage-red);
+  border-radius: var(--radius);
+}
+
+.weak__name {
+  font-weight: 700;
+}
+
+.weak__score {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  margin-top: 0.15rem;
+}
+
+.btn--sm {
+  padding: 0.45rem 0.85rem;
+  font-size: var(--step--1);
+}
+
+/* Le total est un encart de bas de page, pas un titre. */
+.score-block {
+  margin-top: 2.5rem;
+  padding: var(--pad);
+  background: var(--surface-technical);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.score-block .score-line {
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "algorithme-start-et-triage-imv",
+    "label": "Algorithme START et triage IMV"
+  },
+  {
+    "id": "protocole-methane-et-transmission-imv",
+    "label": "Protocole METHANE et transmission IMV"
+  },
+  {
+    "id": "tracer-et-suivi-des-victimes-au-pma",
+    "label": "TRACER et suivi des victimes au PMA"
+  },
+  {
+    "id": "approche-c-abcde-et-hemorragies",
+    "label": "Approche <C>ABCDE et hémorragies"
+  },
+  {
+    "id": "protocole-brulures-bsc-geneve",
+    "label": "Protocole brûlures BSC Genève"
+  },
+  {
+    "id": "inhalation-de-fumee-et-co",
+    "label": "Inhalation de fumée et CO"
+  },
+  {
+    "id": "reanimation-cardiopulmonaire-src-2021",
+    "label": "Réanimation cardiopulmonaire SRC 2021"
+  },
+  {
+    "id": "gestion-de-l-airway-et-spo",
+    "label": "Gestion de l'airway et SpO₂"
+  },
+  {
+    "id": "triage-pediatrique-et-specificites-enfant",
+    "label": "Triage pédiatrique et spécificités enfant"
+  },
+  {
+    "id": "ethique-medicale-et-consentement",
+    "label": "Éthique médicale et consentement"
+  },
+  {
+    "id": "score-naca-et-classification-de-gravite",
+    "label": "Score NACA et classification de gravité"
+  },
+  {
+    "id": "protocoles-traumatologie-et-immobilisation",
+    "label": "Protocoles traumatologie et immobilisation"
+  },
+  {
+    "id": "gestion-psychologique-des-victimes-et-collegues",
+    "label": "Gestion psychologique des victimes et collègues"
+  }
+]

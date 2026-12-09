@@ -1,0 +1,153 @@
+/* ═══════════════════════════════════════════════════════════════
+   ESPACE D'EXERCICE 3D
+═══════════════════════════════════════════════════════════════ */
+.practice {
+  padding: clamp(1.25rem, 3vw, 2.25rem) 0 4rem;
+}
+
+.practice-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  align-items: start;
+}
+
+.practice3d {
+  position: relative;
+  width: 100%;
+  height: min(70vh, 720px);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  /* Sans cela, le geste de rotation fait défiler la page sur tablette. */
+  touch-action: none;
+}
+
+.practice3d__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.practice-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: var(--pad);
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.practice-panel__title {
+  font-size: var(--step-1);
+}
+
+.practice-panel__hint {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+/* ── Sélecteur d'électrode ────────────────────────────────────────
+   Cible tactile de 52 px : l'exercice se fait sur tablette, parfois
+   avec des gants. */
+.electrode {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  transition: border-color 0.15s var(--ease);
+}
+.electrode + .electrode {
+  margin-top: 0.4rem;
+}
+.electrode:hover {
+  border-color: var(--ink-faint);
+}
+/* L'état actif n'est pas signalé par la seule couleur : le trait épais
+   et le libellé « posée » restent lisibles en vision achromatique. */
+.electrode--active {
+  border-color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+
+.electrode-dot {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+}
+.electrode-dot--RA {
+  background: #d62d2d;
+}
+.electrode-dot--LA {
+  background: #e5c62f;
+}
+.electrode-dot--LL {
+  background: #28a864;
+}
+
+.electrode__state {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+}
+
+/* ── Résultats ────────────────────────────────────────────────── */
+.practice-results {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  font-size: var(--step--1);
+}
+.practice-results li {
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--triage-red);
+}
+.practice-results li[data-ok='true'] {
+  border-left-color: var(--triage-green);
+}
+
+.practice-note {
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--rule-strong);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.practice-fallback {
+  padding: var(--pad);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.practice-fallback h2 {
+  font-size: var(--step-1);
+  margin: 0.4rem 0 0.8rem;
+}
+
+/* Mobile : la scène passe au-dessus du panneau, sans hover requis. */
+@media (max-width: 800px) {
+  .practice-layout {
+    grid-template-columns: 1fr;
+  }
+  .practice3d {
+    height: 56vh;
+    min-height: 420px;
+  }
+}
