@@ -1,0 +1,220 @@
+{
+  "id": "CAT-13",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Intoxication collective — Stade de Berne, Wankdorf",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 25 min après ingestion présumée",
+    "weather": "Soirée, 17°C, match UEFA Champions League, 31'000 spectateurs",
+    "incident": "Suspicion d'intoxication alimentaire collective dans le secteur catering Ouest du Stade de Suisse. Plus de 60 spectateurs présentent nausées, vomissements, diarrhées dans les 30 minutes suivant la consommation d'un plat de poulet.",
+    "estimatedVictims": "~80 personnes symptomatiques, dont 8-10 avec signes sévères (hypotension, déshydratation)",
+    "description": "Le médecin de service du stade alerte la centrale 144 Berne. Le responsable food-safety du stade bloque immédiatement tous les stands du secteur catering Ouest et prélève des échantillons."
+  },
+  "questions": [
+    {
+      "id": "CAT-13-Q01",
+      "text": "80 personnes symptomatiques, délai 25-30 min après ingestion. Quels agents sont compatibles avec ce délai et ce tableau ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-13-Q01-C1",
+          "text": "Staphylococcus aureus entérotoxine (délai 1-6h : trop court pour 25 min mais extrémité basse).",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q01-C2",
+          "text": "Salmonella typhi — délai classique de 30 minutes sur poulet.",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q01-C3",
+          "text": "Botulisme — symptômes gastro-intestinaux dans les 30 premières minutes.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Plus probablement : Bacillus cereus toxine préformée (délai 1-6h). Salmonella (délai 6-72h : trop long). À éliminer : intoxication chimique (insecticide, nettoyant) = délai plus court (<30 min) avec symptômes neurologiques associés.\n\n✅ La cinétique d'apparition est clé en intoxication alimentaire. 25-30 min = trop rapide pour Salmonella (6-72h) et Listeria (6-24h). Bacillus cereus vomitif (riz, pâtes chaudes) peut agir en 1-6h. Si < 30 min avec symptômes neurologiques = toxique chimique à éliminer d'urgence (intoxication aux organophosphorés, insecticides). Le prélèvement des aliments est urgent.",
+        "incorrect": "❌ Salmonella typhi prend 6-72h, pas 30 min. Le botulisme provoque une paralysie descendante, pas des vomissements/diarrhées dans les 30 premières minutes.",
+        "naca": null
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q02",
+      "text": "Homme 55 ans, vomissements depuis 45 min, incapable de garder quoi que ce soit. TA 84/52, FC 118. Traitement ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 97,
+        "bp": {
+          "systolic": 84,
+          "diastolic": 52
+        },
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "vomissements incoercibles, déshydratation sévère"
+      },
+      "choices": [
+        {
+          "id": "CAT-13-Q02-C1",
+          "text": "VVP, remplissage NaCl 0.9% ou Ringer Lactate (500 mL bolus), antiémétiques IV (ondansétron ou métoclopramide), correction électrolytique si possible (K⁺ perdu dans vomissements). Scope ECG (hypokaliémie sur vomissements = QT long, FV possible). Traitement symptomatique — pas d'antibiotique initial sans identification de l'agent.",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q02-C2",
+          "text": "Antibiotiques immédiats — toute intoxication alimentaire bactérienne nécessite des antibiotiques.",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q02-C3",
+          "text": "Forcer la réhydratation orale — l'IV n'est pas indiquée si conscient.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Déshydratation aiguë par vomissements = IV obligatoire si TA 84/52. Antiémétiques IV arrêtent le cycle vomissements → déshydratation → vomissements. Hypokaliémie par vomissements = QT long = risque FV (surveillance ECG). Les antibiotiques ne sont PAS indiqués initialement : ils n'ont aucun effet sur les toxines préformées et peuvent aggraver certaines intoxications (Staphylocoque).",
+        "incorrect": "❌ Les antibiotiques sur toxines préformées = inefficaces (la toxine est déjà produite et absorbée). Forcer la réhydratation orale sur vomissements incoercibles = impossible et aggrave les vomissements.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q03",
+      "text": "En parallèle des soins, quelle investigation épidémiologique doit être déclenchée immédiatement ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-13-Q03-C1",
+          "text": "Prélèvements alimentaires",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q03-C2",
+          "text": "Attendre les résultats des analyses avant d'agir — on ne ferme pas un stand sans preuve.",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q03-C3",
+          "text": "L'épidémiologie se fait après la crise — pendant l'urgence, on soigne.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(échantillons frigorigènes gardés), prélèvements biologiques (selles, vomissements) des 3-5 cas les plus graves, questionnaire de consommation pour identifier l'aliment vecteur. Déclaration obligatoire au médecin cantonal bernois (TOXI-Alert). Fermeture du stand jusqu'à résultat.)\n\n✅ L'investigation épidémiologique et les soins sont parallèles, pas séquentiels. La fermeture préventive du stand est justifiée par le principe de précaution avant même les résultats (d'autres personnes mangent peut-être encore le même aliment). TOXI-Alert cantonal = obligation légale suisse de déclaration des TIAC (Toxi-Infections Alimentaires Collectives).",
+        "incorrect": "❌ Attendre les résultats = risquer de nouvelles victimes consommant le même aliment. L'épidémiologie en parallèle identifie l'aliment vecteur et prévient de nouvelles expositions.",
+        "naca": null
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q04",
+      "text": "Parmi les 80 personnes symptomatiques, lesquelles nécessitent une évacuation hospitalière prioritaire ? (plusieurs réponses correctes)",
+      "phase": "pma",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-13-Q04-C1",
+          "text": "Femmes enceintes (risque fœtal pour certains agents bactériens — Listeria, Salmonella)",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q04-C2",
+          "text": "Personnes immunodéprimées ou sous chimiothérapie",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q04-C3",
+          "text": "Signes de déshydratation sévère (TA < 90 mmHg systolique, confusion)",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q04-C4",
+          "text": "Tout spectateur symptomatique — l'intoxication alimentaire est toujours grave",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q04-C5",
+          "text": "Personnes âgées > 75 ans (thermorégulation déficiente, réserves physiologiques limitées)",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "Les 4 groupes à évacuer prioritairement : femmes enceintes (Listeria = risque avortement/sepsis fœtal), immunodéprimés (septicémie bactérienne sur bactériémie), déshydratation sévère (choc), personnes âgées (décompensation rapide). Les symptômes légers chez adulte jeune sain = réhydratation orale + surveillance sans hospitalisation obligatoire.",
+        "incorrect": "80 personnes hospitalisées pour vomissements simples = engorgement hospitalier injustifié. La stratification du risque est indispensable.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q05",
+      "text": "Les analyses confirment une Salmonella enteritidis. 3 jours après, 2 cas graves nécessitent une hospitalisation longue durée. L'équipe juridique du stade vous demande de ne 'pas trop documenter'. Quelle est votre position ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-13-Q05-C1",
+          "text": "Refuser catégoriquement. La documentation médicale complète est une obligation légale (droit des patients, Code Pénal suisse, LPGA).",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q05-C2",
+          "text": "Adapter légèrement la documentation pour 'simplifier' — ça protège aussi les victimes d'une procédure complexe.",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q05-C3",
+          "text": "Suivre les conseils du stade — ils ont une responsabilité légale envers leur personnel aussi.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Les rapports d'intervention et fiches patients sont des documents médicaux protégés que vous ne pouvez pas altérer sur demande d'un tiers. Informer votre hiérarchie et le médecin cantonal de cette tentative d'influence.\n\n✅ La falsification ou l'omission volontaire de documentation médicale = infraction pénale en Suisse (art. 251 CP : faux dans les titres, art. 318 CP : faux certificats médicaux). Le dossier médical est la propriété du patient. Aucune pression extérieure ne peut légalement altérer la documentation médicale. Signalement au médecin cantonal obligatoire en cas de tentative d'influence sur un dossier médical lié à un TIAC.",
+        "incorrect": "❌ 'Simplifier' la documentation = complicité de falsification de documents officiels. La protection des victimes passe par une documentation exacte, pas par son édulcoration.",
+        "naca": null
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

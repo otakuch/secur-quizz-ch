@@ -1,0 +1,67 @@
+{
+  "$comment": "Généré par scripts/build-anatomy.mjs — ne pas éditer à la main. Mètres, repère du GLB (gauche du patient = +x, face = +z).",
+  "source": {
+    "atlas": "BodyParts3D 4.0",
+    "skinPart": "FJ2810",
+    "triangles": 22379,
+    "vertices": 11401,
+    "volumeLitres": 70
+  },
+  "scope": {
+    "RA": {
+      "x": -0.1,
+      "y": 1.39,
+      "z": 0.056
+    },
+    "LA": {
+      "x": 0.099,
+      "y": 1.39,
+      "z": 0.056
+    },
+    "LL": {
+      "x": 0.091,
+      "y": 1.141,
+      "z": 0.097
+    },
+    "sternum": {
+      "x": 0,
+      "y": 1.331,
+      "z": 0.095
+    },
+    "sternumHalfLength": 0.073,
+    "clavicleInferiorBorderY": 1.415,
+    "costalMarginY": 1.181
+  },
+  "tourniquet": {
+    "woundCenter": {
+      "x": 0.09,
+      "y": 0.642,
+      "z": 0.07
+    },
+    "woundNormal": {
+      "x": -0.211,
+      "y": -0.092,
+      "z": 0.973
+    },
+    "proximalAxis": {
+      "x": 0.15,
+      "y": 0.989,
+      "z": -0.014
+    },
+    "limbAxisPoint": {
+      "x": 0.087,
+      "y": 0.644,
+      "z": -0.001
+    },
+    "limbRadius": 0.095,
+    "limbRadiusMax": 0.113,
+    "contralateralNearest": 0.101,
+    "handNearest": 0.134,
+    "kneeCenter": {
+      "x": 0.083,
+      "y": 0.461,
+      "z": -0.024
+    },
+    "kneeHalfDepth": 0.065
+  }
+}

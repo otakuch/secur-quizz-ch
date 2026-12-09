@@ -1,0 +1,296 @@
+[
+  {
+    "path": "assets/secur-quiz/anatomy/electrode-la.svg",
+    "bytes": 311,
+    "sha256": "8b8f39e1d37211d91526e9a527e7e3bb44c040ead57dea91bf3be192845f6a64"
+  },
+  {
+    "path": "assets/secur-quiz/anatomy/electrode-ll.svg",
+    "bytes": 308,
+    "sha256": "47ce7e03e8234fd6d39e82406e37baed7b1ef1353d815ccf5523cb58a3f3ae3e"
+  },
+  {
+    "path": "assets/secur-quiz/anatomy/electrode-ra.svg",
+    "bytes": 308,
+    "sha256": "7e0bd9e8066799ac4ca6d0e9695e8d53a67726fe711fcf5bbc0d0823979a7ed8"
+  },
+  {
+    "path": "assets/secur-quiz/anatomy/mannequin-front.svg",
+    "bytes": 1181,
+    "sha256": "34c9ea18b2fe93335f2d0d9d5b20de508c8372f75c8903462340ea93855353f6"
+  },
+  {
+    "path": "assets/secur-quiz/anatomy/orbit-guide.svg",
+    "bytes": 280,
+    "sha256": "8938a2e26ded14ec4fc273d6ab6b9ff0df66228401d92af09abc16bade1e0662"
+  },
+  {
+    "path": "assets/secur-quiz/brand/logo-dark.svg",
+    "bytes": 656,
+    "sha256": "c234c4ab40b46605f28153143a938575559f8cd23bce1ff142b61de3fff5e71e"
+  },
+  {
+    "path": "assets/secur-quiz/brand/logo-light.svg",
+    "bytes": 656,
+    "sha256": "34dcdef8c9ac79fc2ff429bf09ed15e4761f98c8eeeddffe6f65b7d76b540861"
+  },
+  {
+    "path": "assets/secur-quiz/brand/mark.svg",
+    "bytes": 348,
+    "sha256": "da4dfac39604c3313e4136dca661336edeee94a67587b24222f523a32db2617e"
+  },
+  {
+    "path": "assets/secur-quiz/flashcards/frame-back.svg",
+    "bytes": 473,
+    "sha256": "54f595605da201ad1e5cd206ad8abfe48904ee554e7434dc7b4e8f6e38dc785b"
+  },
+  {
+    "path": "assets/secur-quiz/flashcards/frame-front.svg",
+    "bytes": 360,
+    "sha256": "4eb827ca4f0a78dc779cff76c3c2b19a0dd5fcb9ea040c3f34968382bb8df423"
+  },
+  {
+    "path": "assets/secur-quiz/icons/airway.svg",
+    "bytes": 223,
+    "sha256": "686e72ddd384fa69363c3f9e0c8d2752e13881e20770adf35e0ade98262f1da9"
+  },
+  {
+    "path": "assets/secur-quiz/icons/breathing.svg",
+    "bytes": 267,
+    "sha256": "49bea87e621d6186b99897f364281b8b087c7ec6295e72fac22cf472db6542e7"
+  },
+  {
+    "path": "assets/secur-quiz/icons/calendar.svg",
+    "bytes": 272,
+    "sha256": "4b301361663e54979fdf2bda4ca7a5284aed6e36e2d52faaf0cf9f083a57cccd"
+  },
+  {
+    "path": "assets/secur-quiz/icons/catastrophe.svg",
+    "bytes": 223,
+    "sha256": "465f6c2bc9b3449b48503f4da3c83174c3727be79272d9eaf238c1784f23e9a2"
+  },
+  {
+    "path": "assets/secur-quiz/icons/check.svg",
+    "bytes": 232,
+    "sha256": "40a5c681b75ce60a730abb2c8097af39f666eae8669b637bc18bff0b1d9f35ec"
+  },
+  {
+    "path": "assets/secur-quiz/icons/circulation.svg",
+    "bytes": 248,
+    "sha256": "7e2a477096a35e5a671978306105831915f7ff2c503df7b6cf4e8c9da111b95b"
+  },
+  {
+    "path": "assets/secur-quiz/icons/debrief.svg",
+    "bytes": 221,
+    "sha256": "d30cc170727b05dd4a067ef29ddc44160ed960b1ab0e8798fe4c2b2317cc97d2"
+  },
+  {
+    "path": "assets/secur-quiz/icons/disability.svg",
+    "bytes": 233,
+    "sha256": "a7c0155cab1cd9a545facd659e75363a66f56321c9ddade821e57c45dbdbfec1"
+  },
+  {
+    "path": "assets/secur-quiz/icons/export.svg",
+    "bytes": 222,
+    "sha256": "c281c361df4df502a79856fa26ede83815e149974e5ebf1e7993d51151adf0ac"
+  },
+  {
+    "path": "assets/secur-quiz/icons/exposure.svg",
+    "bytes": 253,
+    "sha256": "efb0bd268ddd6f46cc6ed40494dea169b321f4fc67657ffdc6abe419af248918"
+  },
+  {
+    "path": "assets/secur-quiz/icons/flashcards.svg",
+    "bytes": 291,
+    "sha256": "f73e16ba48f710e8caeb47cebcba42547f104028403307d1ec4a303dab50365f"
+  },
+  {
+    "path": "assets/secur-quiz/icons/formateur.svg",
+    "bytes": 241,
+    "sha256": "fe2191eb6562b47d09dcbfb94044ea5a2181f513b39a235506f2c1cab6749597"
+  },
+  {
+    "path": "assets/secur-quiz/icons/groups.svg",
+    "bytes": 324,
+    "sha256": "0a0014570e32f09eccc9641242085093db87343769c7bd9597e6a65fd6130284"
+  },
+  {
+    "path": "assets/secur-quiz/icons/help.svg",
+    "bytes": 259,
+    "sha256": "190b2ddcba476efa43a0add9fec7075aa36b23fc358e15dacb14645aacd7857d"
+  },
+  {
+    "path": "assets/secur-quiz/icons/home.svg",
+    "bytes": 216,
+    "sha256": "305efb973f9aed4cef6a9907f3a9175ce8859f1f147aae45883ff27b288d677d"
+  },
+  {
+    "path": "assets/secur-quiz/icons/intervention.svg",
+    "bytes": 324,
+    "sha256": "92d9eb0be5aec374a378f39a9939dc9b03525ce66e1876630c852af2c0641e51",
+    "modified": "croix du véhicule remplacée par une bande horizontale (emblème protégé, RS 232.22)",
+    "originalSha256": "625cabe5376a664a71ef70216da1b657de8bdfca34ed080ac11a084857ded5b2"
+  },
+  {
+    "path": "assets/secur-quiz/icons/lock.svg",
+    "bytes": 268,
+    "sha256": "9622625fd7dc8dab6e415f027027c2f720b16703a9bb675a83b48eb96933894f"
+  },
+  {
+    "path": "assets/secur-quiz/icons/methane.svg",
+    "bytes": 267,
+    "sha256": "8449cf1f55de8e7113b83546612a1cb18e79cd7d920379f97d8ab4fb526c07ff"
+  },
+  {
+    "path": "assets/secur-quiz/icons/offline.svg",
+    "bytes": 270,
+    "sha256": "525b3667ae89bc08d1ef0f053f6722741f750e97be9fb753e60cf87e8747db58"
+  },
+  {
+    "path": "assets/secur-quiz/icons/pma.svg",
+    "bytes": 225,
+    "sha256": "b1a6937e97d36f8205c4c435ee2fe438cd69e78c8160aaa301e6396447a0f3c1"
+  },
+  {
+    "path": "assets/secur-quiz/icons/practice.svg",
+    "bytes": 232,
+    "sha256": "35f57a957434b7f57e6191df689946dfe063c928652a7490115fedd3d0d34219"
+  },
+  {
+    "path": "assets/secur-quiz/icons/profile.svg",
+    "bytes": 243,
+    "sha256": "3608e8bbeb52f23096ced1947fc6e9e3443e04b58685c4be2983ce9c00b62428"
+  },
+  {
+    "path": "assets/secur-quiz/icons/progress.svg",
+    "bytes": 224,
+    "sha256": "d5b790c798a5cc1037040831ec3abb24ebc7245115f3f527b22184089b7160ae"
+  },
+  {
+    "path": "assets/secur-quiz/icons/recenter.svg",
+    "bytes": 255,
+    "sha256": "681b1fedbe105a35ee44eaf2d52bb40f630376ea6f0c1ca176737e3187e3a0a3"
+  },
+  {
+    "path": "assets/secur-quiz/icons/review.svg",
+    "bytes": 215,
+    "sha256": "72d9ed9ce5ae5134752458aa0feb944bd3a9a1151f326afe6e8fca7f7d980ffd"
+  },
+  {
+    "path": "assets/secur-quiz/icons/rotate.svg",
+    "bytes": 217,
+    "sha256": "13d477140784316ea3ca5be10b5526bc5d9a059e6acdcf8fdb3629382077eea1"
+  },
+  {
+    "path": "assets/secur-quiz/icons/scope.svg",
+    "bytes": 272,
+    "sha256": "55b3931d9d40f91d0886248e09dede849a43fc047e8bbfa7ddee93190a5a56b5"
+  },
+  {
+    "path": "assets/secur-quiz/icons/sprite.svg",
+    "bytes": 7513,
+    "sha256": "a30b87b5fc3f6f5772002b39a8527d77897d8f913f940650c82d13f1343cea6d",
+    "modified": "croix du véhicule remplacée par une bande horizontale (emblème protégé, RS 232.22)",
+    "originalSha256": "282a349a1f89069c959c366ffe985f4840e37bc4815fd595fe012df2cd984efb"
+  },
+  {
+    "path": "assets/secur-quiz/icons/start.svg",
+    "bytes": 238,
+    "sha256": "ae38a33397fbaa5280a4361daa8bb7983ebc891f13b3186bb93d4a86664605de"
+  },
+  {
+    "path": "assets/secur-quiz/icons/sync.svg",
+    "bytes": 256,
+    "sha256": "5a1ad90f4d34c997d0a3bb84b1bdc99d3c5e06995cacf5eb4a6134c5c3c436a8"
+  },
+  {
+    "path": "assets/secur-quiz/icons/tracer.svg",
+    "bytes": 235,
+    "sha256": "a38738f748e2bc60ae68e46e96fe55cd90204bd85830cb769d4f4eeb321bf890"
+  },
+  {
+    "path": "assets/secur-quiz/icons/zoom-in.svg",
+    "bytes": 243,
+    "sha256": "856972573656d65cedfe6169f8ed464d159c5d93d0fe0ee842802c0661c44342"
+  },
+  {
+    "path": "assets/secur-quiz/icons/zoom-out.svg",
+    "bytes": 236,
+    "sha256": "7c92e3a4b9e908626107600d6685487aea2796898bd0f7cc736f94c0f4f0390c"
+  },
+  {
+    "path": "assets/secur-quiz/monitor/grid.svg",
+    "bytes": 554,
+    "sha256": "c26110637d6590ec64100aed8cdd19e1479db1c4828ef820c8c06494759540f6"
+  },
+  {
+    "path": "assets/secur-quiz/photos/intervention-routiere-400.webp",
+    "bytes": 19202,
+    "sha256": "05eadbe371bd94b46faec43751fe9619052000c886a3b356d6d8af0bceaa69ec"
+  },
+  {
+    "path": "assets/secur-quiz/photos/intervention-routiere-800.webp",
+    "bytes": 59786,
+    "sha256": "1e3ec1dd16c583ae2bf9cb8b76b19839e7a586841287fe679a0c5b95cc37c46c"
+  },
+  {
+    "path": "assets/secur-quiz/photos/materiel-monitorage-400.webp",
+    "bytes": 6610,
+    "sha256": "fd402a174ab20e6f785cb906bcf29f2f63604e70725c1b92c0e0b91e58130acc"
+  },
+  {
+    "path": "assets/secur-quiz/photos/materiel-monitorage-800.webp",
+    "bytes": 15510,
+    "sha256": "dadeac4f3d92d8e784f3436a77e5af6c70d7f9f4146f11413d02a5d9e4f7f6a5"
+  },
+  {
+    "path": "assets/secur-quiz/photos/poste-medical-avance-400.webp",
+    "bytes": 18680,
+    "sha256": "0d66fa72448be59fc7f439e3929ef61b43fa6827680cb9bbb31a3fca2cf50c3a"
+  },
+  {
+    "path": "assets/secur-quiz/photos/poste-medical-avance-800.webp",
+    "bytes": 59720,
+    "sha256": "e1598afe2be4a28cb99871bb71fa58f43b0f5e2a7cfaed190e3d492ea301ab92"
+  },
+  {
+    "path": "assets/secur-quiz/photos/secours-alpin-400.webp",
+    "bytes": 18410,
+    "sha256": "c24d52e2e759796d0c820d9900cb6907262f7ca70e23d53eca6f27510b39f1c9"
+  },
+  {
+    "path": "assets/secur-quiz/photos/secours-alpin-800.webp",
+    "bytes": 50996,
+    "sha256": "20432209115d32e4c2daa3a5a65050e6ec8b447fb5b358c3979c3cb77aa16feb"
+  },
+  {
+    "path": "assets/secur-quiz/pwa/favicon.svg",
+    "bytes": 348,
+    "sha256": "da4dfac39604c3313e4136dca661336edeee94a67587b24222f523a32db2617e"
+  },
+  {
+    "path": "assets/secur-quiz/pwa/icon-192-maskable.png",
+    "bytes": 1906,
+    "sha256": "28d495eead8bfdf7fe537063053099b4c847f16d0351aa1dfcd68689cebd5121"
+  },
+  {
+    "path": "assets/secur-quiz/pwa/icon-192.png",
+    "bytes": 2261,
+    "sha256": "04fa973a275305a2c2b2d5196749c870eec4214b544451e034e9d0d442a2647b"
+  },
+  {
+    "path": "assets/secur-quiz/pwa/icon-512-maskable.png",
+    "bytes": 5024,
+    "sha256": "2b3262626a2286db42de7e716a1d112240f8cbd371ced72549eb859db3c5984b"
+  },
+  {
+    "path": "assets/secur-quiz/pwa/icon-512.png",
+    "bytes": 6319,
+    "sha256": "9e52d3daa6f38a94abc428b04ebd02f9b8f756c375fe6b0cb9a475ab7de907e9"
+  },
+  {
+    "path": "assets/secur-quiz/ui/topography.svg",
+    "bytes": 377,
+    "sha256": "af01e5e52d5e67a722407669da6f130fe1f2d80cddebee15bdc0a6b252cacb3d"
+  }
+]

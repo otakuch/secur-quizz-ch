@@ -1,0 +1,369 @@
+{
+  "id": "CAT-06",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Inondation soudaine — Quartier des Îles, Sion",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 8 min",
+    "weather": "Orage violent, 68 mm/h de pluie, nuit, 18°C",
+    "incident": "Rupture d'une digue secondaire du Rhône suite aux pluies exceptionnelles. Crue rapide (60 cm en 20 min) du quartier résidentiel des Îles. Nombreux habitants piégés aux étages.",
+    "estimatedVictims": "~25 victimes directes (hypothermie, noyade, traumatismes). ~200 personnes à évacuer.",
+    "description": "La police cantonale valaisanne coordonne les secours. Les sapeurs-pompiers sont sur zone avec des bateaux. Vous êtes la première ambulance à la périphérie de la zone inondée. L'eau est froide (14°C) et rapide."
+  },
+  "questions": [
+    {
+      "id": "CAT-06-Q01",
+      "text": "Vous êtes en périphérie. L'eau monte encore. Quelle est votre position d'attente et que faites-vous ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q01-C1",
+          "text": "Rester en zone sèche et sécurisée.",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q01-C2",
+          "text": "Wader dans l'eau pour rejoindre les victimes — leur état est trop urgent pour attendre.",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q01-C3",
+          "text": "Attendre que l'eau redescende avant toute intervention — la sécurité prime.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Établir le PMA en zone froide. Coordonner avec les pompiers pour la sortie des victimes par bateau. Préparation du matériel hypothermie (couvertures alu, chaleur active si disponible). Ne jamais entrer dans l'eau sans équipement et formation spécifique sauvetage aquatique.\n\n✅ Jamais entrer dans l'eau sans formation sauvetage aquatique et équipement (combinaison, gilet). L'eau à 14°C incapacite en quelques minutes. Le sauvetage aquatique appartient aux pompiers et aux équipes Sauvetage Vaud/Valais formées. Votre PMA en zone sèche accueillera les victimes extraites.",
+        "incorrect": "❌ Entrer dans une eau froide et rapide = risque de noyade du secouriste. Attendre complètement = victimes en hypothermie progressive sans soins à la sortie.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q02",
+      "text": "Victime sortie par bateau : femme 78 ans, 45 min dans l'eau à 14°C. T° centrale estimée 28°C. GCS 9, FC 42, FR 8. Triage et protocole hypothermie ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 42,
+        "spo2": 88,
+        "bp": {
+          "systolic": 78,
+          "diastolic": 44
+        },
+        "rr": 8,
+        "gcs": 9,
+        "ecg": "sinusal",
+        "state": "hypothermie sévère, apathique"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q02-C1",
+          "text": "ROUGE — hypothermie profonde stade III (T° 28°C).",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q02-C2",
+          "text": "JAUNE — hypothermie légère, réchauffer avec couvertures chauffantes standards et observer.",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q02-C3",
+          "text": "ROUGE — RCP immédiate, la FC 42 est incompatible avec la vie.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Manœuvres douces uniquement (risque FV sur mobilisation brutale). Couverture isolante, chaleur externe progressive (JAMAIS chauffer brutalement). Monitoring ECG continu. Hélitreuillage vers CHUV ou Inselspital pour réchauffement par circulation extracorporelle (ECMO).\n\n✅ Hypothermie profonde (≤30°C) = stade III : coma, bradycardie extrême, mais la personne VIVE ne se noie pas dans ses soins si gérée correctement. FC 42 est une bradycardie hypothermique, PAS un ACR. Mobilisation douce = prévention de la FV par défibrillation ventriculaire (la plus redoutée). Réchauffement actif externe progressif. Seul le réchauffement par CEC/ECMO est définitif pour T° <30°C.",
+        "incorrect": "❌ FC 42 + T° 28°C = hypothermie, pas ACR. Réchauffer brutalement = vasodilatation périphérique soudaine + hypotension fatale (afterdrop). RCP immédiate n'est indiquée que si T° < 25°C et absence de signes de vie.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-brulures-bsc-geneve",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q03",
+      "text": "Adolescent 16 ans, semi-noyade (eau inhalée/ingérée), agité, SpO₂ 92%, toux persistante, TA 88/52. Il dit se sentir 'mieux que tout à l'heure'. Quel piège clinique ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 92,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 52
+        },
+        "rr": 22,
+        "gcs": 14,
+        "ecg": "sinusal_tachy",
+        "state": "semi-noyade, agité"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q03-C1",
+          "text": "OAP (Œdème Aigu Pulmonaire) post-noyade différé : une amélioration initiale ne signifie pas la guérison.",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q03-C2",
+          "text": "Il va mieux — laisser partir avec ses parents sous surveillance familiale.",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q03-C3",
+          "text": "Traiter uniquement la SpO₂ avec O₂ et laisser sortir après normalisation.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Le syndrome de noyade secondaire peut apparaître 2-24h après. Hospitalisation obligatoire, surveillance 24h minimum, O₂ continu, monitoring.\n\n✅ Noyade secondaire (ou Near-Drowning Syndrome) : l'eau douce inhalée passe dans le sang par osmose → hémodilution + OAP différé jusqu'à 24h après. Toute victime de semi-noyade doit être hospitalisée 24h minimum même si cliniquement améliorée. SpO₂ 92% sous O₂ = début d'atteinte pulmonaire.",
+        "incorrect": "❌ 'Se sent mieux' après une semi-noyade est un signe trompeur classique. La noyade secondaire tue des heures après l'événement. Renvoyer à domicile = risque d'OAP nocturne fatal.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q04",
+      "text": "200 personnes évacuées sont dans un gymnase temporaire (centre d'accueil). Quelles sont les menaces sanitaires secondaires à surveiller dans les 48 heures ? (plusieurs réponses correctes)",
+      "phase": "pma",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-06-Q04-C1",
+          "text": "Hypothermie légère différée chez les personnes âgées évacuées dans le froid de la nuit",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q04-C2",
+          "text": "Contamination bactérienne cutanée (plaies ouvertes en contact avec l'eau de crue polluée)",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q04-C3",
+          "text": "Décompensation des pathologies chroniques (diabète, cardiaque) par le stress et l'absence de médicaments perdus dans l'inondation",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q04-C4",
+          "text": "Risque de paludisme — l'eau stagnante attire les moustiques vecteurs",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q04-C5",
+          "text": "Épidémie de leptospirose possible par contact avec l'eau de crue (présence de rats)",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "Hypothermie différée, infections cutanées (eaux de crue = souillées), décompensation chronique et leptospirose sont les 4 menaces documentées en post-inondation suisse. Le paludisme n'est pas endémique en Suisse — les vecteurs (Anopheles) ne sont pas présents à cette altitude/latitude.",
+        "incorrect": "Le paludisme est absent de Suisse. Leptospirose (bactérie transmise par les urines de rongeurs dans l'eau) est un risque réel post-inondation, même en Suisse.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q05",
+      "text": "Un enfant de 3 ans est signalé disparu. Les pompiers ont quadrillé la zone. Comment organisez-vous la coordination médico-sécuritaire pour la recherche ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q05-C1",
+          "text": "PC unique sous commandement police cantonale.",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q05-C2",
+          "text": "Chaque service (police, pompiers, SMUR) gère sa propre recherche — la coordination vient ensuite.",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q05-C3",
+          "text": "Attendre le retour de l'eau pour récupérer l'enfant — pas d'action possible dans l'eau.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Transmission immédiate aux pompiers bateaux avec description précise. Préparation d'un protocole nourrisson hypothermie au PMA. Alerte hôpital pédiatrique de garde (HVC Sion). Chaque minute compte : un enfant de 3 ans dans une eau à 14°C = incapacitation en 3-5 minutes.\n\n✅ Enfant disparu en inondation = urgence vitale maximale. Un enfant de 3 ans a une surface/volume corporel défavorable et se refroidit 3x plus vite qu'un adulte. PC unique pour coordonner toutes les ressources. Protocole réanimation hypothermique pédiatrique prêt au PMA. Pré-alerte urgences pédiatriques HVC Sion pour réchauffement actif.",
+        "incorrect": "❌ La gestion en silos (chaque service seul) crée des doublons et des zones oubliées. Attendre la décrue pour un enfant = décès assuré.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q06",
+      "text": "Homme 55 ans diabétique type 1, évacué sans son insuline. Dextro 2.1 mmol/L (hypoglycémie sévère), légèrement confus. Action ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 97,
+        "bp": {
+          "systolic": 142,
+          "diastolic": 88
+        },
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient, dextro 2.1 mmol/L"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q06-C1",
+          "text": "Glucosé 40% IV bolus 50 mL si VVP possible, sinon glucagon IM.",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q06-C2",
+          "text": "Jus de fruits et biscuits — suffisant pour une hypoglycémie légère.",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q06-C3",
+          "text": "Attendre — la confusion est probablement liée au choc émotionnel, pas au sucre.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Réévaluation dextro à 15 min. Viser dextro > 4.5 mmol/L. Chercher ou commander son insuline/pompe pour éviter la rebound hyperglycémie.\n\n✅ Dextro 2.1 = hypoglycémie sévère avec signes neurologiques (confusion). Si déglutition préservée : sucre per os. Sinon : G40% IV 50 mL ou glucagon 1 mg IM. Réévaluation à 15 min. L'insuline perdue dans l'inondation doit être reconstituée rapidement (pharmacie de garde) pour éviter une hyperglycémie réactionnelle ou une acidocétose.",
+        "incorrect": "❌ Dextro 2.1 + confusion = urgence métabolique, pas 'légère'. La confusion neurologique peut évoluer vers un coma. Jus de fruits = efficace si conscient et déglutition normale, mais insuffisant sur dextro < 2.5 avec confusion.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q07",
+      "text": "La digue montre des signes de nouvelle rupture. Le PC ordonne l'évacuation immédiate du PMA. Vous avez 3 patients ROUGE en cours de soins. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q07-C1",
+          "text": "Évacuation immédiate de tous les patients ROUGE, même instables. 'La sécurité d'abord' est absolue : un PMA inondé ne peut aider personne. Maintenir les soins en mouvement (O₂, perfusion) pendant l'évacuation vers la zone froide de repli.",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q07-C2",
+          "text": "Continuer les soins sur place — une inondation prend du temps, on a quelques minutes.",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q07-C3",
+          "text": "Évacuer les VERT et JAUNE, rester avec les ROUGE qui ne peuvent pas être déplacés.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Règle absolue : la sécurité de l'équipe et des patients prime sur la continuité des soins. Un PMA inondé tue tout le monde. Maintenir les soins essentiels (perfusion, O₂) pendant l'évacuation est possible. Zone de repli identifiée à l'avance dans le plan IMV.",
+        "incorrect": "❌ Rester sur place face à une digue rompue = risque de noyade de l'équipe ET des patients. Evacuer uniquement les valides et abandonner les ROUGE = abandon éthiquement et légalement inacceptable.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q08",
+      "text": "Le bilan de l'inondation : 28 victimes dont 3 décès par noyade, 1 enfant retrouvé vivant par hypothermie sévère. Quelle information transmettez-vous au médecin cantonal valaisan dans les 24h ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q08-C1",
+          "text": "Rapport IMV complet : nombre de victimes par catégorie triage, gestes effectués, hôpitaux receveurs, heures clés, difficultés logistiques (accès, matériel hypothermie insuffisant), recommandations pour amélioration du plan cantonal d'inondation.",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q08-C2",
+          "text": "Un appel téléphonique de confirmation du nombre de décès suffit.",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q08-C3",
+          "text": "La police rédige le rapport — les secouristes ne font pas de rapport dans les IMV climatiques.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le rapport IMV est une obligation légale et une source d'amélioration des plans ORCA cantonaux. Les inondations valaisannes (1993, 2000, 2005) ont chacune modifié les procédures suite aux analyses post-événement. La documentation des manques (pas assez de matériel hypothermie, accès trop lents) alimente directement les stocks de précaution.",
+        "incorrect": "❌ Un appel téléphonique ne remplace pas un rapport structuré. La police rédige un rapport pénal/d'enquête — les secouristes rédigent le rapport médical qui est une source d'information différente et complémentaire.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

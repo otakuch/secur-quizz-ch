@@ -1,0 +1,255 @@
+{
+  "id": "IAS3-02",
+  "mode": "ias3",
+  "status": "published",
+  "title": "Traumatisme crânien — Cycliste 34 ans",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "clinical",
+    "description": "Chemin de la Forêt, Lausanne. 15h10. Cycliste sans casque retrouvé inconscient après chute. Témoin : 'il a percuté un poteau à environ 30 km/h'."
+  },
+  "questions": [
+    {
+      "id": "IAS3-02-Q01",
+      "text": "GCS 9 (Y2 V2 M5), triade de Cushing possible (HTA + bradycardie). Quelle est votre priorité absolue ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 58,
+        "spo2": 96,
+        "bp": {
+          "systolic": 178,
+          "diastolic": 102
+        },
+        "rr": 12,
+        "gcs": 9,
+        "ecg": "sinusal_brady",
+        "state": "obnubilé"
+      },
+      "choices": [
+        {
+          "id": "IAS3-02-Q01-C1",
+          "text": "Stabilisation cervicale manuelle, libération des voies aériennes, O₂ 15L/min, monitoring",
+          "correct": true
+        },
+        {
+          "id": "IAS3-02-Q01-C2",
+          "text": "Retourner le patient en PLS immédiatement",
+          "correct": false
+        },
+        {
+          "id": "IAS3-02-Q01-C3",
+          "text": "Stimuler le patient pour évaluer le GCS précisément",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Tout trauma crânien avec mécanisme violent = suspicion lésion rachidienne. Stabilisation cervicale AVANT toute mobilisation. Airway + O₂ prioritaires. La triade de Cushing (HTA-Brady-Irrégularité respi) évoque HTIC — ne pas aggraver.",
+        "incorrect": "❌ La PLS sans stabilisation cervicale est contre-indiquée sur trauma. Stimuler un patient avec HTIC peut aggraver la pression intracrânienne. Airway sécurisé et immobilisation d'abord.",
+        "naca": "NACA V – TC grave avec HTIC probable"
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-02-Q02",
+      "text": "GCS descend à 8, fréquence respiratoire à 10/min irrégulière. Pupilles : gauche 5mm peu réactive, droite 3mm. Que suspectez-vous et que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 55,
+        "spo2": 94,
+        "bp": {
+          "systolic": 185,
+          "diastolic": 108
+        },
+        "rr": 10,
+        "gcs": 8,
+        "ecg": "sinusal_brady",
+        "state": "semi-comateux"
+      },
+      "choices": [
+        {
+          "id": "IAS3-02-Q02-C1",
+          "text": "Engagement temporal probable côté gauche, ventilation assistée au BAVU, alerter SMUR en urgence chirurgicale",
+          "correct": true
+        },
+        {
+          "id": "IAS3-02-Q02-C2",
+          "text": "Mydriase bilatérale = mort cérébrale, stopper la réanimation",
+          "correct": false
+        },
+        {
+          "id": "IAS3-02-Q02-C3",
+          "text": "La différence pupillaire est normale après trauma, continuer surveillance",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Anisocorie post-trauma = engagement temporal homolatéral à la mydriase jusqu'à preuve du contraire. Ventilation assistée pour maintenir EtCO2 35-40 mmHg. Transmission chirurgie urgente (hématome épidural probable).",
+        "incorrect": "❌ Une pupille dilatée unilatérale sur TC n'est pas la mort cérébrale. C'est un signe d'alerte d'engagement temporal — engagement neurochirurgical urgent. Ne jamais arrêter sur anisocorie seule.",
+        "naca": "NACA VI – Engagement temporal, urgence neurochirurgicale"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-02-Q03",
+      "text": "SMUR intubé le patient. Vous préparez le transport. Comment immobilisez-vous le patient ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 82,
+        "spo2": 99,
+        "bp": {
+          "systolic": 152,
+          "diastolic": 88
+        },
+        "rr": 14,
+        "gcs": 8,
+        "ecg": "sinusal",
+        "state": "semi-comateux"
+      },
+      "choices": [
+        {
+          "id": "IAS3-02-Q03-C1",
+          "text": "Collier cervical rigide adapté + matelas coquille, alignement tête-tronc-membres, fixation en décrochant le DOC si nécessaire",
+          "correct": true
+        },
+        {
+          "id": "IAS3-02-Q03-C2",
+          "text": "Collier mousse souple suffit sur trauma à basse énergie",
+          "correct": false
+        },
+        {
+          "id": "IAS3-02-Q03-C3",
+          "text": "Immobiliser tête seule, les membres ne nécessitent pas de fixation sur TC isolé",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Immobilisation complète : collier rigide adapté (mesure 3 doigts) + matelas coquille aspiratif. Alignement strict corps entier. Fixation tête EN DERNIER. Transport en légère anti-Trendelenburg (15-20°) pour TC.",
+        "incorrect": "❌ 30 km/h est une cinétique significative sur TC. Le collier mousse n'offre aucune immobilisation réelle. L'immobilisation concerne l'axe corps entier, pas la tête seule.",
+        "naca": "NACA V"
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-02-Q04",
+      "text": "Durant le transport le patient convulse (mouvement tonico-clonique 45 secondes). Le médecin vous demande de préparer le midazolam. Quel rôle jouez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 78,
+        "spo2": 100,
+        "bp": {
+          "systolic": 148,
+          "diastolic": 82
+        },
+        "rr": 14,
+        "gcs": 8,
+        "ecg": "sinusal",
+        "state": "intubé"
+      },
+      "choices": [
+        {
+          "id": "IAS3-02-Q04-C1",
+          "text": "Préparer le médicament selon l'ordre médical, chronomètre, sécuriser le patient contre les chutes, aspiration prête",
+          "correct": true
+        },
+        {
+          "id": "IAS3-02-Q04-C2",
+          "text": "Administrer midazolam 5mg IV de votre propre chef : la convulsion est une urgence",
+          "correct": false
+        },
+        {
+          "id": "IAS3-02-Q04-C3",
+          "text": "Rien à faire : le patient est intubé donc les convulsions ne sont pas dangereuses",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'IAS 3 agit sous délégation médicale. Préparer + administrer sur ordre = rôle correct. Chronomètre de la crise, sécurisation physique, aspiration prête (risque vomissements même intubé si cuff insuffisant).",
+        "incorrect": "❌ L'administration de benzodiazépines sans ordre médical dépasse les compétences IAS 3 en l'absence de protocole spécifique délégué. Même en urgence, le cadre légal s'applique.",
+        "naca": "NACA VI"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-02-Q05",
+      "text": "Transmission aux urgences neurochirurgicales. Quels éléments inclure dans votre bilan ABCDE transmis ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 80,
+        "spo2": 99,
+        "bp": {
+          "systolic": 145,
+          "diastolic": 80
+        },
+        "rr": 14,
+        "gcs": 8,
+        "ecg": "sinusal",
+        "state": "intubé"
+      },
+      "choices": [
+        {
+          "id": "IAS3-02-Q05-C1",
+          "text": "Mécanisme + heure exacte, GCS initial et évolution, paramètres vitaux série, triade Cushing, anisocorie, traitement administré, heure intubation",
+          "correct": true
+        },
+        {
+          "id": "IAS3-02-Q05-C2",
+          "text": "GCS actuel uniquement, les paramètres antérieurs ne sont pas utiles au médecin recevant",
+          "correct": false
+        },
+        {
+          "id": "IAS3-02-Q05-C3",
+          "text": "Transmettre uniquement les valeurs normales pour ne pas alarmer inutilement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La transmission SBAR/ABCDE complète est capitale. L'évolution du GCS (9→8) et l'anisocorie sont des éléments pronostiques critiques. Heure ACR ou intubation permet calcul de la durée d'ischémie.",
+        "incorrect": "❌ Le médecin recevant a besoin de TOUTE la cinématique. L'évolution temporelle (GCS 9 puis 8, anisocorie apparue à T+8min) oriente le diagnostic et l'urgence chirurgicale.",
+        "naca": "NACA V-VI"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

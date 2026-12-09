@@ -1,51 +1,326 @@
-🚑 SECUR-QUIZ | Training Suite (CH)
+# 🚑 SECUR-QUIZ v4 — Training Suite (CH)
 
-SECUR-QUIZ est un simulateur interactif d'entraînement conçu pour les secouristes (Niveau IAS 3) et les intervenants en médecine de catastrophe en Suisse.
+Simulateur d'entraînement pour secouristes **IAS 3** et intervenants en **médecine de catastrophe** en Suisse.
 
-Généré dynamiquement par l'Intelligence Artificielle (API Google Gemini), ce module permet de s'entraîner sur des scénarios uniques et infinis basés sur les protocoles officiels romands et suisses.
+> **Note sur la v3 :** l'ancien README annonçait une génération de scénarios par l'API Google Gemini. Cette fonctionnalité n'existait pas dans le code livré — aucun appel réseau n'était présent. La v4 assume ce qu'elle est : **une base de scénarios validés, 100 % hors-ligne**, sans clé API ni dépendance à un service tiers. C'est un choix délibéré : du contenu médical relu par des pairs vaut mieux que du contenu généré non vérifié.
 
-✨ Fonctionnalités
+---
 
-Mode IAS 3 : Scénarios cliniques (traumatologie, urgences médicales) basés sur l'approche structurée <C>ABCDE.
+## ✨ Ce que fait l'application
 
-Mode Médecine de Catastrophe : Simulation d'événements majeurs avec gestion de scène (METHANE), triage (START) et gestion d'un Poste Médical Avancé (PMA).
+- **Mode IAS 3** — scénarios cliniques individuels, approche ABCDE.
+- **Mode Catastrophe** — gestion de scène (METHANE), triage (START), poste médical avancé (PMA), TRACER.
+- **Scope multiparamétrique** — relevé simulé des constantes (FC, SpO₂, TA, FR, GCS, tracé ECG).
+- **Débriefing par domaine** — analyse de la maîtrise par protocole, pas par mots-clés.
+- **Sessions reproductibles** — un code à 7 caractères rejoue exactement le même tirage, pour un débriefing collectif.
+- **Hors-ligne** — installable en PWA, fonctionne sans réseau (tunnels, montagne, sous-sols).
 
-Prise de Constantes (Scope) : Interface simulant un moniteur multiparamétrique (Nihon Kohden Life Scope) pour relever les constantes vitales des patients (FC, SpO2, TA, FR, GCS).
+## 🎚 Niveaux de pratique
 
-Débriefing Instructeur IA : Correction immédiate après chaque décision et calcul du score NACA estimé.
+Au lancement, l'utilisateur déclare son cadre d'intervention. Ce n'est pas un réglage de difficulté :
 
-Analyse Pédagogique : À la fin de la session, l'application analyse les erreurs et propose des domaines d'amélioration ciblés (ex: Protocole Brûlures PICA, Triage, METHANE).
+- **Secouriste (IAS 3)** — les questions exigeant un acte médical délégué sont écartées. Le programme IAS 3 s'exerce *sans acte médical professionnel* ; entraîner un secouriste sur une intubation ou une posologie serait trompeur sur son cadre légal d'intervention.
+- **Professionnel de la santé** — corpus complet, gestes délégués et thérapeutiques compris.
 
-🚀 Installation & Déploiement
+Le niveau `sante` est un sur-ensemble : 26 questions sur 283 lui sont réservées. Les questions portant sur la *limite* de compétence (« ne pas administrer sans ordre médical ») restent au niveau secouriste — c'est précisément ce qu'il doit savoir.
 
-Cette application est une Single Page Application (SPA) fonctionnant entièrement côté client (Vanilla JS, HTML, Tailwind CSS). Elle ne nécessite aucun serveur backend complexe.
+## 📊 Contenu
 
-Prérequis
+| | Cas | Questions |
+|---|---|---|
+| IAS 3 publiés | 8 | 40 |
+| Catastrophe publiés | 14 | 123 |
+| **Récupérés** (statut `draft`) | 8 | 120 |
+| **Total** | **30** | **283** |
 
-Pour utiliser la génération de scénarios, chaque utilisateur doit fournir sa propre Clé API Gemini (gratuite) via l'interface de l'application. La clé est stockée localement dans le navigateur (localStorage) et n'est jamais transmise à des tiers.
+Les cas `draft` proviennent de jeux de données présents dans la v3 mais **jamais chargés par l'application** — 120 questions écrites puis perdues. Ils sont conservés hors rotation tant qu'un instructeur ne les a pas relus (`reviewed: true`).
 
-Hébergement via GitHub Pages
+## 🏗 Architecture
 
-Ce projet est prêt à être hébergé gratuitement via GitHub Pages :
+```
+content/                  Contenu pédagogique — un JSON par cas
+  index.json              Index léger (14 Ko), seul fichier chargé au démarrage
+  taxonomy.json           Référentiel des domaines pédagogiques
+  ias3/ catastrophe/      Cas chargés à la demande
 
-Forkez ou clonez ce dépôt sur votre compte GitHub.
+src/
+  content/schema.ts       Contrat Zod — validé en CI
+  engine/rng.ts           PRNG déterministe (sessions partageables)
+  engine/session.ts       Moteur : rotation, correction, analyse (TS pur, sans DOM)
 
-Allez dans les Settings (Paramètres) de votre dépôt.
+scripts/
+  migrate.mjs             Extraction depuis le monolithe v3
+  lint-content.mjs        Garde-fou pédagogique (voir ci-dessous)
 
-Dans la section Pages, choisissez la branche main et le dossier /root.
+tests/                    21 tests — moteur + conformité du contenu
+```
 
-Sauvegardez. Votre simulateur sera en ligne et accessible via une URL publique en quelques minutes !
+Le moteur ne touche pas au DOM : il est testable en CI et survivrait à un changement d'UI.
 
-📚 Sources & Doctrine Médicale
+## 🩹 Débriefing : les fragilités avant le score
 
-Les corrections de l'intelligence artificielle sont contraintes par les recommandations de :
+Le débriefing n'ouvre pas sur « 8/10 ». Un score en tête de page devient la seule chose retenue ; ce qui fait progresser, c'est de savoir **quoi reprendre**. L'ordre est donc : fragilités cliniques, puis maîtrise par domaine, puis total en encart de bas de page. Chaque fragilité porte une passerelle « Réviser ce domaine » qui ouvre un paquet de cartes filtré. `tests/ui.test.tsx` vérifie cet ordre dans le DOM.
 
-SRC (Swiss Resuscitation Council)
+## ⚠️ Le garde-fou pédagogique
 
-IAS (Interassociation de sauvetage)
+`npm run content:lint` mesure un défaut qu'aucun test classique n'attrape : **le biais de longueur**.
 
-Protocoles PICA / HUG (Gestion des événements majeurs, TRACER, et protocoles de brûlures de la Brigade Sanitaire Cantonale de Genève).
+Dans le contenu hérité de la v3, la bonne réponse est la plus longue dans **258 questions sur 259 (100 %)** — le hasard donnerait 33 %. Ratio de longueur : **2,68×**. Un stagiaire obtient un sans-faute en cliquant sur le pavé le plus gros, sans lire l'énoncé.
 
-⚠️ Avertissement Légal
+Le linter échoue tant que ce taux dépasse 50 %. La correction consiste à **déplacer la justification détaillée dans `feedback.correct`** — où elle est pédagogiquement utile — et à réécrire des distracteurs plausibles de longueur comparable.
 
-Cette application est un outil d'entraînement théorique et ludique. Elle ne remplace en aucun cas une formation certifiante officielle ou le jugement clinique d'un professionnel de la santé sur le terrain. L'auteur et les contributeurs déclinent toute responsabilité quant à l'utilisation des informations générées par ce simulateur lors de véritables interventions médicales.
+```bash
+npm run content:lint          # rapport synthétique
+npm run content:lint:strict   # tous les avertissements, question par question
+npm run content:balance       # déplace les justifications vers le débriefing
+```
+
+### État actuel de la dette
+
+| | v3 héritée | aujourd'hui |
+|---|---|---|
+| Bonne réponse la plus longue | 258/259 (100 %) | 165/259 (64 %) |
+| Ratio de longueur | 2,68× | **1,55×** (cible ≤ 1,6) |
+
+`content:balance` a traité 134 questions en déplaçant la justification vers `feedback.correct` — **aucun texte supprimé, seulement relocalisé**.
+
+Les 165 restantes relèvent d'un défaut différent : la bonne réponse *énumère plusieurs actions justes* quand les distracteurs n'en proposent qu'une. Les découper supprimerait du contenu clinique. Elles demandent un arbitrage médical — conversion en réponses multiples, ou distracteurs de richesse comparable.
+
+La CI utilise un **cliquet** (`content/.length-bias-baseline.json`) : elle échoue si la dette augmente, pas tant qu'elle existe. Après chaque lot de corrections, abaisser le chiffre de référence.
+
+### Ordre du pipeline
+
+⚠️ `content:migrate` régénère depuis le monolithe v3 et **écrase le contenu curé**. Ne jamais le lancer seul :
+
+```bash
+npm run content:rebuild   # migrate → balance → lint, dans cet ordre
+```
+
+## 🗂 Mode révision (cartes)
+
+Un troisième mode, distinct des scénarios : la carte demande de **restituer** la conduite avant de la découvrir, sans propositions à comparer.
+
+- Filtrable par domaine d'exercice et par thème pédagogique
+- Paquet composé selon le niveau déclaré
+- Auto-évaluation « acquis / à revoir » ; une carte ratée est réinsérée quelques positions plus loin — assez pour que d'autres s'intercalent, pas assez pour ne jamais la retravailler
+- Clavier : `Espace` retourne, `1` à revoir, `2` acquis
+
+**Effet secondaire utile :** la restitution ne présente aucun distracteur, donc le biais de longueur du corpus hérité n'a aucune prise sur ce mode. En attendant la réécriture des propositions, la révision teste déjà la connaissance réelle.
+
+L'auto-évaluation est un choix assumé : corriger automatiquement du texte libre médical produirait une précision illusoire.
+
+## 🩺 Le scope au poste médical avancé
+
+Le comportement du moniteur diffère selon la phase, parce que la situation clinique diffère :
+
+| | Intervention individuelle (IAS 3) | Poste médical avancé |
+|---|---|---|
+| Relevé des constantes | **aide facultative** | exigé avant de répondre |
+| Le scope reste branché | oui, d'une question à l'autre | non, nouveau patient à chaque fois |
+| Patient | le même du début à la fin | change à chaque question |
+| Comparaison | écart depuis le relevé précédent | écart en cas de réévaluation |
+
+**En intervention individuelle, le scope est une aide, pas une étape.** Toutes les questions se répondent sans lui. Une fois branché il le reste : on ne rebranche pas un monitorage sur le même patient à chaque décision. Et comme les constantes évoluent au fil de la prise en charge — IAS3-01 passe de 98 à 104, puis 48, puis l'arrêt, puis 72 après RACS — l'écart affiché rend visible l'effet des gestes posés.
+
+En IAS 3, l'interface le dit explicitement (« Aide facultative », bouton secondaire, mention « non requis pour répondre ») : sans cela, le stagiaire croit devoir poser le scope à chaque question et prend l'habitude d'attendre l'instrument avant de décider.
+
+**Pourquoi l'exiger au PMA.** Au PMA, chaque patient arrive inconnu et l'évaluation *est* la décision de triage — on ne classe pas quelqu'un sur une impression. En intervention individuelle, le patient est sous les yeux depuis le début : consulter le scope reste un choix.
+
+**Identité patient.** Le moniteur affiche en permanence de qui il s'agit. Au PMA, attribuer à un patient les constantes d'un autre est une erreur réelle, et une interface qui ne distingue pas les patients l'encourage.
+
+**Réévaluation.** Quand un patient déjà vu revient (« Réévaluation Patient A après 15 min »), l'écart avec le relevé précédent s'affiche. La flèche donne le sens de la variation, la couleur son interprétation clinique — les deux ne coïncident pas : une FC qui descend de 144 à 88 baisse (▼) et c'est une amélioration.
+
+Le rapprochement repose sur `patientRef`, extrait de l'énoncé à la migration. Non identifié → `null`, et la comparaison est simplement désactivée : mieux vaut aucune tendance qu'un rapprochement entre deux patients différents.
+
+## 🖐 Exercices pratiques 3D (niveau secouriste)
+
+Deux gestes du programme ne se testent pas honnêtement par QCM : **poser un garrot** et **brancher un scope 3 brins**. Ils consistent à choisir un endroit sur un corps, pas une phrase dans une liste. Ils ont donc leur propre format, sur un modèle 3D orientable.
+
+- **Scope 3 brins** — codage **IEC** (norme suisse et européenne) : rouge = bras droit, jaune = bras gauche, vert = jambe gauche. Le codage AHA nord-américain est différent, et la confusion est réelle chez qui a été formé sur du matériel importé. Le sternum est une zone à laisser libre (palettes de défibrillation, compressions).
+- **Garrot sur cuisse** — environ 5–7 cm au-dessus de la plaie, sur le membre blessé, jamais sur une articulation. Poser sur la plaie, sur le genou ou sur la cuisse saine déclenche un message dédié plutôt qu'un simple « faux ».
+
+**L'inversion rouge/jaune est sanctionnée.** Chaque électrode est évaluée contre *sa* cible, jamais contre la plus proche : trois électrodes bien placées mais interverties donnent un tracé faux, et l'exercice le dit.
+
+**Séparation stricte.** Toute la correction vit dans `src/engine/placement.ts`, en géométrie pure — testée sans navigateur, et valable quelle que soit l'interface de saisie. La 3D ne fait que convertir un clic en coordonnées.
+
+**Dégradation.** Sans WebGL, l'exercice affiche les repères décrits au lieu de planter : une tablette ancienne en salle de formation ne doit pas bloquer la séance. Le mannequin (≈ 390 Ko) est précaché à l'installation : l'atelier fonctionne hors ligne. Three.js, lui, n'est chargé qu'à l'ouverture d'un exercice.
+
+### Lisibilité des indications
+
+Les libellés du moniteur (FC, SpO₂, PNI…) étaient à **4,18:1** de contraste, sous le seuil WCAG AA — d'autant plus pénalisant qu'ils sont en très petit corps et fortement interlettrés. Chaque libellé reprend désormais **la couleur de son canal** (7:1 à 12:1), selon la convention des moniteurs : lisible *et* identifiable d'un coup d'œil, sans légende séparée.
+
+Rappel : toute couleur destinée au canvas doit passer par `canvasColor()`. Le contexte 2D n'interprète pas les variables CSS et ignore l'affectation **sans lever d'erreur**, laissant un tracé noir sur fond noir.
+
+### ⚠️ Emblème protégé
+
+**Aucune croix rouge ne doit apparaître dans cette application.** La croix rouge sur fond blanc est protégée par les Conventions de Genève et, en Suisse, par la loi fédérale sur la protection de l'emblème. Son usage par un tiers constitue une infraction — y compris à but pédagogique, non lucratif, et sans intention de tromper.
+
+Une croix rouge a été observée sur une capture d'écran de l'application. Elle ne provenait pas de ce dépôt, mais l'association « secours → croix rouge » est spontanée et le motif peut réapparaître. `tests/emblem.test.ts` fait échouer la CI si un glyphe en croix ou un SVG rouge en forme de croix entre dans les sources.
+
+Pour évoquer le secours sans l'emblème : bandes rétroréfléchissantes, couleurs de triage START, orange véhicule, étoile de vie (celle-ci n'est pas protégée en Suisse, mais l'est aux États-Unis — à vérifier avant tout usage).
+
+### ⚠️ Emblèmes protégés
+
+La croix rouge sur fond blanc, le croissant rouge et le cristal rouge sont protégés par les Conventions de Genève et, en Suisse, par la **loi fédérale concernant la protection de l'emblème et du nom de la Croix-Rouge (RS 232.22)**. Leur usage par un tiers est illicite, même décoratif — et d'autant plus problématique dans une application de secours, où la confusion avec un service protégé est la plus plausible.
+
+Une croix rouge est apparue dans une version de l'interface. `tests/emblem.test.ts` interdit désormais tout glyphe de croix, toute croix construite en `clip-path`, et tout nommage évoquant l'emblème.
+
+Pour signaler le domaine médical, utiliser la couleur, la typographie ou le vocabulaire du triage — jamais l'emblème.
+
+### Dimensionnement responsive de la carte
+
+Une capture mobile a montré une carte occupant près de 60 % de l'écran pour une question de deux lignes, l'énoncé flottant au centre d'un vide considérable. La cause était structurelle : la carte était en `flex: 1` dans une colonne à `100dvh`, donc **contrainte de remplir l'espace restant quel que soit son contenu**. Une carte physique ne s'étire pas pour occuper la table.
+
+Elle se dimensionne désormais sur son contenu, entre deux bornes :
+
+| | Plancher | Plafond | Largeur |
+|---|---|---|---|
+| Mobile (≤ 560 px) | 17 rem | 72 dvh | pleine |
+| Desktop | 24 rem | 38 rem | 460 px |
+| Large (≥ 900 px) | 24 rem | 38 rem | 560 px |
+
+Sur mobile, l'énoncé cale en haut de la zone de lecture plutôt qu'au centre : sur un écran haut, un centrage optique rejette le texte loin du regard. Les raccourcis clavier (`Espace`, `1`, `2`) disparaissent sur pointeur grossier. `tests/card-layout.test.ts` verrouille l'ensemble.
+
+### Deux faces, deux matériaux
+
+Le recto est une fiche blanche à bande perforée (talon d'étiquette de triage) ; le verso, une fiche PMA réglée sur fond vert clinique très dilué. Le côté où l'on se trouve se lit instantanément, sans avoir à lire le contenu — un liseré de 4 px ne suffisait pas.
+
+Chaque face porte son titre : « Question » au recto, « Conduite attendue » au verso.
+
+**Contraste.** Les composants de ce type posent souvent du texte blanc sur un pastel — un motif courant qui tombe autour de 1,9:1, très en dessous du seuil AA. Ici le verso teinté à 8 % donne 15,8:1 pour le corps de texte et 4,8:1 pour le titre.
+
+### Retournement de carte
+
+Le retournement est fait en **CSS 3D, pas en WebGL**. Sur un moteur 3D, le texte devient une texture : flou au zoom, non sélectionnable, invisible aux lecteurs d'écran, et il faut embarquer ~600 Ko de moteur. En CSS 3D, la carte est du texte réel qui tourne — pour zéro kilo-octet.
+
+**Toute la carte est cliquable.** Sur tablette, et a fortiori avec des gants, viser un bouton coûte plus cher que toucher la carte. Les boutons conservent leur action propre : les clics qui en proviennent sont filtrés, sinon « Acquis » déclencherait aussi un retournement.
+
+Conséquence à gérer : les deux faces coexistent dans le DOM. Sans précaution, le clavier atteindrait les boutons du verso avant le retournement. La face tournée est donc `aria-hidden` et ses boutons `disabled`.
+
+### Effets graphiques de la carte
+
+Les effets viennent des objets du métier, pas d'un registre décoratif générique : bande perforée du talon d'étiquette de triage au recto, réglure de fiche PMA au verso, reflet rétroréfléchissant qui traverse la face au retournement, et décollement de l'ombre pendant la rotation.
+
+**Piège CSS à connaître.** Les deux états portaient le même `animation-name` :
+
+```css
+.card-flip[data-face='front'] .card-flip__inner,
+.card-flip[data-face='back']  .card-flip__inner { animation: card-turn 0.58s; }
+```
+
+Une animation CSS ne redémarre pas quand le sélecteur change mais que les propriétés d'animation calculées restent identiques. Le reflet et le décollement ne jouaient donc **qu'au montage**, jamais aux retournements. La relance est aujourd'hui pilotée par `data-turn`, absent tant qu'aucun retournement n'a eu lieu, puis alterné. `tests/ui.test.tsx` verrouille ce comportement.
+
+L'épaisseur du paquet est portée par `data-depth` : deux plans esquissés derrière la carte, qui s'effacent sur les trois dernières. Le nombre de cartes restantes se lit ainsi sans compteur.
+
+### Lisibilité du moniteur
+
+Les libellés de paramètres portent la couleur de leur canal, comme sur un moniteur réel : c'est ce qui relie un chiffre à sa courbe. Ils étaient auparavant en gris à 4,2:1 en corps 9 px — sous le seuil WCAG AA. Ils sont désormais à 10,7:1, et `tests/contrast.test.ts` verrouille ce niveau.
+
+## 🧍 Exercices de placement 3D
+
+Deux gestes : branchement d'un scope 3 brins (IEC) et pose d'un garrot.
+
+**Séparation stricte.** Three.js convertit un clic en coordonnée locale, rien de plus. Toutes les règles cliniques vivent dans `src/engine/placement.ts`, en géométrie pure — sans DOM, sans GPU, testable en CI. On pourrait remplacer Three.js par une photo interactive sans toucher à une seule règle médicale.
+
+**Règle critique.** Chaque électrode est évaluée contre *sa propre* cible avant qu'on regarde si elle occupe la zone d'une autre. Trois électrodes géométriquement bien posées mais interverties restent fausses : l'axe électrique s'inverse et le rythme peut être mal lu.
+
+**Secours en cas de défaillance :** WebGL indisponible ou modèle GLB illisible → repères textuels validés ; Three.js → chargé paresseusement, absent de l'écran d'accueil. L'ancienne silhouette procédurale a été retirée : ses proportions ne correspondaient pas à la calibration, et un clic juste y aurait été jugé faux.
+
+### Mannequin anatomique
+
+La peau du modèle **BodyParts3D 4.0** (© DBCLS, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)), via le repackaging [human-atlas](https://github.com/ashemag/human-atlas). `npm run anatomy:build -- <human-atlas>/public/models` régénère deux fichiers :
+
+- `public/models/practice/mannequin.glb` — couche externe de la peau (22 379 triangles), quantifiée (`KHR_mesh_quantization`, lue nativement par three.js, sans décodeur), relief génital aplani et short de mannequin d'entraînement ajouté.
+- `src/features/practice3d/anatomy.generated.json` — les repères, **dérivés des os** du même modèle puis projetés sur la peau.
+
+Pourquoi les os : « 2,5 cm sous le bord inférieur de la clavicule, à la jonction tiers moyen / tiers latéral » se recalcule sur n'importe quel modèle ; « x = 0,22 » ne se recalcule pas. C'est ainsi que l'ancienne calibration plaçait RA et LA au-dessus de l'épaule.
+
+L'attribution figure dans les métadonnées du GLB, à l'écran sur chaque exercice, et dans `docs/design/ASSETS.md`.
+
+### Calibration
+
+| Repère | Dérivé de | Tolérance |
+|---|---|---|
+| RA / LA | clavicule : 2,5 cm sous le bord inférieur, jonction tiers moyen / latéral | rayon 5,5 cm |
+| LL | cartilages costaux 7–10 : 4 cm sous le rebord costal, ligne médio-claviculaire gauche | rayon 6 cm |
+| Sternum (à laisser libre) | manubrium + corps du sternum | rayon 6 cm |
+| Plaie | face antérieure de la cuisse gauche, mi-hauteur du fémur | rayon 2,5 cm |
+| Axe du membre | diaphyse fémorale (oblique, comme le fémur) | — |
+| Genou | centre de la rotule, milieu du membre | demi-épaisseur + 1 cm |
+| Membre blessé | section de cuisse relevée sur la peau | rayon max + 1,2 cm, sous la main |
+
+Les centres sont générés ; les tolérances sont des choix pédagogiques, écrits en clair dans `calibration.ts`. ⚠️ **À relire par un instructeur** avant usage en formation. `?debug3d=1` journalise les coordonnées d'un clic, `?debug3d=zones` visualise les sphères.
+
+Deux niveaux de tests :
+- `tests/placement.test.ts` — **cohérence des zones entre elles** : chevauchements et bandes de statut inatteignables (c'est ainsi qu'a été détecté un rayon de plaie de 4,5 cm qui réduisait la bande « trop bas » à 0,5 cm).
+- `tests/anatomy.test.ts` — **zones confrontées au GLB livré** : chaque cible à moins de 2 mm de la peau, tout le pourtour de la cuisse conforme à 6 cm, la cuisse saine refusée, la rotule en zone articulaire.
+
+## 🎨 Charte — SECUR Clinical Design System
+
+L'interface suit le pack graphique v4 (`public/assets/secur-quiz/`, détail et provenance dans [`docs/design/ASSETS.md`](docs/design/ASSETS.md)) : fond minéral, panneaux blancs arrondis, navigation en capsules, corail d'action, bleu clinique, graphite. L'urgence vient du scénario, jamais de la surcharge graphique.
+
+| Usage | Jeton | Valeur |
+|---|---|---|
+| Fond | `--sq-bg` | `#EFEEEB` |
+| Surface / alternative | `--sq-surface` / `--sq-surface-alt` | `#FCFCFA` / `#E5E3DF` |
+| Texte / secondaire | `--sq-text` / `--sq-text-secondary` | `#292C30` / `#62676B` |
+| Corail (onglet actif, accents) | `--sq-primary` | `#EB7057` |
+| Corail d'action (boutons) | `--sq-primary-action` | `#B9402D` |
+| Bleu clinique / texte bleu | `--sq-secondary` / `--sq-secondary-action` | `#5E9FAB` / `#276A75` |
+| Succès / danger | `--sq-success` / `--sq-danger` | `#287A58` / `#BC3038` |
+| Moniteur | `--sq-monitor-bg` | `#101719` |
+| Électrodes IEC RA / LA / LL | `--sq-iec-*` | `#D1333E` / `#F4CD75` / `#287A58` |
+
+**Tensions résolues, mesurées.** Trois couleurs du pack ne portent pas de texte : blanc sur corail clair (3,0:1), bleu clair en texte (2,9:1), bordure `#D8D6D1` pour un champ (1,4:1). Le pack fournit lui-même les variantes conformes, utilisées à leur place. `tests/contrast.test.ts` vérifie les combinaisons réellement employées et documente ces limites par des tests négatifs.
+
+**Typographie hors ligne.** Inter (variable, sous-ensemble latin) et IBM Plex Mono, empaquetées : aucune requête réseau.
+
+**Emblème protégé.** Le pictogramme d'ambulance du pack portait une croix tracée en SVG ; elle est remplacée par une bande horizontale. `tests/emblem.test.ts` détecte toute croix construite dans les SVG publics.
+
+### Responsive
+
+| Largeur | Navigation | Accueil |
+|---|---|---|
+| < 900 px (mobile, tablette portrait) | Barre inférieure, zones sûres iOS | 1 colonne (< 768) puis 2 colonnes |
+| ≥ 900 px | Capsules en barre supérieure | 2 colonnes, puis 3 dès 1200 px |
+
+Vérifié par captures Playwright à 360, 390, 768, 1024, 1440 et 1920 px : aucun débordement horizontal.
+
+## 🚀 Démarrage
+
+```bash
+npm install
+npm run dev          # serveur de développement
+npm run ci           # typecheck + tests + lint contenu
+npm run build        # build statique → dist/, puis contrôle du précache hors ligne
+```
+
+Déploiement GitHub Pages : le build produit un site statique, sans backend. Base Vite relative (`./`) : le même build fonctionne à la racine d'un domaine et sous le sous-répertoire du dépôt.
+
+`scripts/check-precache.mjs` s'exécute après chaque build : il échoue si le précache contient un doublon, un fichier absent ou une révision manquante. Ces défauts ne cassent pas le build — ils cassent le hors-ligne, silencieusement, dans le navigateur.
+
+## ✍️ Contribuer au contenu
+
+Un cas = un fichier JSON. Aucune connaissance de JavaScript requise, aucun HTML à toucher — contrairement à la v3 où le contenu était noyé dans un fichier de 7 596 lignes.
+
+1. Copier un fichier de `content/ias3/` ou `content/catastrophe/`
+2. Incrémenter l'identifiant
+3. Renseigner `domains` depuis `content/taxonomy.json`
+4. Passer `reviewed: true` après relecture par un pair
+5. `npm run content:lint` avant toute pull request
+
+## 📚 Sources & doctrine
+
+- **SRC** — Swiss Resuscitation Council
+- **IAS** — Interassociation de sauvetage
+- **Protocoles PICA / HUG** — gestion des événements majeurs, TRACER, protocole brûlures de la Brigade Sanitaire Cantonale de Genève
+
+## ⚠️ Avertissement
+
+Outil d'entraînement théorique. Il ne remplace **en aucun cas** une formation certifiante officielle ni le jugement clinique d'un professionnel sur le terrain. Les auteurs déclinent toute responsabilité quant à l'usage des informations lors d'interventions réelles.
+
+## 📄 Licence
+
+CC BY-NC-SA 4.0 — la v3 n'avait pas de licence, ce qui interdisait juridiquement toute réutilisation par un centre de formation.
+
+Tiers : le mannequin 3D dérive de BodyParts3D, © The Database Center for Life Science, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) — Mitsuhashi N. et al., *BodyParts3D: 3D structure database for anatomical concepts*, Nucleic Acids Res. 2009 (doi:10.1093/nar/gkn613). Modifications : peau seule, couche externe, quantification, relief génital aplani, short ajouté.

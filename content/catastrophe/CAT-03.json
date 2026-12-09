@@ -1,0 +1,726 @@
+{
+  "id": "CAT-03",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Mouvement de foule — Festival Paléo, Nyon",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 4 min (21h47)",
+    "weather": "Nuit, 22°C, ciel dégagé, forte affluence",
+    "incident": "Festival Paléo 87'000 spectateurs. Mouvement de foule à la sortie principale (couloir d'évacuation Porte Nord), bousculade meurtrière par phénomène de compression",
+    "estimatedVictims": "~30 victimes confirmées, dont plusieurs enfants. Nombreuses complémentaires possibles",
+    "description": "Appels multiples au 144. Une masse de spectateurs s'est comprimée dans le goulot d'évacuation Porte Nord lors de l'arrêt d'un concert. Des personnes sont au sol, piétinées. D'autres présentent des signes d'asphyxie par compression thoracique. Panique générale, accès difficile."
+  },
+  "questions": [
+    {
+      "id": "CAT-03-Q01",
+      "text": "Vous êtes le premier SMUR 144 sur les lieux du Festival Paléo. Quelle est votre première transmission à la centrale 144 de Nyon ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-Q01-C1",
+          "text": "METHANE complet : M=Zone non sécurisée / E=Bousculade festival, compression / T=~30 victimes estimées / H=1 SMUR sur place / A=Paléo Porte Nord, Nyon / N=Triage START en cours / E=SMUR x3, Rega, renforts pompiers, plan ORCA demandé",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q01-C2",
+          "text": "Attendre de compter exactement les victimes avant de transmettre — la précision est essentielle pour dimensionner les secours",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q01-C3",
+          "text": "Appeler directement le médecin-chef cantonal — un événement festivalier nécessite une autorisation préalable",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ METHANE immédiat même incomplet. En IMV, la rapidité du signalement prime sur la précision. La transmission déclenche le plan ORCA (Organisation Cantonale de Réponse Aux Catastrophes) vaudois et mobilise les ressources Rega. Chaque minute de retard = aggravation de l'état des victimes comprimées.",
+        "incorrect": "❌ Attendre d'avoir tous les chiffres = retarder le déclenchement du plan ORCA et l'envoi des renforts. Le médecin-chef cantonal est alerté PAR la centrale 144, pas directement par les équipes terrain. METHANE se transmet incomplet si nécessaire.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q02",
+      "text": "La zone est partiellement sécurisée par la police cantonale. 30 victimes au sol. Quel algorithme de triage utilisez-vous et quelle est la règle d'or à ne pas enfreindre ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-Q02-C1",
+          "text": "Triage START suisse : 1) Victimes qui marchent = VERT (zone froide).",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q02-C2",
+          "text": "Triage par ordre de gravité apparente : on commence par les plus graves, on les stabilise entièrement avant de passer au suivant",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q02-C3",
+          "text": "Triage ABCDE : on évalue les voies aériennes, respiration, circulation de chaque victime, en commençant RCP si besoin",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "2) Reste = respiration → FR → pouls radial → conscience → ROUGE/JAUNE/NOIR. Règle d'or : aucun soin pendant le triage, sauf libération des voies aériennes\n\n✅ START suisse : 30 secondes maximum par victime, aucun soin (sauf subluxation mandibulaire/triple manœuvre si apnée). Les catégories : ROUGE=urgence absolue, JAUNE=urgence relative, VERT=ambulatoire, NOIR=décédé ou survie improbable en IMV. Résistez à l'instinct de soigner — trier d'abord sauve plus de vies.",
+        "incorrect": "❌ Stabiliser complètement chaque victime avant de passer à la suivante = erreur stratégique mortelle en IMV. Le triage START n'est pas une évaluation ABCDE approfondie — c'est un outil de 30 secondes par victime.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo",
+        "score-naca-et-classification-de-gravite"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q03",
+      "text": "Victime 01 (Rémi, 29 ans) : agité, respiration difficile, SpO₂ 85%, FC 140, TA 85/50. Examen : déviation de trachée, murmure vésiculaire absent à droite. Triage START et suspicion diagnostique ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 140,
+        "spo2": 85,
+        "bp": {
+          "systolic": 85,
+          "diastolic": 50
+        },
+        "rr": 36,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "agité, détresse respiratoire"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q03-C1",
+          "text": "ROUGE. Pneumothorax compressif suspecté : déviation trachée + abolition MV unilatérale + détresse hémodynamique.",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q03-C2",
+          "text": "ROUGE pour SpO₂ 85%, mais diagnostic à confirmer à l'hôpital — pas d'intervention sur le terrain",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q03-C3",
+          "text": "JAUNE — conscient et parle, peut attendre le PMA sans intervention urgente",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Action PMA : exsufflation à l'aiguille en 2ème EIC ligne médio-claviculaire (acte médical SMUR)\n\n✅ Pneumothorax compressif = urgence vitale absolue. La triade : trachée déviée + MV absent unilatéral + choc hémodynamique. Sur le terrain : exsufflation à l'aiguille (médecin SMUR) en 2ème espace intercostal ligne médio-claviculaire côté atteint, puis drain thoracique au PMA. ROUGE confirmé.",
+        "incorrect": "❌ Attendre le diagnostic hospitalier sur un pneumothorax compressif = décès assuré en quelques minutes. Conscient ne signifie pas stable — TA 85/50 + SpO₂ 85% indiquent un état hémodynamique critique.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": "01",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q04",
+      "text": "Victime 03 (Marc, 40 ans) : inconscient après compression thoracique par la foule. GCS 7, purpura cervico-facial, hémorragies conjonctivales, épistaxis. Apnéique. Après libération des voies aériennes : toujours apnéique. Triage START ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 110,
+        "spo2": 74,
+        "bp": {
+          "systolic": 90,
+          "diastolic": 60
+        },
+        "rr": 0,
+        "gcs": 7,
+        "ecg": "sinusal_tachy",
+        "state": "inconscient, apnéique après manœuvre"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q04-C1",
+          "text": "NOIR en contexte IMV — victime apnéique malgré libération des voies aériennes, avec purpura cervico-facial évoquant un syndrome d'asphyxie traumatique sévère. La RCP mobilise 2 secouristes inutilement quand des ROUGE peuvent être sauvés",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q04-C2",
+          "text": "ROUGE — commencer RCP immédiate, le purpura n'est pas une contre-indication",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q04-C3",
+          "text": "JAUNE — son état est grave mais stable, il peut attendre l'arrivée du SMUR",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Décision difficile mais éthiquement défendable en IMV. Le purpura cervico-facial + hémorragies conjonctivales = syndrome d'asphyxie traumatique (syndrome de Perthe) avec écrasement thoracique prolongé. Apnée malgré ouverture des VAS = NOIR dans le triage START. La décision sera réévaluée si les renforts permettent une RCP.",
+        "incorrect": "❌ En IMV, la RCP monopolise 2 secouristes pendant 20+ minutes pour une victime à pronostic quasi-nul. Le purpura cervico-facial + apnée post-compression = lésions thoraciques et neurologiques massives. JAUNE est réservé aux victimes stables, conscientes, sans urgence vitale immédiate.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "03",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q05",
+      "text": "Victime 04 (Sébastien, 31 ans) : plaie tibiale postérieure avec saignement artériel en jet après piétinement. TA 70/40, FC 150, Glasgow 11. La compression directe est insuffisante. Action prioritaire ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 150,
+        "spo2": 85,
+        "bp": {
+          "systolic": 70,
+          "diastolic": 40
+        },
+        "rr": 24,
+        "gcs": 11,
+        "ecg": "sinusal_tachy",
+        "state": "confusion, hémorragie en jet"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q05-C1",
+          "text": "Garrot tourniquet à la racine du membre (le plus haut possible sur la cuisse), serré jusqu'à l'arrêt du saignement, heure de pose inscrite sur le garrot. Balisage ROUGE. Remplissage vasculaire PMA.",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q05-C2",
+          "text": "Compression appuyée avec 4 compresses pendant le transport — le garrot risque de nécroser le membre",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q05-C3",
+          "text": "Perfusion IV en urgence pour compenser la perte de sang avant tout autre geste",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Saignement artériel en jet + compression inefficace = garrot immédiat sans hésitation. Règles suisses : le plus haut possible sur le membre, serré jusqu'à l'arrêt complet du saignement (pas juste la diminution), heure écrite sur le garrot ET sur la fiche SINUS. Un garrot bien posé jusqu'à 2h est safe. Un saignement artériel non contrôlé tue en 3-5 minutes.",
+        "incorrect": "❌ La compression sur un saignement artériel en jet ne tient pas dans le chaos d'un IMV. La peur de la nécrose du membre face à un saignement artériel mortel est une erreur de priorité. La perfusion n'arrête pas un saignement.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "04",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q06",
+      "text": "Victime 07 (Patrick, 45 ans) : piétiné avec compression directe maintenue sur le cou par une barrière métallique. Voix rauque, stridor inspiratoire, SpO₂ 86%, GCS 13. Quelle lésion suspectez-vous et quelle est la position d'attente ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 120,
+        "spo2": 86,
+        "bp": {
+          "systolic": 95,
+          "diastolic": 60
+        },
+        "rr": 18,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "state": "conscient, voix rauque"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q06-C1",
+          "text": "Œdème laryngé post-asphyxie / traumatisme du larynx.",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q06-C2",
+          "text": "Simple contusion cervicale — position allongée standard, surveillance habituelle",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q06-C3",
+          "text": "Fracture de la trachée — position latérale de sécurité, ne pas mobiliser le cou",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Position demi-assise, O₂ 15L/min masque HC, surveillance rapprochée de l'évolution de la voix et de la respiration. Intubation précoce à anticiper (œdème évolutif peut fermer les VAS en quelques minutes)\n\n✅ Stridor inspiratoire + voix rauque après traumatisme cervical = œdème laryngé traumatique. L'œdème peut progresser et obstruer totalement les voies aériennes en quelques minutes. Position demi-assise favorise la respiration. Intubation prophylactique à anticiper par le médecin SMUR avant que l'œdème rende l'intubation impossible.",
+        "incorrect": "❌ Simple contusion ne produit pas de stridor ni de voix rauque. La LAS sur ce patient est dangereuse si son état se dégrade. L'évolution vers l'obstruction totale des VAS est une urgence de quelques minutes.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": "07",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q07",
+      "text": "Victime 11 (Fabien, 33 ans) : trouvé inconscient après compression debout prolongée. GCS 3, pas de pouls, apnée. La RCP a été démarrée par des témoins (no-flow = 0, low-flow actuellement = 10 minutes). Dans le contexte de cet IMV avec 30 victimes, quelle décision ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 0,
+        "spo2": 0,
+        "rr": 0,
+        "gcs": 3,
+        "ecg": "asystolie",
+        "state": "ACR, réanimation par témoins"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q07-C1",
+          "text": "NOIR. Low-flow 10 minutes avec no-flow = 0 sur compressions par foule = pronostic réservé.",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q07-C2",
+          "text": "ROUGE — no-flow = 0 signifie que la RCP a démarré immédiatement, le pronostic est favorable. Continuer la RCP.",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q07-C3",
+          "text": "JAUNE — le laisser avec les témoins qui font la RCP, s'occuper des autres. La RCP se poursuit seule.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "En IMV, poursuivre la RCP mobilise 2 secouristes qualifiés inutilement. Si des renforts médicaux arrivent, la décision peut être réévaluée par le médecin SMUR responsable.\n\n✅ Low-flow 10 minutes = 10 minutes de RCP par des témoins non professionnels, qualité variable. Même avec no-flow = 0 (RCP démarrée immédiatement), 10 min de RCP pré-hospitalière ont un taux de survie très faible en arrêt traumatique/asphyxique. En IMV : NOIR temporaire, réévaluation médicale si renforts. La décision appartient au médecin SMUR.",
+        "incorrect": "❌ ROUGE sur un ACR en IMV immobilise 2 secouristes formés pendant 20+ minutes. No-flow = 0 améliore le pronostic sur ACR cardiaque, mais cet ACR est traumatique/asphyxique — pronostic différent. Laisser des témoins seuls faire la RCP sans supervision n'est pas une catégorie de triage.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "11",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q08",
+      "text": "Au PMA : Léa, 5 ans — enceinte de sa mère perdue dans la foule. Pétéchies cervico-faciales, œdème facial, épistaxis, SpO₂ 83%, TA 75/40. Elle est consciente et agitée. Triage PMA et spécificités pédiatriques ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 145,
+        "spo2": 83,
+        "bp": {
+          "systolic": 75,
+          "diastolic": 40
+        },
+        "rr": 32,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "consciente, agitée, pétéchies"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q08-C1",
+          "text": "P1 pédiatrique. SpO₂ 83% + TA 75/40 = choc chez l'enfant.",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q08-C2",
+          "text": "P2 — consciente et agitée, donc pas en urgence immédiate. Les pétéchies sont cosmétiques.",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q08-C3",
+          "text": "Mêmes critères que l'adulte — les seuils de choc sont identiques chez l'enfant de 5 ans",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Normes pédiatriques différentes : TA systolique normale pour 5 ans = 90-100 mmHg. O₂ 10-15L/min masque adapté pédiatrique, VVP ou VIO, remplissage 10 mL/kg. Recherche urgente de la mère via la cellule SINUS.\n\n✅ Les valeurs normales de l'enfant sont différentes : TA systolique 5 ans = 90-100 mmHg (donc 75 mmHg = choc !), FC normale 100-120. Les pétéchies cervico-faciales indiquent une compression thoracique sévère. Matériel pédiatrique (masque, sonde). La séparation d'avec les parents en IMV est une urgence psychologique doublée d'une nécessité d'identification. Cellule SINUS activée.",
+        "incorrect": "❌ Agitation chez l'enfant en choc = signal d'alarme, pas de réassurance. Les normes adultes de choc (TA <90 mmHg) ne s'appliquent pas à l'enfant de 5 ans. Les pétéchies cervico-faciales témoignent d'une compression thoracique violente, pas d'un phénomène cosmétique.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "Léa",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q09",
+      "text": "Adrien, 36 ans : dit avoir entendu un 'craquement' lors de la compression par la foule. Il ne peut plus bouger les jambes. TA 110/70, GCS 15. Comment l'immobilisez-vous pour le transport au PMA ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 100,
+        "spo2": 97,
+        "bp": {
+          "systolic": 110,
+          "diastolic": 70
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient, paraplégie flasque"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q09-C1",
+          "text": "Suspicion de fracture-luxation rachidienne avec lésion médullaire T10.",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q09-C2",
+          "text": "Il est conscient et stable — le brancard classique suffit, la colonne peut attendre l'hôpital",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q09-C3",
+          "text": "Position latérale de sécurité sur le côté droit — la paraplégie ne change pas la prise en charge standard",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Immobilisation en axe strict (tête-cou-tronc) : collier cervical rigide + matelas coquille (vacuum) + plan dur avec sangles et cale-tête. Mobilisation à 3 personnes minimum. Orientation CHUV neurochirurgie.\n\n✅ Paraplégie flasque brutale après traumatisme = fracture-luxation rachidienne avec section médullaire probable jusqu'à preuve du contraire. Mobilisation incorrecte peut transformer une lésion incomplète en section totale. Axe tête-cou-tronc strict, matelas coquille vacuum pour moulage du corps, collier cervical rigide, immobilisation de transport. Orientation CHUV neurochirurgie en urgence.",
+        "incorrect": "❌ Le brancard classique sans immobilisation du rachis risque d'aggraver définitivement une lésion médullaire partielle. La LAS est contre-indiquée sur une suspicion de traumatisme du rachis. La paraplégie change fondamentalement la prise en charge.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "approche-c-abcde-et-hemorragies",
+        "protocole-brulures-bsc-geneve",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "Adrien",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q10",
+      "text": "Sandrine, 41 ans, enceinte de 6 mois (24 SA), piétinée au niveau du ventre. Douleur abdominale sévère, TA 90/55, FC 135. Elle saigne légèrement. Quelle est la prise en charge spécifique ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 135,
+        "spo2": 95,
+        "bp": {
+          "systolic": 90,
+          "diastolic": 55
+        },
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "consciente, enceinte 6 mois, douleur abdominale"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q10-C1",
+          "text": "Double urgence : hémorragie interne maternelle possible + détresse fœtale.",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q10-C2",
+          "text": "Priorité à la mère uniquement — le fœtus à 24 SA n'est pas viable, pas de prise en charge spécifique",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q10-C3",
+          "text": "Position allongée sur le dos standard — la grossesse ne modifie pas le positionnement d'urgence",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Position décubitus latéral gauche (évite compression veine cave), O₂ 15L/min, VVP, monitoring fœtal si disponible. Évacuation prioritaire vers HRC Nyon maternité ou CHUV (unité materno-fœtale). Alerte préalable à l'hôpital receveur.\n\n✅ Trauma abdominal sur grossesse = double victime. 24 SA = viabilité fœtale limite mais réelle. Décubitus latéral gauche = évite le syndrome de compression cave (aorte et veine cave par l'utérus en décubitus dorsal = choc d'origine posturale en plus du choc hémorragique). Pré-alerte maternité CHUV obligatoire pour mobiliser gynéco-obstétricien et pédiatre néonatal.",
+        "incorrect": "❌ 24 SA = viabilité limite mais non nulle avec soins intensifs néonataux. Position dos = risque de compression de la veine cave par l'utérus gravide = aggravation du choc. La grossesse modifie fondamentalement les positions et protocoles d'urgence.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "approche-c-abcde-et-hemorragies",
+        "protocole-brulures-bsc-geneve",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "Sandrine",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q11",
+      "text": "Le PMA doit être installé. Vous êtes au Festival Paléo à Nyon. Où le positionnez-vous par rapport aux accès du festival et quels éléments conditionnent ce choix ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-Q11-C1",
+          "text": "Zone tiède : à l'extérieur du périmètre de danger mais accessible aux ambulances (entrée logistique côté Avenue des Alpes ou Route de Crans).",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q11-C2",
+          "text": "A l'intérieur du festival, le plus près possible de la Porte Nord pour réduire le transport des victimes",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q11-C3",
+          "text": "Sur le parking principal — surface dure et accessible, même si en zone froide à 300m du site",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Contre le vent pour éviter la contamination sonore/fumée. Superficie suffisante pour 10-15 brancards + zones couleur. Signalisation croix rouge sur fond blanc visible des airs (Rega).\n\n✅ PMA zone tiède = entre la zone de danger et la zone froide. Critères : accès ambulance facile (rotonde d'entrée logistique), espace pour brancard + zones couleur séparées (ROUGE/JAUNE/VERT/PSY), signalisation Rega (drapeau blanc-rouge ou croix visible du ciel). Festival Paléo : l'entrée logistique nord (chemin des Evouettes) est l'accès recommandé hors flux public.",
+        "incorrect": "❌ PMA à l'intérieur du festival = dans la zone de danger, risque de sur-accident. Parking à 300m = transport trop long pour les ROUGE. La distance optimale est 50-100m de la zone de soins.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "inhalation-de-fumee-et-co"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q12",
+      "text": "Julie, 32 ans : en sueurs, cyanose, hypoxie sévère suite à une compression thoracique prolongée. SpO₂ 82%, TA 85/50, GCS 12. Comment optimisez-vous son oxygénation au PMA ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 130,
+        "spo2": 82,
+        "bp": {
+          "systolic": 85,
+          "diastolic": 50
+        },
+        "rr": 28,
+        "gcs": 12,
+        "ecg": "sinusal_tachy",
+        "state": "semi-consciente, cyanosée, sueurs profuses"
+      },
+      "choices": [
+        {
+          "id": "CAT-03-Q12-C1",
+          "text": "O₂ 15L/min masque HC (haute concentration) immédiatement.",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q12-C2",
+          "text": "O₂ 2L/min lunettes nasales — l'O₂ élevé est dangereux sur une personne non-BPCO",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q12-C3",
+          "text": "Pas d'O₂ au PMA — elle doit être transportée rapidement à l'hôpital pour le traitement de fond",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Position demi-assise si toléré et pas de suspicion rachidienne. Si SpO₂ ne remonte pas sous O₂ HC → VNI ou intubation par médecin SMUR. Monitoring continu SpO₂ + scope.\n\n✅ SpO₂ 82% = hypoxémie sévère nécessitant O₂ haut débit immédiat. La règle O₂ prudent pour les BPCO ne s'applique PAS ici (pas d'antécédent, contexte traumatique). Masque HC 15L/min. Position demi-assise améliore la mécanique ventilatoire. Si non-réponse → discussion VNI ou intubation SMUR. Monitoring continu obligatoire.",
+        "incorrect": "❌ 2L/min lunettes nasales est insuffisant sur une SpO₂ 82% — c'est une dose de confort pour un patient stable, pas une dose de réanimation. Transporter sans O₂ avec SpO₂ 82% = lésions cérébrales anoxiques en quelques minutes.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "approche-c-abcde-et-hemorragies",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": "Julie",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q13",
+      "text": "Le système SINUS (Système d'Information Numérique Unifié des Secours) est activé pour tracer les victimes. Quelles informations doivent obligatoirement figurer sur chaque fiche SINUS au moment de l'enregistrement au PMA ? (plusieurs réponses)",
+      "phase": "pma",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-03-Q13-C1",
+          "text": "Numéro d'ordre SINUS + couleur de triage (ROUGE/JAUNE/VERT/NOIR)",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q13-C2",
+          "text": "Heure d'admission au PMA et identité si disponible (ou description physique si inconnue)",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q13-C3",
+          "text": "Constantes vitales à l'entrée PMA et gestes effectués",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q13-C4",
+          "text": "Hôpital de destination présumé et heure d'évacuation",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q13-C5",
+          "text": "Numéro de téléphone de la famille — indispensable pour la gestion des proches",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "SINUS permet le suivi des victimes en temps réel depuis le terrain jusqu'aux hôpitaux receveurs. Les 4 informations obligatoires permettent de localiser chaque victime, de suivre son état, et d'éviter les doublons ou les pertes de trace. Le numéro de famille est une information souhaitable mais non obligatoire à ce stade.",
+        "incorrect": "La fiche SINUS doit être complétée dès l'arrivée au PMA. Le numéro familial peut être saisi ultérieurement. La traçabilité médicale et logistique sont prioritaires sur la traçabilité familiale dans la phase aiguë de l'IMV.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q14",
+      "text": "La régulation médicale (centrale 144 Vaud) doit orienter les victimes ROUGE vers les hôpitaux. Quels hôpitaux sont disponibles pour les urgences vitales dans la région Nyon-Lausanne et comment décidez-vous qui va où ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-Q14-C1",
+          "text": "HRC Nyon (urgences chirurgicales légères et obstétrique), CHUV Lausanne (trauma majeur, neurochirurgie, brûlés, néonatal, SI adulte), HUG Genève (trauma majeur, SI, alt. si CHUV saturé). Décision basée sur la pathologie spécifique et le temps de transport. Pré-alerte obligatoire à chaque hôpital receveur.",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q14-C2",
+          "text": "CHUV uniquement pour tous les ROUGE — l'hôpital universitaire prend toutes les urgences vitales",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q14-C3",
+          "text": "L'hôpital le plus proche pour tous — le temps de transport est le seul critère en IMV",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Régulation différenciée selon la pathologie : CHUV pour neurochirurgie (Adrien, paraplégie), brûlés, SI adulte. HRC Nyon pour trauma moyen + urgences obstétricales proches. HUG Genève en alternative si CHUV saturé. La pré-alerte permet à l'hôpital de mobiliser l'équipe spécialisée AVANT l'arrivée. Jamais saturer un seul hôpital.",
+        "incorrect": "❌ Saturer le CHUV avec tous les ROUGE = engorgement et dégradation de la qualité des soins. L'hôpital le plus proche n'est pas toujours adapté au niveau de soins requis (ex : neurochirurgie, brûlés). La régulation médicale est une compétence clé de la centrale 144.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-03-Q15",
+      "text": "50 victimes VERT déambulent dans le festival, dont plusieurs avec des signes de stress post-traumatique aigu (tremblements, dissociation, pleurs). La cellule psychologique UPCPP est activée. Quelle organisation mettez-vous en place ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-03-Q15-C1",
+          "text": "Zone VERT-PSY séparée de la zone somatique, encadrée par équipes UPCPP formées (Unité de Psychologie de Crise de la Police vaudoise ou équivalent).",
+          "correct": true
+        },
+        {
+          "id": "CAT-03-Q15-C2",
+          "text": "Les VERT psychologiques peuvent rentrer chez eux — ils ne sont pas blessés physiquement",
+          "correct": false
+        },
+        {
+          "id": "CAT-03-Q15-C3",
+          "text": "Sédation systématique au midazolam pour calmer la crise et libérer les équipes — efficace et rapide",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Accueil empathique, aucune sédation médicamenteuse sans indication médicale, information sur les proches, liste d'appel famille via point d'accueil 144. Surveillance active car certains VERT peuvent basculer en ROUGE (malaise vagal, décompensation).\n\n✅ Zone PSY dédiée, séparée mais proche des soins somatiques. UPCPP ou équivalent formé aux crises collectives. Pas de sédation systématique (contre-productive, crée des complications). Surveillance active : un VERT psychologique peut faire un malaise vagal et devenir ROUGE. La liste d'accueil familiale via le 144 est une obligation organisationnelle lors de tout IMV.",
+        "incorrect": "❌ Laisser partir les VERT psychologiques sans évaluation = risque de PTSD non pris en charge, de fugue, de comportements dangereux. La sédation systématique est une erreur médicale grave sur des patients dont on ne connaît pas les antécédents et les traitements.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+import { viteSingleFile } from 'vite-plugin-singlefile';
+
+// SINGLEFILE=1 produit une démo autonome, ouvrable sans serveur.
+const singleFile = process.env.SINGLEFILE === '1';
+
+/** Version du cache hors ligne : à incrémenter à chaque changement d'assets. */
+const CACHE_VERSION = 'secur-quiz-v4.2';
+
+export default defineConfig({
+  // Base relative : le même build fonctionne à la racine d'un domaine et
+  // dans le sous-répertoire GitHub Pages (/secur-quizz-ch/).
+  base: './',
+  plugins: [
+    react(),
+    ...(singleFile
+      ? [viteSingleFile()]
+      : [
+          VitePWA({
+            registerType: 'autoUpdate',
+            // Les icônes du manifest sont déjà couvertes par globPatterns.
+            // Les ajouter une seconde fois créait des doublons à révisions
+            // contradictoires, que Workbox rejette : plus RIEN n'était
+            // précaché, application comprise.
+            includeManifestIcons: false,
+            workbox: {
+              cacheId: CACHE_VERSION,
+              // Tout ce qui sert à s'entraîner est précaché, assets
+              // graphiques compris : l'application doit rester complète en
+              // tunnel, en montagne ou en sous-sol. Le manifest est ajouté
+              // par le plugin lui-même : pas de « webmanifest » ici.
+              // Le mannequin anatomique (GLB, ~0,5 Mo) aussi : sans lui,
+              // l'atelier retombe sur la silhouette procédurale.
+              globPatterns: ['**/*.{js,css,html,woff2,svg,webp,png,glb}'],
+              // Seuls les fichiers émis et hachés par Vite (assets/nom-HASH.ext,
+              // à plat) sont immuables. Le pack graphique vit lui aussi sous
+              // assets/, mais avec des noms fixes : sans cette règle, ses
+              // fichiers recevaient `revision: null` et une icône mise à jour
+              // n'aurait jamais atteint les appareils déjà installés.
+              dontCacheBustURLsMatching: /^assets\/[^/]+-[A-Za-z0-9_-]{8}\.\w+$/,
+              navigateFallback: 'index.html',
+              cleanupOutdatedCaches: true,
+            },
+            // Manifest existant, enrichi des icônes du pack graphique.
+            manifest: {
+              name: 'SECUR-QUIZ — Training Suite CH',
+              short_name: 'SECUR-QUIZ',
+              description:
+                "Simulateur d'entraînement pour secouristes IAS 3 et médecine de catastrophe en Suisse.",
+              lang: 'fr-CH',
+              start_url: './',
+              scope: './',
+              display: 'standalone',
+              background_color: '#EFEEEB',
+              theme_color: '#B9402D',
+              icons: [
+                {
+                  src: 'assets/secur-quiz/pwa/icon-192.png',
+                  sizes: '192x192',
+                  type: 'image/png',
+                  purpose: 'any',
+                },
+                {
+                  src: 'assets/secur-quiz/pwa/icon-192-maskable.png',
+                  sizes: '192x192',
+                  type: 'image/png',
+                  purpose: 'maskable',
+                },
+                {
+                  src: 'assets/secur-quiz/pwa/icon-512.png',
+                  sizes: '512x512',
+                  type: 'image/png',
+                  purpose: 'any',
+                },
+                {
+                  src: 'assets/secur-quiz/pwa/icon-512-maskable.png',
+                  sizes: '512x512',
+                  type: 'image/png',
+                  purpose: 'maskable',
+                },
+                {
+                  src: 'assets/secur-quiz/pwa/favicon.svg',
+                  sizes: 'any',
+                  type: 'image/svg+xml',
+                  purpose: 'any',
+                },
+              ],
+            },
+          }),
+        ]),
+  ],
+  build: {
+    outDir: singleFile ? 'demo' : 'dist',
+    assetsInlineLimit: singleFile ? 100_000_000 : 4096,
+  },
+});

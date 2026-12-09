@@ -1,0 +1,253 @@
+{
+  "id": "IAS3-01",
+  "mode": "ias3",
+  "status": "published",
+  "title": "Douleur thoracique — Homme 58 ans",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "clinical",
+    "description": "Rue de Berne, Genève. 08h42. Passant effondré sur un banc. Douleur thoracique irradiant vers le bras gauche depuis 25 minutes, diaphorèse profuse."
+  },
+  "questions": [
+    {
+      "id": "IAS3-01-Q01",
+      "text": "Approche initiale : l'homme est conscient, pâle, sudorifère. Quelle est votre première série d'actions ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 98,
+        "spo2": 93,
+        "bp": {
+          "systolic": 162,
+          "diastolic": 98
+        },
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-01-Q01-C1",
+          "text": "Position demi-assise, O₂ 15L/min masque HC, scope cardiaque, VVP",
+          "correct": true
+        },
+        {
+          "id": "IAS3-01-Q01-C2",
+          "text": "Décubitus dorsal strict, aspirine 500mg PO, appel SMUR",
+          "correct": false
+        },
+        {
+          "id": "IAS3-01-Q01-C3",
+          "text": "Attendre le médecin régulateur avant toute intervention",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Approche ABCDE correcte. Airway libre, Breathing optimisé par O₂ HC, Circulation évaluée par scope. La demi-assise réduit la précharge et la dyspnée. La VVP prépare la voie thérapeutique pour le médecin.",
+        "incorrect": "❌ L'approche ABCDE s'impose d'emblée. O₂ haut débit (BPCO absente ici), monitoring continu et VVP sont la base avant toute médication. Ne jamais attendre passivement.",
+        "naca": "NACA IV – Urgence vitale potentielle (SCA probable)"
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-01-Q02",
+      "text": "Le scope révèle un sus-décalage ST en V1-V4. Le patient dit qu'il prend du Plavix. Quelle adaptation ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 92,
+        "bp": {
+          "systolic": 158,
+          "diastolic": 96
+        },
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "supra_st",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-01-Q02-C1",
+          "text": "Signaler le traitement anticoagulant au médecin, éviter aspirine sans ordre médical, préparer défibrillateur",
+          "correct": true
+        },
+        {
+          "id": "IAS3-01-Q02-C2",
+          "text": "Administrer aspirine 250mg IV en raison du Plavix",
+          "correct": false
+        },
+        {
+          "id": "IAS3-01-Q02-C3",
+          "text": "Ignorer le Plavix, l'aspirine reste obligatoire pour tout SCA",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le traitement par antiagrégant plaquettaire est une info cruciale à transmettre. Toute administration médicamenteuse sans ordre médical sort du scope IAS 3. Préparer le défibrillateur est pertinent : risque FV sur STEMI.",
+        "incorrect": "❌ L'IAS 3 n'administre pas de médicaments sans ordre médical. Le Plavix (clopidogrel) modifie la prise en charge — c'est une info à transmettre impérativement, pas à contourner.",
+        "naca": "NACA V – Risque vital immédiat (STEMI antérieur)"
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-01-Q03",
+      "text": "Brutalement : FC chute à 48/min, TA 88/60, patient obnubilé. Que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 48,
+        "spo2": 91,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 60
+        },
+        "rr": 18,
+        "gcs": 14,
+        "ecg": "bav3",
+        "state": "subconscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-01-Q03-C1",
+          "text": "Allonger en Trendelenburg modéré, O₂ maintenu, scope, alerter SMUR en urgence absolue, préparer DAE",
+          "correct": true
+        },
+        {
+          "id": "IAS3-01-Q03-C2",
+          "text": "Administrer atropine 0.5mg IV pour la bradycardie",
+          "correct": false
+        },
+        {
+          "id": "IAS3-01-Q03-C3",
+          "text": "Continuer la surveillance sans modifier la position, la chute TA est liée à la douleur",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ BAV complet suspecté. Choc cardiogénique débutant. Position de Trendelenburg optimise le retour veineux. Le DAE doit être prêt : risque d'asystolie. Transmission SMUR urgente avec paramètres actuels.",
+        "incorrect": "❌ L'administration d'atropine est un acte médical hors compétence IAS 3 sans délégation. La décompensation hémodynamique nécessite une réponse structurée ABCDE, pas pharmacologique d'emblée.",
+        "naca": "NACA V – Choc cardiogénique"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-01-Q04",
+      "text": "Le patient perd connaissance — pouls carotidien absent, ECG : fibrillation ventriculaire. Action immédiate ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 0,
+        "spo2": 0,
+        "rr": 0,
+        "gcs": 3,
+        "ecg": "fv",
+        "state": "arrêt"
+      },
+      "choices": [
+        {
+          "id": "IAS3-01-Q04-C1",
+          "text": "RCP immédiate (30:2), choc DAE dès électrodes posées, alerter renfort",
+          "correct": true
+        },
+        {
+          "id": "IAS3-01-Q04-C2",
+          "text": "3 precordial thumps, puis RCP",
+          "correct": false
+        },
+        {
+          "id": "IAS3-01-Q04-C3",
+          "text": "Ventilation au masque seule en attendant le DAE",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Algorithme SRC 2021 : RCP immédiate puis choc dès possible. Ratio 30:2. Le DAE analyse et choque la FV. Chaque minute sans choc = -10% de survie. Bien.",
+        "incorrect": "❌ Le 'precordial thump' n'est plus recommandé (SRC 2021). La ventilation seule sans compressions est insuffisante. RCP + DAE immédiat reste la priorité absolue sur FV.",
+        "naca": "NACA VII – Arrêt cardiorespiratoire"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-01-Q05",
+      "text": "RACS après 2 chocs. Le patient reprend conscience. Comment gérez-vous la post-réanimation avant l'arrivée SMUR ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 72,
+        "spo2": 97,
+        "bp": {
+          "systolic": 118,
+          "diastolic": 78
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-01-Q05-C1",
+          "text": "Position latérale de sécurité si non intubé, O₂ maintenu, monitoring continu, noter heure RACS et nb chocs, éviter hyperthermie",
+          "correct": true
+        },
+        {
+          "id": "IAS3-01-Q05-C2",
+          "text": "Asseoir le patient pour le rassurer, arrêter le scope",
+          "correct": false
+        },
+        {
+          "id": "IAS3-01-Q05-C3",
+          "text": "Donner à boire, le patient est conscient et stable",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Post-RACS : soins de qualité déterminants pour le pronostic neurologique. PLS si inconscient, O₂ continu, normothermie, transmission précise (heure ACR, rythme initial, nb chocs, RACS).",
+        "incorrect": "❌ Après RACS le patient reste instable et peut re-fibriller. PLS si non protégé, O₂ continu, jamais de boisson. Le monitoring ne s'arrête pas.",
+        "naca": "NACA VI – Post-ACR stabilisé"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "id": "CAT-14",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Glissement de terrain — Brienz/Brinzauls, GR",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 20 min",
+    "weather": "Pluies intenses 3 jours consécutifs, sol gorgé d'eau, nuit",
+    "incident": "Glissement de terrain massif sur le village de Brienz/Brinzauls (GR). Une coulée de boue rapide a traversé une partie du village. 4 maisons englouties partiellement. Le village (170 habitants) était en état d'alerte niveau 3 OFEV.",
+    "estimatedVictims": "Inconnu — 12 personnes non-localisées. Boue et débris rendent l'accès quasi-impossible.",
+    "description": "Le plan d'urgence communal de Brienz GR est activé. La police cantonale des Grisons coordonne. Les équipes SAR de Coire arrivent dans 45 min. La Rega est en route mais conditions météo limitent l'hélitreuillage. Routes d'accès coupées."
+  },
+  "questions": [
+    {
+      "id": "CAT-14-Q01",
+      "text": "Routes coupées, hélitreuillage impossible. Comment atteignez-vous la zone sinistrée en sécurité ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q01-C1",
+          "text": "Coordination avec les pompiers locaux et police cantonale pour identifier un accès alternatif (chemin forestier, route de montagne). Un géologue ou expert OFEV évalue l'instabilité avant toute pénétration. Positionnement ambulance à l'entrée sécurisée. Ne jamais traverser une zone de boue active sans guide local.",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q01-C2",
+          "text": "Traverser la zone boueuse avec le 4x4 — l'urgence justifie le risque.",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q01-C3",
+          "text": "Attendre les SAR — impossible d'agir sans accès sécurisé.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un accès aventureux sur terrain instable = perte de l'ambulance + noyade de l'équipe dans la boue (densité boue > eau, risque d'aspiration). Le guide local (agriculteur, forestier) connaît les chemins praticables. L'OFEV a un système d'alerte 24/7 pour les experts terrain. Toute pénétration en zone de glissement actif = validation géologue obligatoire.",
+        "incorrect": "❌ La boue peut engloutir un véhicule 4x4 en quelques secondes. Attendre passivement sans chercher d'accès alternatif = abandon des victimes sans raison valable.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q02",
+      "text": "Femme 42 ans dégagée après 40 min enfouie jusqu'au cou. Boue dans la bouche et les narines, SpO₂ 86%, GCS 10. Première priorité ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 138,
+        "spo2": 86,
+        "bp": {
+          "systolic": 82,
+          "diastolic": 50
+        },
+        "rr": 32,
+        "gcs": 10,
+        "ecg": "sinusal_tachy",
+        "state": "enfouie 40 min, boue dans les VAS"
+      },
+      "choices": [
+        {
+          "id": "CAT-14-Q02-C1",
+          "text": "Aspiration des voies aériennes (boue = obstruction immédiate).",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q02-C2",
+          "text": "Remplissage vasculaire immédiat — la TA 82/50 est la priorité.",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q02-C3",
+          "text": "Couverture et réchauffement d'abord — elle est froide et en hypothermie.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "O₂ 15L/min masque HC. Repositionner en décubitus latéral pour favoriser le drainage de la boue. Si apnée ou SpO₂ < 80% malgré O₂ : intubation d'urgence. Vérification rachis cervical (trauma possible pendant l'ensevelissement).\n\n✅ Voies aériennes obstruées par boue = asphyxie en quelques minutes. Aspiration = priorité absolue sur tout le reste. Décubitus latéral favorise le drainage gravitationnel de la boue. La TA 82/50 et l'hypothermie seront traitées APRÈS ouverture des VAS. Collier cervical systématique : mécanisme d'ensevelissement = risque trauma cervical.",
+        "incorrect": "❌ Remplissage sur voies aériennes obstruées = patient ventile mal, hypoxie aggravée. Le réchauffement avant aspiration = retarder la prise en charge de l'obstruction fatale.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q03",
+      "text": "12 personnes sont manquantes. Les SAR arrivent avec des chiens de recherche. Comment coordonnez-vous l'intervention médicale avec la recherche SAR ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q03-C1",
+          "text": "PC unique (commandant pompiers/police).",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q03-C2",
+          "text": "L'équipe médicale suit immédiatement les SAR pour soigner sur place — c'est plus efficace.",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q03-C3",
+          "text": "Les SAR travaillent seuls — les médecins attendent au PMA que les victimes leur soient amenées.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Les SAR définissent les zones de recherche, informent le PMA avant chaque extraction. Le PMA prépare l'accueil pour le profil de victime attendu (enseveli durée = crush syndrome probable). Un médecin SMUR reste au PMA, un second avance avec les SAR si terrain le permet.\n\n✅ PC unique = toutes les ressources coordinées. Les SAR préinforment le PMA du profil attendu (durée d'ensevelissement = protocole crush syndrome prêt). Médecin SMUR avancé si le terrain est validé. L'extraction médicalisée (un médecin présent à l'extraction) améliore la survie des crush syndromes sévères.",
+        "incorrect": "❌ Suivre les SAR sans validation terrain = risque pour les médecins. Les médecins au PMA seuls = temps de stabilisation perdu pendant le transport de la victime.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q04",
+      "text": "Les 170 habitants de Brienz sont hébergés dans un gymnase de Thusis depuis 2 jours. Quels besoins de santé spécifiques émergent en hébergement d'urgence prolongé ? (plusieurs réponses correctes)",
+      "phase": "pma",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-14-Q04-C1",
+          "text": "Décompensation des pathologies chroniques (insuffisance cardiaque, diabète) par le stress, la rupture de médicaments, l'alimentation modifiée",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q04-C2",
+          "text": "Infections respiratoires en collectivité fermée (promiscuité, ventilation insuffisante)",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q04-C3",
+          "text": "Détresse psychologique aiguë et PTSD précoce chez les sinistrés",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q04-C4",
+          "text": "Risque d'épidémie de choléra — classique en hébergement d'urgence suisse",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q04-C5",
+          "text": "Problèmes dermatologiques (scabiose, dermatites) en hébergement prolongé",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "Les 4 risques réels : décompensation chronique, infections respiratoires (grippe, COVID, VRS), PTSD précoce, et dermato (scabiose par promiscuité, dermite de contact). Le choléra est quasi-inexistant en Suisse — l'hygiène de l'eau en hébergement d'urgence suisse est très contrôlée. Un médecin de permanence sur le site d'hébergement est indispensable dès J+1.",
+        "incorrect": "Le choléra n'est pas une menace en Suisse en raison de l'infrastructure sanitaire. C'est un risque dans des camps de réfugiés en pays à faibles ressources, pas dans un gymnase suisse.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q05",
+      "text": "Le glissement a détruit des habitations. Les victimes perdent leurs médicaments, leurs documents, leur maison. Quel dispositif de santé publique suisse s'active au-delà des soins d'urgence immédiats ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q05-C1",
+          "text": "OFSP active la coordination avec cantons et assureurs pour la continuité des médicaments (DPI — Dossier Patient Informatisé cantonal, ordonnances d'urgence). La Pharmacie cantonale GR délivre des médicaments d'urgence sur signalement médecin cantonal. Assurance obligatoire LAMal garantit la couverture même sans carte d'assurance (perdue dans la boue).",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q05-C2",
+          "text": "Les victimes doivent attendre que leurs pharmacies habituelles rouvrent — procédure standard.",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q05-C3",
+          "text": "Les médicaments perdus ne peuvent pas être remplacés sans ordonnance originale — procédure normale.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La continuité médicamenteuse est une urgence de santé publique. Le DPI (Dossier Patient Informatisé) vaudois/genevois ou le profil de médication eVAC en GR permettent aux médecins de garde de reconstituer les ordonnances. La LAMal garantit les prestations même sans carte physique — l'assuré ne peut pas se voir refuser des soins urgents faute de preuve d'assurance dans les 30 jours suivant un sinistre.",
+        "incorrect": "❌ Attendre la réouverture de la pharmacie habituelle pour des médicaments vitaux (anticoagulants, insuline, antiépileptiques) = risque vital. L'ordonnance originale n'est pas requise pour une délivrance d'urgence documentée par un médecin.",
+        "naca": null
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

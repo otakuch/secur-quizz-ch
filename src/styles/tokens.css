@@ -1,0 +1,216 @@
+/* ═══════════════════════════════════════════════════════════════
+   SECUR Clinical Design System — jetons
+   ───────────────────────────────────────────────────────────────
+   Source : pack graphique SECUR-QUIZ v4 (docs/design/ASSETS.md).
+   Fond minéral, surfaces cliniques, corail d'action, bleu clinique,
+   graphite. L'urgence vient du scénario, jamais de la surcharge.
+
+   Trois couches, dans cet ordre :
+     1. --sq-*         palette du pack, valeurs normatives ;
+     2. jetons fonctionnels : triage, électrodes IEC, canaux du scope,
+        états pédagogiques — chacun distinct, même quand deux valeurs
+        coïncident, pour qu'un changement de l'un n'entraîne pas l'autre ;
+     3. anciens noms (--ink, --paper…) rebranchés sur la palette, pour
+        que les écrans existants basculent sans réécriture.
+
+   Les anciens noms gardent des valeurs hexadécimales littérales : les
+   tests de contraste lisent ces valeurs dans ce fichier.
+
+   Emblèmes protégés : aucune croix, nulle part (RS 232.22). Garde-fou
+   permanent dans tests/emblem.test.ts.
+═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 1. Palette du pack ─────────────────────────────────────── */
+  --sq-bg: #efeeeb;
+  --sq-surface: #fcfcfa;
+  --sq-surface-alt: #e5e3df;
+
+  --sq-text: #292c30;
+  --sq-text-secondary: #62676b;
+  --sq-border: #d8d6d1; /* séparateurs décoratifs uniquement — 1,4:1 */
+  /* Contour des champs et contrôles. La bordure du pack (1,4:1) ne
+     délimite pas un champ de saisie au sens WCAG 1.4.11 (3:1). */
+  --sq-border-strong: #85837f;
+
+  /* Corail. #eb7057 ne porte PAS de texte blanc (3,0:1) : il sert de
+     fond à du texte graphite (4,7:1) ou d'accent décoratif. Le texte
+     blanc va sur #b9402d (5,5:1). */
+  --sq-primary: #eb7057;
+  --sq-primary-action: #b9402d;
+  --sq-primary-soft: #fbe9e3;
+
+  /* Bleu clinique. #5e9fab est décoratif (2,9:1 en texte) ; textes et
+     boutons utilisent #276a75 (6,0:1). */
+  --sq-secondary: #5e9fab;
+  --sq-secondary-action: #276a75;
+  --sq-secondary-soft: #e4f0f1;
+
+  --sq-warning: #f4cd75; /* aplat sous texte graphite uniquement */
+  --sq-success: #287a58;
+  --sq-danger: #bc3038;
+
+  --sq-monitor-bg: #101719;
+
+  --sq-radius-sm: 8px;
+  --sq-radius-md: 12px;
+  --sq-radius-lg: 18px;
+  --sq-radius-pill: 999px;
+
+  --sq-space-1: 4px;
+  --sq-space-2: 8px;
+  --sq-space-3: 12px;
+  --sq-space-4: 16px;
+  --sq-space-5: 24px;
+  --sq-space-6: 32px;
+  --sq-space-7: 48px;
+
+  --sq-control-height: 48px;
+
+  --sq-shadow-sm: 0 2px 8px rgba(35, 40, 42, 0.04);
+  --sq-shadow-md: 0 8px 24px rgba(35, 40, 42, 0.07);
+
+  /* ── 2. Jetons fonctionnels ─────────────────────────────────── */
+
+  /* Électrodes, codage IEC du corpus : rouge bras droit, jaune bras
+     gauche, vert jambe gauche. Le texte de la pastille LA est graphite
+     (9,2:1) : du blanc sur ce jaune tomberait à 1,5:1. */
+  --sq-iec-ra: #d1333e;
+  --sq-iec-la: #f4cd75;
+  --sq-iec-ll: #287a58;
+
+  /* Catégories de triage START. Toujours doublées du libellé écrit : la
+     couleur seule ne porte jamais la catégorie. */
+  --triage-red: #bc3038;
+  --triage-yellow: #e9a700; /* aplat seulement — 2,1:1 en texte */
+  --triage-green: #287a58;
+  --triage-black: #20262b;
+
+  /* États pédagogiques. */
+  --sq-state-correct: #287a58;
+  --sq-state-wrong: #bc3038;
+  --sq-state-current: #eb7057;
+  --sq-state-pending: #d8d6d1;
+
+  /* Alertes. */
+  --sq-alert-info-bg: #e4f0f1;
+  --sq-alert-info-text: #276a75;
+  --sq-alert-warn-bg: #fdf3dc;
+  --sq-alert-error-text: #bc3038;
+
+  /* Canaux du scope : un canal = une couleur, du tracé au libellé. */
+  --scope-bg: #101719;
+  --scope-grid: #1c272b;
+  --scope-ecg: #4ade80;
+  --scope-pleth: #38bdf8;
+  --scope-bp: #f87171;
+  --scope-rr: #fbbf24;
+  --scope-text: #a8c2ce; /* 9,7:1 */
+  --scope-muted: #8aa6b4; /* 7,1:1 */
+  --scope-label: #8aa3b0; /* 6,9:1 */
+  --scope-chrome: #a3b8c2;
+
+  /* Familles de cartes — accents du bandeau, jamais seuls porteurs
+     d'information : le nom de famille est toujours écrit. */
+  --family-airway: #5e9fab;
+  --family-breathing: #276a75;
+  --family-circulation: #bc3038;
+  --family-disability: #6b4fa8;
+  --family-exposure: #b9402d;
+  --family-methane: #4d5458;
+  --family-triage: #e9a700;
+  --family-pma: #287a58;
+  --family-tracer: #a8780a;
+  --family-general: #62676b;
+
+  /* ── 3. Anciens noms, rebranchés ───────────────────────────── */
+  --ink: #292c30;
+  --ink-soft: #62676b;
+  --ink-faint: #5c6165; /* reste ≥ 4,5:1 même sur --surface-technical */
+  --paper: #efeeeb;
+  --card: #fcfcfa;
+  --surface-technical: #e5e3df;
+  --param-blue: #276a75;
+  --rule: #d8d6d1;
+  --rule-strong: #85837f;
+
+  /* Le jaune-vert EPI n'existe plus que dans le reflet du retournement
+     de carte, où il ne porte aucune information. */
+  --hivis: #c6d600;
+  --hivis-deep: #276a75;
+
+  /* « Signal » = l'action corail. Une seule couleur d'urgence dans
+     l'interface, conforme en texte comme en aplat (5,3:1). */
+  --signal: #b9402d;
+  --signal-text: #b9402d;
+
+  /* ── Typographie ── */
+  /* Inter (interface) et IBM Plex Mono (constantes, identifiants),
+     empaquetées : aucune requête réseau, rendu identique hors ligne. */
+  --font-display: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Échelle alignée sur le cahier des charges : titre de page 28–32 px,
+     section 20–24, panneau 16–18, texte 14–16, métadonnées 12–14. */
+  --step--1: clamp(0.78rem, 0.75rem + 0.12vw, 0.85rem);
+  --step-0: clamp(0.94rem, 0.9rem + 0.15vw, 1rem);
+  --step-1: clamp(1.05rem, 1rem + 0.25vw, 1.15rem);
+  --step-2: clamp(1.3rem, 1.15rem + 0.6vw, 1.55rem);
+  --step-3: clamp(1.75rem, 1.5rem + 0.9vw, 2rem);
+
+  /* ── Espacement & formes ── */
+  --gap: 16px;
+  --pad: clamp(16px, 12px + 1vw, 24px);
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow: 0 2px 8px rgba(35, 40, 42, 0.04);
+  --shadow-lift: 0 8px 24px rgba(35, 40, 42, 0.07);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-panel: 220ms;
+
+  /* Hauteur réelle de la barre supérieure, lue par les mises en page
+     qui doivent tenir dans l'écran (carte de révision, atelier). */
+  --header-h: 64px;
+  --mobile-nav-h: 64px;
+}
+
+/* Thème sombre : préférence utilisateur, pas direction artistique. Le
+   scope reste le seul élément sombre par défaut. */
+[data-theme='dark'] {
+  --sq-bg: #15191b;
+  --sq-surface: #1c2225;
+  --sq-surface-alt: #242b2e;
+  --sq-text: #e9e7e2;
+  --sq-text-secondary: #a7acaf;
+  --sq-border: #2c3437;
+  --sq-border-strong: #6a7174;
+  --sq-primary-soft: #3a2621;
+  --sq-secondary-action: #7fbfc9;
+  --sq-secondary-soft: #1f3134;
+  --sq-success: #5cc097;
+  --sq-danger: #f07a80;
+  --sq-state-correct: #5cc097;
+  --sq-state-wrong: #f07a80;
+  --sq-alert-info-bg: #1f3134;
+  --sq-alert-info-text: #7fbfc9;
+  --sq-alert-warn-bg: #3a3220;
+  --sq-alert-error-text: #f07a80;
+
+  --ink: #e9e7e2;
+  --ink-soft: #a7acaf;
+  --ink-faint: #a7acaf;
+  --paper: #15191b;
+  --card: #1c2225;
+  --surface-technical: #242b2e;
+  --param-blue: #7fbfc9;
+  --rule: #2c3437;
+  --rule-strong: #6a7174;
+  --hivis-deep: #7fbfc9;
+  --signal-text: #f08a73;
+  --triage-red: #f07a80;
+  --triage-green: #5cc097;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 8px 24px rgba(0, 0, 0, 0.45);
+}

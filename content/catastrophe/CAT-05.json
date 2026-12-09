@@ -1,0 +1,469 @@
+{
+  "id": "CAT-05",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Déraillement CFF — Tunnel de base du Gothard",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 6 min",
+    "weather": "Été, 26°C en surface — 12°C dans le tunnel, air raréfié",
+    "incident": "Déraillement partiel d'un IC2000 à 45 km/h à 12 km de l'entrée nord (Erstfeld). 6 wagons déversés, train bloqué. Fumée légère visible côté motrice.",
+    "estimatedVictims": "~60 blessés dont 8-10 graves estimés. 400 passagers à évacuer.",
+    "description": "Vous êtes informé par la centrale 144 Uri. Accès tunnel fermé aux ambulances (hauteur insuffisante). Les CFF activent leur plan d'urgence. Un train de secours CFF est en route (ETA 18 min). Des passagers évacuent à pied dans le tunnel obscur."
+  },
+  "questions": [
+    {
+      "id": "CAT-05-Q01",
+      "text": "Accès impossible en ambulance dans le tunnel. Quel est votre rôle en surface pendant les 18 premières minutes ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q01-C1",
+          "text": "Établir le PMA en surface à l'entrée nord",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q01-C2",
+          "text": "Attendre l'arrivée du train de secours CFF avant toute action — sans accès au tunnel, impossible d'agir.",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q01-C3",
+          "text": "Entrer à pied dans le tunnel pour rejoindre les victimes — la distance est gérable.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(aire d'Erstfeld), coordonner avec le PC CFF, alerter la centrale 144 Uri pour renforts SMUR et hélicoptères Rega, préparer les ressources pour la sortie des premiers blessés.)\n\n✅ En tunnel, l'accès est réglementé par les CFF. Le médecin-chef du PC CFF coordonne l'intervention intérieure. Votre rôle en surface : PMA opérationnel à la sortie du tunnel, Rega alertée pour les ROUGE, SIRIO activé pour les hôpitaux cantons Uri/Schwyz. Le plan d'urgence CFF prévoit un poste médical avancé dans le tunnel avec le matériel du train de secours.",
+        "incorrect": "❌ Entrer à pied dans 12 km de tunnel obscur sans équipement spécifique = risque de sur-accident. Attendre passivement = PMA non prêt à la sortie des blessés.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q02",
+      "text": "Premier blessé sorti par les CFF : homme 52 ans, choc thoracique violent, SpO₂ 87%, TA 88/52, FR 34. Voix absente. Triage et action prioritaire ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 132,
+        "spo2": 87,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 52
+        },
+        "rr": 34,
+        "gcs": 11,
+        "ecg": "sinusal_tachy",
+        "state": "obnubilé, détresse respiratoire"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q02-C1",
+          "text": "ROUGE. Suspicion hémothorax / pneumothorax traumatique.",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q02-C2",
+          "text": "JAUNE — conscient malgré SpO₂ 87%, peut attendre l'arrivée de renforts.",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q02-C3",
+          "text": "ROUGE mais attendre le médecin SMUR avant tout geste — aucune action sans prescription.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "O₂ 15L/min, position demi-assise, VVP, scope. Décision exsufflation ou drain par médecin SMUR. Rega pour évacuation rapide vers l'hôpital cantonal d'Uri à Altdorf.\n\n✅ Triade trauma thoracique + hémodynamique instable = ROUGE urgent. O₂ haut débit immédiat, scope pour détecter tamponnade possible (choc cardiogénique). Exsufflation/drain = acte médical SMUR. Rega critique sur un trauma thoracique en zone alpine : Altdorf à 8 min, CHUV à 20 min voie aérienne.",
+        "incorrect": "❌ SpO₂ 87% + TA 88/52 = détresse hémodynamique non compensée. Un JAUNE implique un patient stable pouvant attendre — ce n'est pas ce tableau.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q03",
+      "text": "400 passagers évacuent par leurs propres moyens dans le tunnel. Lesquelles de ces mesures sont prioritaires à l'entrée du tunnel ? (plusieurs réponses)",
+      "phase": "ambulance",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-05-Q03-C1",
+          "text": "Désigner un espace de tri VERT à 100m de la sortie tunnel pour filtrer les ambulatoires avant de les libérer",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q03-C2",
+          "text": "Identifier les blessés cachés parmi les valides (fractures membres, traumatismes crâniens légers, chocs émotionnels)",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q03-C3",
+          "text": "Recenser les passagers disparus ou encore dans le tunnel pour le PC CFF",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q03-C4",
+          "text": "Laisser partir tous les valides immédiatement — ils obstruent la zone de secours",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q03-C5",
+          "text": "Administrer une antalgie systématique à tous les sortants — le tunnel génère des traumatismes diffus",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Un 2ème triage de surface est indispensable : des blessés légers peuvent masquer des lésions (traumatisme crânien léger, pneumothorax partiel). Le recensement des personnes manquantes est critique pour guider le train de secours CFF dans le tunnel. Zone VERT tamponne le flux et évite la saturation du PMA.",
+        "incorrect": "Libérer sans tri = risque de laisser partir un blessé qui décompensera. Antalgie systématique sans évaluation = dangereux.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q04",
+      "text": "Fillette 7 ans, trauma crânien après projection, GCS 12, TA 86/50, FC 148. Pupilles inégales (anisocorie gauche). Que signifie l'anisocorie et quelle est l'urgence ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 148,
+        "spo2": 93,
+        "bp": {
+          "systolic": 86,
+          "diastolic": 50
+        },
+        "rr": 28,
+        "gcs": 12,
+        "ecg": "sinusal_tachy",
+        "state": "semi-consciente, traumatisme crânien"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q04-C1",
+          "text": "Anisocorie = signe d'engagement cérébral (compression du III par hématome sous-dural ou extradural).",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q04-C2",
+          "text": "Anisocorie légère = variante normale chez l'enfant — surveiller sans s'alarmer.",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q04-C3",
+          "text": "Signe mineur — l'urgence est la TA basse, traiter le choc en premier.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Urgence neurochirurgicale absolue. Têtes à 30°, O₂ 15L/min, VVP, pas de remplissage agressif. Rega pour neurochirurgie pédiatrique Inselspital Berne.\n\n✅ Anisocorie post-traumatique = engagement temporal jusqu'à preuve du contraire. GCS 12 + TA basse + FC 148 = Cushing triad en formation (HIC sévère). Position tête 30°, normoventilation, aucun remplissage agressif (aggrave l'œdème cérébral). Neurochirurgie pédiatrique urgente : Inselspital Berne ou Kinderspital Zürich.",
+        "incorrect": "❌ Anisocorie n'est jamais 'normale' dans un contexte traumatique. Le traitement du choc en premier sans prendre en compte l'HIC risque d'aggraver l'hématome cérébral.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q05",
+      "text": "18 blessés ROUGE/JAUNE sortent en 30 minutes. Les hôpitaux Uri (Altdorf, 20 lits urgences) et Schwyz (Brunnen, 15 lits) sont rapidement saturés. Quelle régulation ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q05-C1",
+          "text": "Activation du SIRIO inter-cantonal : répartition vers Luzerner Kantonsspital (LKS), Hirslanden Zürich, Inselspital Berne selon pathologie. Rega pour les ROUGE instables. Coordination avec POLYPOINT pour mobilisation nationale si nécessaire.",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q05-C2",
+          "text": "Concentrer tous les patients à Altdorf — c'est l'hôpital de référence de la zone.",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q05-C3",
+          "text": "Attendre que les hôpitaux locaux libèrent des lits avant d'envoyer des nouveaux patients.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Saturation hospitalière locale = régulation cantonale élargie via SIRIO. Le Gothard est à la jonction de 4 cantons (Uri, Schwyz, Ticino, Graubünden) — le SIRIO inter-cantonal permet de distribuer sur Lucerne, Zurich et Berne. POLYPOINT active les capacités nationales si l'événement dépasse les ressources romandes.",
+        "incorrect": "❌ Saturer Altdorf avec 18+ ROUGE = dégradation de la qualité des soins pour tous. Attendre = victimes stables qui décompensent.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q06",
+      "text": "Homme 68 ans, porteur d'un pacemaker, FC 42 sur scope malgré pacemaker. TA 78/48. Il a reçu un choc violent à la poitrine. Que suspectez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 42,
+        "spo2": 91,
+        "bp": {
+          "systolic": 78,
+          "diastolic": 48
+        },
+        "rr": 24,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "state": "conscient, pâle, bradycardie sévère"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q06-C1",
+          "text": "Contusion myocardique traumatique avec possible inhibition ou déplacement du pacemaker.",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q06-C2",
+          "text": "Bradycardie vagale classique post-traumatisme — atropine 0.5mg IV et surveiller.",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q06-C3",
+          "text": "Le pacemaker garantit une FC stable — la bradycardie 42 est impossible avec un pacemaker fonctionnel.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Scope pour analyser les spikes du pacemaker. Urgence cardiologique : si spikes sans réponse = pacemaker inhibé par le choc. Transférer en cardiologie interventionnelle (hôpital avec stimulateur externe).\n\n✅ Un choc thoracique peut inhiber ou déplacer un pacemaker. Sur scope : chercher les spikes électriques du pacemaker. Si spikes présents mais non captés = dysfonction de l'électrode. Si absence de spikes = inhibition par CEM (champ électromagnétique) ou dommage mécanique. Stimulateur externe transcutané en urgence, puis cardiologue interventionnel.",
+        "incorrect": "❌ Un pacemaker peut être inhibé ou endommagé par un traumatisme thoracique direct. La bradycardie à 42 malgré le pacemaker est un signe d'alarme critique, pas une bradycardie vagale.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q07",
+      "text": "La gestion de la communication avec les médias est délicate : 400 familles de passagers cherchent des informations. Quel est le protocole suisse ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q07-C1",
+          "text": "Cellule familiale activée par les CFF et la police cantonale : numéro d'urgence familles unique (0800), point d'accueil physique à la gare d'Erstfeld.",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q07-C2",
+          "text": "Communiquer directement sur les réseaux sociaux CFF pour informer le plus de familles possible rapidement.",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q07-C3",
+          "text": "Interdire toute information jusqu'à la conférence de presse officielle — évite les erreurs.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Aucune information médicale individuelle sans accord du patient. Listes de passagers gérées par les CFF sous supervision LPD.\n\n✅ Cellule familiale CFF activée en cas d'IMV ferroviaire. Numéro 0800 unique géré par le groupe de communication de crise. Listes sous LPD : aucune confirmation de présence/absence sans vérification identitaire. Information médicale = consentement patient ou représentant légal obligatoire.",
+        "incorrect": "❌ Réseaux sociaux = risque de fausses informations et de panique. Interdire toute info jusqu'à la conférence = 400 familles sans nouvelles pendant des heures = crise secondaire médiatique.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "ethique-medicale-et-consentement"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q08",
+      "text": "Le contrôleur du train, indemne physiquement, présente une dissociation post-traumatique (regard vide, ne répond plus, tremble). Prise en charge ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": 98,
+        "bp": {
+          "systolic": 118,
+          "diastolic": 74
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient, choc émotionnel"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q08-C1",
+          "text": "Zone VERT-PSY, présence calme d'un intervenant formé (CUMP ou équivalent cantonal).",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q08-C2",
+          "text": "Il est indemne physiquement — lui dire de s'asseoir et d'attendre, l'urgence est aux blessés physiques.",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q08-C3",
+          "text": "Sédation légère pour stopper la dissociation — le midazolam est efficace sur ce type de réaction.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Contact vocal doux, ancrage à la réalité (son nom, l'heure, le lieu). Ne pas le laisser seul. Évaluation médicale pour éliminer cause organique (hypoglycémie, choc). Information sur prise en charge psychologique de suivi.\n\n✅ La dissociation est une réaction neurologique de protection, pas une simulation. Ancrage sensoriel : son prénom, regarder ses mains, décrire ce qu'il voit. Évaluation médicale obligatoire (hypoglycémie stress, choc vagal). Le contrôleur aura besoin d'un suivi EMDR/psychologique. Les professionnels exposés sont souvent oubliés dans les IMV.",
+        "incorrect": "❌ 'Indemne physiquement' ne signifie pas 'bien'. La dissociation peut évoluer vers un état de choc neurologique sévère. La sédation d'un patient en dissociation sans bilan médical complet est dangereuse et contre-productive.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q09",
+      "text": "Les derniers passagers sortent du tunnel après 45 minutes. Le PC CFF annonce 2 corps non récupérables (coincés sous wagon). Quelles sont les étapes médico-légales suisses ? (plusieurs réponses correctes)",
+      "phase": "pma",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-05-Q09-C1",
+          "text": "Constat de décès par un médecin légiste ou médecin de garde (SMUR) sur place, ou transmission au médecin légiste cantonal si les corps sont inaccessibles",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q09-C2",
+          "text": "Préservation de la scène pour enquête pénale (police cantonale) — aucune modification de la zone avant autorisation judiciaire",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q09-C3",
+          "text": "Signalement au Ministère Public cantonal (Uri) pour ouverture d'enquête sur les causes de l'accident",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q09-C4",
+          "text": "Identification des victimes décédées par le Service de médecine légale cantonal avec relevé d'empreintes et ADN si nécessaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q09-C5",
+          "text": "Informer les familles par téléphone immédiatement dès que l'identité est confirmée par les CFF",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "En Suisse, tout décès accidentel potentiellement non naturel nécessite un constat médico-légal officiel, la préservation des lieux pour enquête, le signalement au Ministère Public et une identification formelle par le service de médecine légale. L'information des familles se fait en personne par un officier de police accompagné d'un professionnel de santé — jamais par téléphone seul.",
+        "incorrect": "L'information téléphonique d'un décès est contraire aux bonnes pratiques suisses d'annonce d'un deuil. La préservation de la scène est une décision judiciaire, non médicale.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q10",
+      "text": "Bilan final : 62 blessés dont 9 ROUGE, 18 JAUNE, 35 VERT, 2 décès. Quelle est la procédure de débriefing post-IMV obligatoire pour les équipes de secours suisses ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q10-C1",
+          "text": "Débriefing opérationnel immédiat (< 2h) : retour sur la chaîne de commandement, les délais, les erreurs.",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q10-C2",
+          "text": "Le débriefing est facultatif — les professionnels de secours sont formés à gérer le stress seuls.",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q10-C3",
+          "text": "Un seul débriefing collectif global suffit, immédiatement après l'intervention.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Débriefing psychologique CISM (Critical Incident Stress Management) dans les 24-72h pour toutes les équipes exposées. Rapport d'intervention IMV transmis à la centrale 144 et au médecin cantonal.\n\n✅ Le CISM (Critical Incident Stress Management) est le standard suisse pour la santé psychologique des secouristes post-IMV. L'exposition à des décès multiples, des enfants blessés ou des situations de triage difficile est un facteur de PTSD professionnel documenté. Le rapport IMV alimente les bases de données de médecine de catastrophe pour améliorer les futurs plans.",
+        "incorrect": "❌ Les professionnels de secours ne sont pas immunisés contre le PTSD — ils y sont même plus exposés. Un seul débriefing immédiat ne suffit pas : la réaction de stress différée (24-72h) est le pattern le plus fréquent.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

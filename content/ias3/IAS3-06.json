@@ -1,0 +1,252 @@
+{
+  "id": "IAS3-06",
+  "mode": "ias3",
+  "status": "published",
+  "title": "AVP — Moto vs. camion, Homme 31 ans",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "clinical",
+    "description": "Route cantonale N12, Fribourg. 19h45. Motard éjecté à ~80 km/h. Casque fragmenté, inconscient, position allongée sur chaussée. Déformation membre inférieur gauche."
+  },
+  "questions": [
+    {
+      "id": "IAS3-06-Q01",
+      "text": "Mécanisme à haute énergie. HR 130, TA 86/50, GCS 8. Quelle est votre évaluation C-ABCDE initiale ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 130,
+        "spo2": 89,
+        "bp": {
+          "systolic": 86,
+          "diastolic": 50
+        },
+        "rr": 28,
+        "gcs": 8,
+        "ecg": "sinusal_tachy",
+        "state": "semi-conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-06-Q01-C1",
+          "text": "<C> Hémorragie externe contrôlée, A voies aériennes avec stabilisation cervicale, B O₂ 15L/min, C scope + 2 VVP larges calibre",
+          "correct": true
+        },
+        {
+          "id": "IAS3-06-Q01-C2",
+          "text": "Commencer par retirer le casque pour évaluer l'airway",
+          "correct": false
+        },
+        {
+          "id": "IAS3-06-Q01-C3",
+          "text": "Traiter la fracture du membre en premier (douleur = choc neurogène)",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'algorithme <C>ABCDE sur polytraumatisme : Catastrophic bleeding d'abord, puis airway avec protection rachidienne, puis breathing, puis circulation. 2 VVP larges calibre (≥16G) pour réanimation volémique rapide si nécessaire.",
+        "incorrect": "❌ Le retrait du casque sans technique à 2 sauveteurs est dangereux sur suspicion rachidienne. La fracture de membre n'est pas la priorité — le choc hémorragique (TA 86/50) met la vie en jeu.",
+        "naca": "NACA V-VI"
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-06-Q02",
+      "text": "Hémothorax gauche suspecté (percussion mate, MV diminué à gauche), TA continue de baisser. Votre rôle ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 136,
+        "spo2": 88,
+        "bp": {
+          "systolic": 82,
+          "diastolic": 48
+        },
+        "rr": 30,
+        "gcs": 8,
+        "ecg": "sinusal_tachy",
+        "state": "semi-conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-06-Q02-C1",
+          "text": "Signaler hémothorax suspecté au médecin SMUR, O₂ 15L/min, perfusion en cours, ne pas ponctionner — hors compétence IAS 3",
+          "correct": true
+        },
+        {
+          "id": "IAS3-06-Q02-C2",
+          "text": "Ponctionner le 2ème espace intercostal gauche ligne médioclaviculaire pour décompression",
+          "correct": false
+        },
+        {
+          "id": "IAS3-06-Q02-C3",
+          "text": "Attendre confirmation radiologique avant d'alerter sur l'hémothorax",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'exsuflation à l'aiguille et le drainage thoracique sont des actes médicaux. Le rôle IAS 3 : reconnaître, transmettre, maintenir la perfusion, O₂ maximal, et préparer le matériel sur demande du médecin.",
+        "incorrect": "❌ La ponction pleurale est hors compétence IAS 3 sans délégation médicale explicite. La signaler rapidement permet au médecin SMUR d'intervenir en urgence — c'est votre valeur ajoutée.",
+        "naca": "NACA VI – Hémothorax sous tension"
+      },
+      "domains": [],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-06-Q03",
+      "text": "Fracture fémur gauche ouverte avec saignement important. Que faites-vous pour l'hémorragie ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 140,
+        "spo2": 87,
+        "bp": {
+          "systolic": 78,
+          "diastolic": 44
+        },
+        "rr": 32,
+        "gcs": 7,
+        "ecg": "sinusal_tachy",
+        "state": "semi-conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-06-Q03-C1",
+          "text": "Garrot tourniquet proximal au saignement si compression directe insuffisante, noter l'heure de pose",
+          "correct": true
+        },
+        {
+          "id": "IAS3-06-Q03-C2",
+          "text": "Compression douce autour de la plaie, ne pas appuyer sur l'os fracturé",
+          "correct": false
+        },
+        {
+          "id": "IAS3-06-Q03-C3",
+          "text": "Pansement compressif simple et élévation du membre",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Garrot tourniquet sur fracture fémorale ouverte hémorragique = indiqué. Note horaire obligatoire (nécrose ischémique à partir de 2h). La compression douce est insuffisante sur fémoral. L'élévation est contre-indiquée sur fracture avec suspicion rachidienne.",
+        "incorrect": "❌ Fracture fémorale ouverte peut entraîner un saignement de 1.5 à 2.5L en 30 minutes. La compression insuffisante et le pansement simple ne suffisent pas. Le garrot est ici indiqué et salvateur.",
+        "naca": "NACA VI"
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-06-Q04",
+      "text": "SMUR arrive. Le médecin intube rapidement (RSI). Vous préparez le transport. Matelas coquille ou brancard ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 92,
+        "bp": {
+          "systolic": 92,
+          "diastolic": 58
+        },
+        "rr": 26,
+        "gcs": 7,
+        "ecg": "sinusal_tachy",
+        "state": "semi-conscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-06-Q04-C1",
+          "text": "Matelas coquille aspiratif : immobilise corps entier, adapté polytraumatisme avec suspicion rachidienne",
+          "correct": true
+        },
+        {
+          "id": "IAS3-06-Q04-C2",
+          "text": "Brancard standard : le patient est déjà immobilisé par le collier cervical",
+          "correct": false
+        },
+        {
+          "id": "IAS3-06-Q04-C3",
+          "text": "Planche d'immobilisation (spine board) seule suffit pour ce transport court",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Matelas coquille = gold standard polytraumatisme. Immobilise tout l'axe tête-tronc-membres dans une coque épousant la morphologie. Le collier seul n'immobilise pas le rachis thoracolombaire. La spine board seule est moins confortable pour les longs transports.",
+        "incorrect": "❌ Le collier cervical seul ne suffit pas pour un AVP à haute cinétique. La spine board expose aux escarres rapidement. Le matelas coquille est l'immobilisation de référence en polytraumatisme.",
+        "naca": "NACA V-VI"
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-06-Q05",
+      "text": "En route pour le trauma center. L'aide-ambulancier signale 'la perfusion ne coule plus'. Que faites-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 110,
+        "spo2": 97,
+        "bp": {
+          "systolic": 102,
+          "diastolic": 64
+        },
+        "rr": 14,
+        "gcs": 7,
+        "ecg": "sinusal_tachy",
+        "state": "intubé"
+      },
+      "choices": [
+        {
+          "id": "IAS3-06-Q05-C1",
+          "text": "Vérifier clampage, position VVP, reflux sanguin, déboucher ou repiquer, informer médecin SMUR accompagnant",
+          "correct": true
+        },
+        {
+          "id": "IAS3-06-Q05-C2",
+          "text": "Arrêter l'ambulance et repiquer à l'arrêt uniquement",
+          "correct": false
+        },
+        {
+          "id": "IAS3-06-Q05-C3",
+          "text": "Accélérer la pression du brassard du perfuseur uniquement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Check systématique voie veineuse : clampage accidentel, plicature, dislodgement, débit. Si non résolu : repiquer en roulant si nécessaire (pas de perte de temps) + informer le médecin. Continuer le transport prioritaire.",
+        "incorrect": "❌ Arrêter le transport sur un polytraumatisme hémorragique = perte de temps critique. Le contrôle de la perfusion se gère en route. Augmenter uniquement la pression sans vérifier la cause peut causer une extravasation.",
+        "naca": "NACA V-VI"
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

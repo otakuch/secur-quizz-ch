@@ -1,0 +1,711 @@
+{
+  "id": "CAT-01",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Carambolage car scolaire — Route du Grand-Saint-Bernard",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 3 min",
+    "weather": "Neige légère, visibilité 200m, route verglacée",
+    "incident": "Car scolaire 52 passagers percuté par camion, sortie de route, falaise de 4m",
+    "estimatedVictims": "~40 victimes dont 35 enfants (8-14 ans)",
+    "description": "Vous êtes la première ambulance sur les lieux. Le car est couché sur le flanc. Des enfants sortent seuls, d'autres restent coincés. Fumée visible côté moteur."
+  },
+  "questions": [
+    {
+      "id": "CAT-01-Q01",
+      "text": "METHANE : vous êtes 1er arrivé. Première transmission à la centrale ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-01-Q01-C1",
+          "text": "M: Zone sécurisée non / E: Car scolaire vs camion, falaise / T: ~40 victimes / H: 1 ambulance / A: Route du GSB, km 12 / N: Triage START en cours / E: Renfort SMUR x3, pompiers, hélico",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q01-C2",
+          "text": "Appeler le nombre exact de blessés avant transmission — précision avant tout",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q01-C3",
+          "text": "Commencer les soins et transmettre METHANE plus tard quand on a une idée précise",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ METHANE = outil de transmission IMV. La précision n'est pas possible à T0. L'estimation rapide et la demande de renforts adaptés sont plus importantes que l'exactitude. La centrale a besoin des infos pour déclencher le plan ORCA (Suisse).",
+        "incorrect": "❌ Attendre d'avoir toutes les informations = retarder les renforts. METHANE se transmet incomplet si nécessaire — le 'H' (ressources) et le 'E' (secours demandés) sont critiques pour déclencher le plan ORCA.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q02",
+      "text": "Zone de danger : fumée au moteur, risque incendie. Parmi ces actions, lesquelles sont CORRECTES pour sécuriser la zone ? (plusieurs réponses possibles)",
+      "phase": "ambulance",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-01-Q02-C1",
+          "text": "Établir 3 zones concentriques (chaude/tiède/froide) et baliser le périmètre",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q02-C2",
+          "text": "Reculer toutes les victimes valides à >50m du véhicule incendié",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q02-C3",
+          "text": "Ne pas entrer dans le car sans équipement de protection incendie — attendre les pompiers pour la zone chaude",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q02-C4",
+          "text": "Entrer immédiatement dans le car pour traiter les victimes — l'urgence prime sur la sécurité personnelle",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q02-C5",
+          "text": "Une zone de sécurité de 10m suffit pour une fumée légère sans flamme visible",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Correct. Les 3 zones IMV, l'éloignement des victimes valides et le respect de la zone chaude sont les trois piliers de la sécurisation. Créer de nouvelles victimes dans l'équipe est la pire erreur.",
+        "incorrect": "Incomplet ou incorrect. Sur un véhicule avec fumée moteur, le risque d'incendie et d'explosion est réel. Les 3 zones, l'éloignement à >50m et l'attente des pompiers pour la zone chaude sont non-négociables.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "inhalation-de-fumee-et-co"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q03",
+      "text": "Vous devez trier 38 victimes seul pendant 8 min avant renfort. Quel algorithme utilisez-vous ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-01-Q03-C1",
+          "text": "Triage START : Marche → Rouge/Jaune/Vert/Noir.",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q03-C2",
+          "text": "Trier par ordre de découverte des victimes, traiter chaque blessé complètement avant de passer au suivant",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q03-C3",
+          "text": "Trier uniquement les enfants d'abord, puis les adultes",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Pas de soin pendant le triage sauf ouverture des voies aériennes\n\n✅ START (Simple Triage And Rapid Treatment) : 1) Victimes qui marchent = VERT. Sur les autres : 2) Respiration ? 3) FR >30 = ROUGE. 4) Pouls radial ? 5) État de conscience ? Seule manœuvre autorisée = sublimaze voies aériennes. Temps par victime : <30 secondes.",
+        "incorrect": "❌ Traiter complètement chaque victime en IMV = erreur stratégique. On ne soigne pas pendant le triage START. L'âge ne modifie pas le triage START (même algorithme enfants/adultes).",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q04",
+      "text": "Victime A : enfant 10 ans, FR 36/min, pouls radial filant, GCS 10. Triage START ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 140,
+        "spo2": null,
+        "rr": 36,
+        "gcs": 10,
+        "ecg": "sinusal",
+        "state": "obnubilé"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q04-C1",
+          "text": "ROUGE — FR >30 + pouls filant + GCS altéré = détresse vitale immédiate",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q04-C2",
+          "text": "JAUNE — conscient, peut attendre",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q04-C3",
+          "text": "NOIR — trop instable pour survie",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ ROUGE = urgence absolue. FR >30 suffit pour classer ROUGE en START. Ici : FR 36 + pouls filant + GCS 10 = triple critère rouge. Balise rouge posée, victime laissée sur place en attendant la phase soins.",
+        "incorrect": "❌ JAUNE = urgence relative (stable, peut attendre). NOIR = décédé ou survie improbable. FR 36/min seule classe déjà en ROUGE dans le triage START.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "A",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q05",
+      "text": "Victime B : adulte, apnée après ouverture des voies aériennes. Triage START ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": null,
+        "spo2": null,
+        "rr": 0,
+        "gcs": 3,
+        "ecg": "sinusal",
+        "state": "apnée"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q05-C1",
+          "text": "NOIR — victime en apnée malgré libération des voies aériennes en IMV = non-prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q05-C2",
+          "text": "ROUGE — commencer RCP immédiate",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q05-C3",
+          "text": "JAUNE — inconscient mais peut se révéler",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ En IMV avec ressources limitées : victime apnéique malgré libération des VAS = NOIR. La RCP monopolise 2 secouristes pour 1 victime à pronostic incertain quand d'autres ROUGE peuvent être sauvés. Décision difficile mais éthiquement défendable.",
+        "incorrect": "❌ En IMV, la RCP immédiate sur chaque arrêt est impossible — elle utiliserait toutes les ressources pour une victime. Le triage START classe cette victime NOIR. Cette décision sera réévaluée si renforts suffisants.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "B",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q06",
+      "text": "30 enfants marchent et pleurent. Triage ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": null,
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q06-C1",
+          "text": "VERT — victimes ambulatoires en IMV START. Les diriger vers zone froide sans examen individuel complet",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q06-C2",
+          "text": "Examiner chaque enfant individuellement malgré le nombre — les enfants peuvent masquer des lésions",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q06-C3",
+          "text": "Jaune — les enfants sont fragiles, prudence systématique",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Marchent = VERT dans le triage START. Zone froide, comptage, surveil global. La contre-intuitivité de ne pas s'arrêter sur chaque enfant est réelle mais nécessaire pour sauver les ROUGE. Un 2ème triage (SIEVE) sera fait plus tard.",
+        "incorrect": "❌ Examiner 30 enfants individuellement = 30-45 minutes pendant lesquelles les ROUGE ne sont pas traités. Le triage START est conçu précisément pour cette situation.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q07",
+      "text": "Le PMA (Poste Médical Avancé) doit être établi. Où le positionnez-vous ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-01-Q07-C1",
+          "text": "Zone tiède, vent dans le dos par rapport au véhicule",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q07-C2",
+          "text": "Le plus près du car pour réduire les distances de transport des victimes",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q07-C3",
+          "text": "Sur la route principale pour être visible des renforts",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(fumée), accessible aux ambulances, signal visible, à l'abri des intempéries si possible)\n\n✅ PMA : zone tiède (ni dans le danger, ni trop loin), protection du vent toxique, accès ambulances pour évacuation, signalisation (drapeau blanc-rouge). La proximité du danger est un risque, la route principale est dangereuse pour les secouristes.",
+        "incorrect": "❌ PMA trop proche = exposition au danger (fumée, incendie). PMA sur route = risque de sur-accident. La position doit équilibrer accès et sécurité.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "inhalation-de-fumee-et-co"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q08",
+      "text": "La gendarmerie veut passer la zone pour récupérer des témoins. Que faites-vous ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-01-Q08-C1",
+          "text": "Coordonner avec le responsable gendarmerie : accès zone tiède autorisé, zone chaude réservée pompiers et SMUR. Désigner un point de rencontre gendarmerie en zone froide.",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q08-C2",
+          "text": "Interdire tout accès à la zone — les secouristes sont seuls responsables",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q08-C3",
+          "text": "Laisser passer la gendarmerie librement, chacun fait son travail",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Gestion multi-agences : la police, pompiers, SMUR et ambulanciers ont des rôles complémentaires. Coordination et délimitation des zones selon compétences. Un officier de liaison inter-services améliore l'efficacité.",
+        "incorrect": "❌ Interdire tout accès perturbe la coordination. Laisser passer sans coordination crée la confusion. La gestion de l'espace IMV nécessite une coordination active.",
+        "naca": null
+      },
+      "domains": [],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q09",
+      "text": "Premier ROUGE au PMA : enfant 10 ans, FR 38, SpO₂ 88%, TA 82/48, GCS 9. Quelles sont vos TROIS premières actions ? (plusieurs réponses possibles)",
+      "phase": "pma",
+      "multiSelect": true,
+      "vitals": {
+        "hr": 134,
+        "spo2": 88,
+        "bp": {
+          "systolic": 82,
+          "diastolic": 48
+        },
+        "rr": 38,
+        "gcs": 9,
+        "ecg": "sinusal_tachy",
+        "state": "semi-conscient"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q09-C1",
+          "text": "Ouvrir une fiche TRACER et identifier le patient (bracelet couleur rouge)",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q09-C2",
+          "text": "O₂ 15L/min masque HC + scope cardiaque + monitoring SpO₂ continu",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q09-C3",
+          "text": "Poser 2 VVP larges calibre (≥16G) et prélever un bilan sanguin si disponible",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q09-C4",
+          "text": "Commencer la réanimation sans fiche TRACER — la paperasse peut attendre",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q09-C5",
+          "text": "Attendre le médecin PMA avant d'initier tout soin — hors compétence IAS3",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Excellent. TRACER + O₂/monitoring + VVP sont les 3 piliers d'accueil au PMA. La fiche TRACER est une exigence légalo-médicale — elle permet la traçabilité des soins et l'évacuation coordonnée.",
+        "incorrect": "Incomplet. Au PMA, toute action doit être tracée, l'O₂ et le monitoring sont immédiats, et la VVP prépare toute thérapeutique médicale. Ces 3 actions sont simultanées, pas séquentielles.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q10",
+      "text": "Enfant A — choc hémorragique suspecté (trauma abdominal, abdomen tendu). Remplissage vasculaire ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 144,
+        "spo2": 88,
+        "bp": {
+          "systolic": 80,
+          "diastolic": 46
+        },
+        "rr": 38,
+        "gcs": 9,
+        "ecg": "sinusal_tachy",
+        "state": "obnubilé"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q10-C1",
+          "text": "NaCl 0.9% ou Ringer lactate 10-20 mL/kg en bolus, réévaluation après chaque bolus, objectif TA systolique >80 mmHg sur trauma hémorragique",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q10-C2",
+          "text": "500 mL rapidement sans réévaluation pour restaurer la volémie vite",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q10-C3",
+          "text": "Éviter tout remplissage — risque de dilution des facteurs coagulation",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Réanimation permissive : TA systolique cible 80-90 mmHg sur trauma hémorragique non contrôlé (éviter HTA qui aggrave le saignement). Bolus 10-20 mL/kg avec réévaluation. Chez l'enfant : 10 mL/kg pour limiter surcharge.",
+        "incorrect": "❌ 500 mL d'emblée sans réévaluation = risque d'hémodilution et d'aggravation du saignement (hypertension artérielle sur trauma hémorragique non contrôlé). Pas de remplissage du tout = inadéquat sur TA 80 mmHg.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "A",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q11",
+      "text": "Patient B : adulte 35 ans, brûlures 35% (abdomen, cuisses), conscient. Soins brûlés au PMA ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 92,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 56
+        },
+        "rr": 32,
+        "gcs": 10,
+        "ecg": "sinusal_tachy",
+        "state": "obnubilé"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q11-C1",
+          "text": "Refroidissement eau 15°C localisé <20 min, pansement non adhérent, ne pas percer les phlyctènes, VVP + remplissage Parkland, antalgique, orientation CHUV brûlés",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q11-C2",
+          "text": "Refroidir avec la neige disponible sur place — eau fraiche naturelle idéale",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q11-C3",
+          "text": "Percer les phlyctènes pour réduire les tensions cutanées",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Protocole BSC brûlés PMA : eau 15°C, pas neige (trop froide <5°C), <20 min (hypothermie sur 35%!), pansement non-adhérent, phlyctènes intacts (protection contre infection), formule Parkland VVP. Orientation centre brûlés CHUV obligatoire.",
+        "incorrect": "❌ La neige (<5°C) aggrave les lésions par vasoconstriction et risque hypothermie sur 35% SCB. Percer les phlyctènes en urgence pré-hospitalière augmente le risque infectieux sans bénéfice.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "B",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q12",
+      "text": "Patient C : adolescente 14 ans, physiquement indemne, mais état de panique, hyperventilation, pleurs incontrôlables. Prise en charge ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 68,
+        "spo2": 97,
+        "bp": {
+          "systolic": 118,
+          "diastolic": 74
+        },
+        "rr": 14,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q12-C1",
+          "text": "Zone psychologique (cellule de crise), soutien UPCPP ou bénévoles formés, contact physique si consenti, respiration guidée, informer sur les proches",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q12-C2",
+          "text": "Sédation légère (midazolam 2mg) pour calmer la crise — efficacité immédiate",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q12-C3",
+          "text": "Ignorer pour l'instant — les ROUGE sont prioritaires, elle est VERTE",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les VERT ont besoin de soutien psychologique structuré. L'hyperventilation peut se compliquer (tétanie, malaise). Zone psy dédiée, présence humaine, respiration guidée (4-7-8). Appel UPCPP (Unité de crise) si disponible.",
+        "incorrect": "❌ Sédation d'un VERT sans indication médicale = surdosage de ressources et risque iatrogène. Ignorer les VERT génère des complications psychologiques (PTSD) et peut évoluer vers une crise ROUGE (malaise vagal).",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "C",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q13",
+      "text": "Réévaluation Patient A (enfant) après 15 min : amélioration — TA 108/68, HR 88. Comment reclassez-vous ce patient ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": 95,
+        "bp": {
+          "systolic": 108,
+          "diastolic": 68
+        },
+        "rr": 18,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "state": "conscient"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q13-C1",
+          "text": "Réévaluation triage : JAUNE si stable, aucune urgence vitale immédiate — modifier la fiche TRACER et réorganiser l'évacuation",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q13-C2",
+          "text": "Garder ROUGE — le triage initial ne change jamais",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q13-C3",
+          "text": "Reclasser VERT si TA normalisée — évacuation non urgente",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le triage est dynamique en IMV. Un patient stabilisé peut être reclassé. ROUGE → JAUNE = optimisation des ressources. La fiche TRACER documente l'évolution. L'évacuation est réorganisée selon la nouvelle priorité.",
+        "incorrect": "❌ Le triage fixe est une erreur. Un patient qui s'améliore libère des ressources ROUGE pour d'autres. Reclasser VERT trop tôt est prématuré — l'enfant a un trauma abdominal non encore exploré.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "A",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q14",
+      "text": "Hélicoptère REGA disponible pour 1 évacuation. Qui priorisez-vous parmi : Enfant A (JAUNE, abdomen), Patient B (ROUGE, brûlures 35%), adolescente C (VERT) ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-01-Q14-C1",
+          "text": "Patient B (ROUGE, brûlures 35%) : urgence absolue, nécessite centre brûlés CHUV, stabilité relative permettant transport héliporté",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q14-C2",
+          "text": "Enfant A : les enfants sont toujours prioritaires en évacuation",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q14-C3",
+          "text": "Adolescente C : la plus légère, transport plus facile en hélico",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'évacuation héliportée est réservée au patient le plus grave nécessitant un centre spécialisé. Patient B = ROUGE + brûlures >20% + nécessité centre brûlés. L'hélico permet atteindre CHUV en 20 min vs 2h de route.",
+        "incorrect": "❌ L'âge ne détermine pas la priorité d'évacuation. La criticité clinique + la nécessité d'un centre spécialisé + la fenêtre thérapeutique orientent le choix. L'adolescente VERTE n'a pas d'indication héliportée.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-01-Q15",
+      "text": "Fin d'intervention. Le responsable SMUR demande votre bilan IMV pour le rapport ORCA. Quels éléments sont OBLIGATOIRES dans ce bilan ? (plusieurs réponses possibles)",
+      "phase": "pma",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-01-Q15-C1",
+          "text": "Nombre total de victimes et répartition triage (ROUGE / JAUNE / VERT / NOIR)",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q15-C2",
+          "text": "Soins administrés au PMA par catégorie et évacuations avec destinations hospitalières",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q15-C3",
+          "text": "Heure de déclenchement du plan, ressources engagées et heure de levée du dispositif",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q15-C4",
+          "text": "Uniquement les noms et prénoms des victimes hospitalisées — les autres ne comptent pas",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q15-C5",
+          "text": "Les erreurs de triage — usage interne uniquement, à exclure du rapport officiel",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Complet. Le rapport ORCA exige : répartition triage, soins et évacuations, chronologie et ressources. C'est un document médico-légal transmis au Canton. Les erreurs font l'objet d'un RETEX séparé.",
+        "incorrect": "Incomplet. Le bilan ORCA est un document structuré exigé par les autorités cantonales. Il comprend la chronologie, les effectifs victimes par triage, les soins et les évacuations.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

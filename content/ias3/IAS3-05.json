@@ -1,0 +1,258 @@
+{
+  "id": "IAS3-05",
+  "mode": "ias3",
+  "status": "published",
+  "title": "Noyade — Enfant 6 ans",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "clinical",
+    "description": "Piscine privée, Morges. 14h22. Enfant retrouvé immergé ~2 minutes, sorti par parent. Inconscient à votre arrivée, peau cyanosée."
+  },
+  "questions": [
+    {
+      "id": "IAS3-05-Q01",
+      "text": "Enfant inconscient, apnée, pouls fémoral 40/min faiblement perçu. Première action ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 40,
+        "spo2": 72,
+        "bp": {
+          "systolic": 70,
+          "diastolic": 40
+        },
+        "rr": 0,
+        "gcs": 3,
+        "ecg": "sinusal_brady",
+        "state": "inconscient"
+      },
+      "choices": [
+        {
+          "id": "IAS3-05-Q01-C1",
+          "text": "5 insufflations de sauvetage",
+          "correct": true
+        },
+        {
+          "id": "IAS3-05-Q01-C2",
+          "text": "RCP adulte 30:2 immédiate sans ventilation préalable",
+          "correct": false
+        },
+        {
+          "id": "IAS3-05-Q01-C3",
+          "text": "Retournement pour vider les poumons d'eau, puis ventilation",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(bouche-à-bouche ou masque pédiatrique), puis RCP 15:2 pédiatrique)\n\n✅ Algorithme noyade SRC : 5 insufflations en premier (cause hypoxique primaire). RCP pédiatrique 15:2. Pas de retournement pour 'vider' — cette manœuvre est inefficace et retarde la réanimation.",
+        "incorrect": "❌ La noyade est une asphyxie = cause hypoxique. 5 insufflations d'abord comme en pédiatrie. Le retournement ne vide pas les poumons et perd un temps précieux.",
+        "naca": "NACA VII – Pré-ACR"
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-05-Q02",
+      "text": "Après 2 minutes de RCP : asystolie au scope. Le DAE détecte 'pas de choc conseillé'. Continuez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 0,
+        "spo2": 0,
+        "rr": 0,
+        "gcs": 3,
+        "ecg": "asystolie",
+        "state": "arrêt"
+      },
+      "choices": [
+        {
+          "id": "IAS3-05-Q02-C1",
+          "text": "Oui — asystolie sur noyade = RCP continue sans interruption, O₂ 15L/min, SMUR en urgence absolue",
+          "correct": true
+        },
+        {
+          "id": "IAS3-05-Q02-C2",
+          "text": "Non — asystolie = mort confirmée, le DAE a raison d'indiquer 'pas de choc'",
+          "correct": false
+        },
+        {
+          "id": "IAS3-05-Q02-C3",
+          "text": "Attendre l'avis du médecin régulateur avant de poursuivre",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Asystolie sur noyade pédiatrique NE SIGNIFIE PAS mort irréversible — surtout si eau froide (hypothermie protectrice). Principe : 'pas mort tant que pas chaud et mort'. RCP sans interruption jusqu'à SMUR. Le DAE ne choque pas l'asystolie (correct).",
+        "incorrect": "❌ 'Le DAE ne choque pas' = normal sur asystolie. Ce n'est pas une indication d'arrêt. Noyade pédiatrique = toujours continuer. Des enfants ont survécu après 40 min de RCP en eau froide.",
+        "naca": "NACA VII – ACR"
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-05-Q03",
+      "text": "RACS après 12 minutes. L'enfant est hypotherme (T° 31°C axillaire), GCS 6. Quelle gestion thermique ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 62,
+        "spo2": 88,
+        "bp": {
+          "systolic": 78,
+          "diastolic": 52
+        },
+        "rr": 12,
+        "gcs": 6,
+        "ecg": "sinusal_brady",
+        "state": "RACS"
+      },
+      "choices": [
+        {
+          "id": "IAS3-05-Q03-C1",
+          "text": "Réchauffement passif progressif",
+          "correct": true
+        },
+        {
+          "id": "IAS3-05-Q03-C2",
+          "text": "Bain d'eau chaude immédiat pour réchauffer rapidement",
+          "correct": false
+        },
+        {
+          "id": "IAS3-05-Q03-C3",
+          "text": "L'hypothermie après noyade n'est pas une urgence si le RACS est obtenu",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(couverture de survie aluminium + couverture chaude), éviter tout frottement vigoureux, transport SMUR urgent)\n\n✅ Réchauffement PASSIF PROGRESSIF. L'hypothermie profonde peut protéger le cerveau mais nécessite réchauffement contrôlé en milieu médicalisé. Frottements vigoureux = risque de fibrillation ventriculaire 'after-drop'. Transport SMUR urgent (hypothermie en centre spécialisé).",
+        "incorrect": "❌ Le réchauffement rapide (bain chaud) provoque une vasodilatation périphérique soudaine (afterdrop) qui peut re-fibriller le cœur. L'hypothermie reste une urgence même après RACS.",
+        "naca": "NACA VI – Post-ACR hypothermie"
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-05-Q04",
+      "text": "Les parents sont en état de choc traumatique. Le père veut prendre l'enfant dans ses bras et partir à l'hôpital en voiture. Comment gérez-vous ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 70,
+        "spo2": 92,
+        "bp": {
+          "systolic": 84,
+          "diastolic": 56
+        },
+        "rr": 14,
+        "gcs": 6,
+        "ecg": "sinusal",
+        "state": "semi-comateux"
+      },
+      "choices": [
+        {
+          "id": "IAS3-05-Q04-C1",
+          "text": "Empathie ferme : expliquer l'instabilité vitale, la nécessité du transport médicalisé, proposer de les accompagner dans l'ambulance",
+          "correct": true
+        },
+        {
+          "id": "IAS3-05-Q04-C2",
+          "text": "Laisser le père emmener l'enfant, c'est sa responsabilité parentale",
+          "correct": false
+        },
+        {
+          "id": "IAS3-05-Q04-C3",
+          "text": "Appeler la police pour forcer le transport médical",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Communication de crise : ton calme et empathique mais informatif sur les risques (re-fibrillation, détresse respi en route). Proposer la co-présence parentale dans l'ambulance réduit l'opposition. La police est un dernier recours disproportionné ici.",
+        "incorrect": "❌ Laisser partir un enfant post-ACR en voiture = mise en danger. Le transport non médicalisé ne permet aucune gestion des complications. La co-présence parentale dans l'ambulance est souvent la meilleure solution.",
+        "naca": "NACA VI"
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co",
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "IAS3-05-Q05",
+      "text": "À l'arrivée aux urgences pédiatriques, quels éléments de la transmission sont spécifiques à la noyade ?",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 74,
+        "spo2": 94,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 58
+        },
+        "rr": 16,
+        "gcs": 7,
+        "ecg": "sinusal",
+        "state": "semi-comateux"
+      },
+      "choices": [
+        {
+          "id": "IAS3-05-Q05-C1",
+          "text": "Durée d'immersion estimée, température eau, eau douce ou salée, temps avant 1ères insufflations, durée RCP, T° corporelle, GCS initial vs actuel",
+          "correct": true
+        },
+        {
+          "id": "IAS3-05-Q05-C2",
+          "text": "Uniquement heure d'appel et GCS actuel",
+          "correct": false
+        },
+        {
+          "id": "IAS3-05-Q05-C3",
+          "text": "La transmission pour noyade est identique à tout autre ACR",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Chaque élément oriente le traitement : durée immersion (pronostic), eau froide <15°C (hypothermie protectrice → prolonger RCP), eau douce vs salée (électrolytes différents), temps avant 1ère ventilation (dommage hypoxique).",
+        "incorrect": "❌ La noyade a des spécificités pronostiques importantes. La durée d'immersion et la température de l'eau sont les meilleurs prédicteurs de survie neurologique — informations critiques pour l'équipe médicale.",
+        "naca": "NACA VI"
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "protocole-brulures-bsc-geneve",
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

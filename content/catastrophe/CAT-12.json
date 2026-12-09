@@ -1,0 +1,239 @@
+{
+  "id": "CAT-12",
+  "mode": "catastrophe",
+  "status": "published",
+  "title": "Incident aérien — Aéroport de Genève-Cointrin",
+  "difficulty": null,
+  "location": null,
+  "briefing": {
+    "kind": "incident",
+    "time": "T0 + 2 min",
+    "weather": "Brouillard dense, visibilité 150m, 4°C",
+    "incident": "Sortie de piste d'un Airbus A320 à l'atterrissage (170 passagers). L'appareil a quitté la piste et heurté des balises. Fuselage intact, aile gauche enflammée. Les pompiers aéroportuaires ont été préavertis.",
+    "estimatedVictims": "~40 blessés estimés (panique, évacuation toboggan, chocs), 0 décès immédiaux confirmés",
+    "description": "Le plan d'urgence ICAO de l'aéroport est activé. Le CARE Team SWISS/IATA est alerté. Vous êtes dans l'ambulance de l'aéroport (SMUR aéroportuaire). 3 ambulances SIS Genève en route."
+  },
+  "questions": [
+    {
+      "id": "CAT-12-Q01",
+      "text": "Feu sur l'aile gauche, mousses des pompiers actives. Passagers évacuent par les toboggans. Quel est le risque principal dans les 3 premières minutes ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-12-Q01-C1",
+          "text": "Incendie du carburant (kérosène) qui peut embraser tout l'avion en 90 secondes (norme ICAO 90 secondes pour évacuation complète). Traumatismes toboggan (membres, rachis). Inhalation fumée des matériaux composites (toxiques). Risque de sur-accident des passagers qui fuient sur la piste.",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q01-C2",
+          "text": "Hypothermie des passagers — la priorité est de les couvrir avant tout.",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q01-C3",
+          "text": "Le feu est contrôlé par les pompiers — il n'y a plus de risque incendie.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La norme ICAO impose une évacuation complète en 90 secondes car le kérosène peut embraser la totalité de l'appareil très rapidement. Les toboggans causent des fractures et des entorses. Les matériaux composites (carbone, fibre de verre) brûlent en dégageant des cyanures et acide cyanhydrique. Les passagers sur la piste = risque d'être renversés par les véhicules d'urgence ou les avions suivants.",
+        "incorrect": "❌ L'hypothermie est une préoccupation secondaire. Le feu 'contrôlé' peut se rallumer si le résidu de kérosène s'enflammer à nouveau.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "inhalation-de-fumee-et-co",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q02",
+      "text": "170 passagers évacuent en masse. Comment organisez-vous le triage avec 2 ambulanciers disponibles pendant 4 minutes avant les renforts ? (plusieurs réponses correctes)",
+      "phase": "ambulance",
+      "multiSelect": true,
+      "choices": [
+        {
+          "id": "CAT-12-Q02-C1",
+          "text": "START rapide sur les ROUGES évidents (hémorragie, apnée, GCS bas) en zone tiède",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q02-C2",
+          "text": "Utiliser les passagers valides comme 'first responders' pour tenir la tête/cou des blessés suspects rachidiens",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q02-C3",
+          "text": "Demander aux hôtesses de bord (formées premiers secours ICAO) de gérer les VERTS",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q02-C4",
+          "text": "Examiner chaque passager systématiquement — une blessure cachée peut être mortelle",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q02-C5",
+          "text": "Concentrer toutes les ressources sur les blessés graves — ignorer les VERTS pour l'instant",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "START prioritaire, intégration du personnel navigant (formé ICAO premiers secours), et délégation des VERTS à des 'témoin-secouristes' identifiés sont les 3 bonnes pratiques. Examiner 170 passagers = impossible avec 2 ambulanciers. Les VERTS non surveillés peuvent décompenser (blast latent toboggan, malaise vagal).",
+        "incorrect": "Examen complet de 170 personnes avec 2 personnes = 4-5h de travail. Ignorer les VERTS = risque de décompensation non surveillée. Les hôtesses/stewards sont des ressources formées à utiliser.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q03",
+      "text": "Homme 34 ans a sauté du toboggan depuis le haut (6m de haut) au lieu de glisser, douleur intense L2. Il marche avec difficulté. Suspicion et prise en charge ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 108,
+        "spo2": 94,
+        "bp": {
+          "systolic": 98,
+          "diastolic": 62
+        },
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "saut toboggan depuis 6m, douleur dorsale L2"
+      },
+      "choices": [
+        {
+          "id": "CAT-12-Q03-C1",
+          "text": "Fracture-tassement lombaire L2 possible.",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q03-C2",
+          "text": "Il marche = pas de fracture grave. Simple contusion — anti-inflammatoires et repos.",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q03-C3",
+          "text": "Position allongée sur le dos et transport rapide — pas besoin d'immobilisation si fracture stable.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Marche possible n'exclut pas une fracture stable. Immobilisation en axe tête-cou-tronc, matelas coquille, collier cervical. Éviter la rotation lombaire. Antalgie. Orientation radiologie rachis complet. Ne pas forcer la marche.\n\n✅ Une fracture-tassement vertébrale stable permet parfois la marche — ce n'est pas un indicateur d'absence de fracture. Immobilisation systématique de tout trauma axial (chute de hauteur > 3m ou choc direct rachis). Le matelas coquille vacuum immobilise le rachis en respectant la courbure naturelle. Antalgie obligatoire (douleur = mouvement antalgique = aggravation).",
+        "incorrect": "❌ La marche post-trauma n'exclut pas une fracture vertébrale. Un tassement L2 peut devenir instable si manipulé sans immobilisation. Le transport couché sur civière standard sans vacuum aggrave la lésion.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q04",
+      "text": "Le CARE Team SWISS est activé : 180 familles de passagers sont informées de l'incident. Quel est le rôle du CARE Team IATA dans un accident aérien suisse ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-12-Q04-C1",
+          "text": "Le CARE Team assure l'assistance humanitaire aux passagers et familles : accueil physique, soutien émotionnel, information continue, aide administrative (perte de bagages, papiers). Travaille en coordination avec les autorités (OFAC, CFAC) mais n'interfère pas avec l'enquête accident ni les soins médicaux.",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q04-C2",
+          "text": "Le CARE Team gère les soins médicaux en parallèle des ambulances — double système de secours.",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q04-C3",
+          "text": "Le CARE Team ne s'active que si des décès sont confirmés — inutile pour les seuls blessés.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le CARE Team (obligation IATA pour les compagnies après l'ATAP Act) est un service de soutien humanitaire non-médical. Il gère l'humain derrière le passager : familles en attente, perte des documents, soutien psychologique, hôtels. L'OFAC (Office Fédéral de l'Aviation Civile) coordonne l'enquête technique.",
+        "incorrect": "❌ Le CARE Team ne fait pas de soins médicaux — c'est un service psychosocial et logistique. Il s'active pour tout incident passagers significatif, pas seulement les décès.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q05",
+      "text": "Fillette 6 ans, voyageur non-accompagné (UMNR), indemne médicalement sauf contusion genou. Elle pleure et appelle sa mère. Comment gérez-vous cette situation ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 116,
+        "spo2": 97,
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "contusion genou, terrorisée, appelle sa mère"
+      },
+      "choices": [
+        {
+          "id": "CAT-12-Q05-C1",
+          "text": "Prise en charge prioritaire par un personnel dédié (hôtesse UMNR ou soignant volontaire).",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q05-C2",
+          "text": "La laisser dans la zone VERT — VERT = stable, pas de soins médicaux urgents, elle attendra.",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q05-C3",
+          "text": "Appeler la police pour gérer l'enfant non-accompagnée — ce n'est pas un rôle médical.",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Rester avec elle constamment, ne pas la laisser seule dans le chaos. Chercher son dossier UMNR (étiquette, documents bord) pour contacter la famille. Soins du genou avec douceur en lui expliquant chaque geste.\n\n✅ Un enfant non-accompagné en état de choc émotionnel nécessite une présence continue — la laisser seule dans un chaos de 170 personnes est une faute professionnelle. Le dossier UMNR (identification, contact famille) est dans les documents de bord récupérés par le personnel. Les soins physiques du genou sont secondaires à la sécurité émotionnelle.",
+        "incorrect": "❌ VERT médicalement ne signifie pas 'ignoré'. Un enfant seul et terrorisé est une urgence psychologique. La police n'a pas le rôle de soignant — elle peut identifier, mais pas soutenir émotionnellement.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}

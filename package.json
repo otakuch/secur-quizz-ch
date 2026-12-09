@@ -1,0 +1,49 @@
+{
+  "name": "secur-quiz",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulateur d'entraînement pour secouristes IAS 3 et médecine de catastrophe (Suisse)",
+  "license": "CC-BY-NC-SA-4.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/check-precache.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "content:migrate": "node scripts/migrate.mjs legacy/index.html content",
+    "content:lint": "node scripts/lint-content.mjs content",
+    "content:lint:strict": "node scripts/lint-content.mjs content --strict",
+    "ci": "npm run typecheck && npm run test && npm run content:lint",
+    "content:balance": "node scripts/balance-choices.mjs content --apply",
+    "content:rebuild": "npm run content:migrate && npm run content:balance && npm run content:lint",
+    "anatomy:build": "node scripts/build-anatomy.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.18.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "three": "^0.169.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.3",
+    "@types/node": "^26.2.0",
+    "@types/react": "^18.3.10",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.169.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "jsdom": "^30.0.1",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.8",
+    "vite-plugin-pwa": "^0.20.5",
+    "vite-plugin-singlefile": "^2.3.3",
+    "vitest": "^2.1.1"
+  }
+}

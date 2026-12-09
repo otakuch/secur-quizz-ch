@@ -1,0 +1,589 @@
+{
+  "id": "CAT-04-R",
+  "mode": "catastrophe",
+  "status": "draft",
+  "title": "Évacuation hospitalière — HUG Genève (REA/USC/MCO/Néonat)",
+  "difficulty": "expert",
+  "location": "Hôpitaux Universitaires de Genève (HUG), Canton de Genève (GE)",
+  "briefing": {
+    "kind": "incident",
+    "time": "Non précisé",
+    "weather": "Non précisé",
+    "incident": "Évacuation hospitalière — HUG Genève (REA/USC/MCO/Néonat)",
+    "estimatedVictims": "Non précisé",
+    "description": "Lundi matin, 06h45. Un incendie se déclare dans le local technique du sous-sol du bâtiment A des HUG (Hôpitaux Universitaires de Genève). La fumée envahit les circuits de ventilation. Le plan PEGASE (Plan d'Évacuation Générale et de Sécurité des HUG) est déclenché par le Directeur Médical de Piquet. 100 patients sont identifiés comme prioritaires à évacuer : REA adulte (P1 intubés sous amines), USC/USIC (P2 semi-critiques), Néonatologie (P1-P2 prématurés en incubateur), et MCO (P3-P4). Les SIS Genève (118) sont sur place. La Centrale 144 coordonne la répartition vers CHUV Lausanne, Hôpital Riviera-Chablais, Hôpital de la Tour et HFR Fribourg."
+  },
+  "questions": [
+    {
+      "id": "CAT-04-R-Q01",
+      "text": "Le plan PEGASE est déclenché. Qui prend le commandement médical de l'évacuation et quelles sont ses premières actions ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q01-C1",
+          "text": "Le Médecin Chef de Piquet (MCP) HUG prend le commandement médical, en coordination avec le Directeur des Soins et les SIS Genève. Premières actions : activer la cellule de crise HUG, inventaire des patients par catégorie de priorité (P1/P2/P3/P4), mobilisation des renforts internes (médecins, infirmiers des étages non sinistrés), contact Centrale 144 pour répartition inter-hospitalière.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q01-C2",
+          "text": "Le chef des pompiers (SIS) prend le commandement médical de l'évacuation",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q01-C3",
+          "text": "Chaque chef de service gère l'évacuation de son unité de façon autonome",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le plan PEGASE des HUG désigne clairement un commandement médical unifié. La coordination médicale-sécurité incendie (SIS) est assurée par une cellule de crise conjointe. Sans coordination centrale, les ressources de transport (ambulances, SMUR) sont mal allouées et les patients P1 peuvent être évacués après des P3.",
+        "incorrect": "❌ Le commandement incendie (SIS) gère la sécurité du bâtiment, pas les priorités médicales. La gestion autonome par service crée des conflits de ressources — plusieurs services peuvent réclamer simultanément les mêmes ambulances médicalisées.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q02",
+      "text": "Ce patient REA P1 doit être évacué. Quelle est la condition minimale pour un transport sécurisé ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q02-C1",
+          "text": "SMUR médicalisé obligatoire : médecin + infirmier IARI, ventilateur de transport avec batterie ≥4h, pousse-seringues portables (amines, sédation), scope de transport, O2 portable, arrêt temporaire CVVH avec rinçage circuit. Destination : centre REA de niveau identique (CHUV ou HFR Fribourg).",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q02-C2",
+          "text": "Ambulance de base avec infirmier — le patient est stable sous traitement",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q02-C3",
+          "text": "Reporter l'évacuation — ce patient est trop instable pour être transporté",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un patient sous double amine + VM invasive = transport médicalisé SMUR obligatoire. La CVVH est interrompue pour le transport (rinçage anticoagulant du circuit). Le ventilateur de transport doit reproduire les mêmes paramètres. La destination doit avoir une REA de niveau équivalent avec place disponible confirmée.",
+        "incorrect": "❌ Ce patient est instable — toute interruption des amines ou de la ventilation peut être fatale en minutes. L'ambulance non médicalisée n'a pas les équipements nécessaires. Reporter l'évacuation n'est pas une option face à la fumée.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q03",
+      "text": "Ce prématuré P1 de 850g sous VHFO et NO est le patient le plus complexe à évacuer. Quelle est votre stratégie ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q03-C1",
+          "text": "Évacuation en dernière priorité P1 néonatal avec équipe spécialisée",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q03-C2",
+          "text": "Évacuer immédiatement sans attendre l'équipe néonatale spécialisée — la fumée est prioritaire",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q03-C3",
+          "text": "Maintenir le prématuré en place et sécuriser l'alimentation électrique de l'incubateur",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(néonatologiste + infirmier néonatal expérimenté) : incubateur de transport chauffant, VHFO portable ou switch vers ventilation conventionnelle si VHFO portable indisponible, NO portable si disponible sinon FiO2 compensatoire temporaire, transport vers NICU de niveau III (CHUV Lausanne ou HU Bern en accord intercantonal). Briefing équipe recevante au préalable.)\n\n✅ Le transport d'un prématuré extrême sous VHFO+NO est une des situations les plus critiques en néonatologie d'urgence. L'équipe doit être spécialisée, le matériel de transport adapté. Si le NO portable est indisponible, une oxygénothérapie à haute FiO2 est une mesure temporaire de quelques minutes. Le CHUV est le centre de référence NICU de niveau III en Suisse romande.",
+        "incorrect": "❌ Évacuer sans équipe spécialisée un prématuré instable sous VHFO risque une décompensation rapide. Maintenir sur place n'est possible que si la zone est réellement sécurisée — avec de la fumée dans les circuits de ventilation, aucune zone n'est sûre.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve",
+        "inhalation-de-fumee-et-co"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q04",
+      "text": "Catégorie P2. Quel vecteur de transport et quelle destination pour ce patient USC ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q04-C1",
+          "text": "Ambulance médicalisée (IAS3/infirmier IARI) avec scope, pousse-seringue dobutamine portable, O2 portable.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q04-C2",
+          "text": "Transport en véhicule sanitaire léger (VSL) — patient conscient et marchant",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q04-C3",
+          "text": "Garder en USC avec monitoring fixe pendant que les P1 sont évacués",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Destination : service cardiologie d'un hôpital receveur confirmé par la Centrale 144 (Hôpital de la Tour, Hôpital Riviera-Chablais, ou HFR Fribourg selon disponibilité).\n\n✅ Patient P2 sous amine = transport paramédical minimum avec monitoring et pousse-seringue portable. Le VSL est insuffisant. La garde en USC n'est acceptable que si la zone est réellement hors danger, ce qui n'est pas le cas avec fumée dans les circuits de ventilation.",
+        "incorrect": "❌ Un patient sous dobutamine ne peut pas être transporté en VSL sans monitoring ni continuité des amines. La conscience du patient ne détermine pas le niveau de transport — c'est la dépendance aux traitements qui compte.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q05",
+      "text": "Priorisation globale : vous avez 8 patients REA P1 (dont 3 sous VHFO néonat), 6 patients USC P2 sous amines, 15 patients USIC/USINV P2, et 71 patients MCO P3-P4. Vous disposez de 3 SMUR, 8 ambulances IAS3, et 4 VSL. Par où commencez-vous ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q05-C1",
+          "text": "Phase 1 (simultanée) : 3 SMUR pour les 3 patients REA adulte les plus instables + coordination néonat avec équipe spécialisée pour les 3 prématurés P1. Phase 2 : 8 ambulances IAS3 pour USC/USIC P2 sous amines. Phase 3 : 4 VSL pour P3-P4 autonomes. En parallèle : Protection Civile et renforts CRS pour P3-P4 valides.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q05-C2",
+          "text": "Commencer par les P3-P4 — ils sont les plus nombreux et libèrent rapidement les lits",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q05-C3",
+          "text": "Attendre que tous les SMUR soient disponibles avant d'évacuer les P2",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La logique IMV hospitalière est inverse à l'intuition : les P1 partent en premier avec les ressources les plus lourdes, en parallèle avec la préparation des P2. Les P3-P4 peuvent être acheminés vers des zones d'attente sécurisées dans l'hôpital en attendant les VSL. La simultanéité des phases est possible avec coordination cellule de crise.",
+        "incorrect": "❌ Commencer par les P3-P4 mobilise les ressources de transport légères sur des patients non critiques pendant que les P1 attendent. Attendre la disponibilité de tous les SMUR retarde dangereusement les P1 les plus instables.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q06",
+      "text": "Patient P2 AVC. Son transport nécessite-t-il un SMUR médicalisé ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q06-C1",
+          "text": "Non — ambulance IAS3/infirmier IARI suffisante.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q06-C2",
+          "text": "Oui — SMUR médecin obligatoire pour tout patient neurologique grave",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q06-C3",
+          "text": "Ce patient peut être transporté en VSL — il est conscient",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Pas d'amines, pas de ventilation mécanique. SNG sécurisée, scope de transport, O2 portable. Transmission orale détaillée à l'équipe recevante avec dossier médical complet. Destination : service neurologie avec unité neuro-vasculaire (CHUV ou HFR).\n\n✅ AVC avec hémiplégie sans dépendance respiratoire ni amines = transport paramédical (IAS3/IARI) suffisant avec monitoring et dossier complet. Le SMUR est réservé aux P1 intubés instables. Le VSL est insuffisant car le patient nécessite monitoring et peut se dégrader (risque convulsif, déglutition).",
+        "incorrect": "❌ Le niveau de transport est basé sur la dépendance technologique, pas sur le diagnostic. Sans ventilation mécanique ni amines, le SMUR médecin n'est pas nécessaire pour ce patient. Un patient dysphasique avec GCS 12 ne peut pas voyager en VSL.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "protocole-brulures-bsc-geneve",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "levels": [
+        "sante"
+      ],
+      "patientRef": "P2",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q07",
+      "text": "Patiente enceinte de 30 SA lors de l'évacuation. Quelles précautions spécifiques prenez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q07-C1",
+          "text": "Transport en ambulance IAS3 avec monitoring fœtal portable",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q07-C2",
+          "text": "Transport VSL en position assise — grossesse non compliquée à terme",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q07-C3",
+          "text": "Reporter l'évacuation jusqu'à l'accouchement pour éviter le stress du transport",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(CTG portable), décubitus latéral gauche en transport, antibiotiques IV en cours pendant le transport, destination : maternité de niveau IIb minimum avec NICU (CHUV ou HFR Fribourg si accord), informer l'équipe obstétricale recevante de la grossesse à 30 SA + infection active.)\n\n✅ Une grossesse à 30 SA avec infection compliquée nécessite : monitoring fœtal en continu, décubitus latéral gauche (compression aorto-cave), antibiotiques maintenus, et destination maternité avec NICU adapté si accouchement prématuré. La maternité recevante doit être préalertée.",
+        "incorrect": "❌ 30 SA = prématurité potentielle si le stress ou l'infection déclenchent le travail. Le VSL sans monitoring est insuffisant. Reporter l'évacuation avec fumée dans les circuits met en danger la mère et l'enfant.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "approche-c-abcde-et-hemorragies",
+        "protocole-brulures-bsc-geneve",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q08",
+      "text": "Gestion documentaire d'urgence : en quittant les HUG, quel document médical MINIMUM doit accompagner chaque patient ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q08-C1",
+          "text": "Fiche de transfert d'urgence standardisée : identité + date de naissance, diagnostic principal, niveau de priorité",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q08-C2",
+          "text": "Le dossier médical électronique complet imprimé — toutes les informations en cas de besoin",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q08-C3",
+          "text": "Aucun document n'est nécessaire en urgence — les soignants transmettent oralement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "(P1/P2/P3/P4), traitements en cours (dose + heure dernière administration), paramètres vitaux de départ, vecteur de transport, hôpital destination, contact médecin référent HUG)\n\n✅ La fiche de transfert d'urgence standardisée (format ISBAR adapté) est le minimum légal et clinique. Le dossier complet imprimé prend trop de temps en urgence. La transmission orale seule crée des erreurs médicamenteuses. En Suisse, la continuité des soins est une obligation légale même en urgence.",
+        "incorrect": "❌ Imprimer un dossier complet en situation d'évacuation d'urgence est impossible et prend trop de temps. La transmission orale seule est insuffisante — les équipes recevantes reçoivent 20-30 patients en peu de temps et ne peuvent pas mémoriser tous les traitements.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q09",
+      "text": "Coordination inter-hospitalière : le CHUV Lausanne confirme 4 places REA adulte, mais signale qu'il ne peut pas recevoir de néonatologie. HFR Fribourg a 2 places REA et 3 NICU. L'Hôpital de la Tour a 6 places médecine. Comment organisez-vous la répartition ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q09-C1",
+          "text": "CHUV : 4 patients REA adulte P1 (prioriser les chocs septiques + polytrauma).",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q09-C2",
+          "text": "Envoyer tous les patients P1 au CHUV — c'est le centre de référence cantonal",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q09-C3",
+          "text": "Attendre que le CHUV libère des places pour tous les patients critiques avant d'évacuer",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "HFR Fribourg : 2 patients REA adulte P1 + 3 prématurés P1 NICU. Hôpital de la Tour : 6 patients P2 cardiologie/médecine. Reste MCO P3-P4 : Hôpital Riviera-Chablais + structures ambulatoires proches. Coordination via Centrale 144.\n\n✅ La répartition multi-sites selon les spécialités disponibles est le principe fondamental de la régulation en IMV hospitalier. La Centrale 144 centralise les disponibilités en temps réel. Le CHUV ne peut pas absorber tous les P1 — la répartition géographique protège les capacités de chaque hôpital receveur.",
+        "incorrect": "❌ Saturer le CHUV avec tous les P1 dégrade la qualité des soins pour tous. L'HFR Fribourg dispose de NICU de niveau III, idéal pour les prématurés. Attendre des places libres expose les P1 à la fumée.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q10",
+      "text": "Patient pédiatrique P3. Ses parents sont présents et refusent l'évacuation sans lui. Comment gérez-vous cette situation ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q10-C1",
+          "text": "Intégrer les parents au transport — leur présence réduit le stress de l'enfant et facilite la coopération.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q10-C2",
+          "text": "Séparer l'enfant des parents pour respecter le protocole de transport",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q10-C3",
+          "text": "Reporter l'évacuation de cet enfant jusqu'à ce que les parents acceptent le protocole",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Transport ambulance IAS3 avec O2 portable, parents installés aux côtés de l'enfant. Informer les parents simplement de la destination. Valider les droits parentaux en notant leur présence dans la fiche de transfert.\n\n✅ En pédiatrie d'urgence, la présence des parents est un bénéfice thérapeutique. Les séparer crée un stress supplémentaire inutile. Les parents n'ont pas de droit de blocage en situation d'urgence vitale, mais leur coopération est obtenue par l'information et l'intégration au transport.",
+        "incorrect": "❌ Séparer un enfant de ses parents dans une situation d'urgence est psychologiquement traumatisant et cliniquement contre-productif. Reporter l'évacuation n'est pas possible face à la fumée. La présence parentale est encouragée en transport pédiatrique.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "gestion-de-l-airway-et-spo",
+        "triage-pediatrique-et-specificites-enfant",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "P",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q11",
+      "text": "Ce patient a eu des épisodes hypotensifs récents mais est actuellement stable. Comment classiez-vous son niveau de transport ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q11-C1",
+          "text": "P1 — transport SMUR médecin obligatoire.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q11-C2",
+          "text": "P2 — actuellement stable, ambulance IAS3 suffisante",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q11-C3",
+          "text": "Attendre la stabilisation complète avant d'évacuer",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Les épisodes hypotensifs récents signifient une instabilité potentielle. En cas d'hypotension pendant le transport, le médecin SMUR doit être présent pour initier les amines. La préparation d'un bolus de cristalloïdes et d'éphédrine est impérative.\n\n✅ Un patient avec épisodes hypotensifs récents est à risque imminent de décompensation — la stabilité actuelle est fragile. Le transport en SMUR permet d'initier des amines si nécessaire. La règle : en cas de doute sur la stabilité, classer P1. La fumée ne permet pas d'attendre la stabilisation.",
+        "incorrect": "❌ 'Actuellement stable' ne signifie pas 'stable pour le transport'. Un état de mal épileptique réfractaire avec hypotensions récentes peut décompenser en 2 minutes pendant le transport sans médecin. L'ambulance IAS3 sans médecin ne peut pas initier les amines.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": "A",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q12",
+      "text": "Fin de vie : un patient MCO bénéficie d'une sédation palliative (PCA morphine, directives anticipées NO-RCP, projet de soins palliatifs établi). Ses proches sont présents. Comment gérez-vous son évacuation ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q12-C1",
+          "text": "Évaluation individuelle : si transport réalisable sans aggraver la souffrance, évacuation vers structure de soins palliatifs ou EMS adapté avec maintien de la PCA. Si le transport est inenvisageable (aggravation des souffrances), la décision de maintien sur place dans une zone sécurisée peut être prise collégialement avec les proches et un médecin senior, en documentant la décision.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q12-C2",
+          "text": "Évacuer comme tout autre patient — pas de prise en compte du projet de soins palliatifs en urgence",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q12-C3",
+          "text": "Ne pas évacuer et ne pas intervenir — directives anticipées signifient pas de soins actifs",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les directives anticipées NO-RCP ne signifient pas abandon des soins de confort. En évacuation d'urgence, le projet de soins palliatifs est maintenu. Si le transport aggrave réellement la souffrance (douleur, dyspnée terminale), une décision collégiale documentée de maintien dans une zone sécurisée est éthiquement défendable et légalement encadrée en Suisse.",
+        "incorrect": "❌ Ignorer le projet de soins palliatifs en urgence méconnaît les droits du patient. Les directives anticipées s'appliquent aussi en situation d'urgence. Un patient en fin de vie mérite une décision individualisée, pas une procédure uniforme.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q13",
+      "text": "Communication de crise : les médias sont présents devant les HUG et des images circulent sur les réseaux sociaux. Qui communique officiellement et que dit-on ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q13-C1",
+          "text": "La Direction des HUG via son responsable communication institutionnel, en coordination avec le Canton de Genève (DGS).",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q13-C2",
+          "text": "Le médecin chef de l'intervention répond aux questions des journalistes entre deux évacuations",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q13-C3",
+          "text": "Ne faire aucune communication — éviter d'amplifier la panique",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "Message : confirmation de l'activation du plan d'urgence, absence de victime à ce stade, évacuation préventive en cours, numéro d'information famille activé. Strict respect du secret médical — aucun nom de patient, aucun diagnostic.\n\n✅ La communication de crise institutionnelle est le rôle de la direction, pas des équipes médicales opérationnelles. En Suisse, la Loi sur la santé (LsanS GE) impose le secret médical absolu. Un numéro d'information famille réduit les appels désorganisés sur les lignes de secours. Le silence total amplifie les rumeurs.",
+        "incorrect": "❌ Le médecin chef opérationnel ne doit pas être distrait par les médias pendant l'intervention. L'absence totale de communication crée un vide que les réseaux sociaux remplissent avec des informations fausses — parfois plus dangereuses que la réalité.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q14",
+      "text": "Retour à la normale : l'incendie est éteint après 3 heures. Les SIS autorisent la réintégration partielle du bâtiment. Quelle est la procédure de réintégration des patients ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q14-C1",
+          "text": "Évaluation technique de salubrité (qualité air, réseaux électriques/médicaux opérationnels) par les services techniques HUG + SIS avant toute réintégration. Rapatriement par ordre inverse d'évacuation (P3-P4 en premier car moins de matériel). Debriefing institutionnel sous 24h. Rapport d'incident transmis au Département de la santé GE.",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q14-C2",
+          "text": "Réintégration immédiate de tous les patients dès l'autorisation SIS — l'hôpital est opérationnel",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q14-C3",
+          "text": "Maintenir tous les patients dans les structures d'accueil pendant 48h par précaution",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La réintégration requiert une validation technique préalable (air, électricité, gaz médicaux) avant de ramener des patients critiques. L'ordre inverse logique : P4 d'abord (lits simples), P1 en dernier (REA avec équipements complexes à revérifier). Le rapport d'incident alimente l'amélioration du plan PEGASE.",
+        "incorrect": "❌ Réintégrer sans validation technique expose les patients à des risques résiduels (CO, circuits endommagés). Maintenir 48h en dehors crée une saturation prolongée inutile des structures d'accueil.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-R-Q15",
+      "text": "Bilan de l'exercice : 98 patients évacués en 3h15, 2 patients décédés en REA non liés à l'évacuation. Quel est l'enseignement clé d'une évacuation hospitalière réussie selon les principes PEGASE ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-R-Q15-C1",
+          "text": "La réussite repose sur : 1) un plan PEGASE connu et entraîné régulièrement par TOUT le personnel, 2) des fiches de transfert standardisées préparées à l'avance pour chaque patient critique, 3) des accords inter-hospitaliers régionaux activables en moins de 30 minutes, 4) une chaîne de commandement médicale claire, 5) des exercices annuels avec les partenaires (SIS, 144, hôpitaux receveurs)",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-R-Q15-C2",
+          "text": "L'improvisation est suffisante si le personnel est expérimenté — les plans sont trop rigides",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-R-Q15-C3",
+          "text": "La clé est d'avoir le maximum d'ambulances disponibles le jour J",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'évacuation hospitalière réussie repose sur la PRÉPARATION, pas sur l'improvisation. Les accords inter-hospitaliers (CHUV, HFR, Riviera-Chablais, Hôpital de la Tour) doivent être formalisés et testés. Les exercices PEGASE annuels sont obligatoires dans les hôpitaux de niveau III en Suisse. La compétence individuelle ne compense pas l'absence de plan.",
+        "incorrect": "❌ L'improvisation en évacuation d'un hôpital de 2000 lits avec des patients ventilés est une recette pour le désastre. Le nombre d'ambulances est important mais secondaire sans coordination et sans fiches de transfert prépréparées.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "patientRef": null,
+      "reviewed": false
+    }
+  ]
+}
