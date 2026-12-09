@@ -678,6 +678,218 @@
         "sante"
       ],
       "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q16",
+      "text": "Ursina, 35 ans, a avalé et inhalé de la boue lors de l'ensevelissement. Consciente, tousse, FR 24, SpO₂ 93 %. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 102,
+        "spo2": 93,
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 124,
+          "diastolic": 78
+        },
+        "state": "consciente, tousse"
+      },
+      "choices": [
+        {
+          "id": "CAT-14-Q16-C1",
+          "text": "Demi-assise, O₂ selon délégation, surveillance prolongée",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q16-C2",
+          "text": "La laisser rentrer à l'hébergement de Thusis, puisqu'elle respire et qu'elle parle",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q16-C3",
+          "text": "La faire vomir pour vider l'estomac de la boue qu'elle a avalée",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une inhalation de boue peut provoquer une infection pulmonaire dans les heures ou jours qui suivent. La position demi-assise et l'oxygène selon la délégation médicale l'aident à respirer, et la surveillance prolongée permet de repérer une aggravation.",
+        "incorrect": "❌ Faire vomir expose à une nouvelle inhalation. La laisser partir sans surveillance fait manquer une aggravation retardée.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": "Ursina",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q17",
+      "text": "Les capteurs géologiques signalent une accélération du glissement : la zone doit être évacuée dans 15 minutes. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q17-C1",
+          "text": "Retrait immédiat sur ordre, patients d'abord, sans matériel",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q17-C2",
+          "text": "Terminer d'abord les soins en cours, le glissement pouvant encore ralentir",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q17-C3",
+          "text": "Laisser les patients sur place et revenir les chercher après la fin du mouvement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un ordre de retrait géologique s'applique sans négociation : les secours ne doivent pas devenir des victimes. Les patients partent en priorité avec les moyens disponibles, et on ne retourne pas chercher de matériel. Les fiches suivent les patients.",
+        "incorrect": "❌ Continuer les soins sur place expose patients et soignants. Abandonner les patients est inacceptable : ils partent avec les équipes.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q18",
+      "text": "Réévaluation d'Ursina deux heures plus tard : T° 38,6 °C, FR 30, SpO₂ 89 %. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 89,
+        "rr": 30,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 74
+        },
+        "state": "fébrile, essoufflée"
+      },
+      "choices": [
+        {
+          "id": "CAT-14-Q18-C1",
+          "text": "Elle s'aggrave : alerter le médecin, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q18-C2",
+          "text": "Elle a seulement pris froid : la couvrir et la laisser dormir",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q18-C3",
+          "text": "Lui faire faire quelques pas pour dégager ses bronches",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Fièvre, respiration rapide et saturation qui baisse après une inhalation de boue : une infection pulmonaire se constitue. Elle doit être évacuée vers l'hôpital en priorité. Le médecin est alerté et la surveillance se poursuit pendant l'attente.",
+        "incorrect": "❌ Attribuer la fièvre au froid fait manquer la complication. L'effort augmente ses besoins en oxygène.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo",
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": "Ursina",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q19",
+      "text": "Un convoi routier transporte un patient ROUGE. Il est bloqué 45 minutes par un éboulement mineur. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q19-C1",
+          "text": "Informer la centrale, réévaluer souvent, garder le patient au chaud",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q19-C2",
+          "text": "Tenter de franchir l'éboulement, l'urgence du patient le justifiant pleinement",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q19-C3",
+          "text": "Faire demi-tour vers le PMA sans prévenir, pour y attendre la réouverture",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La centrale doit connaître le blocage pour chercher une alternative (autre itinéraire, hélicoptère dès que la météo le permet). Pendant l'attente, l'équipe réévalue régulièrement, protège du froid et surveille sa réserve d'oxygène. Le passage n'est tenté que sur feu vert de la conduite.",
+        "incorrect": "❌ Franchir un éboulement instable met en danger l'équipage et le patient. Changer de destination sans prévenir crée une confusion dans le suivi.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q20",
+      "text": "Après trois jours de recherches, votre équipe est démobilisée. Quels signes de stress surveiller chez vous dans les semaines qui suivent ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q20-C1",
+          "text": "Sommeil perturbé, images qui reviennent, irritabilité qui dure",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q20-C2",
+          "text": "Aucun : un secouriste formé ne ressent pas de stress après une intervention",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q20-C3",
+          "text": "Seulement une fatigue physique, qui disparaît après une bonne nuit de sommeil",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Troubles du sommeil, images ou cauchemars qui reviennent, irritabilité, évitement, consommation d'alcool en hausse : ces réactions sont fréquentes après un événement éprouvant. Si elles durent plus de quelques semaines ou gênent la vie quotidienne, il faut en parler et consulter (cellule de soutien de votre organisation, médecin).",
+        "incorrect": "❌ La formation ne protège pas du stress. Ignorer ces signes retarde une aide qui est plus efficace quand elle vient tôt.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
     }
   ]
 }

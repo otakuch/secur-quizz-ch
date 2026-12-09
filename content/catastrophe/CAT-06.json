@@ -709,6 +709,217 @@
       "reviewed": false
     },
     {
+      "id": "CAT-06-Q16",
+      "text": "Nathalie, 68 ans, sortie de sa cave inondée : consciente, grelotte, T° 35 °C, jambes engourdies, ne tient pas debout. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 96,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "state": "consciente, grelotte"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q16-C1",
+          "text": "Vêtements mouillés retirés, isolée du sol, couverte, allongée",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q16-C2",
+          "text": "La frictionner vigoureusement et la faire marcher pour relancer la circulation",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q16-C3",
+          "text": "La placer sous une douche très chaude dès l'arrivée au centre d'accueil",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hypothermie légère : on stoppe les pertes de chaleur (vêtements mouillés retirés, isolation du sol, couverture, protection du vent) et on la manipule avec douceur. Si elle est bien consciente et avale sans difficulté, des boissons chaudes et sucrées aident. On réévalue la température et la conscience.",
+        "incorrect": "❌ Frictionner ou faire marcher envoie le sang froid des membres vers le cœur. Une douche très chaude provoque une chute de tension brutale et peut brûler une peau insensible au froid.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Nathalie",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q17",
+      "text": "La police annonce que l'eau de crue charrie du mazout échappé des citernes de chauffage. Plusieurs évacués en ont sur la peau. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q17-C1",
+          "text": "Gants, retirer les vêtements imprégnés, laver la peau à l'eau et au savon",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q17-C2",
+          "text": "Essuyer le mazout avec un chiffon sec et laisser sécher le reste sur la peau",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q17-C3",
+          "text": "Nettoyer la peau avec de l'essence ou un solvant, plus efficace sur les graisses",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le mazout irrite la peau et les yeux, et ses vapeurs s'inhalent. On se protège d'abord (gants), on retire les vêtements imprégnés (dans un sac fermé), puis on lave abondamment à l'eau et au savon. Les yeux se rincent à l'eau claire. Toute gêne respiratoire est signalée.",
+        "incorrect": "❌ Laisser le produit sur la peau prolonge l'irritation. Les solvants attaquent la peau et ajoutent leur propre toxicité.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q18",
+      "text": "Réévaluation de Nathalie 30 minutes plus tard : T° 34 °C, elle ne grelotte plus, devient confuse, pouls à 58. Que retenez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 58,
+        "spo2": 94,
+        "rr": 12,
+        "gcs": 13,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 104,
+          "diastolic": 64
+        },
+        "state": "confuse, ne grelotte plus"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q18-C1",
+          "text": "Elle s'aggrave : manipulation douce, à plat, rien à boire, priorité",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q18-C2",
+          "text": "Elle va mieux : elle a cessé de grelotter, on peut lui proposer de se lever",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q18-C3",
+          "text": "On lui redonne une boisson bien chaude pour accélérer son réchauffement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'arrêt des frissons sans réchauffement est un signe d'aggravation : l'organisme n'arrive plus à produire de chaleur. Confusion et pouls lent confirment une hypothermie qui progresse. À ce stade, un mouvement brusque peut déclencher un trouble du rythme : manipulation minimale, à plat, rien par la bouche, évacuation prioritaire et médecin prévenu.",
+        "incorrect": "❌ Ne plus grelotter n'est pas guérir. Une patiente confuse ne boit plus : risque de fausse route. La lever pourrait déclencher un arrêt cardiaque.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Nathalie",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q19",
+      "text": "La centrale 144 signale que l'accès principal de l'hôpital de Sion est inondé. Une ambulance est prête à partir avec un patient JAUNE. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q19-C1",
+          "text": "Attendre la destination et l'itinéraire donnés par la régulation",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q19-C2",
+          "text": "Partir vers Sion : l'équipage trouvera bien un autre accès une fois sur place",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q19-C3",
+          "text": "Choisir vous-même l'hôpital le plus proche qui ne soit pas touché par la crue",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La destination d'un patient est décidée par la régulation, qui connaît les capacités et les accès en temps réel. Le PMA annonce le patient et attend sa destination ; elle est notée sur la fiche avant le départ.",
+        "incorrect": "❌ Partir sans destination confirmée expose à une errance du véhicule. Choisir soi-même l'hôpital court-circuite la répartition et peut saturer un service.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q20",
+      "text": "Votre équipe a travaillé plusieurs heures dans l'eau de crue, mêlée aux égouts. Avant de quitter le site, que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q20-C1",
+          "text": "Retirer la tenue souillée, se laver, désinfecter et signaler toute plaie",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q20-C2",
+          "text": "Rien : l'eau de crue est surtout de l'eau de pluie, sans risque pour la santé",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q20-C3",
+          "text": "Garder la tenue pour rentrer et la laver demain en machine avec le linge familial",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'eau de crue contient des eaux usées, des hydrocarbures et des débris. Les plaies s'infectent facilement. Avant de partir : tenue retirée et ensachée, lavage, désinfection et signalement de toute plaie, même petite. Une fièvre ou une diarrhée dans les jours suivants justifie de consulter en mentionnant l'exposition.",
+        "incorrect": "❌ L'eau de crue n'est pas propre. Rapporter une tenue contaminée à domicile expose la famille.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-06-Q08",
       "text": "Le bilan de l'inondation : 28 victimes dont 3 décès par noyade, 1 enfant retrouvé vivant par hypothermie sévère. Quelle information transmettez-vous au médecin cantonal valaisan dans les 24h ?",
       "phase": "pma",

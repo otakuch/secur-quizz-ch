@@ -658,6 +658,218 @@
       "reviewed": false
     },
     {
+      "id": "CAT-08-Q16",
+      "text": "Ahmet, 38 ans, chauffeur exposé au chlore : il marche, tousse, FR 24, SpO₂ 94 %. Il veut reprendre son camion. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 98,
+        "spo2": 94,
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 134,
+          "diastolic": 82
+        },
+        "state": "marche, tousse"
+      },
+      "choices": [
+        {
+          "id": "CAT-08-Q16-C1",
+          "text": "Repos strict, demi-assis, surveillance : il ne repart pas",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q16-C2",
+          "text": "VERT : il marche, il peut reprendre son camion après un verre d'eau",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q16-C3",
+          "text": "Le faire marcher un moment à l'air frais pour dégager ses poumons",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Au START il serait VERT, mais le chlore peut provoquer un œdème pulmonaire retardé, plusieurs heures après une exposition qui semblait modérée. L'effort l'aggrave. Repos strict, position demi-assise, O₂ selon la délégation médicale, surveillance prolongée, et pas de conduite.",
+        "incorrect": "❌ Laisser partir un exposé au chlore qui tousse expose à une détresse respiratoire au volant. L'effort augmente le risque d'œdème : il doit rester au repos.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo",
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": "Ahmet",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q17",
+      "text": "Le vent tourne au nord-est : le nuage de chlore se dirige vers le PMA. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-08-Q17-C1",
+          "text": "Déplacer le PMA en amont du vent, sur ordre, avec patients et fiches",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q17-C2",
+          "text": "Fermer la tente et rester sur place, la toile suffit à arrêter le gaz",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q17-C3",
+          "text": "Disperser les patients dans les immeubles voisins, chacun où il peut",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le chlore est plus lourd que l'air et suit le vent. Le PMA doit rester en amont du vent et en hauteur : s'il tourne, la conduite ordonne le déplacement, et les patients partent avec leurs fiches. La direction du vent se surveille en permanence.",
+        "incorrect": "❌ Une tente n'arrête pas un gaz. Disperser les patients fait perdre leur surveillance et leur trace.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q18",
+      "text": "Réévaluation d'Ahmet une heure plus tard : FR 30, SpO₂ 89 %, il crache une mousse rosée. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 89,
+        "rr": 30,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 128,
+          "diastolic": 78
+        },
+        "state": "détresse, mousse rosée"
+      },
+      "choices": [
+        {
+          "id": "CAT-08-Q18-C1",
+          "text": "ROUGE : demi-assis, alerter le médecin, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q18-C2",
+          "text": "Le coucher à plat sur le dos pour qu'il se repose mieux et économise son souffle",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q18-C3",
+          "text": "Le faire tousser fort et marcher pour aider à évacuer les sécrétions",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Respiration rapide, saturation basse et mousse rosée : c'est l'œdème pulmonaire retardé du chlore. Il passe ROUGE. Position demi-assise, O₂ selon la délégation médicale, médecin alerté et évacuation prioritaire.",
+        "incorrect": "❌ À plat sur le dos, il respire encore plus mal. L'effort aggrave l'œdème.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo",
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": "Ahmet",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q19",
+      "text": "Les victimes décontaminées partent vers l'Hôpital universitaire de Bâle. Que doit absolument savoir l'hôpital avant leur arrivée ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-08-Q19-C1",
+          "text": "Le produit en cause, la décontamination faite et le nombre de patients",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q19-C2",
+          "text": "Seulement le nom des patients : l'hôpital fera lui-même le diagnostic à l'arrivée",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q19-C3",
+          "text": "Rien de spécial : la décontamination sur place rend toute annonce préalable inutile",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un hôpital qui ignore l'agent en cause risque de contaminer ses urgences, ou de manquer un traitement spécifique. Le produit, l'état de la décontamination et le nombre de patients attendus lui permettent de s'organiser avant l'arrivée.",
+        "incorrect": "❌ Une décontamination de terrain peut être incomplète, et l'hôpital doit pouvoir le vérifier. Arriver sans annonce désorganise l'accueil.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q20",
+      "text": "Fin d'intervention : vos tenues ont été exposées pendant la décontamination. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-08-Q20-C1",
+          "text": "Retirer et ensacher la tenue, se doucher, signaler tout symptôme",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q20-C2",
+          "text": "Garder la tenue jusqu'à la caserne, le chlore s'étant déjà évaporé depuis longtemps",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q20-C3",
+          "text": "Secouer la tenue à l'air libre puis la remettre pour la prochaine intervention",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une tenue exposée se retire selon une procédure (de l'extérieur vers l'intérieur, sans toucher la peau) et part comme déchet contaminé ou vers un nettoyage spécialisé. Douche ensuite. Une toux ou un essoufflement dans les 24 à 48 heures doit être signalé, car les effets du chlore peuvent être retardés.",
+        "incorrect": "❌ Une tenue contaminée transportée ou secouée expose son porteur et les autres. Supposer que le produit s'est évaporé n'est pas une décontamination.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-08-Q06",
       "text": "6 heures après l'accident, un des 3 travailleurs initialement bien portant présente une SpO₂ à 81% et une détresse respiratoire sévère. Explication et prise en charge ?",
       "phase": "pma",

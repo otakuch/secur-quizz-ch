@@ -820,6 +820,221 @@
       "reviewed": false
     },
     {
+      "id": "CAT-02-Q16",
+      "text": "Réévaluation du patient D (CO léger) : sa céphalée s'aggrave, il vomit et devient confus. L'oxymètre affiche 99 %. Que retenez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 99,
+        "rr": 20,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 138,
+          "diastolic": 84
+        },
+        "state": "confus, vomit"
+      },
+      "choices": [
+        {
+          "id": "CAT-02-Q16-C1",
+          "text": "L'oxymètre est trompeur au CO : il s'aggrave, il redevient prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q16-C2",
+          "text": "Avec 99 % de saturation, l'oxygène suffit et ces signes relèvent d'une simple réaction de stress",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q16-C3",
+          "text": "Il faut arrêter l'oxygène, car une saturation à 99 % indique qu'il en reçoit désormais beaucoup trop",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'oxymètre ne distingue pas l'oxyhémoglobine de la carboxyhémoglobine : chez un intoxiqué au CO, il affiche un chiffre normal alors que le sang transporte mal l'oxygène. Confusion et vomissements signent une intoxication qui s'aggrave : reclasser, prévenir le médecin, qui décidera d'un éventuel caisson hyperbare.",
+        "incorrect": "❌ Au CO, une saturation normale ne rassure jamais : c'est précisément le piège. Arrêter l'oxygène serait la pire décision, puisqu'il accélère l'élimination du CO. Les signes neurologiques priment sur le chiffre.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": "D",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-02-Q17",
+      "text": "Patiente C (chute de 5 m, dos) : elle signale de nouveaux fourmillements dans les deux jambes. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 97,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "state": "consciente, fourmillements"
+      },
+      "choices": [
+        {
+          "id": "CAT-02-Q17-C1",
+          "text": "Maintenir l'immobilisation, alerter le médecin et la rendre prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q17-C2",
+          "text": "Lui demander de bouger les jambes et de se lever un instant pour vérifier si les fourmillements passent",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q17-C3",
+          "text": "La masser pour relancer la circulation, car les fourmillements viennent d'une position trop longue",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un signe neurologique qui apparaît après une chute de hauteur évoque une atteinte de la moelle : l'immobilisation devient d'autant plus importante, et la patiente change de priorité. Le médecin doit le savoir tout de suite, et l'hôpital receveur aussi.",
+        "incorrect": "❌ La faire bouger ou se lever peut transformer une lésion incomplète en paralysie définitive. Les fourmillements des deux jambes après un traumatisme du dos ne s'expliquent pas par la position : c'est un signe d'alerte.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "C",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-02-Q18",
+      "text": "Un sapeur-pompier sort de l'immeuble et s'assoit lourdement : brûlures aux deux mains, il tousse, voix rauque. Il veut repartir. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-02-Q18-C1",
+          "text": "Le prendre en charge comme victime, trier, fiche TRACER, prévenir son chef",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q18-C2",
+          "text": "Le laisser repartir après un pansement rapide : il connaît ses limites et les étages ont besoin de lui",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q18-C3",
+          "text": "Le confier à ses collègues pompiers, puisque les sapeurs-pompiers ont leur propre filière de soins",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un intervenant blessé est une victime comme les autres, avec une fiche et une place dans le suivi. La voix rauque après un séjour dans la fumée fait craindre une brûlure des voies aériennes, qui peut gonfler dans l'heure. Son chef d'engagement doit savoir qu'il est retiré.",
+        "incorrect": "❌ L'engagement d'un pompier blessé met en danger lui-même et son binôme. Il n'existe pas de filière parallèle : tout blessé passe par le PMA et par le suivi, sinon il disparaît des comptes.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "inhalation-de-fumee-et-co",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-02-Q19",
+      "text": "Le patient A (brûlures 25 %) doit rejoindre un centre des grands brûlés. Lesquels existent en Suisse ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-02-Q19-C1",
+          "text": "Le CHUV à Lausanne et l'Hôpital universitaire de Zurich",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q19-C2",
+          "text": "L'Inselspital à Berne, les HUG à Genève et l'Hôpital cantonal de Saint-Gall",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q19-C3",
+          "text": "Tous les hôpitaux universitaires suisses, qui ont chacun une unité spécialisée",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La Suisse compte deux centres des grands brûlés : le CHUV à Lausanne et l'Hôpital universitaire de Zurich. Un brûlé grave est souvent stabilisé dans un premier hôpital, puis transféré. Le choix de la destination revient à la régulation.",
+        "incorrect": "❌ Les autres hôpitaux universitaires prennent en charge des brûlés, mais seuls deux centres sont spécialisés pour les brûlures étendues. Envoyer un grand brûlé au plus proche peut imposer un second transfert.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve",
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-02-Q20",
+      "text": "Le PMA est démonté. Que deviennent les fiches TRACER et le matériel utilisé ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-02-Q20-C1",
+          "text": "Fiches remises au responsable pour le rapport ; matériel trié et éliminé ou réassorti",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q20-C2",
+          "text": "Les fiches sont jetées avec le matériel souillé, puisque les patients ont tous quitté le site",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q20-C3",
+          "text": "Chaque secouriste garde les fiches des patients qu'il a soignés, pour les retrouver plus tard",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les fiches sont des documents médicaux : elles servent au rapport, au suivi des patients et à toute enquête. Elles sont remises à la conduite, jamais jetées ni conservées à titre personnel. Le matériel souillé suit la filière des déchets, et le matériel réutilisable est contrôlé et réassorti avant remise en service.",
+        "incorrect": "❌ Jeter les fiches détruit la traçabilité ; les garder chez soi viole le secret médical. Les deux exposent l'équipe et les patients.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-02-Q15",
       "text": "Rapport d'intervention : vous devez documenter une décision de triage NOIR sur une victime qui avait encore un pouls faible lors du triage. Comment formulez-vous cela ?",
       "phase": "pma",

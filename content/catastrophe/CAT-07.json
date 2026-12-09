@@ -620,6 +620,220 @@
       "reviewed": false
     },
     {
+      "id": "CAT-07-Q16",
+      "text": "Lukas, 22 ans, plaie par éclat à l'abdomen, conscient, pouls à 104, TA 118/72, FR 22. Il réclame à boire. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 98,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 72
+        },
+        "state": "conscient, plaie abdominale"
+      },
+      "choices": [
+        {
+          "id": "CAT-07-Q16-C1",
+          "text": "JAUNE : pansement, rien à boire, réévaluation rapprochée",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q16-C2",
+          "text": "VERT : il est stable, on lui donne de l'eau et il attend avec les blessés légers",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q16-C3",
+          "text": "ROUGE immédiat, et on retire l'éclat pour vérifier la profondeur de la plaie",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un éclat peut perforer l'abdomen sans signes immédiats. Constantes encore correctes : JAUNE, avec réévaluation rapprochée. Rien à boire, car il pourrait être opéré. Un corps étranger n'est jamais retiré sur place : il peut faire bouchon sur un vaisseau.",
+        "incorrect": "❌ Une plaie pénétrante de l'abdomen n'est jamais VERT. Retirer l'éclat peut déclencher une hémorragie que rien ne permettra de contrôler sur place.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Lukas",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q17",
+      "text": "La police signale un colis suspect à 50 mètres du PMA et ordonne d'évacuer la zone. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-07-Q17-C1",
+          "text": "Évacuer sur ordre avec les patients et leurs fiches, sans toucher au colis",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q17-C2",
+          "text": "Rester avec les ROUGE, qu'on ne peut pas déplacer, et évacuer seulement les VERT",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q17-C3",
+          "text": "Aller vérifier le colis pour éviter une évacuation inutile du PMA",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Lors d'un attentat, un second engin visant les secours est une menace connue. L'ordre de la police s'applique à tous : on déplace les patients avec les moyens disponibles (brancards, portage), avec leurs fiches pour ne pas perdre leur suivi. On ne s'approche jamais du colis.",
+        "incorrect": "❌ Rester expose patients et soignants. S'approcher d'un colis suspect est un risque vital, et c'est le travail des démineurs.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q18",
+      "text": "Réévaluation de Lukas 20 minutes plus tard : pouls à 128, TA 92/58, pâle, ventre dur et douloureux. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 128,
+        "spo2": 96,
+        "rr": 26,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 92,
+          "diastolic": 58
+        },
+        "state": "pâle, ventre dur"
+      },
+      "choices": [
+        {
+          "id": "CAT-07-Q18-C1",
+          "text": "ROUGE : alerter le médecin, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q18-C2",
+          "text": "JAUNE inchangé, car sa tension reste encore au-dessus de 90 de systolique",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q18-C3",
+          "text": "Le faire asseoir et lui donner un peu d'eau pour soulager la douleur au ventre",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Pouls qui monte, tension qui baisse, ventre dur : un saignement interne progresse. Il passe ROUGE, le médecin est prévenu, son évacuation vers un bloc opératoire devient prioritaire. Il reste allongé, au chaud, à jeun.",
+        "incorrect": "❌ Une systolique à 92 n'est pas rassurante quand elle chute : c'est la tendance qui compte. L'asseoir aggrave l'hypotension, boire est contre-indiqué.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Lukas",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q19",
+      "text": "Les hôpitaux zurichois demandent de ne plus leur envoyer de blessés VERT. Où orienter les 45 VERT ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-07-Q19-C1",
+          "text": "Vers la structure prévue par la conduite, après enregistrement",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q19-C2",
+          "text": "Leur dire de rentrer chez eux et de consulter leur médecin s'ils le jugent utile plus tard",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q19-C3",
+          "text": "Les envoyer en taxi dans les hôpitaux hors canton, qui ne sont pas encore saturés",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Garder les urgences hospitalières pour les blessés graves protège tout le système. La conduite organise une filière pour les VERT : point de soins secondaire, médecins de garde, centre d'accueil. Chaque VERT est enregistré avant de partir, pour le recensement et le suivi.",
+        "incorrect": "❌ Les renvoyer chez eux sans soins ni enregistrement les perd de vue, alors que certains ont des plaies à suturer ou des lésions qui évolueront. Les envoyer d'eux-mêmes ailleurs déplace la saturation.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q20",
+      "text": "En fin d'intervention, la police demande vos fiches et vos observations. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-07-Q20-C1",
+          "text": "Fiches remises par la conduite sanitaire ; constats factuels notés ; rien aux médias",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q20-C2",
+          "text": "Remettre directement vos fiches personnelles à l'enquêteur qui vous les demande sur place",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q20-C3",
+          "text": "Publier votre témoignage sur les réseaux sociaux, pour rassurer la population sur les secours",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un attentat est aussi une scène de crime. Les documents médicaux passent par la conduite sanitaire, qui les transmet selon la procédure, dans le respect du secret médical. Vos observations (qui, où, quand, quoi) sont notées de façon factuelle pour un éventuel témoignage. Aucune information ne sort vers les médias ou les réseaux sociaux.",
+        "incorrect": "❌ Remettre des fiches hors procédure compromet le secret médical. Publier sur les réseaux peut nuire à l'enquête, aux victimes et à leurs familles.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-07-Q08",
       "text": "Bilan 2h après : 3 décès, 11 ROUGE, 22 JAUNE, 45 VERT, tireur neutralisé, 0 NRBC confirmé. La direction de l'opération est reprise par le Regierungsrat zurichois. Quel est le rôle du médecin cantonal dans la phase de sortie de crise ?",
       "phase": "pma",

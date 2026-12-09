@@ -848,6 +848,216 @@
       "reviewed": false
     },
     {
+      "id": "CAT-04-Q16",
+      "text": "Réévaluation de Joëlle (menace d'accouchement à 32 SA) : contractions toutes les 3 minutes, elle dit perdre du liquide. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 98,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 72
+        },
+        "state": "contractions rapprochées"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q16-C1",
+          "text": "Prévenir le médecin, côté gauche, départ avancé vers une maternité adaptée",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q16-C2",
+          "text": "La faire marcher un peu dans le couloir pour soulager les contractions en attendant son tour",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q16-C3",
+          "text": "Garder son ordre de passage, car une menace d'accouchement n'est pas une urgence vitale",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Des contractions rapprochées avec perte de liquide signent un travail qui s'accélère. À 32 semaines, le bébé doit naître dans une maternité équipée d'une néonatologie. Le médecin décide de la priorité ; vous la placez sur le côté gauche et vous vous préparez à un accouchement pendant l'attente.",
+        "incorrect": "❌ Faire marcher une femme en travail prématuré n'a aucun intérêt et l'éloigne de la surveillance. Une naissance prématurée hors d'une structure adaptée met l'enfant en danger : la priorité change.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Joëlle",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q17",
+      "text": "Réévaluation d'Anaïs (stent posé hier) : la douleur thoracique réapparaît, elle transpire. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 112,
+        "spo2": 95,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 104,
+          "diastolic": 66
+        },
+        "state": "douleur thoracique, sueurs"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q17-C1",
+          "text": "Alerter immédiatement le médecin, la garder au repos, demi-assise",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q17-C2",
+          "text": "La laisser rentrer à pied comme elle le souhaitait, la douleur venant sans doute du stress",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q17-C3",
+          "text": "Lui faire reprendre son traitement habituel de son propre chef pour calmer la douleur",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une douleur thoracique avec sueurs le lendemain d'un stent fait craindre une thrombose du stent, une urgence absolue. Le médecin doit être alerté sur-le-champ. Repos strict, position demi-assise, surveillance rapprochée, et elle ne fait plus aucun effort.",
+        "incorrect": "❌ Attribuer au stress une douleur thoracique chez une patiente cardiaque est une erreur classique et grave. Un secouriste ne gère pas le traitement ; il alerte.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Anaïs",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q18",
+      "text": "Les pompiers mettent les ascenseurs hors service. Une patiente alitée de 110 kg doit descendre trois étages. Comment procédez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-Q18-C1",
+          "text": "Matelas ou chaise d'évacuation, assez de porteurs, itinéraire donné par les pompiers",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q18-C2",
+          "text": "Attendre la remise en service des ascenseurs, car l'escalier est trop dangereux pour cette patiente",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q18-C3",
+          "text": "La porter à deux sur un drap dans l'escalier le plus proche, pour ne pas perdre de temps",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les ascenseurs ne sont jamais utilisés en cas d'incendie. Une patiente lourde se descend avec un moyen prévu pour l'escalier (matelas d'évacuation, chaise d'évacuation) et une équipe suffisante, par l'itinéraire sûr que désignent les pompiers. Porter mal blesse le patient et les porteurs.",
+        "incorrect": "❌ L'ascenseur ne sera pas remis en service pendant l'incendie : attendre, c'est rester exposé. Deux porteurs et un drap pour 110 kg dans un escalier exposent à une chute.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q19",
+      "text": "Patiente sous O₂ au masque à haute concentration, 15 L/min, pour un trajet de 40 minutes. Bouteille de 2 litres à 200 bar. Suffit-elle ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-Q19-C1",
+          "text": "Non : environ 26 minutes, il faut une autre bouteille",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q19-C2",
+          "text": "Oui : environ 2 h 30 d'autonomie, le trajet est très largement couvert",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q19-C3",
+          "text": "Oui : environ 50 minutes, ce qui laisse une petite marge de sécurité",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Volume d'oxygène = volume de la bouteille × pression : 2 L × 200 bar = 400 L. À 15 L/min, cela fait environ 26 minutes, avant même de garder une réserve. Il faut une seconde bouteille ou une bouteille plus grande. Le calcul se fait avant le départ, jamais en route.",
+        "incorrect": "❌ Le calcul est : volume × pression ÷ débit, soit 2 × 200 ÷ 15 ≈ 26 minutes. Une panne d'oxygène pendant le transport est un incident grave et évitable. On garde toujours une marge, car les manomètres et les débits réels varient.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q20",
+      "text": "Avant la levée, la cellule de crise veut savoir où se trouve chacun des patients évacués. Comment le garantir ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-04-Q20-C1",
+          "text": "Rapprocher chaque fiche de la destination confirmée par l'hôpital receveur",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q20-C2",
+          "text": "Se fier à la liste des ambulances parties, qui indique déjà la destination prévue de chacune",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q20-C3",
+          "text": "Appeler les familles pour leur demander si elles ont des nouvelles de leur proche hospitalisé",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une destination prévue n'est pas une arrivée confirmée : une ambulance peut être déroutée en route. Le suivi n'est complet que lorsque chaque patient est rapproché de l'hôpital qui confirme l'avoir reçu. C'est ce qui permet ensuite d'informer les familles sans erreur.",
+        "incorrect": "❌ La liste des départs indique des intentions, pas des arrivées. Demander aux familles inverse les rôles : ce sont elles qui attendent l'information.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-04-Q15",
       "text": "L'incendie est maîtrisé par les pompiers après 2 heures. Le CHUV peut être réintégré partiellement. Comment organisez-vous le retour des patients évacués vers les services d'origine ?",
       "phase": "pma",

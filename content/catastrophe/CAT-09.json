@@ -653,6 +653,218 @@
       ],
       "patientRef": null,
       "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q16",
+      "text": "Sofia, 12 ans, dégagée des gravats : choc à la tête, brève perte de connaissance, consciente maintenant, a vomi une fois. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 98,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 112,
+          "diastolic": 70
+        },
+        "state": "consciente, a vomi"
+      },
+      "choices": [
+        {
+          "id": "CAT-09-Q16-C1",
+          "text": "JAUNE, surveillance neurologique rapprochée",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q16-C2",
+          "text": "VERT : elle parle normalement et peut attendre ses parents à l'accueil",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q16-C3",
+          "text": "La laisser dormir au calme, car la fatigue l'aidera à récupérer du choc",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Perte de connaissance et vomissement après un choc à la tête : un saignement à l'intérieur du crâne peut se constituer en quelques heures. On surveille de près la conscience, le comportement, les pupilles et les vomissements, en la gardant éveillée et accompagnée.",
+        "incorrect": "❌ Une enfant qui a perdu connaissance n'est pas VERT. La laisser dormir sans surveillance empêche de voir une aggravation de la conscience.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": "Sofia",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q17",
+      "text": "Les réseaux de téléphonie mobile sont saturés ou coupés. Comment transmettez-vous vos bilans à la conduite ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-09-Q17-C1",
+          "text": "Par la radio Polycom ou un estafette, messages courts",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q17-C2",
+          "text": "En répétant les appels sur votre portable jusqu'à ce qu'une ligne finisse par passer",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q17-C3",
+          "text": "En attendant le rétablissement du réseau mobile pour éviter les erreurs de transmission",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Lors d'un séisme, les réseaux publics s'effondrent sous l'afflux d'appels ou les dégâts. Polycom, le réseau radio suisse des organisations de sauvetage et de sécurité, est conçu pour ces situations. À défaut, un estafette porte le message écrit. Les messages restent courts et structurés.",
+        "incorrect": "❌ Insister sur un réseau saturé l'encombre davantage. Attendre son rétablissement laisse la conduite sans information.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q18",
+      "text": "Réévaluation de Sofia une heure plus tard : somnolente, répond lentement, vomit à nouveau, GCS 12. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 64,
+        "spo2": 97,
+        "rr": 16,
+        "gcs": 12,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 138,
+          "diastolic": 70
+        },
+        "state": "somnolente, vomit"
+      },
+      "choices": [
+        {
+          "id": "CAT-09-Q18-C1",
+          "text": "ROUGE : médecin alerté, évacuation prioritaire, PLS si besoin",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q18-C2",
+          "text": "La laisser dormir, la somnolence étant normale après une nuit de séisme",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q18-C3",
+          "text": "Lui donner à boire et à manger pour calmer les vomissements",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La conscience qui baisse et les vomissements qui reprennent font craindre un saignement intracrânien qui comprime le cerveau. C'est une urgence neurochirurgicale : ROUGE, médecin alerté, évacuation prioritaire vers un centre adapté. Si elle perd conscience et vomit, la PLS protège ses voies aériennes.",
+        "incorrect": "❌ Une somnolence qui s'installe après un traumatisme crânien est un signe d'alarme, quelle que soit l'heure. Rien par la bouche chez une enfant qui vomit et somnole.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": "Sofia",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q19",
+      "text": "L'itinéraire le plus court vers l'hôpital passe par un pont dont l'état n'a pas été vérifié depuis la secousse. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-09-Q19-C1",
+          "text": "Ne pas l'emprunter : itinéraire validé par la conduite ou la police",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q19-C2",
+          "text": "L'emprunter rapidement avec une seule ambulance pour tester sa solidité",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q19-C3",
+          "text": "L'emprunter si le pont paraît intact vu depuis la route d'accès",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après un séisme, un ouvrage peut être fragilisé sans que cela se voie. Les itinéraires d'évacuation sont reconnus et validés par la conduite, sur avis des ingénieurs. Un détour sûr vaut mieux qu'une ambulance perdue avec son patient.",
+        "incorrect": "❌ Un pont endommagé peut céder sous une charge. L'aspect extérieur ne renseigne pas sur l'état de la structure.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-09-Q20",
+      "text": "Après 14 heures d'engagement, une équipe vous relève au PMA. Que lui transmettez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-09-Q20-C1",
+          "text": "Chaque patient présent : catégorie, dernières constantes, ce qui est en attente",
+          "correct": true
+        },
+        {
+          "id": "CAT-09-Q20-C2",
+          "text": "Un résumé général de la situation, l'équipe découvrira les patients en les examinant",
+          "correct": false
+        },
+        {
+          "id": "CAT-09-Q20-C3",
+          "text": "Rien de particulier : les fiches TRACER suffisent et parlent d'elles-mêmes",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La relève est un moment à risque d'oubli. Une passation structurée, patient par patient (catégorie, évolution, dernières constantes, transport demandé, gestes en cours comme un garrot), complète les fiches. On transmet aussi l'état du matériel et les consignes de la conduite.",
+        "incorrect": "❌ Les fiches ne disent pas tout, notamment une tendance inquiétante ou un transport en attente. Laisser la nouvelle équipe tout redécouvrir fait perdre du temps et des informations.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
     }
   ]
 }

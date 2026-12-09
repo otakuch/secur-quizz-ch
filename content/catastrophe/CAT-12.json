@@ -667,6 +667,219 @@
         "sante"
       ],
       "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q16",
+      "text": "Marc-André, 63 ans, a sauté du toboggan : douleur costale droite, FR 24, SpO₂ 95 %, il marche. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 95,
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 142,
+          "diastolic": 86
+        },
+        "state": "marche, douleur costale"
+      },
+      "choices": [
+        {
+          "id": "CAT-12-Q16-C1",
+          "text": "Demi-assis, surveillance de la respiration, réévaluation rapprochée",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q16-C2",
+          "text": "Le renvoyer en zone VERT sans autre surveillance, puisqu'il marche",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q16-C3",
+          "text": "Serrer une sangle autour de son thorax pour bloquer les côtes fracturées",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Il marche, il est donc VERT au START. Mais une fracture de côtes peut se compliquer d'un pneumothorax qui s'installe progressivement. La position demi-assise le soulage, et on surveille sa respiration et sa saturation pour repérer une aggravation.",
+        "incorrect": "❌ Marcher n'exclut pas une lésion qui évolue. Bander le thorax gêne la respiration et favorise les complications pulmonaires.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": "Marc-André",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q17",
+      "text": "Un pompier d'aéroport, en tenue complète depuis 40 minutes, s'effondre : confus, peau très chaude, pouls à 140. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-12-Q17-C1",
+          "text": "Coup de chaleur : retirer la tenue, refroidir activement, ROUGE",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q17-C2",
+          "text": "Le faire asseoir à l'ombre avec un verre d'eau et le laisser reprendre son souffle",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q17-C3",
+          "text": "Le couvrir d'une couverture de survie, car il risque de se refroidir sur le tarmac",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Confusion et peau brûlante après un effort intense en tenue isolante : c'est un coup de chaleur d'effort, une urgence vitale. On retire la tenue, on refroidit activement (eau, linges mouillés, ventilation), et il devient ROUGE. Un intervenant blessé est une victime à part entière.",
+        "incorrect": "❌ Un repos à l'ombre ne suffit pas quand la conscience est atteinte. Le couvrir empêche la chaleur de s'évacuer.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q18",
+      "text": "Réévaluation de Marc-André 30 minutes plus tard : FR 34, SpO₂ 88 %, il respire de plus en plus mal. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 122,
+        "spo2": 88,
+        "rr": 34,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 134,
+          "diastolic": 82
+        },
+        "state": "détresse respiratoire"
+      },
+      "choices": [
+        {
+          "id": "CAT-12-Q18-C1",
+          "text": "ROUGE : alerter le médecin, demi-assis, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q18-C2",
+          "text": "Il reste VERT, puisqu'il marchait au premier triage du toboggan",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q18-C3",
+          "text": "Le faire marcher jusqu'à l'ambulance pour libérer un brancard",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Respiration rapide et saturation qui chute après un traumatisme du thorax : un pneumothorax s'installe probablement. Un geste médical peut être nécessaire rapidement. Il passe ROUGE, le médecin est alerté, il reste demi-assis et son évacuation devient prioritaire.",
+        "incorrect": "❌ Le triage se refait à chaque réévaluation : une catégorie n'est jamais acquise. Le faire marcher augmente ses besoins en oxygène.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo",
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": "Marc-André",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q19",
+      "text": "Un passager étranger blessé refuse l'hôpital : il dit ne pas avoir d'assurance valable en Suisse. Que lui répondez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-12-Q19-C1",
+          "text": "Les soins d'urgence sont donnés quelle que soit l'assurance",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q19-C2",
+          "text": "Sans assurance, il doit signer une décharge et se soigner seul",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q19-C3",
+          "text": "Il doit d'abord régler la question avec sa compagnie aérienne",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les soins d'urgence ne dépendent pas de la couverture d'assurance : les questions de prise en charge financière se règlent ensuite. Il faut le lui dire clairement, car la peur du coût fait renoncer à des soins nécessaires. S'il maintient un refus éclairé et est capable de discernement, on le documente.",
+        "incorrect": "❌ Lui laisser croire qu'il doit payer d'abord le pousse à renoncer à des soins. Les questions d'assurance ne doivent jamais retarder une évacuation.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-12-Q20",
+      "text": "La compagnie aérienne demande la liste des passagers soignés, avec leurs blessures. Que transmettez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-12-Q20-C1",
+          "text": "Rien directement : passage par la conduite, sans diagnostics",
+          "correct": true
+        },
+        {
+          "id": "CAT-12-Q20-C2",
+          "text": "La liste complète avec les diagnostics, la compagnie étant responsable de ses passagers",
+          "correct": false
+        },
+        {
+          "id": "CAT-12-Q20-C3",
+          "text": "Les fiches TRACER originales, pour qu'elle puisse informer les familles plus vite",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La compagnie a besoin de savoir qui a été pris en charge et où, pour ses obligations envers les passagers. Cette information passe par la conduite selon la procédure prévue. Les diagnostics relèvent du secret médical et ne lui sont pas communiqués.",
+        "incorrect": "❌ Transmettre des diagnostics à un tiers viole le secret médical. Les fiches originales sont des documents médicaux qui restent dans la filière de soins.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
     }
   ]
 }

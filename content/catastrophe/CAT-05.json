@@ -752,6 +752,220 @@
       "reviewed": false
     },
     {
+      "id": "CAT-05-Q16",
+      "text": "Marco, 24 ans, sorti du tunnel sur une civière : douleur du bassin, ne peut pas marcher, conscient, FR 24, pouls radial à 112. Catégorie et conduite ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 112,
+        "spo2": 97,
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 74
+        },
+        "state": "conscient, douleur du bassin"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q16-C1",
+          "text": "JAUNE : immobilisé à plat, réévalué souvent, car le bassin peut saigner",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q16-C2",
+          "text": "VERT : il est conscient, il parle et sa respiration reste sous 30 par minute",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q16-C3",
+          "text": "JAUNE, mais à faire asseoir puis lever doucement pour tester l'appui sur la jambe",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Au START, il ne marche pas, respire sous 30/min, a un pouls radial et obéit : JAUNE. Mais une fracture du bassin peut saigner abondamment à l'intérieur, sans rien de visible. On l'immobilise à plat, on ne le mobilise pas, et on le réévalue souvent : pouls, tension, couleur, conscience.",
+        "incorrect": "❌ Un blessé qui ne peut pas marcher n'est pas VERT. Tester l'appui sur un bassin douloureux peut déplacer la fracture et relancer le saignement.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": "Marco",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q17",
+      "text": "L'autoroute A2 est fermée en aval par un accident : les ambulances attendues auront au moins 40 minutes de retard. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q17-C1",
+          "text": "Le signaler au responsable du PMA ; garder les patients au chaud et les réévaluer",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q17-C2",
+          "text": "Charger les JAUNE dans des voitures privées de passagers volontaires pour gagner du temps",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q17-C3",
+          "text": "Rien de particulier : la centrale 144 est forcément au courant et adaptera seule la suite",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un retard d'évacuation change toute la planification : la conduite doit le savoir pour demander d'autres moyens (hélicoptères, autre itinéraire) et réordonner les priorités. Pendant l'attente, le froid du portail et l'immobilité aggravent les blessés : couvertures, isolation du sol et réévaluation régulière.",
+        "incorrect": "❌ Des véhicules privés sans soignant ni suivi font perdre la trace des patients et la surveillance en route. Supposer que l'information circule seule est la source classique des trous de coordination.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q18",
+      "text": "Réévaluation de Marco 20 minutes plus tard : pouls à 132, TA 86/52, pâle, couvert de sueurs, somnolent. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 132,
+        "spo2": 95,
+        "rr": 26,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 86,
+          "diastolic": 52
+        },
+        "state": "pâle, sueurs, somnolent"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q18-C1",
+          "text": "ROUGE : alerter le médecin, priorité d'évacuation, à plat et au chaud",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q18-C2",
+          "text": "JAUNE inchangé : la somnolence s'explique par la fatigue de l'évacuation du tunnel",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q18-C3",
+          "text": "Lui surélever le bassin et les jambes sur un sac pour faire remonter la tension",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Pouls qui monte, tension qui baisse, pâleur, sueurs et somnolence : c'est un choc hémorragique, ici très probablement d'origine pelvienne. Il passe ROUGE, le médecin est alerté et son évacuation devient prioritaire. On ne mobilise pas le bassin, on le garde à plat et au chaud.",
+        "incorrect": "❌ Attribuer la somnolence à la fatigue fait manquer le choc. Soulever un bassin fracturé déplace les fragments et aggrave le saignement.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": "Marco",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q19",
+      "text": "Un passager âgé blessé au bras ne parle qu'italien et refuse de monter dans l'ambulance. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q19-C1",
+          "text": "Trouver un interprète parmi les passagers ou le personnel CFF, et s'assurer qu'il comprend",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q19-C2",
+          "text": "Le faire monter quand même : un blessé qui ne comprend pas la langue ne peut pas refuser les soins",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q19-C3",
+          "text": "Noter qu'il refuse et le laisser partir seul, puisqu'on ne peut pas communiquer avec lui",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un refus n'est valable que s'il est éclairé : la personne doit avoir compris ce qu'on lui propose et ce qu'elle risque. Sur une ligne qui traverse le Tessin, un passager ou un employé CFF italophone se trouve facilement. Si, informé, il maintient son refus et qu'il est capable de discernement, on le respecte et on le documente.",
+        "incorrect": "❌ La barrière de la langue ne supprime pas le droit de refuser des soins ; elle oblige à mieux informer. Le laisser partir sans avoir pu lui expliquer, c'est l'abandonner.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q20",
+      "text": "Un passager VERT, resté 45 minutes dans la fumée du tunnel, veut partir sans passer par le point d'enregistrement. Pourquoi insister ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q20-C1",
+          "text": "Pour le recenser et pouvoir le joindre en cas de symptômes retardés",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q20-C2",
+          "text": "Parce que les CFF doivent établir sa facture de rapatriement avant son départ du site",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q20-C3",
+          "text": "Parce qu'un VERT n'a pas le droit de quitter le site avant la levée du dispositif",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'enregistrement sert à deux choses : savoir qui était dans le train, pour que la police puisse dire aux familles qui est sain et sauf, et pouvoir contacter la personne si des symptômes apparaissent plus tard (inhalation de fumée, choc psychique). On lui remet aussi les consignes de surveillance.",
+        "incorrect": "❌ Un VERT capable de discernement peut partir ; on ne le retient pas de force. L'enregistrement n'a rien à voir avec une facturation.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "inhalation-de-fumee-et-co"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-05-Q10",
       "text": "Bilan final : 62 blessés dont 9 ROUGE, 18 JAUNE, 35 VERT, 2 décès. Quelle est la procédure de débriefing post-IMV obligatoire pour les équipes de secours suisses ?",
       "phase": "pma",

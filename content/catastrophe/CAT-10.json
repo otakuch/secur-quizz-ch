@@ -750,6 +750,218 @@
         "sante"
       ],
       "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q16",
+      "text": "Paolo, 48 ans, sorti de l'eau après 20 minutes : T° 33 °C, grelotte fortement, conscient, pouls à 70. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 70,
+        "spo2": 95,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 122,
+          "diastolic": 78
+        },
+        "state": "conscient, grelotte"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q16-C1",
+          "text": "Allongé, vêtements mouillés retirés, isolé, couvert, manipulé doucement",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q16-C2",
+          "text": "Le faire marcher jusqu'au bus chauffé pour qu'il se réchauffe par l'effort",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q16-C3",
+          "text": "Le plonger dans un bain chaud pour remonter sa température au plus vite",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hypothermie modérée chez un patient encore conscient qui grelotte : on stoppe les pertes (vêtements mouillés, sol, vent), on couvre, on le garde allongé et on le manipule avec douceur. S'il avale bien, une boisson chaude et sucrée apporte de l'énergie aux frissons.",
+        "incorrect": "❌ Marcher renvoie le sang froid des jambes vers le cœur et peut faire chuter la température centrale. Un bain chaud provoque une chute de tension brutale.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Paolo",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q17",
+      "text": "Le joran se lève : rafales et vagues d'un mètre. Une vingtaine de naufragés attendent sur le quai. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q17-C1",
+          "text": "Les mettre à l'abri du vent sans attendre, avec leur suivi",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q17-C2",
+          "text": "Les laisser sur le quai, car déplacer des naufragés refroidis serait dangereux",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q17-C3",
+          "text": "Les faire monter sur un bateau CGN amarré, plus proche que le bâtiment",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le vent multiplie les pertes de chaleur d'une personne mouillée. Un abri (salle du débarcadère, bus chauffé, bâtiment proche) est une mesure de soins, pas de confort. Les patients gardent leurs fiches, pour que le suivi ne se perde pas.",
+        "incorrect": "❌ Rester exposé au vent aggrave l'hypothermie de tout le groupe. Un bateau amarré dans les vagues n'est pas un abri sûr.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q18",
+      "text": "Réévaluation de Paolo après 40 minutes : T° 34,5 °C, il grelotte encore, plus lucide. Il demande à se lever pour aller aux toilettes. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 78,
+        "spo2": 96,
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 74
+        },
+        "state": "lucide, grelotte encore"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q18-C1",
+          "text": "Il reste allongé : urinal ou aide, car se lever peut provoquer un malaise",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q18-C2",
+          "text": "Il peut y aller seul, sa température remonte et il est maintenant lucide",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q18-C3",
+          "text": "Il peut y aller s'il boit d'abord une boisson chaude pour se donner des forces",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Il s'améliore, mais un hypothermique qui se lève brusquement peut faire un malaise : ses vaisseaux sont encore dilatés et sa tension s'adapte mal. On l'aide à rester allongé (urinal, bassin) et on poursuit le réchauffement passif. L'amélioration se confirme avant toute mobilisation.",
+        "incorrect": "❌ Une température qui remonte n'autorise pas encore l'effort. Une chute aux toilettes chez un patient seul et refroidi peut tourner au drame.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Paolo",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q19",
+      "text": "Pourquoi la régulation envoie-t-elle les hypothermiques sévères en arrêt cardiaque vers le CHUV plutôt qu'à l'hôpital le plus proche ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q19-C1",
+          "text": "Il dispose d'une circulation extracorporelle pour les réchauffer",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q19-C2",
+          "text": "Parce que les hôpitaux régionaux n'ont pas le droit d'accueillir de noyés",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q19-C3",
+          "text": "Parce que le CHUV est l'hôpital le plus proche de tous les quais du Léman",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un hypothermique sévère en arrêt peut survivre sans séquelles s'il est réchauffé par une machine de circulation extracorporelle (ECMO), disponible seulement dans certains centres. D'où l'adage : on n'est pas mort tant qu'on n'est pas chaud et mort. La RCP se poursuit pendant tout le transport.",
+        "incorrect": "❌ Il n'existe pas d'interdiction d'accueil. La raison est l'équipement : seul un centre doté de circulation extracorporelle offre une chance à ces patients.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021",
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q20",
+      "text": "Quelques jours après le naufrage, un débriefing technique réunit les équipes. Quel est son objectif ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q20-C1",
+          "text": "Comprendre ce qui a marché ou non pour améliorer les procédures",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q20-C2",
+          "text": "Identifier le secouriste responsable des décès pour pouvoir le sanctionner",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q20-C3",
+          "text": "Remplacer le soutien psychologique, en traitant les émotions de chacun",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le débriefing technique, à froid, analyse les faits : alerte, coordination, matériel, communications. Il cherche des améliorations, jamais un coupable ; c'est ce qui permet à chacun de dire franchement ce qui n'a pas fonctionné. Le soutien psychologique est une démarche distincte.",
+        "incorrect": "❌ Un débriefing qui cherche un coupable pousse chacun à se taire, et les mêmes erreurs se reproduisent. Mélanger analyse technique et soutien émotionnel dessert les deux.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues",
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
     }
   ]
 }
