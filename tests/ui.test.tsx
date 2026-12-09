@@ -273,8 +273,14 @@ describe('parcours utilisateur', () => {
     expect(screen.getByText(/Prise en charge ·/)).toBeDefined();
     expect(document.querySelector('.briefing__desc')!.textContent!.length).toBeGreaterThan(40);
     expect(screen.queryByRole('progressbar')).toBeNull();
+    // Jamais de briefing sans image : celle du cas, sinon celle du module,
+    // annoncée comme telle.
     const img = document.querySelector('.briefing__scene img');
-    if (img) expect(img.getAttribute('alt')).toBeTruthy();
+    expect(img).not.toBeNull();
+    expect(img!.getAttribute('alt')).toBeTruthy();
+    const note = document.querySelector('.briefing__scene .sq-photo-note')!.textContent;
+    if (document.querySelector('.briefing__scene--module')) expect(note).toMatch(/Illustration · Urgence individuelle/);
+    else expect(note).toBe('Illustration');
   });
 
   it('affiche la famille et le niveau cognitif sur la carte', async () => {
@@ -427,5 +433,6 @@ describe('parcours utilisateur', () => {
     await user.click(screen.getByText('Afflux de victimes'));
     await waitFor(() => expect(screen.getByText('Engager')).toBeDefined());
     expect(screen.getByText(/Victimes estimées/i)).toBeDefined();
+    expect(document.querySelector('.briefing__scene img')).not.toBeNull();
   });
 });
