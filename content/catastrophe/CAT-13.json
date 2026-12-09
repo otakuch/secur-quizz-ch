@@ -98,6 +98,54 @@
       "reviewed": false
     },
     {
+      "id": "CAT-13-Q02-S",
+      "text": "Homme 55 ans, vomissements depuis 45 min, incapable de garder quoi que ce soit. TA 84/52, FC 118. Traitement ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 97,
+        "bp": {
+          "systolic": 84,
+          "diastolic": 52
+        },
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "state": "vomissements incoercibles, déshydratation sévère"
+      },
+      "choices": [
+        {
+          "id": "CAT-13-Q02-S-C1",
+          "text": "Allongé sur le côté, médecin prévenu pour la réhydratation, pouls et tension surveillés",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q02-S-C2",
+          "text": "Le forcer à boire un litre d'eau rapidement, pour compenser ses pertes avant le transport",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q02-S-C3",
+          "text": "Lui donner un antidouleur et un anti-nauséeux de la trousse, pour arrêter les vomissements",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Tension basse et pouls rapide : la déshydratation est déjà sévère. Couché sur le côté, il ne fera pas de malaise et n'inhalera pas en vomissant. La réhydratation par perfusion relève du médecin, qui doit être prévenu.",
+        "incorrect": "❌ Boire beaucoup relance les vomissements. Aucun médicament sans ordre médical.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-13-Q03",
       "text": "En parallèle des soins, quelle investigation épidémiologique doit être déclenchée immédiatement ?",
       "phase": "pma",
@@ -213,6 +261,438 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q06",
+      "text": "Femme 25 ans, vomissements répétés, vertige en se levant. FC 116, TA 98/60, consciente. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 116,
+        "spo2": 98,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 98,
+          "diastolic": 60
+        },
+        "state": "consciente, vertiges, vomissements"
+      },
+      "choices": [
+        {
+          "id": "CAT-13-Q06-C1",
+          "text": "Allongée, sur le côté si elle vomit, signalement au médecin, petites gorgées si elle les garde",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q06-C2",
+          "text": "Debout et en mouvement, pour éviter le malaise vagal et l'aider ainsi à surmonter plus vite les nausées",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q06-C3",
+          "text": "Un grand verre d'eau d'un coup, pour compenser au plus vite les pertes des vomissements",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Pouls rapide et vertige au lever : début de déshydratation. Allongée, elle ne fera pas de malaise ; sur le côté, elle n'inhalera pas en vomissant. De petites gorgées fréquentes passent mieux qu'un grand verre, qui déclenche de nouveaux vomissements.",
+        "incorrect": "❌ Debout, une patiente déshydratée risque le malaise et la chute. Boire beaucoup d'un coup relance les vomissements.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q07",
+      "text": "Les vomissements et diarrhées se multiplient au PMA. Quelle règle d'hygiène s'impose ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-13-Q07-C1",
+          "text": "Gants, zone sanitaire dédiée, désinfection des surfaces, lavage des mains entre chaque patient",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q07-C2",
+          "text": "Rien de particulier : une intoxication alimentaire ne se transmet pas d'une personne à l'autre",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q07-C3",
+          "text": "Le gel hydroalcoolique seul suffit, inutile de se laver les mains à l'eau et au savon",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Tant que l'agent n'est pas identifié, on applique des précautions contre la transmission : certains germes (norovirus) se transmettent très facilement et résistent au gel hydroalcoolique. Gants, zone dédiée, désinfection, lavage des mains à l'eau et au savon.",
+        "incorrect": "❌ Une épidémie d'origine alimentaire peut devenir une épidémie de personne à personne au PMA. Le gel seul est insuffisant contre certains virus digestifs.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q08",
+      "text": "Homme 72 ans sous diurétiques, confus, TA 82/50 après de nombreuses diarrhées. Que retenez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 112,
+        "spo2": 95,
+        "rr": 22,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 82,
+          "diastolic": 50
+        },
+        "state": "confus, déshydraté"
+      },
+      "choices": [
+        {
+          "id": "CAT-13-Q08-C1",
+          "text": "Patient à haut risque : signalement immédiat au médecin, allongé, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q08-C2",
+          "text": "Sa confusion vient de l'âge : il rejoint les autres patients symptomatiques en zone d'attente",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q08-C3",
+          "text": "Il doit reprendre ses diurétiques sans attendre, pour ne pas interrompre son traitement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Chez une personne âgée sous diurétiques, la déshydratation se décompense vite : tension basse et confusion signent une atteinte de la circulation et du cerveau. Il fait partie des patients à évacuer en priorité.",
+        "incorrect": "❌ Attribuer la confusion à l'âge fait manquer un choc par déshydratation. Ce n'est pas au secouriste de décider de la prise d'un médicament.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q09",
+      "text": "Enfant 4 ans, vomit depuis une heure, très somnolent, pleure sans larmes. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 150,
+        "spo2": 97,
+        "rr": 30,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 86,
+          "diastolic": 52
+        },
+        "state": "somnolent, muqueuses sèches"
+      },
+      "choices": [
+        {
+          "id": "CAT-13-Q09-C1",
+          "text": "Déshydratation sévère probable : médecin prévenu, surveillance continue, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q09-C2",
+          "text": "Il est seulement fatigué par le match : ses parents peuvent le ramener dormir à la maison sans attendre",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q09-C3",
+          "text": "Lui faire boire un soda bien sucré pour lui redonner rapidement de l'énergie",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Chez le jeune enfant, la déshydratation est rapide et dangereuse. Somnolence et pleurs sans larmes sont des signes de gravité : évaluation médicale et évacuation prioritaire.",
+        "incorrect": "❌ La somnolence d'un enfant qui vomit n'est pas de la fatigue banale. Un soda très sucré n'est pas adapté à la réhydratation et peut relancer les vomissements.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q10",
+      "text": "La police évoque un possible empoisonnement volontaire. Que changez-vous dans votre pratique ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-13-Q10-C1",
+          "text": "Soins inchangés ; préserver restes alimentaires et prélèvements, noter qui a mangé quoi et quand",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q10-C2",
+          "text": "Arrêter les soins jusqu'à l'arrivée des enquêteurs, pour ne surtout pas toucher aux éléments de preuve",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q10-C3",
+          "text": "Jeter les restes de nourriture du PMA, pour éviter que d'autres personnes les consomment",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les soins restent la priorité absolue. En parallèle, on préserve ce qui peut servir à l'enquête et au diagnostic : restes alimentaires, vomissements prélevés, liste de ce que chacun a consommé et à quelle heure.",
+        "incorrect": "❌ Interrompre les soins n'est jamais acceptable. Jeter les restes détruit des preuves et des échantillons utiles au diagnostic : on les isole, on ne les jette pas.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q11",
+      "text": "31 000 spectateurs sont encore dans le stade. Quel message diffuser par le speaker ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-13-Q11-C1",
+          "text": "Ne plus rien consommer du secteur Ouest ; en cas de symptômes, se présenter au poste sanitaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q11-C2",
+          "text": "Annoncer une intoxication grave en cours, et demander l'évacuation immédiate de toutes les tribunes du stade",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q11-C3",
+          "text": "Ne rien annoncer, pour ne pas provoquer de panique tant que l'agent n'est pas identifié",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un message clair, factuel et orienté vers l'action limite le nombre de victimes (ne plus consommer) et canalise les personnes symptomatiques vers le dispositif, sans provoquer de mouvement de foule.",
+        "incorrect": "❌ Une évacuation massive non nécessaire crée un risque de bousculade bien supérieur au risque alimentaire. Le silence laisse d'autres spectateurs consommer le plat incriminé.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q12",
+      "text": "Homme 30 ans, urticaire géante, lèvres gonflées, gêne respiratoire, quelques minutes après avoir mangé. Que suspectez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 124,
+        "spo2": 92,
+        "rr": 28,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 92,
+          "diastolic": 58
+        },
+        "state": "conscient, urticaire, œdème des lèvres"
+      },
+      "choices": [
+        {
+          "id": "CAT-13-Q12-C1",
+          "text": "Une réaction allergique grave (anaphylaxie) : urgence vitale, médecin immédiatement, ROUGE",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q12-C2",
+          "text": "Une forme cutanée de l'intoxication collective : il rejoint les autres patients en attente",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q12-C3",
+          "text": "Une simple allergie de peau : de l'eau froide sur les plaques et une surveillance suffisent",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Gonflement des lèvres, gêne respiratoire et urticaire après un repas : anaphylaxie jusqu'à preuve du contraire, et non intoxication. C'est une urgence vitale qui demande un traitement médical immédiat. En attendant : position adaptée (assise si gêne respiratoire, allongée si malaise), surveillance continue.",
+        "incorrect": "❌ Confondre une anaphylaxie avec l'intoxication collective peut être fatal : le tableau et le délai sont différents. Une gêne respiratoire n'est jamais une « simple allergie de peau ».",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo",
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q13",
+      "text": "Pour l'enquête sanitaire, quelles informations recueillir auprès de chaque personne symptomatique ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-13-Q13-C1",
+          "text": "Identité, contact, aliments consommés, heure du repas, heure et nature des premiers symptômes",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q13-C2",
+          "text": "Seulement le nom des personnes hospitalisées, les autres ne servant pas à l'enquête",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q13-C3",
+          "text": "Uniquement le stand fréquenté, car toutes les autres informations relèvent strictement du secret médical",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le délai entre repas et symptômes, et ce que chacun a consommé, permettent d'identifier l'aliment et l'agent en cause. Ces données sont transmises au médecin cantonal dans le cadre de la loi sur les épidémies.",
+        "incorrect": "❌ Les cas légers sont aussi informatifs que les cas graves. La déclaration aux autorités sanitaires est prévue par la loi et ne viole pas le secret médical.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q14",
+      "text": "Un spectateur ivre, somnolent, a vomi et refuse qu'on s'occupe de lui. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 96,
+        "rr": 14,
+        "gcs": 13,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 72
+        },
+        "state": "somnolent, alcoolisé"
+      },
+      "choices": [
+        {
+          "id": "CAT-13-Q14-C1",
+          "text": "PLS s'il s'endort, surveillance continue de la respiration, ne pas le laisser seul",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q14-C2",
+          "text": "Le laisser cuver sur un banc à l'écart, puisqu'il refuse clairement toute prise en charge",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q14-C3",
+          "text": "L'allonger sur le dos et lui faire boire beaucoup d'eau pour diluer l'alcool",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Alcool + vomissements + somnolence : risque d'inhalation et de dépression respiratoire. Un refus exprimé par une personne dont le discernement est altéré ne dispense pas de surveillance. PLS s'il s'endort, respiration contrôlée, jamais seul.",
+        "incorrect": "❌ Laisser seul un patient alcoolisé qui vomit, c'est risquer l'inhalation. Sur le dos, s'il vomit à nouveau, il peut s'étouffer.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo",
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-13-Q15",
+      "text": "Un employé du stand incriminé, lui aussi malade, veut retourner servir dès qu'il se sentira mieux. Que lui dites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-13-Q15-C1",
+          "text": "Il doit être exclu de la manipulation des aliments jusqu'à l'avis du médecin",
+          "correct": true
+        },
+        {
+          "id": "CAT-13-Q15-C2",
+          "text": "Il peut reprendre dès la fin des symptômes, à condition de bien se laver les mains",
+          "correct": false
+        },
+        {
+          "id": "CAT-13-Q15-C3",
+          "text": "Il peut reprendre tout de suite, puisque son stand a de toute façon été fermé",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une personne malade ou porteuse peut transmettre l'agent par les aliments plusieurs jours après la fin des symptômes. L'exclusion de la manipulation des aliments jusqu'à avis médical est une règle d'hygiène de base.",
+        "incorrect": "❌ La fin des symptômes ne signifie pas la fin de la contagiosité. Le lavage des mains, nécessaire, ne suffit pas pour un porteur.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
       "reviewed": false
     }
   ]

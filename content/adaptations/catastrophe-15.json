@@ -1,0 +1,2987 @@
+{
+  "$comment": "Questions ajoutées pour porter chaque cas catastrophe à 15 questions. Rédigées pour être servies aux deux niveaux (champ IAS 3 respecté), à relire par un instructeur (reviewed: false).",
+  "additions": [
+    {
+      "case": "CAT-05",
+      "id": "CAT-05-Q11",
+      "text": "Passager 45 ans sorti à pied du tunnel. Plaie du cuir chevelu qui saigne, conscient, orienté, FR 18. Catégorie START et geste ?",
+      "phase": "pma",
+      "before": "CAT-05-Q07",
+      "vitals": {
+        "hr": 92,
+        "spo2": 97,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 132,
+          "diastolic": 84
+        },
+        "state": "conscient, marche"
+      },
+      "choices": [
+        {
+          "text": "VERT : il marche ; pansement compressif sur la plaie, puis réévaluation en zone VERT",
+          "correct": true
+        },
+        {
+          "text": "ROUGE : une plaie du crâne qui saigne autant signe toujours une lésion cérébrale grave",
+          "correct": false
+        },
+        {
+          "text": "JAUNE d'office, car tout traumatisme crânien doit être classé au minimum en catégorie JAUNE",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le START commence par la marche : qui marche est VERT. Le cuir chevelu, très vascularisé, saigne beaucoup sans que ce soit un signe de gravité ; un pansement compressif suffit. La réévaluation en zone VERT rattrapera une aggravation (somnolence, vomissements).",
+        "incorrect": "❌ L'abondance du saignement du cuir chevelu impressionne mais ne classe pas. Le START s'applique dans l'ordre : marche, respiration, circulation, conscience. Classer ROUGE un ambulatoire mobilise des moyens qui manqueront aux vrais ROUGE.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies"
+      ]
+    },
+    {
+      "case": "CAT-05",
+      "id": "CAT-05-Q12",
+      "text": "Femme 30 ans, fracture ouverte de jambe. Le sang gicle malgré une compression directe bien faite. Consciente, FR 24, TA 100/60. Que faites-vous ?",
+      "phase": "pma",
+      "before": "CAT-05-Q07",
+      "vitals": {
+        "hr": 124,
+        "spo2": 96,
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 100,
+          "diastolic": 60
+        },
+        "state": "consciente, saignement en jet"
+      },
+      "choices": [
+        {
+          "text": "Garrot 5 à 7 cm au-dessus de la plaie, hors articulation, heure notée — catégorie ROUGE",
+          "correct": true
+        },
+        {
+          "text": "Garrot posé directement sur la plaie, là où il comprime le vaisseau qui saigne",
+          "correct": false
+        },
+        {
+          "text": "Compression et surélévation seules : en IMV, le garrot reste réservé aux seuls membres amputés",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hémorragie massive non contrôlée par la compression : le garrot s'impose, 5 à 7 cm au-dessus de la plaie et jamais sur une articulation. L'heure de pose est écrite sur le garrot et sur la fiche TRACER : elle conditionne la prise en charge à l'hôpital.",
+        "incorrect": "❌ Sur la plaie, le garrot comprime des tissus lésés sans fermer l'axe artériel. Le garrot n'est pas réservé aux amputations : toute hémorragie massive qui résiste à la compression le justifie.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ]
+    },
+    {
+      "case": "CAT-05",
+      "id": "CAT-05-Q13",
+      "text": "Un passager a respiré la fumée de la motrice pendant 10 minutes. Il tousse, a mal à la tête. L'oxymètre affiche 96 %. Que retenez-vous ?",
+      "phase": "pma",
+      "before": "CAT-05-Q07",
+      "vitals": {
+        "hr": 104,
+        "spo2": 96,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "state": "conscient, céphalées, toux"
+      },
+      "choices": [
+        {
+          "text": "Une SpO₂ normale n'exclut pas une intoxication au CO : O₂ selon consignes et avis médical",
+          "correct": true
+        },
+        {
+          "text": "SpO₂ à 96 % : l'oxygénation est bonne, il peut rejoindre la zone VERT puis rentrer seul chez lui",
+          "correct": false
+        },
+        {
+          "text": "Lui faire boire de l'eau fraîche pour calmer la toux, puis le libérer s'il se sent mieux",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'oxymètre de pouls ne distingue pas l'hémoglobine liée au CO de celle liée à l'oxygène : il affiche une valeur rassurante chez un intoxiqué. Maux de tête après exposition à la fumée = suspicion de CO : oxygène selon les consignes médicales et évaluation par le médecin du PMA.",
+        "incorrect": "❌ Chez une victime de fumées, une SpO₂ normale est un piège classique : la carboxyhémoglobine est lue comme de l'oxyhémoglobine. Le libérer sans avis médical expose à une intoxication méconnue.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co",
+        "gestion-de-l-airway-et-spo"
+      ]
+    },
+    {
+      "case": "CAT-05",
+      "id": "CAT-05-Q14",
+      "text": "Un patient JAUNE quitte le PMA pour une ambulance. Que devient sa fiche TRACER ?",
+      "phase": "pma",
+      "before": "CAT-05-Q07",
+      "choices": [
+        {
+          "text": "Mise à jour (heure, destination, vecteur) et départ avec le patient ; le PMA garde son relevé",
+          "correct": true
+        },
+        {
+          "text": "Elle reste au PMA pour l'archivage, et l'hôpital receveur établira de son côté son propre dossier",
+          "correct": false
+        },
+        {
+          "text": "Elle sera complétée au débriefing final, quand tous les patients auront été évacués",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La fiche TRACER suit le patient : c'est elle qui transmet catégorie, gestes et heures à l'équipe suivante. Le PMA note le départ (heure, vecteur, destination) dans son propre registre : c'est ainsi qu'on sait à tout moment où se trouve chaque victime.",
+        "incorrect": "❌ Une fiche qui reste au PMA prive l'hôpital des gestes effectués et des heures clés. Remplie après coup, elle repose sur la mémoire : en IMV, ce qui n'est pas noté au moment n'existe pas.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-methane-et-transmission-imv"
+      ]
+    },
+    {
+      "case": "CAT-05",
+      "id": "CAT-05-Q15",
+      "text": "Le train de secours CFF ramène 150 passagers VERT à l'entrée du tunnel. Comment les gérez-vous ?",
+      "phase": "pma",
+      "before": "CAT-05-Q07",
+      "choices": [
+        {
+          "text": "Zone VERT encadrée : enregistrement nominatif, réévaluation régulière, eau et couvertures",
+          "correct": true
+        },
+        {
+          "text": "Les laisser rentrer par leurs propres moyens : ils marchent, ils ne relèvent plus du dispositif",
+          "correct": false
+        },
+        {
+          "text": "Les envoyer tous aux urgences d'Altdorf, pour qu'aucune lésion ne passe inaperçue ce soir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les VERT ne sont pas « sortis » du dispositif : ils doivent être recensés (les familles et les autorités les chercheront), et réévalués, car certains se dégradent (lésions internes, inhalation de fumée). Eau et couvertures : il fait 12 °C dans le tunnel, l'attente peut être longue.",
+        "incorrect": "❌ Laisser partir sans enregistrement rend impossible le décompte des victimes. Envoyer 150 VERT aux urgences sature les hôpitaux qui reçoivent les ROUGE.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ]
+    },
+    {
+      "case": "CAT-06",
+      "id": "CAT-06-Q09",
+      "text": "Homme 40 ans sorti de l'eau. Conscient, parle normalement, frissonne intensément, T° 34 °C. Que faites-vous ?",
+      "phase": "pma",
+      "before": "CAT-06-Q08",
+      "vitals": {
+        "hr": 98,
+        "spo2": 96,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 134,
+          "diastolic": 82
+        },
+        "state": "conscient, frissons, T° 34 °C"
+      },
+      "choices": [
+        {
+          "text": "Vêtements mouillés retirés, couvertures, abri ; boisson chaude sucrée s'il avale bien",
+          "correct": true
+        },
+        {
+          "text": "Bain chaud immédiat dans le gymnase, pour remonter la température le plus vite possible",
+          "correct": false
+        },
+        {
+          "text": "Frictionner vigoureusement bras et jambes, puis lui donner un petit alcool pour le réchauffer",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hypothermie légère : il frissonne, il est conscient. Retirer l'humidité, isoler, couvrir ; une boisson chaude sucrée est possible chez une victime parfaitement consciente. Les frissons montrent que le corps produit encore de la chaleur.",
+        "incorrect": "❌ Un réchauffement brutal ou la friction des membres renvoient du sang froid vers le cœur. L'alcool dilate les vaisseaux cutanés et accélère la perte de chaleur.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ]
+    },
+    {
+      "case": "CAT-06",
+      "id": "CAT-06-Q10",
+      "text": "Femme 30 ans, enceinte de 32 semaines, tombée dans l'eau en évacuant. Douleur abdominale, TA 100/60, FC 110. Comment l'installez-vous ?",
+      "phase": "pma",
+      "before": "CAT-06-Q08",
+      "vitals": {
+        "hr": 110,
+        "spo2": 97,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 100,
+          "diastolic": 60
+        },
+        "state": "consciente, enceinte 32 SA, douleur abdominale"
+      },
+      "choices": [
+        {
+          "text": "Couchée sur le côté gauche, médecin du PMA alerté, évacuation obstétricale prioritaire",
+          "correct": true
+        },
+        {
+          "text": "Allongée sur le dos, jambes surélevées, comme pour tout état de choc débutant pris en charge au PMA",
+          "correct": false
+        },
+        {
+          "text": "Assise, pour la rassurer, en attendant de voir si les douleurs passent dans l'heure",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Allongée sur le dos, l'utérus comprime la veine cave et fait chuter la tension : le décubitus latéral gauche l'évite. Douleur abdominale après traumatisme chez une femme enceinte = urgence obstétricale jusqu'à preuve du contraire (décollement placentaire).",
+        "incorrect": "❌ Sur le dos, après 20 semaines, la compression de la veine cave aggrave l'hypotension. Attendre que la douleur « passe » peut laisser évoluer un décollement placentaire.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ]
+    },
+    {
+      "case": "CAT-06",
+      "id": "CAT-06-Q11",
+      "text": "Enfant 6 ans, a bu la tasse, tousse encore, SpO₂ 95 %. Ses parents veulent rentrer chez des amis. Que leur dites-vous ?",
+      "phase": "pma",
+      "before": "CAT-06-Q08",
+      "vitals": {
+        "hr": 118,
+        "spo2": 95,
+        "rr": 28,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 98,
+          "diastolic": 60
+        },
+        "state": "conscient, toux persistante"
+      },
+      "choices": [
+        {
+          "text": "Une toux persistante après immersion impose un avis médical : risque d'aggravation différée",
+          "correct": true
+        },
+        {
+          "text": "Ils peuvent partir : un enfant qui tousse évacue l'eau de ses poumons, c'est le signe que tout va bien",
+          "correct": false
+        },
+        {
+          "text": "Ils peuvent partir s'ils reviennent demain matin pour un contrôle au centre d'accueil",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après une immersion, toute toux persistante, gêne respiratoire ou somnolence justifie une évaluation médicale : l'atteinte pulmonaire peut se révéler plusieurs heures plus tard. Expliquez-le simplement aux parents et faites évaluer l'enfant avant tout départ.",
+        "incorrect": "❌ La toux n'est pas une preuve de guérison. Les complications respiratoires après submersion peuvent apparaître dans les heures qui suivent, souvent la nuit.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant",
+        "gestion-de-l-airway-et-spo"
+      ]
+    },
+    {
+      "case": "CAT-06",
+      "id": "CAT-06-Q12",
+      "text": "Homme 50 ans, diabétique, plaie au pied causée par un débris dans l'eau de crue. Quelle prise en charge ?",
+      "phase": "pma",
+      "before": "CAT-06-Q08",
+      "choices": [
+        {
+          "text": "Rinçage abondant à l'eau potable, pansement propre, signalement au médecin (infection, tétanos)",
+          "correct": true
+        },
+        {
+          "text": "Désinfecter à l'alcool puis le laisser repartir : une petite plaie au pied guérit seule en quelques jours",
+          "correct": false
+        },
+        {
+          "text": "Rincer avec l'eau de la crue, la plus disponible, puis fermer la plaie avec des sutures adhésives",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'eau de crue est souillée (égouts, terre) : le risque infectieux est élevé, surtout chez un diabétique dont la cicatrisation est fragile. Rinçage abondant à l'eau potable, pansement, et transmission au médecin pour décider de l'antibiothérapie et du rappel antitétanique.",
+        "incorrect": "❌ Rincer avec l'eau de crue contamine la plaie. Fermer une plaie souillée enferme les germes. Un diabétique avec une plaie au pied doit être vu par un médecin.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ]
+    },
+    {
+      "case": "CAT-06",
+      "id": "CAT-06-Q13",
+      "text": "Un habitant vous supplie de l'accompagner dans la zone inondée pour sortir son voisin âgé. Que faites-vous ?",
+      "phase": "pma",
+      "before": "CAT-06-Q08",
+      "choices": [
+        {
+          "text": "Vous refusez d'entrer dans l'eau et transmettez l'adresse exacte au PC pour les bateaux",
+          "correct": true
+        },
+        {
+          "text": "Vous y allez avec lui en vous tenant par la main : à deux, le courant est moins dangereux",
+          "correct": false
+        },
+        {
+          "text": "Vous lui conseillez d'y retourner seul, puisqu'il connaît bien le quartier et les accès",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'eau rapide et froide tue aussi les sauveteurs non équipés : 15 cm de courant suffisent à faire chuter un adulte. L'adresse précise, transmise au PC, permet d'envoyer les pompiers et leurs bateaux. Votre sécurité conditionne celle de toutes les victimes que vous prendrez en charge.",
+        "incorrect": "❌ Entrer dans une crue sans équipement ni formation ajoute des victimes. Renvoyer l'habitant seul l'expose au même danger.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ]
+    },
+    {
+      "case": "CAT-06",
+      "id": "CAT-06-Q14",
+      "text": "Plusieurs personnes âgées évacuées sans leurs médicaments demandent quoi faire. Quelle est votre conduite ?",
+      "phase": "pma",
+      "before": "CAT-06-Q08",
+      "choices": [
+        {
+          "text": "Recenser traitements et horaires, signaler au médecin les traitements vitaux (insuline, anticoagulant…)",
+          "correct": true
+        },
+        {
+          "text": "Leur donner les médicaments de la trousse du PMA qui ressemblent le plus à leur traitement",
+          "correct": false
+        },
+        {
+          "text": "Leur dire d'attendre la réouverture des pharmacies demain matin, une nuit sans traitement étant sans risque",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Certains traitements ne supportent pas l'interruption (insuline, anticoagulants, antiépileptiques, cardiaques). Votre rôle : une liste claire (nom, médicament, horaire) transmise au médecin, qui organisera la continuité avec la pharmacie de garde.",
+        "incorrect": "❌ Aucun médicament ne s'administre sans ordre médical, a fortiori « au plus proche ». Interrompre certains traitements pendant une nuit peut décompenser une maladie chronique.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ]
+    },
+    {
+      "case": "CAT-06",
+      "id": "CAT-06-Q15",
+      "text": "Une heure après le début, la centrale 144 demande un point de situation. Que transmettez-vous ?",
+      "phase": "pma",
+      "before": "CAT-06-Q08",
+      "choices": [
+        {
+          "text": "Un METHANE actualisé : victimes par catégorie, danger de la digue, accès, moyens nécessaires",
+          "correct": true
+        },
+        {
+          "text": "Un récit chronologique détaillé de toutes les prises en charge réalisées depuis votre arrivée",
+          "correct": false
+        },
+        {
+          "text": "Rien tant que le bilan n'est pas définitif, pour ne pas transmettre des chiffres encore faux",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le METHANE se répète à chaque évolution : nombre de victimes par catégorie, dangers (la digue menace de céder), accès, moyens présents et nécessaires. Des chiffres provisoires, annoncés comme tels, valent mieux que le silence.",
+        "incorrect": "❌ Un récit détaillé noie l'information utile. Attendre un bilan définitif prive la centrale des éléments pour dimensionner les renforts.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ]
+    },
+    {
+      "case": "CAT-07",
+      "id": "CAT-07-Q09",
+      "text": "Homme 45 ans, plaie par éclat à la cuisse, garrot posé en zone tiède il y a 40 minutes. Le saignement est arrêté. Que faites-vous du garrot ?",
+      "phase": "pma",
+      "before": "CAT-07-Q08",
+      "vitals": {
+        "hr": 112,
+        "spo2": 97,
+        "rr": 22,
+        "gcs": 14,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 108,
+          "diastolic": 68
+        },
+        "state": "conscient, garrot cuisse depuis 40 min"
+      },
+      "choices": [
+        {
+          "text": "Vous le laissez serré, vérifiez qu'il tient et que l'heure de pose reste lisible",
+          "correct": true
+        },
+        {
+          "text": "Vous le desserrez 10 minutes pour faire circuler le sang, puis vous le resserrez",
+          "correct": false
+        },
+        {
+          "text": "Vous le retirez, puisque le saignement s'est arrêté et que le patient est stable",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un garrot posé ne se desserre pas au PMA : le relâcher peut relancer une hémorragie massive et libérer brutalement des toxines du membre. Seule l'équipe chirurgicale décide de son retrait. Vérifiez qu'il reste efficace et que l'heure de pose est visible.",
+        "incorrect": "❌ Desserrer « pour reperfuser » est une pratique abandonnée et dangereuse. Le saignement est arrêté précisément parce que le garrot fonctionne.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ]
+    },
+    {
+      "case": "CAT-07",
+      "id": "CAT-07-Q10",
+      "text": "Homme 50 ans, aucune plaie visible, de plus en plus essoufflé 30 minutes après l'explosion. Il crache un peu de sang. FR 32. Que suspectez-vous ?",
+      "phase": "pma",
+      "before": "CAT-07-Q08",
+      "vitals": {
+        "hr": 118,
+        "spo2": 90,
+        "rr": 32,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 124,
+          "diastolic": 78
+        },
+        "state": "conscient, dyspnée croissante, hémoptysie"
+      },
+      "choices": [
+        {
+          "text": "Un blast pulmonaire : ROUGE, position assise, O₂ selon consignes, médecin alerté",
+          "correct": true
+        },
+        {
+          "text": "Une crise d'angoisse liée à l'attentat : vous l'isolez au calme en zone VERT",
+          "correct": false
+        },
+        {
+          "text": "Une simple irritation par la poussière : un verre d'eau et une réévaluation dans l'heure",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'onde de choc lèse les poumons sans laisser de trace extérieure, et les signes apparaissent souvent avec retard. Essoufflement croissant + crachats sanglants après une explosion = blast pulmonaire jusqu'à preuve du contraire. FR > 30 : ROUGE selon le START.",
+        "incorrect": "❌ Attribuer une détresse respiratoire à l'angoisse est l'erreur classique du blast. Une FR à 32 classe ROUGE, quelle qu'en soit la cause supposée.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "gestion-de-l-airway-et-spo"
+      ]
+    },
+    {
+      "case": "CAT-07",
+      "id": "CAT-07-Q11",
+      "text": "Un blessé léger filme les victimes allongées au PMA pour les publier en ligne. Que faites-vous ?",
+      "phase": "pma",
+      "before": "CAT-07-Q08",
+      "choices": [
+        {
+          "text": "Vous lui demandez d'arrêter, protégez les victimes de la vue et signalez-le à la police",
+          "correct": true
+        },
+        {
+          "text": "Vous le laissez faire : il est dans l'espace public et a le droit de filmer ce qu'il voit",
+          "correct": false
+        },
+        {
+          "text": "Vous lui confisquez son téléphone pour supprimer vous-même les images déjà enregistrées",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La dignité et la vie privée des victimes priment : demander d'arrêter et masquer la vue (couverture, paravent) relève de votre rôle. Confisquer ou effacer revient à la police, pas au secouriste.",
+        "incorrect": "❌ Laisser diffuser des images de victimes porte atteinte à leur dignité et peut informer un agresseur. Saisir un téléphone n'est pas dans vos prérogatives.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ]
+    },
+    {
+      "case": "CAT-07",
+      "id": "CAT-07-Q12",
+      "text": "Vous devez découper les vêtements d'un blessé par balle. Que faites-vous des vêtements ?",
+      "phase": "pma",
+      "before": "CAT-07-Q08",
+      "choices": [
+        {
+          "text": "Couper en évitant les trous de projectile, les mettre dans un sac en papier remis à la police",
+          "correct": true
+        },
+        {
+          "text": "Les jeter avec les déchets médicaux pour libérer de la place au poste de soins",
+          "correct": false
+        },
+        {
+          "text": "Les rendre à la famille du blessé dès son arrivée au PMA, avec ses papiers et ses autres effets personnels",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après un attentat, les vêtements sont des pièces à conviction. Couper à distance des orifices, conserver dans un sac en papier (le plastique favorise la dégradation des traces) et remettre à la police avec une étiquette. Les soins restent prioritaires, mais ces gestes ne coûtent que quelques secondes.",
+        "incorrect": "❌ Jeter ou restituer les vêtements détruit des preuves. La chaîne de preuve se joue dès le PMA.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ]
+    },
+    {
+      "case": "CAT-07",
+      "id": "CAT-07-Q13",
+      "text": "Adolescente 15 ans, respire vite (FR 32), fourmillements des mains, SpO₂ 99 %, indemne en apparence. Quelle conduite ?",
+      "phase": "pma",
+      "before": "CAT-07-Q08",
+      "vitals": {
+        "hr": 116,
+        "spo2": 99,
+        "rr": 32,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 122,
+          "diastolic": 76
+        },
+        "state": "consciente, paresthésies"
+      },
+      "choices": [
+        {
+          "text": "Écarter d'abord une lésion (blast), puis rassurer, au calme, respiration guidée, réévaluer",
+          "correct": true
+        },
+        {
+          "text": "Lui faire respirer dans un sac en papier pour corriger l'hyperventilation au plus vite",
+          "correct": false
+        },
+        {
+          "text": "Simple crise d'angoisse : zone VERT sans autre surveillance, pour libérer les secouristes pour les blessés",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une hyperventilation après une explosion peut être une réaction de stress, mais aussi un signe de lésion : on l'écarte avant de conclure. Ensuite : environnement calme, présence rassurante, respiration lente guidée, réévaluation. Le sac en papier n'est plus recommandé : il peut provoquer une hypoxie.",
+        "incorrect": "❌ Le sac en papier fait respirer un air appauvri en oxygène. Étiqueter « angoisse » sans examen fait manquer un blast pulmonaire.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues",
+        "triage-pediatrique-et-specificites-enfant"
+      ]
+    },
+    {
+      "case": "CAT-07",
+      "id": "CAT-07-Q14",
+      "text": "À la réévaluation, un patient JAUNE respire à 34/min. Que faites-vous ?",
+      "phase": "pma",
+      "before": "CAT-07-Q08",
+      "choices": [
+        {
+          "text": "Reclassement ROUGE, fiche TRACER et bracelet mis à jour, médecin du PMA prévenu",
+          "correct": true
+        },
+        {
+          "text": "Rien : la catégorie fixée à l'entrée du PMA ne change plus jusqu'à l'évacuation",
+          "correct": false
+        },
+        {
+          "text": "Vous notez la valeur et la signalerez au prochain tour de surveillance des JAUNE",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le triage est dynamique : une FR > 30 classe ROUGE. La catégorie, le bracelet et la fiche TRACER suivent l'état réel du patient, et le médecin doit savoir immédiatement qu'un patient s'aggrave.",
+        "incorrect": "❌ Un triage figé laisse un patient qui s'aggrave dans la file des JAUNE. Attendre le prochain tour peut coûter de longues minutes.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ]
+    },
+    {
+      "case": "CAT-07",
+      "id": "CAT-07-Q15",
+      "text": "Fin d'intervention. Un collègue secouriste, très éprouvé, dit qu'il va « boire un verre pour oublier ». Que faites-vous ?",
+      "phase": "pma",
+      "before": "CAT-07-Q08",
+      "choices": [
+        {
+          "text": "Vous restez avec lui, l'orientez vers le défusing d'équipe et le soutien psychologique proposé",
+          "correct": true
+        },
+        {
+          "text": "Vous l'accompagnez boire un verre : c'est une manière éprouvée de décompresser après une intervention",
+          "correct": false
+        },
+        {
+          "text": "Vous le laissez rentrer seul chez lui : chacun gère le stress à sa manière, mieux vaut ne pas s'en mêler",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après un événement traumatique, le défusing à chaud (dans les heures qui suivent) et le soutien entre pairs réduisent le risque de stress post-traumatique. L'alcool est un mauvais régulateur du stress. Ne laissez pas un collègue éprouvé seul.",
+        "incorrect": "❌ L'alcool soulage sur le moment et aggrave ensuite. L'isolement est un facteur de risque de stress post-traumatique.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues"
+      ]
+    },
+    {
+      "case": "CAT-08",
+      "id": "CAT-08-Q07",
+      "text": "Une victime exposée au chlore sort de la zone contaminée. Quel est le premier geste de décontamination ?",
+      "phase": "pma",
+      "before": "CAT-08-Q06",
+      "choices": [
+        {
+          "text": "Retirer ses vêtements et les enfermer dans un sac, puis rinçage abondant à l'eau tiède",
+          "correct": true
+        },
+        {
+          "text": "Neutraliser la peau avec une solution de bicarbonate avant tout rinçage à l'eau courante",
+          "correct": false
+        },
+        {
+          "text": "Garder les vêtements, pour éviter l'hypothermie, et rincer seulement le visage et les mains",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le simple retrait des vêtements élimine la plus grande partie de la contamination. Les vêtements sont enfermés dans un sac, puis la peau est rincée abondamment à l'eau tiède. La décontamination se fait avant l'entrée au PMA, sinon c'est le PMA qui est contaminé.",
+        "incorrect": "❌ Chercher à neutraliser chimiquement retarde le rinçage et peut aggraver la brûlure. Des vêtements imprégnés continuent d'exposer la victime et les soignants.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co"
+      ]
+    },
+    {
+      "case": "CAT-08",
+      "id": "CAT-08-Q08",
+      "text": "Travailleur 35 ans, les yeux brûlent après projection de chlore. Que faites-vous ?",
+      "phase": "pma",
+      "before": "CAT-08-Q06",
+      "vitals": {
+        "hr": 96,
+        "spo2": 97,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 138,
+          "diastolic": 86
+        },
+        "state": "conscient, brûlure oculaire"
+      },
+      "choices": [
+        {
+          "text": "Rinçage immédiat à l'eau, au moins 15 minutes, lentilles retirées, puis avis médical",
+          "correct": true
+        },
+        {
+          "text": "Quelques gouttes de collyre apaisant, puis un pansement occlusif sur les deux yeux",
+          "correct": false
+        },
+        {
+          "text": "Lui demander de bien frotter ses yeux pour éliminer le produit, puis rincer brièvement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une brûlure chimique de l'œil se rince immédiatement et longuement — au moins 15 minutes, paupières écartées, lentilles retirées. Chaque minute compte pour la cornée. Ensuite, évaluation médicale ophtalmologique.",
+        "incorrect": "❌ Le collyre et le pansement retardent le rinçage. Frotter étale le produit et lèse la cornée.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ]
+    },
+    {
+      "case": "CAT-08",
+      "id": "CAT-08-Q09",
+      "text": "Habitant du quartier : légère toux, gorge irritée, SpO₂ 97 %, il veut rentrer. Quelle conduite ?",
+      "phase": "pma",
+      "before": "CAT-08-Q06",
+      "vitals": {
+        "hr": 84,
+        "spo2": 97,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 126,
+          "diastolic": 78
+        },
+        "state": "conscient, toux légère"
+      },
+      "choices": [
+        {
+          "text": "VERT, mais consignes écrites : revenir ou appeler le 144 si gêne respiratoire dans les 24 h",
+          "correct": true
+        },
+        {
+          "text": "Il peut rentrer sans consigne : des symptômes aussi légers excluent toute complication",
+          "correct": false
+        },
+        {
+          "text": "Évacuation ROUGE vers l'hôpital : toute exposition au chlore, même légère, impose une hospitalisation",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après une exposition au chlore, une atteinte pulmonaire peut apparaître des heures plus tard (œdème pulmonaire différé). Un habitant peu symptomatique peut rentrer, mais avec des consignes claires sur les signes qui doivent le faire revenir.",
+        "incorrect": "❌ Des symptômes légers à l'instant T n'excluent pas une aggravation différée. À l'inverse, hospitaliser tous les exposés saturerait les hôpitaux.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "inhalation-de-fumee-et-co"
+      ]
+    },
+    {
+      "case": "CAT-08",
+      "id": "CAT-08-Q10",
+      "text": "Un secouriste bénévole sans protection respiratoire veut aller chercher une victime dans la zone contaminée. Que lui dites-vous ?",
+      "phase": "pma",
+      "before": "CAT-08-Q06",
+      "choices": [
+        {
+          "text": "Non : la zone contaminée est réservée aux équipes CBRN équipées, il attend en zone froide",
+          "correct": true
+        },
+        {
+          "text": "Il peut y aller s'il retient sa respiration et reste moins d'une minute dans le nuage",
+          "correct": false
+        },
+        {
+          "text": "Il peut y aller avec un masque chirurgical bien mouillé, qui filtre efficacement le chlore du nuage",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Sans protection respiratoire adaptée, un sauveteur devient une victime de plus. La zone contaminée est réservée aux pompiers CBRN ; les secouristes prennent en charge les victimes décontaminées en zone froide.",
+        "incorrect": "❌ Ni l'apnée ni un masque chirurgical, même mouillé, ne protègent d'un gaz toxique. Le sur-accident est l'une des premières causes de décès de sauveteurs en accident chimique.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "inhalation-de-fumee-et-co"
+      ]
+    },
+    {
+      "case": "CAT-08",
+      "id": "CAT-08-Q11",
+      "text": "Fillette 4 ans du quartier, toux, respiration rapide (FR 44), tirage. Que retenez-vous ?",
+      "phase": "pma",
+      "before": "CAT-08-Q06",
+      "vitals": {
+        "hr": 150,
+        "spo2": 91,
+        "rr": 44,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 96,
+          "diastolic": 60
+        },
+        "state": "consciente, tirage"
+      },
+      "choices": [
+        {
+          "text": "Les enfants sont plus exposés : ROUGE, assise sur un parent, O₂ selon consignes, médecin prévenu",
+          "correct": true
+        },
+        {
+          "text": "Une toux banale chez l'enfant : zone VERT avec ses parents, puis réévaluation tranquille dans une heure",
+          "correct": false
+        },
+        {
+          "text": "Allongée à plat sur le dos, pour faciliter l'examen de la respiration par le médecin",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le chlore, plus lourd que l'air, s'accumule près du sol, à hauteur d'enfant, et un enfant respire plus vite : il inhale proportionnellement plus. Tirage et FR très élevée = détresse respiratoire. On laisse l'enfant dans la position qu'il choisit, dans les bras d'un parent.",
+        "incorrect": "❌ Chez l'enfant, la détresse respiratoire se décompense vite. La position allongée gêne la respiration et angoisse l'enfant.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant",
+        "gestion-de-l-airway-et-spo"
+      ]
+    },
+    {
+      "case": "CAT-08",
+      "id": "CAT-08-Q12",
+      "text": "Pour les habitants qui ne peuvent pas être évacués, où leur conseiller de se mettre à l'abri ?",
+      "phase": "pma",
+      "before": "CAT-08-Q06",
+      "choices": [
+        {
+          "text": "Dans une pièce en étage, fenêtres fermées, ventilation et climatisation coupées",
+          "correct": true
+        },
+        {
+          "text": "À la cave ou au sous-sol, plus loin des fenêtres et donc mieux protégés du nuage",
+          "correct": false
+        },
+        {
+          "text": "Dehors, en courant face au vent, pour quitter le nuage le plus rapidement possible",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le chlore est plus lourd que l'air : il descend et s'accumule dans les caves et les points bas. Un confinement en étage, ouvertures fermées et ventilation coupée, protège mieux. En cas de fuite, s'éloigner perpendiculairement au vent, jamais face à lui ni sous le nuage.",
+        "incorrect": "❌ La cave est le pire refuge face à un gaz plus lourd que l'air. Courir face au vent fait traverser le nuage.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ]
+    },
+    {
+      "case": "CAT-08",
+      "id": "CAT-08-Q13",
+      "text": "Le médecin du PMA veut un avis toxicologique spécialisé. Quel service contacter ?",
+      "phase": "pma",
+      "before": "CAT-08-Q06",
+      "choices": [
+        {
+          "text": "Tox Info Suisse, au 145",
+          "correct": true
+        },
+        {
+          "text": "La centrale sanitaire 144, qui dispose de toxicologues joignables en permanence",
+          "correct": false
+        },
+        {
+          "text": "La police, au 117, qui coordonne les intoxications liées à un accident industriel",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Tox Info Suisse (145) est le centre national d'information toxicologique, joignable 24 h sur 24, pour les particuliers comme pour les professionnels. La centrale 144 engage et coordonne les moyens ; elle ne remplace pas l'expertise toxicologique.",
+        "incorrect": "❌ Le 144 coordonne les secours, le 117 la sécurité : ni l'un ni l'autre n'est le centre d'expertise toxicologique.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co"
+      ]
+    },
+    {
+      "case": "CAT-08",
+      "id": "CAT-08-Q14",
+      "text": "Victime décontaminée, inconsciente, ne respire plus normalement. Comment ventilez-vous ?",
+      "phase": "pma",
+      "before": "CAT-08-Q06",
+      "vitals": {
+        "hr": null,
+        "spo2": null,
+        "rr": 2,
+        "gcs": 3,
+        "ecg": "asystolie",
+        "state": "inconsciente, respiration agonique"
+      },
+      "choices": [
+        {
+          "text": "RCP selon le SRC, insufflations au masque de poche à valve, jamais en bouche-à-bouche",
+          "correct": true
+        },
+        {
+          "text": "Bouche-à-bouche immédiat : la décontamination a supprimé tout risque pour le sauveteur",
+          "correct": false
+        },
+        {
+          "text": "Compressions seules sans aucune insufflation, puisque le chlore a détruit les poumons",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Même décontaminée, une victime de gaz toxique peut exposer le sauveteur (résidus, gaz expiré). Le masque de poche à valve unidirectionnelle protège tout en permettant les insufflations, essentielles dans un arrêt d'origine respiratoire.",
+        "incorrect": "❌ Le bouche-à-bouche expose le sauveteur aux résidus toxiques. Dans un arrêt d'origine respiratoire, les insufflations ne sont pas facultatives.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021",
+        "inhalation-de-fumee-et-co"
+      ]
+    },
+    {
+      "case": "CAT-08",
+      "id": "CAT-08-Q15",
+      "text": "500 personnes sont passées par le point de contrôle du quartier. Que faut-il enregistrer pour chacune ?",
+      "phase": "pma",
+      "before": "CAT-08-Q06",
+      "choices": [
+        {
+          "text": "Identité, contact, lieu et heure d'exposition, symptômes, orientation donnée",
+          "correct": true
+        },
+        {
+          "text": "Rien pour les personnes sans symptômes, afin de ne pas ralentir le point de contrôle",
+          "correct": false
+        },
+        {
+          "text": "Uniquement le nombre total de personnes, pour le rapport statistique de fin d'événement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le registre des exposés permet de rappeler ceux qui développeraient des symptômes différés, de répondre aux familles et de documenter l'événement. Une personne asymptomatique aujourd'hui peut être malade cette nuit.",
+        "incorrect": "❌ Sans registre nominatif, impossible de recontacter une personne exposée qui s'aggrave. Un simple décompte ne sert ni au suivi ni aux familles.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ]
+    },
+    {
+      "case": "CAT-09",
+      "id": "CAT-09-Q07",
+      "text": "Forte odeur de gaz près des décombres où vous travaillez. Que faites-vous ?",
+      "phase": "pma",
+      "before": "CAT-09-Q06",
+      "choices": [
+        {
+          "text": "Aucune flamme ni interrupteur, éloigner victimes et équipe, signaler aux pompiers",
+          "correct": true
+        },
+        {
+          "text": "Ouvrir les fenêtres encore accessibles de l'immeuble pour aérer avant de continuer",
+          "correct": false
+        },
+        {
+          "text": "Continuer les soins sur place : l'odeur seule ne prouve pas une concentration dangereuse",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une fuite de gaz après un séisme est un danger d'explosion : aucune source d'ignition (flamme, cigarette, interrupteur, appareil non protégé), évacuation de la zone et signalement immédiat aux pompiers, qui couperont l'alimentation.",
+        "incorrect": "❌ Entrer dans un bâtiment fragilisé pour aérer ajoute un risque d'effondrement. Rester sur place, c'est parier sur une concentration qu'on ne mesure pas.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ]
+    },
+    {
+      "case": "CAT-09",
+      "id": "CAT-09-Q08",
+      "text": "Homme 30 ans, s'est dégagé seul des gravats, marche, plaie de l'avant-bras qui saigne modérément. Catégorie et geste ?",
+      "phase": "pma",
+      "before": "CAT-09-Q06",
+      "vitals": {
+        "hr": 96,
+        "spo2": 98,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 130,
+          "diastolic": 80
+        },
+        "state": "conscient, marche"
+      },
+      "choices": [
+        {
+          "text": "VERT : pansement compressif, puis orientation vers la zone VERT pour réévaluation",
+          "correct": true
+        },
+        {
+          "text": "ROUGE, car toute victime sortie des décombres d'un séisme doit être considérée comme un blessé grave",
+          "correct": false
+        },
+        {
+          "text": "JAUNE, et garrot préventif au bras en attendant l'avis du médecin du PMA",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Il marche : VERT selon le START. Un saignement modéré se contrôle par un pansement compressif ; le garrot est réservé aux hémorragies massives que la compression n'arrête pas.",
+        "incorrect": "❌ Le mécanisme ne classe pas à lui seul : le START s'applique. Un garrot posé sans indication expose à des lésions du membre.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies"
+      ]
+    },
+    {
+      "case": "CAT-09",
+      "id": "CAT-09-Q09",
+      "text": "Femme 70 ans, ne peut pas se lever après une chute, douleur de hanche. Consciente, obéit aux ordres, FR 20, pouls radial présent. Catégorie START ?",
+      "phase": "pma",
+      "before": "CAT-09-Q06",
+      "vitals": {
+        "hr": 92,
+        "spo2": 95,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 142,
+          "diastolic": 84
+        },
+        "state": "consciente, douleur hanche"
+      },
+      "choices": [
+        {
+          "text": "JAUNE : elle ne marche pas, mais respiration, circulation et conscience sont conservées",
+          "correct": true
+        },
+        {
+          "text": "VERT, car une douleur de hanche isolée ne met pas sa vie en danger dans l'immédiat, elle peut attendre",
+          "correct": false
+        },
+        {
+          "text": "ROUGE, car toute personne âgée qui ne marche pas doit être évacuée en priorité",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ START : ne marche pas → on évalue. FR < 30, pouls radial présent, obéit aux ordres simples : JAUNE. Elle sera immobilisée en position de confort et protégée du froid (sol gelé).",
+        "incorrect": "❌ Une victime qui ne marche pas ne peut pas être VERT. L'âge seul ne classe pas ROUGE : ce sont les critères respiratoires, circulatoires et neurologiques.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv"
+      ]
+    },
+    {
+      "case": "CAT-09",
+      "id": "CAT-09-Q10",
+      "text": "Homme 45 ans, jambe coincée sous une dalle depuis deux heures. Les SAR s'apprêtent à soulever la charge. Que faites-vous avant ?",
+      "phase": "pma",
+      "before": "CAT-09-Q06",
+      "vitals": {
+        "hr": 104,
+        "spo2": 95,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 74
+        },
+        "state": "conscient, jambe incarcérée depuis 2 h"
+      },
+      "choices": [
+        {
+          "text": "Prévenir le médecin (risque d'arrêt à la libération), DAE prêt, surveillance continue",
+          "correct": true
+        },
+        {
+          "text": "Rien de particulier : une fois la jambe libérée, l'état du patient s'améliore toujours",
+          "correct": false
+        },
+        {
+          "text": "Demander aux SAR d'attendre l'hélicoptère, pour ne libérer la jambe qu'à l'hôpital",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après une compression prolongée, la levée de la charge libère dans le sang des toxines musculaires (potassium) qui peuvent provoquer un arrêt cardiaque dans les minutes qui suivent. Le médecin doit être présent ou prévenu, le DAE prêt, la surveillance continue.",
+        "incorrect": "❌ La libération est le moment le plus dangereux du syndrome d'écrasement. Retarder indéfiniment l'extraction n'est pas une option non plus : on prépare, on ne renonce pas.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "reanimation-cardiopulmonaire-src-2021"
+      ]
+    },
+    {
+      "case": "CAT-09",
+      "id": "CAT-09-Q11",
+      "text": "Garçon 9 ans, indemne, séparé de ses parents. Il pleure à l'entrée du PMA. Quelle prise en charge ?",
+      "phase": "pma",
+      "before": "CAT-09-Q06",
+      "choices": [
+        {
+          "text": "Un adulte référent reste avec lui, il est enregistré et signalé au point de regroupement des familles",
+          "correct": true
+        },
+        {
+          "text": "Il attend seul sur une chaise près de l'entrée du PMA, pour que ses parents le voient bien en arrivant",
+          "correct": false
+        },
+        {
+          "text": "Vous le confiez au premier adulte du quartier qui affirme connaître la famille",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un enfant non accompagné ne reste jamais seul et n'est confié qu'à une personne dont le lien est vérifié. Enregistrement (identité, description, heure) et signalement à la police ou au point de regroupement des familles permettent la réunification.",
+        "incorrect": "❌ Seul, un enfant peut s'éloigner ou se mettre en danger. Le confier à un adulte non vérifié expose à une erreur, voire pire.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ]
+    },
+    {
+      "case": "CAT-09",
+      "id": "CAT-09-Q12",
+      "text": "Le PMA est installé au pied d'un immeuble fissuré. Une réplique est annoncée comme possible. Que faites-vous ?",
+      "phase": "pma",
+      "before": "CAT-09-Q06",
+      "choices": [
+        {
+          "text": "Déplacer le PMA en terrain dégagé, à une distance supérieure à la hauteur des bâtiments",
+          "correct": true
+        },
+        {
+          "text": "Rester sur place : les patients sont installés, un déplacement serait plus dangereux",
+          "correct": false
+        },
+        {
+          "text": "Rentrer le PMA dans le hall de l'immeuble, pour protéger les blessés du froid et de la pluie",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après un séisme, la sécurité du PMA prime : un bâtiment fissuré peut s'effondrer lors d'une réplique. Terrain dégagé, à distance supérieure à la hauteur des façades voisines. Le froid se combat par les couvertures, les tentes et les véhicules.",
+        "incorrect": "❌ Un PMA sous une façade fragilisée expose patients et soignants à un second événement. Entrer dans un bâtiment touché est encore plus dangereux.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ]
+    },
+    {
+      "case": "CAT-09",
+      "id": "CAT-09-Q13",
+      "text": "Homme 60 ans, douleur thoracique serrante et sueurs depuis la secousse. Conscient, FR 22, pouls radial présent. Que faites-vous ?",
+      "phase": "pma",
+      "before": "CAT-09-Q06",
+      "vitals": {
+        "hr": 108,
+        "spo2": 94,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 152,
+          "diastolic": 92
+        },
+        "state": "conscient, douleur thoracique, sueurs"
+      },
+      "choices": [
+        {
+          "text": "Demi-assis, au repos, O₂ selon consignes, médecin prévenu, DAE à portée, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "text": "Le faire marcher jusqu'à la zone VERT : il est conscient, et ses paramètres restent tout à fait corrects",
+          "correct": false
+        },
+        {
+          "text": "Douleur liée au stress du séisme : un peu de repos et une boisson chaude devraient suffire",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le stress aigu d'une catastrophe peut déclencher un syndrome coronarien. Douleur thoracique serrante avec sueurs : repos strict, position demi-assise, signalement au médecin, DAE à portée, évacuation prioritaire même si le START seul le classerait JAUNE.",
+        "incorrect": "❌ Faire marcher un patient suspect d'infarctus augmente le travail du cœur. Attribuer la douleur au stress sans évaluation fait manquer l'infarctus.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021"
+      ]
+    },
+    {
+      "case": "CAT-09",
+      "id": "CAT-09-Q14",
+      "text": "Il fait 8 °C, le sol est gelé, les blessés attendent allongés. Quel risque surveillez-vous en priorité ?",
+      "phase": "pma",
+      "before": "CAT-09-Q06",
+      "choices": [
+        {
+          "text": "L'hypothermie : isoler du sol, couvrir, abriter — elle aggrave saignements et pronostic",
+          "correct": true
+        },
+        {
+          "text": "Aucun particulier : le froid ralentit le métabolisme et protège plutôt les blessés graves",
+          "correct": false
+        },
+        {
+          "text": "La déshydratation : faire boire régulièrement chaque blessé, y compris les plus graves",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un blessé allongé sur un sol gelé perd sa chaleur très vite. Chez le traumatisé, l'hypothermie aggrave les troubles de la coagulation et le pronostic. Isoler du sol (couverture, matelas), couvrir, abriter : c'est un soin, pas un confort.",
+        "incorrect": "❌ Le froid n'est protecteur que dans des circonstances très particulières (noyade en eau froide), pas chez un blessé qui saigne. Faire boire un blessé grave expose à l'inhalation si son état se dégrade.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "approche-c-abcde-et-hemorragies"
+      ]
+    },
+    {
+      "case": "CAT-09",
+      "id": "CAT-09-Q15",
+      "text": "Vous découvrez une victime décédée dans les décombres accessibles. Que faites-vous ?",
+      "phase": "pma",
+      "before": "CAT-09-Q06",
+      "choices": [
+        {
+          "text": "Ne pas la déplacer sans nécessité, signaler l'emplacement, informer la police (identification)",
+          "correct": true
+        },
+        {
+          "text": "La transporter immédiatement au PMA, pour que les familles puissent la reconnaître sur place plus vite",
+          "correct": false
+        },
+        {
+          "text": "Récupérer ses papiers et objets personnels, pour les remettre vous-même à la famille",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'identification des victimes décédées est une procédure de police (DVI) : la position du corps, les objets et les papiers sont des éléments d'identification. Sauf nécessité (danger, accès aux vivants), on ne déplace pas, on signale et on balise.",
+        "incorrect": "❌ Déplacer un corps ou retirer ses effets compromet l'identification. Un PMA est un lieu de soins pour les vivants, pas un lieu de reconnaissance.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ]
+    },
+    {
+      "case": "CAT-10",
+      "id": "CAT-10-Q06",
+      "text": "Femme 35 ans, sortie de l'eau après 10 minutes. Consciente, grelotte fortement, T° 34,5 °C. Quelle prise en charge ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 102,
+        "spo2": 97,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "state": "consciente, frissons, T° 34,5 °C"
+      },
+      "choices": [
+        {
+          "text": "Vêtements mouillés retirés, à l'abri du vent, couvertures ; boisson chaude sucrée si elle avale",
+          "correct": true
+        },
+        {
+          "text": "Douche chaude immédiate dans les vestiaires du port pour la réchauffer au plus vite",
+          "correct": false
+        },
+        {
+          "text": "La faire marcher vivement sur le quai, pour qu'elle se réchauffe par l'effort physique et reste éveillée",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hypothermie légère : la victime grelotte, elle est consciente. On supprime l'humidité et le vent (la bise refroidit beaucoup), on isole et on couvre. Les frissons produisent de la chaleur : c'est un bon signe, tant qu'ils persistent.",
+        "incorrect": "❌ Un réchauffement brutal ou un effort intense redistribuent le sang froid des membres vers le cœur. Le réchauffement doit rester progressif.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ]
+    },
+    {
+      "case": "CAT-10",
+      "id": "CAT-10-Q07",
+      "text": "Homme 70 ans, T° 31 °C, ne grelotte plus, confus et somnolent. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 48,
+        "spo2": 91,
+        "rr": 10,
+        "gcs": 12,
+        "ecg": "sinusal_brady",
+        "bp": {
+          "systolic": 96,
+          "diastolic": 60
+        },
+        "state": "confus, ne frissonne plus, T° 31 °C"
+      },
+      "choices": [
+        {
+          "text": "Manipulation très douce, à l'horizontale, isolé, rien par la bouche : ROUGE, médecin prévenu",
+          "correct": true
+        },
+        {
+          "text": "Le faire asseoir et lui donner du thé chaud sucré, car il ne frissonne plus, il se réchauffe",
+          "correct": false
+        },
+        {
+          "text": "Le frictionner énergiquement et masser ses jambes pour relancer la circulation du sang",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Ne plus frissonner à 31 °C, c'est une hypothermie modérée qui s'aggrave, pas une amélioration. Le cœur froid est très instable : un mouvement brusque peut déclencher une fibrillation. Position horizontale, gestes doux, isolation, et rien par la bouche chez un patient somnolent.",
+        "incorrect": "❌ L'arrêt des frissons est un signe de gravité. Masser ou asseoir le patient expose au collapsus et à l'arrêt cardiaque.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021"
+      ]
+    },
+    {
+      "case": "CAT-10",
+      "id": "CAT-10-Q08",
+      "text": "La SLRG va hisser à bord un naufragé conscient. Comment doit-il idéalement être sorti de l'eau ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "À l'horizontale, autant que possible, pour éviter un effondrement de la tension",
+          "correct": true
+        },
+        {
+          "text": "Verticalement par les bras, le plus vite possible, pour réduire le temps passé dans l'eau froide",
+          "correct": false
+        },
+        {
+          "text": "Peu importe la position : seule compte la rapidité de la sortie de l'eau à 11 °C",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Dans l'eau, la pression hydrostatique soutient la circulation. Un sauvetage vertical la supprime brutalement : le sang reflue vers les jambes et la tension peut s'effondrer (collapsus de sauvetage), parfois jusqu'à l'arrêt. On sort à l'horizontale chaque fois que c'est possible.",
+        "incorrect": "❌ Hisser verticalement une victime hypotherme expose au collapsus post-sauvetage. La rapidité compte, mais pas au prix de la position.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ]
+    },
+    {
+      "case": "CAT-10",
+      "id": "CAT-10-Q09",
+      "text": "Enfant 5 ans sorti de l'eau, inconscient, ne respire pas. Quelle séquence appliquez-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": null,
+        "spo2": null,
+        "rr": 0,
+        "gcs": 3,
+        "ecg": "asystolie",
+        "state": "inconscient, apnée"
+      },
+      "choices": [
+        {
+          "text": "5 insufflations initiales, puis RCP 15:2 selon le SRC pédiatrique, DAE dès que possible",
+          "correct": true
+        },
+        {
+          "text": "Compressions seules sans aucune insufflation, comme chez l'adulte, en attendant l'arrivée du DAE",
+          "correct": false
+        },
+        {
+          "text": "Le suspendre tête en bas pour vider l'eau des poumons avant de commencer la RCP",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Chez l'enfant noyé, l'arrêt est d'origine respiratoire : l'oxygène est la priorité. Cinq insufflations initiales, puis compressions et insufflations 15:2 pour les secouristes formés. Le DAE est utilisé dès qu'il est disponible.",
+        "incorrect": "❌ Les compressions seules n'apportent pas l'oxygène qui manque. Vider l'eau des poumons est inutile et fait perdre un temps précieux.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant"
+      ]
+    },
+    {
+      "case": "CAT-10",
+      "id": "CAT-10-Q10",
+      "text": "Un naufragé conscient, qui marche, grelotte et se dit « juste gelé ». Catégorie START et conduite ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 98,
+        "spo2": 96,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 130,
+          "diastolic": 82
+        },
+        "state": "conscient, marche, grelotte"
+      },
+      "choices": [
+        {
+          "text": "VERT, mais à l'abri, déshabillé, couvert, et réévalué : l'hypothermie peut s'aggraver",
+          "correct": true
+        },
+        {
+          "text": "VERT, et libre de rentrer chez lui dès qu'il le souhaite, puisqu'il marche sans aide",
+          "correct": false
+        },
+        {
+          "text": "ROUGE, car toute personne sortie d'une eau à 11 °C doit être classée en urgence absolue",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le START le classe VERT : il marche. Mais une victime d'eau froide continue de se refroidir après la sortie de l'eau : la réévaluation régulière est indispensable, et la sortie du dispositif passe par un contrôle.",
+        "incorrect": "❌ Marcher ne veut pas dire hors de danger après une immersion en eau froide. À l'inverse, classer ROUGE tous les naufragés ferait perdre le sens du triage.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv"
+      ]
+    },
+    {
+      "case": "CAT-10",
+      "id": "CAT-10-Q11",
+      "text": "Homme 40 ans, inconscient, respire normalement, vient de vomir de l'eau. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 64,
+        "spo2": 90,
+        "rr": 14,
+        "gcs": 8,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 104,
+          "diastolic": 64
+        },
+        "state": "inconscient, respire, a vomi"
+      },
+      "choices": [
+        {
+          "text": "Position latérale de sécurité, bouche dégagée, respiration contrôlée en continu, protégé du froid",
+          "correct": true
+        },
+        {
+          "text": "Allongé sur le dos, la tête surélevée sur un sac, pour qu'il respire plus facilement en attendant l'équipe",
+          "correct": false
+        },
+        {
+          "text": "Assis contre un muret, pour que l'eau restante s'écoule mieux par la bouche",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un patient inconscient qui respire et vomit doit être en PLS : elle protège les voies aériennes de l'inhalation. La respiration est contrôlée en permanence : la noyade peut évoluer vers l'arrêt respiratoire.",
+        "incorrect": "❌ Sur le dos, un patient inconscient qui vomit risque l'inhalation. Assis, il ne protège pas ses voies aériennes.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ]
+    },
+    {
+      "case": "CAT-10",
+      "id": "CAT-10-Q12",
+      "text": "Un collègue secouriste, trempé après avoir aidé à sortir des naufragés, tremble de froid mais veut continuer. Que faites-vous ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Vous le faites relever : il se change et se réchauffe avant de reprendre son poste",
+          "correct": true
+        },
+        {
+          "text": "Vous le laissez continuer : il connaît ses limites, et chaque paire de bras compte ce soir",
+          "correct": false
+        },
+        {
+          "text": "Vous lui donnez une couverture de survie et il reprend tout de suite les soins sur le quai",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un sauveteur en hypothermie perd sa dextérité et son jugement : il devient un risque pour lui et pour les victimes. Se changer et se réchauffer prend quelques minutes et préserve la capacité de l'équipe sur la durée.",
+        "incorrect": "❌ Laisser un secouriste se refroidir revient à préparer une victime de plus. L'auto-protection fait partie de la mission.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues"
+      ]
+    },
+    {
+      "case": "CAT-10",
+      "id": "CAT-10-Q13",
+      "text": "Une famille vous demande si sa fille, passagère du bateau, fait partie des victimes. Que répondez-vous ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Vous l'orientez vers le point d'accueil des familles, où la liste des passagers est centralisée",
+          "correct": true
+        },
+        {
+          "text": "Vous parcourez avec eux les patients allongés au PMA, pour qu'ils la cherchent eux-mêmes",
+          "correct": false
+        },
+        {
+          "text": "Vous leur donnez les noms et l'état des victimes que vous avez vous-même prises en charge sur le quai",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les informations nominatives sur les victimes sont centralisées et transmises par les autorités (police, compagnie, CARE team) au point d'accueil des familles. C'est la seule façon d'éviter erreurs et annonces contradictoires.",
+        "incorrect": "❌ Faire circuler les familles dans le PMA désorganise les soins et expose la dignité des patients. Donner des informations médicales nominatives viole le secret médical.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ]
+    },
+    {
+      "case": "CAT-10",
+      "id": "CAT-10-Q14",
+      "text": "Homme 40 ans, a « bu la tasse », se sentait bien, mais tousse et s'essouffle davantage une heure après. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 108,
+        "spo2": 92,
+        "rr": 26,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 124,
+          "diastolic": 78
+        },
+        "state": "conscient, toux et dyspnée croissantes"
+      },
+      "choices": [
+        {
+          "text": "Il est réévalué en priorité et signalé au médecin : la détérioration après immersion peut être tardive",
+          "correct": true
+        },
+        {
+          "text": "Rien de plus : il était bien à la sortie de l'eau, la toux est seulement la fin de l'irritation",
+          "correct": false
+        },
+        {
+          "text": "Vous lui conseillez de rentrer se reposer au chaud chez lui, puis de consulter son médecin demain matin",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une aggravation respiratoire dans les heures qui suivent une immersion est le signe d'une atteinte pulmonaire qui progresse. Essoufflement croissant = réévaluation immédiate et avis médical, parfois reclassement en catégorie supérieure.",
+        "incorrect": "❌ Un état initial rassurant ne protège pas d'une aggravation secondaire. Le renvoyer à domicile expose à une détresse respiratoire nocturne.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo",
+        "algorithme-start-et-triage-imv"
+      ]
+    },
+    {
+      "case": "CAT-10",
+      "id": "CAT-10-Q15",
+      "text": "Pourquoi noter l'heure de sortie de l'eau de chaque victime sur sa fiche TRACER ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "La durée d'immersion guide la gravité, l'orientation et le pronostic, en particulier en eau froide",
+          "correct": true
+        },
+        {
+          "text": "Uniquement pour le rapport administratif de la compagnie de navigation, après l'événement",
+          "correct": false
+        },
+        {
+          "text": "Pour fixer l'ordre d'arrivée des victimes à l'hôpital, qui doit respecter exactement le même ordre",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ En eau froide, la durée d'immersion est un critère essentiel : elle oriente la gravité, les décisions de réanimation et le choix de l'hôpital (centre capable de réchauffement extracorporel). Notée sur la fiche, elle suit le patient.",
+        "incorrect": "❌ La durée d'immersion est une donnée clinique, pas administrative. L'ordre d'évacuation dépend de la gravité, pas de l'ordre de sortie de l'eau.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ]
+    },
+    {
+      "case": "CAT-11",
+      "id": "CAT-11-Q06",
+      "text": "Résidente 88 ans sortie de l'aile en feu : voix rauque, suie dans les narines, toux. SpO₂ 93 %. Que retenez-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 104,
+        "spo2": 93,
+        "rr": 26,
+        "gcs": 14,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 146,
+          "diastolic": 84
+        },
+        "state": "consciente, voix rauque, suie narinaire"
+      },
+      "choices": [
+        {
+          "text": "Inhalation de fumée : risque d'œdème des voies aériennes — ROUGE, assise, O₂ selon consignes",
+          "correct": true
+        },
+        {
+          "text": "SpO₂ à 93 % chez une personne de 88 ans : c'est attendu, elle peut rester en zone VERT",
+          "correct": false
+        },
+        {
+          "text": "Une simple irritation par la fumée : un verre d'eau et une surveillance au prochain tour suffisent",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Voix rauque et suie dans les narines signent une inhalation de fumée : les voies aériennes peuvent gonfler en quelques heures et se fermer. Position assise, oxygène selon les consignes, signalement immédiat au médecin. Pensez aussi au CO : l'oxymètre surestime la saturation.",
+        "incorrect": "❌ Chez un inhalé, une SpO₂ correcte rassure à tort (CO) et l'œdème des voies aériennes peut s'installer avec retard. Ce sont des patients à surveiller de près, pas à rassurer.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co",
+        "gestion-de-l-airway-et-spo"
+      ]
+    },
+    {
+      "case": "CAT-11",
+      "id": "CAT-11-Q07",
+      "text": "Un résident intoxiqué par la fumée a une SpO₂ à 98 % à l'oxymètre, mais il a des maux de tête et vomit. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 102,
+        "spo2": 98,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 138,
+          "diastolic": 82
+        },
+        "state": "conscient, céphalées, vomissements"
+      },
+      "choices": [
+        {
+          "text": "Suspicion d'intoxication au CO malgré la SpO₂ : O₂ selon consignes, médecin prévenu",
+          "correct": true
+        },
+        {
+          "text": "SpO₂ à 98 % : l'oxygénation est excellente, il peut retourner avec les autres résidents",
+          "correct": false
+        },
+        {
+          "text": "Ce sont des troubles digestifs sans lien avec l'incendie : surveillance simple en zone VERT",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'oxymètre ne voit pas le monoxyde de carbone : il lit la carboxyhémoglobine comme de l'oxygène. Maux de tête, vomissements, confusion après exposition à la fumée = CO jusqu'à preuve du contraire, même avec une SpO₂ normale.",
+        "incorrect": "❌ Une SpO₂ normale n'exclut jamais une intoxication au CO. Les signes du CO sont souvent trompeurs (troubles digestifs, céphalées).",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co"
+      ]
+    },
+    {
+      "case": "CAT-11",
+      "id": "CAT-11-Q08",
+      "text": "Les résidents évacués ont des traitements lourds (anticoagulants, insuline, morphine). Comment assurer la continuité ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Récupérer avec l'équipe de l'EMS les plans de médication et dossiers, qui suivent chaque résident",
+          "correct": true
+        },
+        {
+          "text": "Reconstituer les traitements de mémoire avec chaque résident, puisque beaucoup les connaissent par cœur",
+          "correct": false
+        },
+        {
+          "text": "Suspendre tous les traitements jusqu'à l'arrivée dans le nouvel établissement d'accueil",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le plan de médication de l'EMS est la référence : l'équipe soignante sait où il est et le connaît. Il doit accompagner chaque résident. Les résidents désorientés ne sont pas une source fiable, et certaines interruptions sont dangereuses.",
+        "incorrect": "❌ Se fier à la mémoire de résidents âgés, parfois atteints de démence, expose à des erreurs. Suspendre en bloc peut décompenser des maladies graves.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ]
+    },
+    {
+      "case": "CAT-11",
+      "id": "CAT-11-Q09",
+      "text": "Résident 79 ans, brûlure du dos de la main (2 % de la surface corporelle, cloques). Il fait 3 °C dehors. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 88,
+        "spo2": 96,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 148,
+          "diastolic": 86
+        },
+        "state": "conscient, brûlure main"
+      },
+      "choices": [
+        {
+          "text": "Refroidir la seule main à l'eau à ~15 °C, 20 min au plus, le reste du corps bien couvert",
+          "correct": true
+        },
+        {
+          "text": "Ne pas refroidir du tout : par 3 °C, le risque d'hypothermie interdit tout refroidissement",
+          "correct": false
+        },
+        {
+          "text": "Appliquer de la neige ou de la glace : c'est plus rapide et le froid extérieur aide",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le refroidissement limite l'extension de la brûlure, mais il doit rester localisé : on refroidit la main, pas le résident. Personne âgée, nuit froide : le reste du corps est couvert et la durée limitée. Pansement non adhérent ensuite, cloques intactes.",
+        "incorrect": "❌ Renoncer au refroidissement laisse la brûlure s'approfondir. La glace et la neige aggravent les lésions et refroidissent l'organisme.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve"
+      ]
+    },
+    {
+      "case": "CAT-11",
+      "id": "CAT-11-Q10",
+      "text": "Plusieurs résidents désorientés n'ont aucun document sur eux. Comment éviter les confusions d'identité ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Identification par les soignants de l'EMS, étiquette nominative sur chaque résident, liste pointée",
+          "correct": true
+        },
+        {
+          "text": "Leur demander leur nom et l'inscrire sur la fiche, même s'ils semblent confus",
+          "correct": false
+        },
+        {
+          "text": "Les regrouper par chambre d'origine sans les identifier un par un, pour gagner du temps pendant l'évacuation",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les soignants de l'EMS connaissent les résidents : ce sont eux qui identifient. Une étiquette nominative (bracelet, fiche) et une liste pointée évitent qu'un médicament ou une décision soit attribué à la mauvaise personne.",
+        "incorrect": "❌ Un résident désorienté peut donner un nom erroné. Un regroupement sans identification individuelle multiplie les erreurs de traitement.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ]
+    },
+    {
+      "case": "CAT-11",
+      "id": "CAT-11-Q11",
+      "text": "Un résident est sous oxygène à domicile (concentrateur électrique) et respire mal depuis l'évacuation. Que faites-vous ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Lui assurer une source d'O₂ portable selon les consignes, et le signaler au médecin",
+          "correct": true
+        },
+        {
+          "text": "Le faire patienter : son concentrateur sera rebranché dès le retour du courant dans l'EMS",
+          "correct": false
+        },
+        {
+          "text": "Rien de particulier : c'est le froid de la nuit qui le gêne, il faut seulement le couvrir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un patient dépendant de l'oxygène privé de son concentrateur se décompense vite. La continuité de l'oxygène (bouteille portable, selon les consignes médicales) est une priorité, tout comme le signalement au médecin.",
+        "incorrect": "❌ Attendre le retour du courant prive le patient d'un traitement vital. Le froid ne doit pas masquer une hypoxie.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ]
+    },
+    {
+      "case": "CAT-11",
+      "id": "CAT-11-Q12",
+      "text": "Résidente 86 ans tombée dans l'escalier pendant l'évacuation : douleur de hanche, jambe raccourcie et tournée vers l'extérieur. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 96,
+        "spo2": 95,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 150,
+          "diastolic": 88
+        },
+        "state": "consciente, douleur hanche, raccourcissement"
+      },
+      "choices": [
+        {
+          "text": "Fracture du col du fémur probable : pas de mobilisation, calage en position de confort, au chaud",
+          "correct": true
+        },
+        {
+          "text": "La faire marcher avec un appui pour vérifier qu'il ne s'agit pas d'une simple contusion",
+          "correct": false
+        },
+        {
+          "text": "Remettre la jambe dans l'axe en tirant doucement mais fermement, pour soulager la douleur rapidement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Jambe raccourcie et en rotation externe après une chute : tableau typique de la fracture du col du fémur. On immobilise dans la position trouvée, on cale, on protège du froid et on signale pour l'évacuation (catégorie JAUNE).",
+        "incorrect": "❌ Faire marcher ou réaligner une fracture probable aggrave la douleur et les lésions. Le réalignement est un geste médical.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "algorithme-start-et-triage-imv"
+      ]
+    },
+    {
+      "case": "CAT-11",
+      "id": "CAT-11-Q13",
+      "text": "La directrice veut transférer les résidents valides dans un autre EMS cette nuit. Que doit-on vérifier avant chaque départ ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Évaluation médicale faite, dossier et médicaments joints, destination notée, soignant d'accompagnement",
+          "correct": true
+        },
+        {
+          "text": "Seulement que le résident marche seul et qu'une place est bien libre dans l'établissement d'accueil choisi",
+          "correct": false
+        },
+        {
+          "text": "Rien : les transferts entre EMS relèvent de la direction, pas du dispositif sanitaire",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un transfert de nuit, après un incendie, se prépare : chaque résident a été évalué (inhalation, traumatisme), part avec son dossier et ses traitements, est inscrit sur la liste de départ avec sa destination, et est accompagné si possible par un soignant qu'il connaît.",
+        "incorrect": "❌ « Il marche » ne suffit pas : l'intoxication au CO ou l'inhalation peuvent passer inaperçues. Le dispositif sanitaire doit savoir où va chaque résident.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "ethique-medicale-et-consentement"
+      ]
+    },
+    {
+      "case": "CAT-11",
+      "id": "CAT-11-Q14",
+      "text": "Une soignante de nuit pleure, se reproche de ne pas avoir vu le départ de feu plus tôt. Que faites-vous ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Vous l'écoutez sans juger, ne la laissez pas seule, et l'orientez vers le soutien psychologique",
+          "correct": true
+        },
+        {
+          "text": "Vous lui rappelez que l'enquête déterminera bientôt les responsabilités, pour qu'elle puisse s'y préparer",
+          "correct": false
+        },
+        {
+          "text": "Vous lui demandez de reprendre son poste : s'occuper l'aidera à ne plus y penser",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La culpabilité est une réaction fréquente chez les soignants après un drame. Écoute bienveillante, présence, relais vers le soutien psychologique organisé : c'est le premier secours psychique. On ne l'isole pas, on ne la juge pas.",
+        "incorrect": "❌ Évoquer les responsabilités à chaud aggrave la détresse. Le travail forcé n'est pas un soutien : une relève est préférable si elle est trop éprouvée.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues"
+      ]
+    },
+    {
+      "case": "CAT-11",
+      "id": "CAT-11-Q15",
+      "text": "Au départ de la dernière ambulance, comment s'assurer qu'aucun résident n'a été oublié ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Pointage nominatif croisé avec la liste de l'EMS : présents, évacués, destinations",
+          "correct": true
+        },
+        {
+          "text": "Compter les résidents sur le parking et comparer avec le nombre total de lits de l'EMS",
+          "correct": false
+        },
+        {
+          "text": "Demander aux pompiers de confirmer que l'aile Est est vide, ce qui suffit à conclure",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Seul un pointage nominatif, croisé avec la liste des résidents de l'EMS (y compris les absents de la nuit : hospitalisés, en famille), garantit que chaque personne est localisée : sur place, évacuée (avec sa destination) ou manquante.",
+        "incorrect": "❌ Un comptage global ne dit pas QUI manque. Les pompiers vérifient les lieux, pas la liste des personnes.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-methane-et-transmission-imv"
+      ]
+    },
+    {
+      "case": "CAT-12",
+      "id": "CAT-12-Q06",
+      "text": "Femme 50 ans, entorse de cheville en bas du toboggan, marche avec difficulté. Catégorie START et geste ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 90,
+        "spo2": 98,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 134,
+          "diastolic": 82
+        },
+        "state": "consciente, marche avec difficulté"
+      },
+      "choices": [
+        {
+          "text": "VERT : elle marche ; immobilisation de la cheville, froid local, réévaluation en zone VERT",
+          "correct": true
+        },
+        {
+          "text": "JAUNE, car toute blessure d'un membre inférieur empêche l'évacuation autonome du site",
+          "correct": false
+        },
+        {
+          "text": "ROUGE, car une chute depuis le toboggan est un mécanisme violent qu'il faut toujours considérer comme grave",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Elle marche, même difficilement : VERT. Une immobilisation simple et du froid soulagent ; la réévaluation en zone VERT détectera une lésion associée.",
+        "incorrect": "❌ Le START classe sur la marche, la respiration, la circulation et la conscience, pas sur le mécanisme seul.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocoles-traumatologie-et-immobilisation"
+      ]
+    },
+    {
+      "case": "CAT-12",
+      "id": "CAT-12-Q07",
+      "text": "Homme 65 ans, douleur thoracique et sueurs après l'évacuation en courant. Conscient, FR 22. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 112,
+        "spo2": 94,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 158,
+          "diastolic": 94
+        },
+        "state": "conscient, douleur thoracique, sueurs"
+      },
+      "choices": [
+        {
+          "text": "Demi-assis au repos, O₂ selon consignes, médecin prévenu, DAE à portée, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "text": "Le faire marcher jusqu'au bus des passagers VERT : il est conscient et respire normalement",
+          "correct": false
+        },
+        {
+          "text": "C'est l'effort et la peur : une couverture, un verre d'eau, et il rejoint les autres passagers au terminal",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Effort brutal et stress intense peuvent déclencher un syndrome coronarien. Douleur thoracique + sueurs : repos strict, position demi-assise, signalement au médecin, DAE à portée.",
+        "incorrect": "❌ Faire marcher un patient suspect d'infarctus augmente le travail du cœur. Rassurer sans évaluer fait manquer l'infarctus.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ]
+    },
+    {
+      "case": "CAT-12",
+      "id": "CAT-12-Q08",
+      "text": "Dans le brouillard, des passagers se dispersent sur le tarmac. Comment les regrouper et les compter ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Point de rassemblement balisé et éclairé, comptage croisé avec la liste des passagers de la compagnie",
+          "correct": true
+        },
+        {
+          "text": "Les laisser rejoindre seuls le terminal à pied : ils connaissent le chemin depuis la porte de l'avion",
+          "correct": false
+        },
+        {
+          "text": "Attendre que le brouillard se lève pour organiser le regroupement et le comptage",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Sur un tarmac, dans le brouillard, un passager isolé risque d'être percuté par un véhicule. Un point de rassemblement balisé et un comptage nominatif croisé avec la liste des passagers permettent de savoir qui manque.",
+        "incorrect": "❌ Laisser les passagers se déplacer seuls sur les pistes est dangereux et empêche le décompte. Attendre la météo n'est pas une option.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ]
+    },
+    {
+      "case": "CAT-12",
+      "id": "CAT-12-Q09",
+      "text": "Plusieurs passagers ont laissé leurs médicaments dans les bagages en soute (insuline, antiépileptiques). Que faites-vous ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Recenser ces besoins et les signaler au médecin, qui organise la continuité des traitements",
+          "correct": true
+        },
+        {
+          "text": "Demander aux pompiers d'aller récupérer les bagages en soute, dans l'avion encore chaud, avant le départ",
+          "correct": false
+        },
+        {
+          "text": "Rien : ce sont des passagers indemnes, leurs traitements ne relèvent pas du dispositif",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un passager indemne peut décompenser une maladie chronique s'il manque une dose. Le recensement (nom, médicament, heure de la dernière prise) permet au médecin d'organiser la continuité. L'avion reste interdit d'accès.",
+        "incorrect": "❌ Envoyer quelqu'un dans un avion accidenté pour des bagages expose au danger. Ignorer les traitements expose à des urgences évitables.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ]
+    },
+    {
+      "case": "CAT-12",
+      "id": "CAT-12-Q10",
+      "text": "Homme 40 ans, vêtements imprégnés de kérosène, peau rouge et irritée sur le bras. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 94,
+        "spo2": 98,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 132,
+          "diastolic": 80
+        },
+        "state": "conscient, irritation cutanée"
+      },
+      "choices": [
+        {
+          "text": "Retirer les vêtements imprégnés, laver la peau à l'eau et au savon, loin de toute flamme",
+          "correct": true
+        },
+        {
+          "text": "Le laisser habillé pour le protéger du froid, et rincer seulement la zone rouge du bras avec un peu d'eau",
+          "correct": false
+        },
+        {
+          "text": "Nettoyer la peau avec de l'alcool désinfectant, qui dissout bien le carburant",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le kérosène irrite la peau et ses vapeurs sont inflammables : on retire les vêtements imprégnés, on lave à l'eau et au savon, à l'écart de toute source d'ignition. Le patient est ensuite couvert de vêtements secs.",
+        "incorrect": "❌ Des vêtements imprégnés continuent d'exposer la peau et restent un risque d'incendie. L'alcool aggrave l'irritation et est lui-même inflammable.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve"
+      ]
+    },
+    {
+      "case": "CAT-12",
+      "id": "CAT-12-Q11",
+      "text": "Passagère enceinte de 34 semaines, a glissé sur le toboggan, dit ne rien ressentir de particulier. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 96,
+        "spo2": 98,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 72
+        },
+        "state": "consciente, enceinte 34 SA"
+      },
+      "choices": [
+        {
+          "text": "Évaluation obstétricale systématique : décubitus latéral gauche, surveillance, médecin informé",
+          "correct": true
+        },
+        {
+          "text": "Elle peut rejoindre les passagers VERT, puisqu'elle ne ressent aucune douleur abdominale pour le moment",
+          "correct": false
+        },
+        {
+          "text": "La faire marcher un peu pour vérifier que tout va bien avant de la laisser repartir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après un traumatisme, même mineur, une femme enceinte au 3e trimestre doit bénéficier d'une évaluation obstétricale : un décollement placentaire peut être d'abord silencieux. En attendant : couchée sur le côté gauche, surveillance, médecin informé.",
+        "incorrect": "❌ L'absence de douleur n'exclut pas une complication obstétricale. La surveillance médicale est la règle après tout traumatisme pendant la grossesse.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ]
+    },
+    {
+      "case": "CAT-12",
+      "id": "CAT-12-Q12",
+      "text": "Homme 30 ans, plaie profonde de l'avant-bras par un débris : le sang gicle malgré une compression directe ferme. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 122,
+        "spo2": 97,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 104,
+          "diastolic": 64
+        },
+        "state": "conscient, saignement en jet"
+      },
+      "choices": [
+        {
+          "text": "Garrot 5 à 7 cm au-dessus de la plaie, hors du coude, heure de pose notée — ROUGE",
+          "correct": true
+        },
+        {
+          "text": "Garrot posé sur le coude, plus facile à serrer et plus efficace grâce au relief osseux",
+          "correct": false
+        },
+        {
+          "text": "Compression maintenue et attente du médecin, le garrot étant un geste trop risqué ici",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hémorragie massive qui résiste à la compression : garrot, sans attendre. Au-dessus de la plaie, jamais sur une articulation, heure de pose écrite sur le garrot et sur la fiche TRACER.",
+        "incorrect": "❌ Un garrot sur une articulation ne comprime pas efficacement l'axe vasculaire. Attendre face à une hémorragie massive coûte un volume de sang que le patient n'a pas.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ]
+    },
+    {
+      "case": "CAT-12",
+      "id": "CAT-12-Q13",
+      "text": "Un passager blessé ne parle que japonais et semble ne rien comprendre. Comment communiquez-vous ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Interprète via le CARE team ou un autre passager adulte, pictogrammes, gestes simples",
+          "correct": true
+        },
+        {
+          "text": "Vous lui parlez plus fort et plus lentement en français, il finira par comprendre l'essentiel",
+          "correct": false
+        },
+        {
+          "text": "Vous demandez à son fils de 9 ans, qui parle anglais, de traduire les questions médicales",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un interprète (CARE team, personnel de la compagnie, passager adulte) et des supports visuels permettent l'anamnèse et le consentement. On évite de faire traduire des informations médicales par un enfant.",
+        "incorrect": "❌ Parler plus fort n'aide pas à comprendre. Un enfant interprète est exposé à des informations qui ne lui sont pas destinées, et la traduction est peu fiable.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ]
+    },
+    {
+      "case": "CAT-12",
+      "id": "CAT-12-Q14",
+      "text": "Des passagers toussent après avoir traversé la fumée de l'aile en feu. Quel piège devez-vous garder en tête ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Fumées toxiques (CO, cyanures) : une SpO₂ normale ne les exclut pas, surveiller les symptômes",
+          "correct": true
+        },
+        {
+          "text": "Une toux à l'air libre est sans gravité : le vent a dispersé les fumées dangereuses",
+          "correct": false
+        },
+        {
+          "text": "Seuls les passagers brûlés peuvent être intoxiqués : les autres n'ont pas besoin d'évaluation",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les fumées d'un incendie d'avion contiennent du CO et des cyanures. L'oxymètre ne détecte ni l'un ni l'autre. Maux de tête, confusion, nausées, toux persistante : évaluation et avis médical.",
+        "incorrect": "❌ L'intoxication par les fumées n'épargne pas les passagers indemnes de brûlures. Le plein air n'élimine pas l'exposition déjà subie.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co"
+      ]
+    },
+    {
+      "case": "CAT-12",
+      "id": "CAT-12-Q15",
+      "text": "Où sont notés l'heure de départ et la destination de chaque ambulance quittant le PMA ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Sur la fiche TRACER du patient et sur le tableau de régulation du PMA",
+          "correct": true
+        },
+        {
+          "text": "Seulement dans la tête du chef des secours, qui les communiquera ensuite aux hôpitaux",
+          "correct": false
+        },
+        {
+          "text": "Sur le bon de transport de l'ambulance, que l'équipe remettra au PMA le lendemain",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Double trace : la fiche TRACER suit le patient, le tableau de régulation du PMA garde la vue d'ensemble (qui est parti, quand, où). C'est ce qui permet de répondre aux familles et de répartir les patients entre hôpitaux sans en saturer un.",
+        "incorrect": "❌ Une information non écrite se perd au premier changement d'équipe. Un document récupéré le lendemain ne sert plus à la régulation.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ]
+    },
+    {
+      "case": "CAT-13",
+      "id": "CAT-13-Q06",
+      "text": "Femme 25 ans, vomissements répétés, vertige en se levant. FC 116, TA 98/60, consciente. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 116,
+        "spo2": 98,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 98,
+          "diastolic": 60
+        },
+        "state": "consciente, vertiges, vomissements"
+      },
+      "choices": [
+        {
+          "text": "Allongée, sur le côté si elle vomit, signalement au médecin, petites gorgées si elle les garde",
+          "correct": true
+        },
+        {
+          "text": "Debout et en mouvement, pour éviter le malaise vagal et l'aider ainsi à surmonter plus vite les nausées",
+          "correct": false
+        },
+        {
+          "text": "Un grand verre d'eau d'un coup, pour compenser au plus vite les pertes des vomissements",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Pouls rapide et vertige au lever : début de déshydratation. Allongée, elle ne fera pas de malaise ; sur le côté, elle n'inhalera pas en vomissant. De petites gorgées fréquentes passent mieux qu'un grand verre, qui déclenche de nouveaux vomissements.",
+        "incorrect": "❌ Debout, une patiente déshydratée risque le malaise et la chute. Boire beaucoup d'un coup relance les vomissements.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ]
+    },
+    {
+      "case": "CAT-13",
+      "id": "CAT-13-Q07",
+      "text": "Les vomissements et diarrhées se multiplient au PMA. Quelle règle d'hygiène s'impose ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Gants, zone sanitaire dédiée, désinfection des surfaces, lavage des mains entre chaque patient",
+          "correct": true
+        },
+        {
+          "text": "Rien de particulier : une intoxication alimentaire ne se transmet pas d'une personne à l'autre",
+          "correct": false
+        },
+        {
+          "text": "Le gel hydroalcoolique seul suffit, inutile de se laver les mains à l'eau et au savon",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Tant que l'agent n'est pas identifié, on applique des précautions contre la transmission : certains germes (norovirus) se transmettent très facilement et résistent au gel hydroalcoolique. Gants, zone dédiée, désinfection, lavage des mains à l'eau et au savon.",
+        "incorrect": "❌ Une épidémie d'origine alimentaire peut devenir une épidémie de personne à personne au PMA. Le gel seul est insuffisant contre certains virus digestifs.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ]
+    },
+    {
+      "case": "CAT-13",
+      "id": "CAT-13-Q08",
+      "text": "Homme 72 ans sous diurétiques, confus, TA 82/50 après de nombreuses diarrhées. Que retenez-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 112,
+        "spo2": 95,
+        "rr": 22,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 82,
+          "diastolic": 50
+        },
+        "state": "confus, déshydraté"
+      },
+      "choices": [
+        {
+          "text": "Patient à haut risque : signalement immédiat au médecin, allongé, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "text": "Sa confusion vient de l'âge : il rejoint les autres patients symptomatiques en zone d'attente",
+          "correct": false
+        },
+        {
+          "text": "Il doit reprendre ses diurétiques sans attendre, pour ne pas interrompre son traitement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Chez une personne âgée sous diurétiques, la déshydratation se décompense vite : tension basse et confusion signent une atteinte de la circulation et du cerveau. Il fait partie des patients à évacuer en priorité.",
+        "incorrect": "❌ Attribuer la confusion à l'âge fait manquer un choc par déshydratation. Ce n'est pas au secouriste de décider de la prise d'un médicament.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv"
+      ]
+    },
+    {
+      "case": "CAT-13",
+      "id": "CAT-13-Q09",
+      "text": "Enfant 4 ans, vomit depuis une heure, très somnolent, pleure sans larmes. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 150,
+        "spo2": 97,
+        "rr": 30,
+        "gcs": 13,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 86,
+          "diastolic": 52
+        },
+        "state": "somnolent, muqueuses sèches"
+      },
+      "choices": [
+        {
+          "text": "Déshydratation sévère probable : médecin prévenu, surveillance continue, évacuation prioritaire",
+          "correct": true
+        },
+        {
+          "text": "Il est seulement fatigué par le match : ses parents peuvent le ramener dormir à la maison sans attendre",
+          "correct": false
+        },
+        {
+          "text": "Lui faire boire un soda bien sucré pour lui redonner rapidement de l'énergie",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Chez le jeune enfant, la déshydratation est rapide et dangereuse. Somnolence et pleurs sans larmes sont des signes de gravité : évaluation médicale et évacuation prioritaire.",
+        "incorrect": "❌ La somnolence d'un enfant qui vomit n'est pas de la fatigue banale. Un soda très sucré n'est pas adapté à la réhydratation et peut relancer les vomissements.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant"
+      ]
+    },
+    {
+      "case": "CAT-13",
+      "id": "CAT-13-Q10",
+      "text": "La police évoque un possible empoisonnement volontaire. Que changez-vous dans votre pratique ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Soins inchangés ; préserver restes alimentaires et prélèvements, noter qui a mangé quoi et quand",
+          "correct": true
+        },
+        {
+          "text": "Arrêter les soins jusqu'à l'arrivée des enquêteurs, pour ne surtout pas toucher aux éléments de preuve",
+          "correct": false
+        },
+        {
+          "text": "Jeter les restes de nourriture du PMA, pour éviter que d'autres personnes les consomment",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les soins restent la priorité absolue. En parallèle, on préserve ce qui peut servir à l'enquête et au diagnostic : restes alimentaires, vomissements prélevés, liste de ce que chacun a consommé et à quelle heure.",
+        "incorrect": "❌ Interrompre les soins n'est jamais acceptable. Jeter les restes détruit des preuves et des échantillons utiles au diagnostic : on les isole, on ne les jette pas.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ]
+    },
+    {
+      "case": "CAT-13",
+      "id": "CAT-13-Q11",
+      "text": "31 000 spectateurs sont encore dans le stade. Quel message diffuser par le speaker ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Ne plus rien consommer du secteur Ouest ; en cas de symptômes, se présenter au poste sanitaire",
+          "correct": true
+        },
+        {
+          "text": "Annoncer une intoxication grave en cours, et demander l'évacuation immédiate de toutes les tribunes du stade",
+          "correct": false
+        },
+        {
+          "text": "Ne rien annoncer, pour ne pas provoquer de panique tant que l'agent n'est pas identifié",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un message clair, factuel et orienté vers l'action limite le nombre de victimes (ne plus consommer) et canalise les personnes symptomatiques vers le dispositif, sans provoquer de mouvement de foule.",
+        "incorrect": "❌ Une évacuation massive non nécessaire crée un risque de bousculade bien supérieur au risque alimentaire. Le silence laisse d'autres spectateurs consommer le plat incriminé.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ]
+    },
+    {
+      "case": "CAT-13",
+      "id": "CAT-13-Q12",
+      "text": "Homme 30 ans, urticaire géante, lèvres gonflées, gêne respiratoire, quelques minutes après avoir mangé. Que suspectez-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 124,
+        "spo2": 92,
+        "rr": 28,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 92,
+          "diastolic": 58
+        },
+        "state": "conscient, urticaire, œdème des lèvres"
+      },
+      "choices": [
+        {
+          "text": "Une réaction allergique grave (anaphylaxie) : urgence vitale, médecin immédiatement, ROUGE",
+          "correct": true
+        },
+        {
+          "text": "Une forme cutanée de l'intoxication collective : il rejoint les autres patients en attente",
+          "correct": false
+        },
+        {
+          "text": "Une simple allergie de peau : de l'eau froide sur les plaques et une surveillance suffisent",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Gonflement des lèvres, gêne respiratoire et urticaire après un repas : anaphylaxie jusqu'à preuve du contraire, et non intoxication. C'est une urgence vitale qui demande un traitement médical immédiat. En attendant : position adaptée (assise si gêne respiratoire, allongée si malaise), surveillance continue.",
+        "incorrect": "❌ Confondre une anaphylaxie avec l'intoxication collective peut être fatal : le tableau et le délai sont différents. Une gêne respiratoire n'est jamais une « simple allergie de peau ».",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo",
+        "algorithme-start-et-triage-imv"
+      ]
+    },
+    {
+      "case": "CAT-13",
+      "id": "CAT-13-Q13",
+      "text": "Pour l'enquête sanitaire, quelles informations recueillir auprès de chaque personne symptomatique ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Identité, contact, aliments consommés, heure du repas, heure et nature des premiers symptômes",
+          "correct": true
+        },
+        {
+          "text": "Seulement le nom des personnes hospitalisées, les autres ne servant pas à l'enquête",
+          "correct": false
+        },
+        {
+          "text": "Uniquement le stand fréquenté, car toutes les autres informations relèvent strictement du secret médical",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le délai entre repas et symptômes, et ce que chacun a consommé, permettent d'identifier l'aliment et l'agent en cause. Ces données sont transmises au médecin cantonal dans le cadre de la loi sur les épidémies.",
+        "incorrect": "❌ Les cas légers sont aussi informatifs que les cas graves. La déclaration aux autorités sanitaires est prévue par la loi et ne viole pas le secret médical.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ]
+    },
+    {
+      "case": "CAT-13",
+      "id": "CAT-13-Q14",
+      "text": "Un spectateur ivre, somnolent, a vomi et refuse qu'on s'occupe de lui. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 96,
+        "spo2": 96,
+        "rr": 14,
+        "gcs": 13,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 72
+        },
+        "state": "somnolent, alcoolisé"
+      },
+      "choices": [
+        {
+          "text": "PLS s'il s'endort, surveillance continue de la respiration, ne pas le laisser seul",
+          "correct": true
+        },
+        {
+          "text": "Le laisser cuver sur un banc à l'écart, puisqu'il refuse clairement toute prise en charge",
+          "correct": false
+        },
+        {
+          "text": "L'allonger sur le dos et lui faire boire beaucoup d'eau pour diluer l'alcool",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Alcool + vomissements + somnolence : risque d'inhalation et de dépression respiratoire. Un refus exprimé par une personne dont le discernement est altéré ne dispense pas de surveillance. PLS s'il s'endort, respiration contrôlée, jamais seul.",
+        "incorrect": "❌ Laisser seul un patient alcoolisé qui vomit, c'est risquer l'inhalation. Sur le dos, s'il vomit à nouveau, il peut s'étouffer.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo",
+        "ethique-medicale-et-consentement"
+      ]
+    },
+    {
+      "case": "CAT-13",
+      "id": "CAT-13-Q15",
+      "text": "Un employé du stand incriminé, lui aussi malade, veut retourner servir dès qu'il se sentira mieux. Que lui dites-vous ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Il doit être exclu de la manipulation des aliments jusqu'à l'avis du médecin",
+          "correct": true
+        },
+        {
+          "text": "Il peut reprendre dès la fin des symptômes, à condition de bien se laver les mains",
+          "correct": false
+        },
+        {
+          "text": "Il peut reprendre tout de suite, puisque son stand a de toute façon été fermé",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une personne malade ou porteuse peut transmettre l'agent par les aliments plusieurs jours après la fin des symptômes. L'exclusion de la manipulation des aliments jusqu'à avis médical est une règle d'hygiène de base.",
+        "incorrect": "❌ La fin des symptômes ne signifie pas la fin de la contagiosité. Le lavage des mains, nécessaire, ne suffit pas pour un porteur.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ]
+    },
+    {
+      "case": "CAT-14",
+      "id": "CAT-14-Q06",
+      "text": "Homme 50 ans sorti de la boue, conscient, grelotte, T° 33 °C. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 92,
+        "spo2": 95,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 124,
+          "diastolic": 78
+        },
+        "state": "conscient, frissons, T° 33 °C"
+      },
+      "choices": [
+        {
+          "text": "Vêtements mouillés et boueux retirés, isolé du sol, couvert, abrité, manipulé doucement",
+          "correct": true
+        },
+        {
+          "text": "Le laisser dans ses vêtements pour ne pas perdre de temps et l'évacuer à pied vers le village",
+          "correct": false
+        },
+        {
+          "text": "Le placer devant un chauffage d'appoint à pleine puissance pour le réchauffer rapidement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les vêtements mouillés accélèrent la perte de chaleur. On déshabille, on isole du sol, on couvre et on abrite. À 33 °C, la manipulation reste douce et le réchauffement progressif.",
+        "incorrect": "❌ Garder des vêtements trempés, c'est continuer à refroidir la victime. Une source de chaleur intense expose aux brûlures et à un réchauffement trop brutal.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ]
+    },
+    {
+      "case": "CAT-14",
+      "id": "CAT-14-Q07",
+      "text": "Un secouriste veut s'avancer sur la coulée pour atteindre une maison ensevelie. Que lui dites-vous ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Non : la zone reste instable, l'accès est réservé aux SAR assurés, avec un guetteur",
+          "correct": true
+        },
+        {
+          "text": "Oui, s'il reste sur les blocs les plus gros, qui sont les plus stables de la coulée",
+          "correct": false
+        },
+        {
+          "text": "Oui, mais seulement s'il y va avec un collègue, pour pouvoir s'aider en cas de problème",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une coulée de boue peut repartir à tout moment : les zones d'engagement sont décidées par le commandement, avec un poste de guet et un signal d'alerte. Les secouristes interviennent dans les zones sécurisées.",
+        "incorrect": "❌ À deux sans équipement ni assurage, on fait deux victimes. Rien ne garantit la stabilité des blocs.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ]
+    },
+    {
+      "case": "CAT-14",
+      "id": "CAT-14-Q08",
+      "text": "Femme 30 ans, jambe écrasée par une poutre, déformée. Pied froid, pâle, pouls pédieux non perçu. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 118,
+        "spo2": 96,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 112,
+          "diastolic": 70
+        },
+        "state": "consciente, ischémie distale"
+      },
+      "choices": [
+        {
+          "text": "Immobiliser dans la position trouvée, signaler en urgence au médecin (membre menacé), ROUGE",
+          "correct": true
+        },
+        {
+          "text": "Réaligner la jambe en tirant fermement pour rétablir la circulation du sang dans le pied",
+          "correct": false
+        },
+        {
+          "text": "Simple fracture : immobilisation, puis évacuation en catégorie VERT avec les autres blessés",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un pied froid, pâle et sans pouls après un écrasement signe une ischémie du membre : chaque heure compte pour le sauver. On immobilise sans manipuler et on signale en urgence au médecin, seul habilité à décider d'un réalignement.",
+        "incorrect": "❌ Réaligner une fracture est un geste médical. Une fracture avec membre sans pouls n'est pas une fracture simple : c'est une urgence vasculaire.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "algorithme-start-et-triage-imv"
+      ]
+    },
+    {
+      "case": "CAT-14",
+      "id": "CAT-14-Q09",
+      "text": "Plaie de la main souillée de boue chez un habitant. Quelle prise en charge ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Rinçage abondant à l'eau potable, pansement propre, avis médical (infection, tétanos)",
+          "correct": true
+        },
+        {
+          "text": "Brosser vigoureusement la plaie au savon, jusqu'à ce que toute la boue visible ait été enlevée",
+          "correct": false
+        },
+        {
+          "text": "Couvrir sans nettoyer, la boue séchée protégeant naturellement la plaie des germes",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La boue contient de nombreux germes, dont celui du tétanos. Le rinçage abondant élimine l'essentiel sans léser les tissus ; le médecin décidera du rappel antitétanique et d'un éventuel nettoyage chirurgical.",
+        "incorrect": "❌ Le brossage vigoureux abîme les tissus et enfonce les débris. Couvrir une plaie souillée sans la rincer favorise l'infection.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ]
+    },
+    {
+      "case": "CAT-14",
+      "id": "CAT-14-Q10",
+      "text": "Habitant 80 ans refuse de quitter sa maison située en zone rouge. Que faites-vous ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "L'informer clairement du danger, documenter son refus et signaler à la police, qui décide",
+          "correct": true
+        },
+        {
+          "text": "Le forcer physiquement à partir avec l'aide d'un collègue, puisqu'il s'agit avant tout de lui sauver la vie",
+          "correct": false
+        },
+        {
+          "text": "Le laisser, sans rien signaler : c'est sa maison et son droit de décider d'y rester",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les évacuations obligatoires relèvent des autorités (police, commune). Votre rôle : informer clairement, vérifier que la personne comprend, documenter et signaler. Si son discernement semble altéré, signalez-le aussi.",
+        "incorrect": "❌ La contrainte physique n'est pas de votre compétence. Ne pas signaler laisse une personne en danger sans que les autorités le sachent.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ]
+    },
+    {
+      "case": "CAT-14",
+      "id": "CAT-14-Q11",
+      "text": "Un patient ROUGE doit être évacué, mais la Rega ne peut pas voler. Comment procédez-vous ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Évacuation terrestre accompagnée, point de rendez-vous fixé avec l'ambulance via le 144",
+          "correct": true
+        },
+        {
+          "text": "Garder le patient au PMA jusqu'à ce que la météo permette enfin à l'hélicoptère de voler",
+          "correct": false
+        },
+        {
+          "text": "Le confier à un habitant disposant d'un 4×4 pour qu'il le conduise seul jusqu'à l'hôpital",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Quand l'hélicoptère ne peut pas voler, le patient part par voie terrestre, accompagné, avec un point de rendez-vous coordonné par la centrale 144 avec une ambulance de l'autre côté de la zone coupée.",
+        "incorrect": "❌ Attendre une amélioration météo incertaine laisse un ROUGE sans traitement hospitalier. Un transport non sanitaire, sans accompagnement, expose le patient sans surveillance.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ]
+    },
+    {
+      "case": "CAT-14",
+      "id": "CAT-14-Q12",
+      "text": "Garçon 10 ans, sauvé indemne, reste silencieux, immobile, le regard fixe. Que faites-vous ?",
+      "phase": "pma",
+      "vitals": {
+        "hr": 96,
+        "spo2": 98,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 108,
+          "diastolic": 66
+        },
+        "state": "sidéré, mutique"
+      },
+      "choices": [
+        {
+          "text": "Présence calme d'un adulte référent, à l'écart du spectacle, sans le laisser seul",
+          "correct": true
+        },
+        {
+          "text": "Le secouer doucement et l'interroger sur ce qu'il a vu, pour le faire réagir au plus vite",
+          "correct": false
+        },
+        {
+          "text": "Il n'est pas blessé : il attend seul ses parents dans un coin calme du gymnase",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La sidération est une réaction aiguë de stress fréquente chez l'enfant. Une présence calme et rassurante, un lieu à l'écart, des besoins simples (chaleur, boisson) : c'est le premier secours psychologique. On ne le pousse pas à raconter.",
+        "incorrect": "❌ Forcer le récit peut aggraver le traumatisme. Un enfant sidéré ne doit jamais rester seul.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues",
+        "triage-pediatrique-et-specificites-enfant"
+      ]
+    },
+    {
+      "case": "CAT-14",
+      "id": "CAT-14-Q13",
+      "text": "Les équipes cynophiles commencent leurs recherches. Qu'est-ce qui est demandé autour de la zone ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Silence et circulation réduite, pour ne pas gêner les chiens ni couvrir les appels des victimes",
+          "correct": true
+        },
+        {
+          "text": "Rien de particulier : les chiens travaillent uniquement à l'odorat, le bruit ne les dérange donc pas du tout",
+          "correct": false
+        },
+        {
+          "text": "Allumer les moteurs des véhicules, pour éclairer et réchauffer les équipes qui cherchent",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Lors des recherches, le silence permet d'entendre d'éventuels appels de victimes ensevelies, et la circulation limitée évite de brouiller les odeurs et de distraire les chiens. Les consignes des équipes SAR s'appliquent à tous.",
+        "incorrect": "❌ Le bruit et les gaz d'échappement gênent l'écoute et le travail olfactif des chiens.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ]
+    },
+    {
+      "case": "CAT-14",
+      "id": "CAT-14-Q14",
+      "text": "Panne de courant de nuit au PMA. Quelles sont vos priorités ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Éclairage de secours, chauffage des patients, matériel sur batterie vérifié, patients fragiles d'abord",
+          "correct": true
+        },
+        {
+          "text": "Attendre le retour du courant pour reprendre les soins, impossibles à réaliser correctement dans l'obscurité",
+          "correct": false
+        },
+        {
+          "text": "Évacuer tous les patients vers le village sans délai, de nuit et par les chemins forestiers",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un PMA doit fonctionner sans réseau : lampes frontales, éclairage de secours, couvertures et sources de chaleur, matériel sur batterie (oxymètres, aspiration). Les patients les plus fragiles (hypothermes, oxygénodépendants) sont vérifiés en premier.",
+        "incorrect": "❌ Les soins ne s'arrêtent pas faute de courant. Une évacuation improvisée de nuit sur des chemins dangereux crée de nouveaux risques.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ]
+    },
+    {
+      "case": "CAT-14",
+      "id": "CAT-14-Q15",
+      "text": "Des bénévoles spontanés arrivent du village voisin pour aider. Que faites-vous ?",
+      "phase": "pma",
+      "choices": [
+        {
+          "text": "Les enregistrer, les encadrer et leur confier des tâches hors zone dangereuse (logistique, accueil)",
+          "correct": true
+        },
+        {
+          "text": "Les envoyer directement aider à creuser sur la coulée, où les bras manquent le plus",
+          "correct": false
+        },
+        {
+          "text": "Les renvoyer chez eux : seuls les professionnels formés peuvent intervenir dans un événement de cette ampleur",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les bénévoles spontanés sont une ressource s'ils sont encadrés : enregistrés (on sait qui est sur site), affectés à des tâches adaptées hors des zones dangereuses, sous la responsabilité d'un chef d'équipe.",
+        "incorrect": "❌ Envoyer des volontaires non équipés sur une coulée instable multiplie les victimes potentielles. Les renvoyer tous prive le dispositif d'une aide précieuse en logistique.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ]
+    }
+  ]
+}

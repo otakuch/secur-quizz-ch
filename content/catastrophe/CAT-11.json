@@ -103,6 +103,57 @@
       "reviewed": false
     },
     {
+      "id": "CAT-11-Q02-S",
+      "text": "Résident 84 ans, trouvé dans sa chambre. Inconscient partiel, lèvres rosées (signe classique du CO), SpO₂ 78%, FR 28. Traitement en urgence ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 114,
+        "spo2": 78,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 52
+        },
+        "rr": 28,
+        "gcs": 10,
+        "ecg": "sinusal_tachy",
+        "state": "intoxication CO + fumée, inconscient partiel"
+      },
+      "choices": [
+        {
+          "id": "CAT-11-Q02-S-C1",
+          "text": "Sortir de la fumée, O₂ à haute concentration selon consignes, médecin alerté : ROUGE",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q02-S-C2",
+          "text": "O₂ à 2 L/min seulement : un débit plus élevé est dangereux chez une personne aussi âgée",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q02-S-C3",
+          "text": "Rien en urgence : ses lèvres rosées prouvent qu'il est bien oxygéné malgré la SpO₂ basse",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Intoxication au CO avec trouble de la conscience : oxygène à haute concentration sans délai, c'est lui qui élimine le CO. Les lèvres rosées ne rassurent pas : elles sont un signe classique du CO.",
+        "incorrect": "❌ Un faible débit élimine trop lentement le CO. Les lèvres rosées traduisent l'intoxication, pas une bonne oxygénation.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "inhalation-de-fumee-et-co",
+        "reanimation-cardiopulmonaire-src-2021",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-11-Q03",
       "text": "8 résidents en soins palliatifs ont des directives anticipées limitant les soins. L'un d'eux présente un arrêt cardiorespiratoire lors de l'évacuation. Que faites-vous ?",
       "phase": "pma",
@@ -221,6 +272,477 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q05-S",
+      "text": "Résident 91 ans avec démence Alzheimer sévère, indemne physiquement mais désorienté, agité, tente de retourner dans le bâtiment en feu pour 'aller dormir'. Comment gérez-vous cette situation ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": 96,
+        "bp": {
+          "systolic": 122,
+          "diastolic": 74
+        },
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "désorienté, agité, cherche à rentrer dans le bâtiment en feu"
+      },
+      "choices": [
+        {
+          "id": "CAT-11-Q05-S-C1",
+          "text": "L'accompagner doucement à l'écart, avec un soignant qu'il connaît, sans affrontement",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q05-S-C2",
+          "text": "Le laisser partir : s'il veut rentrer dans le bâtiment, c'est son droit et son autonomie",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q05-S-C3",
+          "text": "Le retenir fermement au sol à plusieurs, jusqu'à ce qu'il se calme complètement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un résident atteint de démence ne mesure pas le danger : on le protège, mais par la douceur — accompagnement physique sans forcer, visage familier, environnement calme. L'affrontement augmente l'agitation.",
+        "incorrect": "❌ Laisser une personne désorientée retourner dans un bâtiment en feu n'est pas respecter son autonomie. La contention brutale aggrave l'agitation et blesse.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q06",
+      "text": "Résidente 88 ans sortie de l'aile en feu : voix rauque, suie dans les narines, toux. SpO₂ 93 %. Que retenez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 93,
+        "rr": 26,
+        "gcs": 14,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 146,
+          "diastolic": 84
+        },
+        "state": "consciente, voix rauque, suie narinaire"
+      },
+      "choices": [
+        {
+          "id": "CAT-11-Q06-C1",
+          "text": "Inhalation de fumée : risque d'œdème des voies aériennes — ROUGE, assise, O₂ selon consignes",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q06-C2",
+          "text": "SpO₂ à 93 % chez une personne de 88 ans : c'est attendu, elle peut rester en zone VERT",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q06-C3",
+          "text": "Une simple irritation par la fumée : un verre d'eau et une surveillance au prochain tour suffisent",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Voix rauque et suie dans les narines signent une inhalation de fumée : les voies aériennes peuvent gonfler en quelques heures et se fermer. Position assise, oxygène selon les consignes, signalement immédiat au médecin. Pensez aussi au CO : l'oxymètre surestime la saturation.",
+        "incorrect": "❌ Chez un inhalé, une SpO₂ correcte rassure à tort (CO) et l'œdème des voies aériennes peut s'installer avec retard. Ce sont des patients à surveiller de près, pas à rassurer.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q07",
+      "text": "Un résident intoxiqué par la fumée a une SpO₂ à 98 % à l'oxymètre, mais il a des maux de tête et vomit. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 102,
+        "spo2": 98,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 138,
+          "diastolic": 82
+        },
+        "state": "conscient, céphalées, vomissements"
+      },
+      "choices": [
+        {
+          "id": "CAT-11-Q07-C1",
+          "text": "Suspicion d'intoxication au CO malgré la SpO₂ : O₂ selon consignes, médecin prévenu",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q07-C2",
+          "text": "SpO₂ à 98 % : l'oxygénation est excellente, il peut retourner avec les autres résidents",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q07-C3",
+          "text": "Ce sont des troubles digestifs sans lien avec l'incendie : surveillance simple en zone VERT",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'oxymètre ne voit pas le monoxyde de carbone : il lit la carboxyhémoglobine comme de l'oxygène. Maux de tête, vomissements, confusion après exposition à la fumée = CO jusqu'à preuve du contraire, même avec une SpO₂ normale.",
+        "incorrect": "❌ Une SpO₂ normale n'exclut jamais une intoxication au CO. Les signes du CO sont souvent trompeurs (troubles digestifs, céphalées).",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q08",
+      "text": "Les résidents évacués ont des traitements lourds (anticoagulants, insuline, morphine). Comment assurer la continuité ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-11-Q08-C1",
+          "text": "Récupérer avec l'équipe de l'EMS les plans de médication et dossiers, qui suivent chaque résident",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q08-C2",
+          "text": "Reconstituer les traitements de mémoire avec chaque résident, puisque beaucoup les connaissent par cœur",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q08-C3",
+          "text": "Suspendre tous les traitements jusqu'à l'arrivée dans le nouvel établissement d'accueil",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le plan de médication de l'EMS est la référence : l'équipe soignante sait où il est et le connaît. Il doit accompagner chaque résident. Les résidents désorientés ne sont pas une source fiable, et certaines interruptions sont dangereuses.",
+        "incorrect": "❌ Se fier à la mémoire de résidents âgés, parfois atteints de démence, expose à des erreurs. Suspendre en bloc peut décompenser des maladies graves.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q09",
+      "text": "Résident 79 ans, brûlure du dos de la main (2 % de la surface corporelle, cloques). Il fait 3 °C dehors. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 88,
+        "spo2": 96,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 148,
+          "diastolic": 86
+        },
+        "state": "conscient, brûlure main"
+      },
+      "choices": [
+        {
+          "id": "CAT-11-Q09-C1",
+          "text": "Refroidir la seule main à l'eau à ~15 °C, 20 min au plus, le reste du corps bien couvert",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q09-C2",
+          "text": "Ne pas refroidir du tout : par 3 °C, le risque d'hypothermie interdit tout refroidissement",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q09-C3",
+          "text": "Appliquer de la neige ou de la glace : c'est plus rapide et le froid extérieur aide",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le refroidissement limite l'extension de la brûlure, mais il doit rester localisé : on refroidit la main, pas le résident. Personne âgée, nuit froide : le reste du corps est couvert et la durée limitée. Pansement non adhérent ensuite, cloques intactes.",
+        "incorrect": "❌ Renoncer au refroidissement laisse la brûlure s'approfondir. La glace et la neige aggravent les lésions et refroidissent l'organisme.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q10",
+      "text": "Plusieurs résidents désorientés n'ont aucun document sur eux. Comment éviter les confusions d'identité ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-11-Q10-C1",
+          "text": "Identification par les soignants de l'EMS, étiquette nominative sur chaque résident, liste pointée",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q10-C2",
+          "text": "Leur demander leur nom et l'inscrire sur la fiche, même s'ils semblent confus",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q10-C3",
+          "text": "Les regrouper par chambre d'origine sans les identifier un par un, pour gagner du temps pendant l'évacuation",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les soignants de l'EMS connaissent les résidents : ce sont eux qui identifient. Une étiquette nominative (bracelet, fiche) et une liste pointée évitent qu'un médicament ou une décision soit attribué à la mauvaise personne.",
+        "incorrect": "❌ Un résident désorienté peut donner un nom erroné. Un regroupement sans identification individuelle multiplie les erreurs de traitement.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q11",
+      "text": "Un résident est sous oxygène à domicile (concentrateur électrique) et respire mal depuis l'évacuation. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-11-Q11-C1",
+          "text": "Lui assurer une source d'O₂ portable selon les consignes, et le signaler au médecin",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q11-C2",
+          "text": "Le faire patienter : son concentrateur sera rebranché dès le retour du courant dans l'EMS",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q11-C3",
+          "text": "Rien de particulier : c'est le froid de la nuit qui le gêne, il faut seulement le couvrir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un patient dépendant de l'oxygène privé de son concentrateur se décompense vite. La continuité de l'oxygène (bouteille portable, selon les consignes médicales) est une priorité, tout comme le signalement au médecin.",
+        "incorrect": "❌ Attendre le retour du courant prive le patient d'un traitement vital. Le froid ne doit pas masquer une hypoxie.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q12",
+      "text": "Résidente 86 ans tombée dans l'escalier pendant l'évacuation : douleur de hanche, jambe raccourcie et tournée vers l'extérieur. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 95,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 150,
+          "diastolic": 88
+        },
+        "state": "consciente, douleur hanche, raccourcissement"
+      },
+      "choices": [
+        {
+          "id": "CAT-11-Q12-C1",
+          "text": "Fracture du col du fémur probable : pas de mobilisation, calage en position de confort, au chaud",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q12-C2",
+          "text": "La faire marcher avec un appui pour vérifier qu'il ne s'agit pas d'une simple contusion",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q12-C3",
+          "text": "Remettre la jambe dans l'axe en tirant doucement mais fermement, pour soulager la douleur rapidement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Jambe raccourcie et en rotation externe après une chute : tableau typique de la fracture du col du fémur. On immobilise dans la position trouvée, on cale, on protège du froid et on signale pour l'évacuation (catégorie JAUNE).",
+        "incorrect": "❌ Faire marcher ou réaligner une fracture probable aggrave la douleur et les lésions. Le réalignement est un geste médical.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q13",
+      "text": "La directrice veut transférer les résidents valides dans un autre EMS cette nuit. Que doit-on vérifier avant chaque départ ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-11-Q13-C1",
+          "text": "Évaluation médicale faite, dossier et médicaments joints, destination notée, soignant d'accompagnement",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q13-C2",
+          "text": "Seulement que le résident marche seul et qu'une place est bien libre dans l'établissement d'accueil choisi",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q13-C3",
+          "text": "Rien : les transferts entre EMS relèvent de la direction, pas du dispositif sanitaire",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un transfert de nuit, après un incendie, se prépare : chaque résident a été évalué (inhalation, traumatisme), part avec son dossier et ses traitements, est inscrit sur la liste de départ avec sa destination, et est accompagné si possible par un soignant qu'il connaît.",
+        "incorrect": "❌ « Il marche » ne suffit pas : l'intoxication au CO ou l'inhalation peuvent passer inaperçues. Le dispositif sanitaire doit savoir où va chaque résident.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q14",
+      "text": "Une soignante de nuit pleure, se reproche de ne pas avoir vu le départ de feu plus tôt. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-11-Q14-C1",
+          "text": "Vous l'écoutez sans juger, ne la laissez pas seule, et l'orientez vers le soutien psychologique",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q14-C2",
+          "text": "Vous lui rappelez que l'enquête déterminera bientôt les responsabilités, pour qu'elle puisse s'y préparer",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q14-C3",
+          "text": "Vous lui demandez de reprendre son poste : s'occuper l'aidera à ne plus y penser",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La culpabilité est une réaction fréquente chez les soignants après un drame. Écoute bienveillante, présence, relais vers le soutien psychologique organisé : c'est le premier secours psychique. On ne l'isole pas, on ne la juge pas.",
+        "incorrect": "❌ Évoquer les responsabilités à chaud aggrave la détresse. Le travail forcé n'est pas un soutien : une relève est préférable si elle est trop éprouvée.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-11-Q15",
+      "text": "Au départ de la dernière ambulance, comment s'assurer qu'aucun résident n'a été oublié ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-11-Q15-C1",
+          "text": "Pointage nominatif croisé avec la liste de l'EMS : présents, évacués, destinations",
+          "correct": true
+        },
+        {
+          "id": "CAT-11-Q15-C2",
+          "text": "Compter les résidents sur le parking et comparer avec le nombre total de lits de l'EMS",
+          "correct": false
+        },
+        {
+          "id": "CAT-11-Q15-C3",
+          "text": "Demander aux pompiers de confirmer que l'aile Est est vide, ce qui suffit à conclure",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Seul un pointage nominatif, croisé avec la liste des résidents de l'EMS (y compris les absents de la nuit : hospitalisés, en famille), garantit que chaque personne est localisée : sur place, évacuée (avec sa destination) ou manquante.",
+        "incorrect": "❌ Un comptage global ne dit pas QUI manque. Les pompiers vérifient les lieux, pas la liste des personnes.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
       "reviewed": false
     }
   ]

@@ -601,6 +601,446 @@
         "correct": "✅ « Personne n'est mort tant qu'il n'est pas chaud et mort » : l'hypothermie protège le cerveau, et des survivants sans séquelles après des réanimations très longues sont documentés. RCP et DAE selon le SRC : le DAE décide des chocs. Signalez l'hypothermie : l'orientation vers un hôpital capable de réchauffer par circulation extracorporelle est décisive.",
         "incorrect": "❌ On ne renonce pas sur une hypothermie profonde. Réchauffer les membres en premier renvoie le sang froid vers le cœur et peut aggraver la situation : la RCP ne se diffère pas."
       }
+    },
+    {
+      "of": "CAT-01-Q10",
+      "text": "Enfant A — choc hémorragique suspecté (traumatisme abdominal, ventre tendu), pouls à 144, TA 80/46. Que faites-vous en attendant le médecin ?",
+      "choices": [
+        {
+          "text": "Allongé à plat, au chaud, rien par la bouche, médecin alerté, surveillance rapprochée",
+          "correct": true
+        },
+        {
+          "text": "Lui donner à boire de l'eau sucrée pour remonter sa tension avant le départ de l'ambulance",
+          "correct": false
+        },
+        {
+          "text": "L'asseoir pour mieux palper son ventre et l'interroger calmement sur le mécanisme de l'accident",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Abdomen tendu, pouls rapide, tension basse : un saignement interne est probable. Allongé à plat et au chaud, l'enfant garde ce qui lui reste de circulation ; rien par la bouche (une chirurgie est possible). Le remplissage est un geste médical : le médecin du PMA doit être alerté sans délai.",
+        "incorrect": "❌ Faire boire un enfant qui saigne dans l'abdomen expose à l'inhalation et retarde l'anesthésie. L'asseoir aggrave le choc."
+      }
+    },
+    {
+      "of": "CAT-02-Q05",
+      "text": "Victime extraite : homme 58 ans, intoxication au CO confirmée, maux de tête sévères. Lesquelles de ces actions sont correctes ?",
+      "choices": [
+        {
+          "text": "O₂ à haute concentration selon les consignes, même si l'oxymètre affiche 88 %",
+          "correct": true
+        },
+        {
+          "text": "Signaler au médecin : maux de tête et troubles neurologiques orientent vers un traitement spécialisé",
+          "correct": true
+        },
+        {
+          "text": "Repos strict, surveillance continue de la conscience et de la respiration",
+          "correct": true
+        },
+        {
+          "text": "O₂ à faible débit (2 L/min) : suffisant pour une intoxication légère à modérée",
+          "correct": false
+        },
+        {
+          "text": "Le laisser rentrer chez lui dès que ses maux de tête commencent à diminuer",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le CO se combat par l'oxygène à haute concentration, sans se fier à l'oxymètre. Les signes neurologiques et la sévérité orientent vers un traitement hospitalier spécialisé : c'est au médecin d'en décider, sur vos observations.",
+        "incorrect": "❌ Un faible débit d'oxygène élimine trop lentement le CO. Des maux de tête qui diminuent ne signifient pas la fin de l'intoxication."
+      }
+    },
+    {
+      "of": "CAT-02-Q08",
+      "text": "Patient B : détresse respiratoire croissante après un choc au thorax, trachée déviée sur le côté, tension qui chute. Que faites-vous ?",
+      "choices": [
+        {
+          "text": "Urgence vitale : médecin du PMA alerté immédiatement, demi-assis, O₂ selon consignes",
+          "correct": true
+        },
+        {
+          "text": "Ponctionner vous-même le thorax à l'aiguille, puisque l'urgence vitale justifie l'acte",
+          "correct": false
+        },
+        {
+          "text": "Attendre la radio du thorax à l'hôpital pour confirmer le diagnostic, avant d'alerter quiconque",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Détresse respiratoire croissante après un choc au thorax, trachée déviée, tension qui chute : un pneumothorax sous tension est probable, mortel en minutes. Le geste qui sauve est médical : votre rôle est d'alerter immédiatement et de soutenir la respiration.",
+        "incorrect": "❌ La ponction thoracique est un acte médical, même en urgence vitale. Attendre une radio peut coûter la vie : le diagnostic est clinique."
+      }
+    },
+    {
+      "of": "CAT-03-Q03",
+      "text": "Victime 01 (Rémi, 29 ans) : agité, respiration difficile, FR 36, SpO₂ 85 %, pouls rapide, TA 85/50. Triage START ?",
+      "choices": [
+        {
+          "text": "ROUGE : FR supérieure à 30 — signalement immédiat au médecin, O₂ selon consignes",
+          "correct": true
+        },
+        {
+          "text": "JAUNE : il est conscient et parle, il peut attendre au PMA sans intervention urgente",
+          "correct": false
+        },
+        {
+          "text": "VERT : agité mais il se déplace seul, il doit d'abord être calmé avant toute évaluation",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ START : une fréquence respiratoire au-dessus de 30 classe ROUGE, quel que soit l'état de conscience. Agitation, SpO₂ basse et tension basse après une compression thoracique évoquent une lésion grave du thorax : le médecin doit le voir sans délai.",
+        "incorrect": "❌ Être conscient et parler ne protège pas d'un classement ROUGE : c'est la respiration qui décide ici. L'agitation peut être un signe de manque d'oxygène, pas un trouble du comportement."
+      }
+    },
+    {
+      "of": "CAT-03-Q06",
+      "text": "Victime 07 (Patrick, 45 ans) : piétiné, le cou comprimé par une barrière. Voix rauque, bruit aigu à l'inspiration, SpO₂ 86 %, GCS 13. Que retenez-vous et comment l'installez-vous ?",
+      "choices": [
+        {
+          "text": "Voies aériennes menacées (gonflement du larynx) : assis, au calme, médecin alerté en urgence",
+          "correct": true
+        },
+        {
+          "text": "Simple contusion du cou : allongé à plat sur le dos, et surveillance habituelle au prochain tour",
+          "correct": false
+        },
+        {
+          "text": "Position latérale de sécurité, car un patient à la voix rauque risque toujours de vomir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Voix rauque et bruit à l'inspiration (stridor) après une compression du cou : le larynx gonfle et peut se fermer. Le patient conscient garde la position qui l'aide à respirer, généralement assis ; l'alerte au médecin est immédiate.",
+        "incorrect": "❌ Un stridor n'est jamais une contusion banale. Allonger un patient dont les voies aériennes se rétrécissent aggrave la gêne."
+      }
+    },
+    {
+      "of": "CAT-03-Q12",
+      "choices": [
+        {
+          "text": "O₂ à haute concentration au masque selon les consignes, sans attendre, médecin prévenu",
+          "correct": true
+        },
+        {
+          "text": "O₂ à 2 L/min aux lunettes : plus d'oxygène serait dangereux chez une personne non BPCO",
+          "correct": false
+        },
+        {
+          "text": "Pas d'oxygène au PMA : elle doit seulement être transportée au plus vite vers l'hôpital",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ SpO₂ à 82 % et cyanose : l'hypoxie est sévère, l'oxygène à haute concentration s'impose, selon la délégation médicale de votre service. Le médecin est prévenu : la cause (compression thoracique) relève d'un traitement médical.",
+        "incorrect": "❌ Un faible débit est insuffisant sur une hypoxie sévère ; le risque lié à l'oxygène concerne certains BPCO, pas cette patiente. Le transport ne remplace pas l'oxygène immédiat."
+      }
+    },
+    {
+      "of": "CAT-03-Q15",
+      "choices": [
+        {
+          "text": "Zone VERT-PSY à l'écart des blessés, encadrée par l'équipe de soutien psychologique",
+          "correct": true
+        },
+        {
+          "text": "Les laisser rentrer chez eux : ils ne sont pas blessés, ils iront mieux une fois seuls au calme",
+          "correct": false
+        },
+        {
+          "text": "Leur demander de raconter en détail ce qu'ils ont vu, pour qu'ils vident leur sac tout de suite",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une zone dédiée, calme et encadrée par des intervenants formés, offre le premier soutien psychologique et repère les réactions qui demandent un suivi. Elle évite aussi que ces victimes encombrent la zone de soins somatiques.",
+        "incorrect": "❌ Renvoyer seules des personnes en réaction aiguë de stress les prive de soutien et de suivi. Forcer le récit détaillé à chaud peut aggraver le traumatisme."
+      }
+    },
+    {
+      "of": "CAT-04-Q03",
+      "text": "Patient P1 : 50 ans, choc septique, intubé-ventilé sous traitement vasopresseur, obèse. Quel est votre rôle dans son évacuation ?",
+      "choices": [
+        {
+          "text": "Assister l'équipe médicale selon ses directives : brancardage, matériel, sécurité du trajet",
+          "correct": true
+        },
+        {
+          "text": "L'évacuer vous-même dans une ambulance standard, l'essentiel étant de sortir vite du bâtiment",
+          "correct": false
+        },
+        {
+          "text": "Le laisser en place, puisque l'incendie est au sous-sol et qu'il se trouve au 3e étage",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un patient intubé, ventilé et sous traitement vasopresseur ne se transporte qu'avec une équipe médicale. Votre rôle est d'assister selon les directives : brancard adapté (patient bariatrique), matériel, dégagement du trajet.",
+        "incorrect": "❌ Un transport non médicalisé expose ce patient à un arrêt en route. Rester dans un bâtiment en feu n'est pas une option sûre, quel que soit l'étage."
+      }
+    },
+    {
+      "of": "CAT-04-Q06",
+      "text": "Anaïs Simon, 60 ans, infarctus traité hier (stent posé). Consciente, stable, elle veut rentrer chez elle à pied pendant l'évacuation. Que faites-vous ?",
+      "choices": [
+        {
+          "text": "Elle reste au repos et sous surveillance : son transfert relève d'un transport médicalisé",
+          "correct": true
+        },
+        {
+          "text": "Elle peut rentrer chez elle à pied, puisqu'elle est consciente et que ses constantes sont normales",
+          "correct": false
+        },
+        {
+          "text": "Elle peut marcher jusqu'au bus des patients valides, pour libérer un brancard pour les autres",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le lendemain d'un infarctus traité par stent, le risque de complication (thrombose, trouble du rythme) est maximal : même stable, la patiente reste au repos et surveillée, et son transfert est médicalisé.",
+        "incorrect": "❌ « Consciente et stable » ne veut pas dire hors de danger à J+1 d'un infarctus. L'effort de la marche augmente le travail du cœur."
+      }
+    },
+    {
+      "of": "CAT-04-Q09",
+      "text": "Patricia Rey, 62 ans, BPCO sévère sous ventilation non invasive, SpO₂ 91 %. Pendant l'attente du transport, que surveillez-vous ?",
+      "choices": [
+        {
+          "text": "Conscience, fréquence respiratoire et SpO₂ ; toute somnolence est signalée au médecin",
+          "correct": true
+        },
+        {
+          "text": "Rien de particulier : la machine respire pour elle, son état ne peut pas se dégrader ici",
+          "correct": false
+        },
+        {
+          "text": "Vous augmentez l'oxygène au maximum pour viser une SpO₂ à 100 %, plus sûre pour elle",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Chez une patiente BPCO, une somnolence qui s'installe peut signaler une accumulation de CO₂ : c'est un signe d'alarme à signaler immédiatement, comme une baisse de SpO₂ ou une respiration qui s'accélère. Les réglages d'oxygène relèvent du médecin.",
+        "incorrect": "❌ La ventilation non invasive aide sans tout garantir. Chez une BPCO, un excès d'oxygène peut aggraver l'accumulation de CO₂."
+      }
+    },
+    {
+      "of": "CAT-04-Q10",
+      "text": "Camille Dupont, 49 ans, intubée, ventilée et curarisée. L'équipe prépare son passage sur un respirateur de transport. Quel est votre rôle ?",
+      "choices": [
+        {
+          "text": "Assister selon les directives : brancard prêt, tubulures et câbles sécurisés, batteries vérifiées",
+          "correct": true
+        },
+        {
+          "text": "Régler vous-même le nouveau respirateur sur les mêmes valeurs, pour faire gagner du temps",
+          "correct": false
+        },
+        {
+          "text": "La ventiler vous-même au ballon pendant tout le trajet, plus sûr que n’importe quel vieux respirateur",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le changement de respirateur d'un patient curarisé est un geste médical à haut risque. Votre rôle d'assistance est précieux : préparer le brancard, sécuriser tubulures et câbles (une extubation accidentelle peut être fatale), vérifier l'autonomie des batteries.",
+        "incorrect": "❌ Régler un respirateur ou ventiler un patient curarisé relève de l'équipe médicale."
+      }
+    },
+    {
+      "of": "CAT-05-Q02",
+      "text": "Premier blessé sorti par les CFF : homme 52 ans, choc thoracique violent, FR 34, SpO₂ 87 %, TA 88/52, incapable de parler. Triage et action ?",
+      "choices": [
+        {
+          "text": "ROUGE : FR > 30 — demi-assis s'il le tolère, O₂ selon consignes, médecin prévenu",
+          "correct": true
+        },
+        {
+          "text": "JAUNE : il reste conscient malgré la SpO₂ à 87 %, il peut attendre l'arrivée des renforts",
+          "correct": false
+        },
+        {
+          "text": "ROUGE, mais aucun geste avant l'arrivée du médecin : rien ne se fait sans prescription",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ FR à 34 : ROUGE selon le START. Après un choc thoracique violent, une lésion du poumon ou du thorax est probable. Position qui soulage la respiration, oxygène selon la délégation médicale, alerte au médecin.",
+        "incorrect": "❌ La conscience ne classe pas : la respiration décide. Positionner et oxygéner selon les consignes fait partie de vos gestes ; attendre sans rien faire n'est pas une option."
+      }
+    },
+    {
+      "of": "CAT-05-Q06",
+      "text": "Homme 68 ans, porteur d'un pacemaker : pouls à 42 à l'oxymètre, TA 78/48, après un choc violent à la poitrine. Que faites-vous ?",
+      "choices": [
+        {
+          "text": "Signe d'alarme : allongé, médecin alerté en urgence, DAE à portée, surveillance continue",
+          "correct": true
+        },
+        {
+          "text": "Rien d'inquiétant : avec un pacemaker, un pouls lent est normal et attendu après un choc",
+          "correct": false
+        },
+        {
+          "text": "Le faire marcher un peu pour accélérer son cœur, avant de réévaluer son pouls dans 10 minutes",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un pouls à 42 avec une tension basse malgré un pacemaker, après un choc thoracique, évoque une lésion du cœur ou un dysfonctionnement de l'appareil : urgence cardiologique. Allongé, surveillé, DAE à portée (électrodes à distance du boîtier).",
+        "incorrect": "❌ Un pacemaker est justement censé empêcher un pouls aussi lent. L'effort aggraverait un cœur défaillant."
+      }
+    },
+    {
+      "of": "CAT-06-Q07",
+      "choices": [
+        {
+          "text": "Évacuer tout le monde, ROUGE compris : un PMA inondé n'aide plus personne",
+          "correct": true
+        },
+        {
+          "text": "Continuer les soins sur place : une inondation prend toujours un peu de temps, on a quelques minutes",
+          "correct": false
+        },
+        {
+          "text": "Évacuer les VERT et les JAUNE, et rester avec les ROUGE qui ne peuvent pas être déplacés",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La sécurité prime : si le PC ordonne l'évacuation, on part avec tous les patients, en poursuivant les gestes essentiels pendant le transfert. Rester, c'est risquer de perdre patients et soignants.",
+        "incorrect": "❌ Une crue peut monter de plusieurs dizaines de centimètres en minutes. Personne ne reste en arrière, ni patient ni soignant."
+      }
+    },
+    {
+      "of": "CAT-08-Q04",
+      "text": "Femme 67 ans asthmatique, exposée au chlore 30 secondes : sifflements, FR 28, SpO₂ 88 %. Que faites-vous ?",
+      "choices": [
+        {
+          "text": "Assise, O₂ selon consignes, médecin alerté pour le traitement bronchodilatateur",
+          "correct": true
+        },
+        {
+          "text": "Allongée à plat pour qu'elle se repose, puis réévaluation dans un bon quart d'heure",
+          "correct": false
+        },
+        {
+          "text": "Lui faire boire de l'eau gazeuse pour dégager sa gorge, irritée par le chlore inhalé",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Crise d'asthme déclenchée par le chlore : position assise, oxygène selon les consignes, et alerte au médecin, qui décidera du traitement bronchodilatateur. Une SpO₂ à 88 % ne permet pas d'attendre.",
+        "incorrect": "❌ Allongée, une patiente en bronchospasme respire plus mal. Boire n'agit pas sur des bronches contractées."
+      }
+    },
+    {
+      "of": "CAT-08-Q06",
+      "choices": [
+        {
+          "text": "Œdème pulmonaire différé dû au chlore : ROUGE, assis, O₂ selon consignes, médecin alerté",
+          "correct": true
+        },
+        {
+          "text": "Une réaction allergique tardive sans gravité : quelques heures de repos devraient suffire",
+          "correct": false
+        },
+        {
+          "text": "Une coïncidence : il était sans symptôme, le chlore ne peut donc pas en être la cause",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le chlore peut léser les poumons avec un délai de plusieurs heures : un exposé « bien portant » peut se dégrader secondairement. SpO₂ à 81 % et détresse : ROUGE, oxygène, médecin. C'est pour cela que les exposés reçoivent des consignes de surveillance.",
+        "incorrect": "❌ L'absence de symptôme initial n'exclut pas une atteinte différée. Une détresse respiratoire n'est jamais « sans gravité »."
+      }
+    },
+    {
+      "of": "CAT-11-Q02",
+      "choices": [
+        {
+          "text": "Sortir de la fumée, O₂ à haute concentration selon consignes, médecin alerté : ROUGE",
+          "correct": true
+        },
+        {
+          "text": "O₂ à 2 L/min seulement : un débit plus élevé est dangereux chez une personne aussi âgée",
+          "correct": false
+        },
+        {
+          "text": "Rien en urgence : ses lèvres rosées prouvent qu'il est bien oxygéné malgré la SpO₂ basse",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Intoxication au CO avec trouble de la conscience : oxygène à haute concentration sans délai, c'est lui qui élimine le CO. Les lèvres rosées ne rassurent pas : elles sont un signe classique du CO.",
+        "incorrect": "❌ Un faible débit élimine trop lentement le CO. Les lèvres rosées traduisent l'intoxication, pas une bonne oxygénation."
+      }
+    },
+    {
+      "of": "CAT-11-Q05",
+      "choices": [
+        {
+          "text": "L'accompagner doucement à l'écart, avec un soignant qu'il connaît, sans affrontement",
+          "correct": true
+        },
+        {
+          "text": "Le laisser partir : s'il veut rentrer dans le bâtiment, c'est son droit et son autonomie",
+          "correct": false
+        },
+        {
+          "text": "Le retenir fermement au sol à plusieurs, jusqu'à ce qu'il se calme complètement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un résident atteint de démence ne mesure pas le danger : on le protège, mais par la douceur — accompagnement physique sans forcer, visage familier, environnement calme. L'affrontement augmente l'agitation.",
+        "incorrect": "❌ Laisser une personne désorientée retourner dans un bâtiment en feu n'est pas respecter son autonomie. La contention brutale aggrave l'agitation et blesse."
+      }
+    },
+    {
+      "of": "CAT-13-Q02",
+      "choices": [
+        {
+          "text": "Allongé sur le côté, médecin prévenu pour la réhydratation, pouls et tension surveillés",
+          "correct": true
+        },
+        {
+          "text": "Le forcer à boire un litre d'eau rapidement, pour compenser ses pertes avant le transport",
+          "correct": false
+        },
+        {
+          "text": "Lui donner un antidouleur et un anti-nauséeux de la trousse, pour arrêter les vomissements",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Tension basse et pouls rapide : la déshydratation est déjà sévère. Couché sur le côté, il ne fera pas de malaise et n'inhalera pas en vomissant. La réhydratation par perfusion relève du médecin, qui doit être prévenu.",
+        "incorrect": "❌ Boire beaucoup relance les vomissements. Aucun médicament sans ordre médical."
+      }
+    },
+    {
+      "of": "CAT-14-Q02",
+      "choices": [
+        {
+          "text": "Dégager la bouche et le nez de la boue, tête sur le côté, puis vérifier la respiration",
+          "correct": true
+        },
+        {
+          "text": "Couverture et réchauffement d'abord, car elle est froide et en hypothermie après 40 minutes",
+          "correct": false
+        },
+        {
+          "text": "Surélever ses jambes pour remonter la tension, la TA à 82/50 étant la priorité absolue",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ A avant tout : la boue obstrue les voies aériennes. On dégage bouche et nez, on tourne la tête sur le côté si l'axe le permet, puis on vérifie la respiration. Le froid et la tension viennent ensuite.",
+        "incorrect": "❌ Une victime qui ne peut pas respirer ne survivra pas au réchauffement. Les voies aériennes passent toujours en premier."
+      }
     }
   ]
 }

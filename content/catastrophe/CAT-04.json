@@ -140,6 +140,54 @@
       "reviewed": false
     },
     {
+      "id": "CAT-04-Q03-S",
+      "text": "Patient P1 : 50 ans, choc septique, intubé-ventilé sous traitement vasopresseur, obèse. Quel est votre rôle dans son évacuation ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 116,
+        "spo2": 94,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 52
+        },
+        "rr": 18,
+        "gcs": 8,
+        "ecg": "sinusal_tachy",
+        "state": "sédaté, intubé, sous amines"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q03-S-C1",
+          "text": "Assister l'équipe médicale selon ses directives : brancardage, matériel, sécurité du trajet",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q03-S-C2",
+          "text": "L'évacuer vous-même dans une ambulance standard, l'essentiel étant de sortir vite du bâtiment",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q03-S-C3",
+          "text": "Le laisser en place, puisque l'incendie est au sous-sol et qu'il se trouve au 3e étage",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un patient intubé, ventilé et sous traitement vasopresseur ne se transporte qu'avec une équipe médicale. Votre rôle est d'assister selon les directives : brancard adapté (patient bariatrique), matériel, dégagement du trajet.",
+        "incorrect": "❌ Un transport non médicalisé expose ce patient à un arrêt en route. Rester dans un bâtiment en feu n'est pas une option sûre, quel que soit l'étage.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": "P1",
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-04-Q04",
       "text": "Émilie Bernard, 62 ans (Sion), COVID actif confirmé, curarisée en décubitus ventral (position visage vers le bas) depuis 48h, hémodynamique stable. Quelles précautions spécifiques de transport ?",
       "phase": "pma",
@@ -282,6 +330,54 @@
         "sante"
       ],
       "patientRef": "Anaïs",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q06-S",
+      "text": "Anaïs Simon, 60 ans, infarctus traité hier (stent posé). Consciente, stable, elle veut rentrer chez elle à pied pendant l'évacuation. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 72,
+        "spo2": 98,
+        "bp": {
+          "systolic": 122,
+          "diastolic": 76
+        },
+        "rr": 14,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente, SCA J+1, stent posé, voies aériennes libres"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q06-S-C1",
+          "text": "Elle reste au repos et sous surveillance : son transfert relève d'un transport médicalisé",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q06-S-C2",
+          "text": "Elle peut rentrer chez elle à pied, puisqu'elle est consciente et que ses constantes sont normales",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q06-S-C3",
+          "text": "Elle peut marcher jusqu'au bus des patients valides, pour libérer un brancard pour les autres",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le lendemain d'un infarctus traité par stent, le risque de complication (thrombose, trouble du rythme) est maximal : même stable, la patiente reste au repos et surveillée, et son transfert est médicalisé.",
+        "incorrect": "❌ « Consciente et stable » ne veut pas dire hors de danger à J+1 d'un infarctus. L'effort de la marche augmente le travail du cœur.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": "Anaïs",
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -428,6 +524,54 @@
       "reviewed": false
     },
     {
+      "id": "CAT-04-Q09-S",
+      "text": "Patricia Rey, 62 ans, BPCO sévère sous ventilation non invasive, SpO₂ 91 %. Pendant l'attente du transport, que surveillez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 86,
+        "spo2": 91,
+        "bp": {
+          "systolic": 136,
+          "diastolic": 84
+        },
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "consciente, BPCO exacerbée sous VNI"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q09-S-C1",
+          "text": "Conscience, fréquence respiratoire et SpO₂ ; toute somnolence est signalée au médecin",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q09-S-C2",
+          "text": "Rien de particulier : la machine respire pour elle, son état ne peut pas se dégrader ici",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q09-S-C3",
+          "text": "Vous augmentez l'oxygène au maximum pour viser une SpO₂ à 100 %, plus sûre pour elle",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Chez une patiente BPCO, une somnolence qui s'installe peut signaler une accumulation de CO₂ : c'est un signe d'alarme à signaler immédiatement, comme une baisse de SpO₂ ou une respiration qui s'accélère. Les réglages d'oxygène relèvent du médecin.",
+        "incorrect": "❌ La ventilation non invasive aide sans tout garantir. Chez une BPCO, un excès d'oxygène peut aggraver l'accumulation de CO₂.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": "Patricia",
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-04-Q10",
       "text": "Camille Dupont, 49 ans, Lausanne, SDRA curarisé intubé-ventilé (IOT/VAC). Hémodynamique stable. Le respirateur de transport disponible est de génération ancienne. Comment évaluez-vous la compatibilité ?",
       "phase": "pma",
@@ -471,6 +615,52 @@
         "sante"
       ],
       "patientRef": "Camille",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-04-Q10-S",
+      "text": "Camille Dupont, 49 ans, intubée, ventilée et curarisée. L'équipe prépare son passage sur un respirateur de transport. Quel est votre rôle ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 82,
+        "spo2": 96,
+        "bp": {
+          "systolic": 118,
+          "diastolic": 72
+        },
+        "rr": 14,
+        "gcs": 3,
+        "ecg": "sinusal",
+        "state": "curarisé, IOT/VAC, SDRA, stable"
+      },
+      "choices": [
+        {
+          "id": "CAT-04-Q10-S-C1",
+          "text": "Assister selon les directives : brancard prêt, tubulures et câbles sécurisés, batteries vérifiées",
+          "correct": true
+        },
+        {
+          "id": "CAT-04-Q10-S-C2",
+          "text": "Régler vous-même le nouveau respirateur sur les mêmes valeurs, pour faire gagner du temps",
+          "correct": false
+        },
+        {
+          "id": "CAT-04-Q10-S-C3",
+          "text": "La ventiler vous-même au ballon pendant tout le trajet, plus sûr que n’importe quel vieux respirateur",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le changement de respirateur d'un patient curarisé est un geste médical à haut risque. Votre rôle d'assistance est précieux : préparer le brancard, sécuriser tubulures et câbles (une extubation accidentelle peut être fatale), vérifier l'autonomie des batteries.",
+        "incorrect": "❌ Régler un respirateur ou ventiler un patient curarisé relève de l'équipe médicale.",
+        "naca": null
+      },
+      "domains": [],
+      "patientRef": "Camille",
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
