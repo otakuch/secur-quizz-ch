@@ -507,6 +507,10 @@ function Training({ onStart }: { onStart: (mode: Mode, seed?: number) => void })
 /* ═══════════════════════════════════════════════════════════════
    BRIEFING
 ═══════════════════════════════════════════════════════════════ */
+/** Illustration de repli par module : la même que sur l'écran Entraînement. */
+const MODULE_PHOTO = { ias3: 'intervention', catastrophe: 'pma' } as const;
+const MODULE_LABEL = { ias3: 'Urgence individuelle', catastrophe: 'Afflux de victimes' } as const;
+
 function Briefing({ kase, onGo }: { kase: Case; onGo: () => void }) {
   const b = kase.briefing;
   const image = caseIllustration(kase.id, 'briefing');
@@ -525,8 +529,18 @@ function Briefing({ kase, onGo }: { kase: Case; onGo: () => void }) {
       </p>
       <h1 className="sq-pagehead__title">{kase.title}</h1>
 
-      {image && (
+      {/* Illustration propre au cas si elle existe ; sinon celle du module,
+          annoncée comme telle pour qu'on n'y lise pas la scène du cas. */}
+      {image ? (
         <CaseFigure image={image} eager sizes="(min-width: 760px) 720px, 100vw" className="briefing__scene" />
+      ) : (
+        <Photo
+          name={MODULE_PHOTO[kase.mode]}
+          eager
+          sizes="(min-width: 760px) 720px, 100vw"
+          className="briefing__scene briefing__scene--module"
+          caption={`Illustration · ${MODULE_LABEL[kase.mode]}`}
+        />
       )}
 
       {b.kind === 'incident' && (
