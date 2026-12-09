@@ -526,6 +526,56 @@
       "reviewed": false
     },
     {
+      "id": "CAT-01-Q10-S",
+      "text": "Enfant A — choc hémorragique suspecté (traumatisme abdominal, ventre tendu), pouls à 144, TA 80/46. Que faites-vous en attendant le médecin ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 144,
+        "spo2": 88,
+        "bp": {
+          "systolic": 80,
+          "diastolic": 46
+        },
+        "rr": 38,
+        "gcs": 9,
+        "ecg": "sinusal_tachy",
+        "state": "obnubilé"
+      },
+      "choices": [
+        {
+          "id": "CAT-01-Q10-S-C1",
+          "text": "Allongé à plat, au chaud, rien par la bouche, médecin alerté, surveillance rapprochée",
+          "correct": true
+        },
+        {
+          "id": "CAT-01-Q10-S-C2",
+          "text": "Lui donner à boire de l'eau sucrée pour remonter sa tension avant le départ de l'ambulance",
+          "correct": false
+        },
+        {
+          "id": "CAT-01-Q10-S-C3",
+          "text": "L'asseoir pour mieux palper son ventre et l'interroger calmement sur le mécanisme de l'accident",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Abdomen tendu, pouls rapide, tension basse : un saignement interne est probable. Allongé à plat et au chaud, l'enfant garde ce qui lui reste de circulation ; rien par la bouche (une chirurgie est possible). Le remplissage est un geste médical : le médecin du PMA doit être alerté sans délai.",
+        "incorrect": "❌ Faire boire un enfant qui saigne dans l'abdomen expose à l'inhalation et retarde l'anesthésie. L'asseoir aggrave le choc.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "patientRef": "A",
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-01-Q11",
       "text": "Patient B : adulte 35 ans, brûlures 35% (abdomen, cuisses), conscient. Soins brûlés au PMA ?",
       "phase": "pma",

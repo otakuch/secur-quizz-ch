@@ -105,6 +105,57 @@
       "reviewed": false
     },
     {
+      "id": "CAT-05-Q02-S",
+      "text": "Premier blessé sorti par les CFF : homme 52 ans, choc thoracique violent, FR 34, SpO₂ 87 %, TA 88/52, incapable de parler. Triage et action ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 132,
+        "spo2": 87,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 52
+        },
+        "rr": 34,
+        "gcs": 11,
+        "ecg": "sinusal_tachy",
+        "state": "obnubilé, détresse respiratoire"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q02-S-C1",
+          "text": "ROUGE : FR > 30 — demi-assis s'il le tolère, O₂ selon consignes, médecin prévenu",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q02-S-C2",
+          "text": "JAUNE : il reste conscient malgré la SpO₂ à 87 %, il peut attendre l'arrivée des renforts",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q02-S-C3",
+          "text": "ROUGE, mais aucun geste avant l'arrivée du médecin : rien ne se fait sans prescription",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ FR à 34 : ROUGE selon le START. Après un choc thoracique violent, une lésion du poumon ou du thorax est probable. Position qui soulage la respiration, oxygène selon la délégation médicale, alerte au médecin.",
+        "incorrect": "❌ La conscience ne classe pas : la respiration décide. Positionner et oxygéner selon les consignes fait partie de vos gestes ; attendre sans rien faire n'est pas une option.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-05-Q03",
       "text": "400 passagers évacuent par leurs propres moyens dans le tunnel. Lesquelles de ces mesures sont prioritaires à l'entrée du tunnel ? (plusieurs réponses)",
       "phase": "ambulance",
@@ -287,6 +338,280 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q06-S",
+      "text": "Homme 68 ans, porteur d'un pacemaker : pouls à 42 à l'oxymètre, TA 78/48, après un choc violent à la poitrine. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 42,
+        "spo2": 91,
+        "bp": {
+          "systolic": 78,
+          "diastolic": 48
+        },
+        "rr": 24,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "state": "conscient, pâle, bradycardie sévère"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q06-S-C1",
+          "text": "Signe d'alarme : allongé, médecin alerté en urgence, DAE à portée, surveillance continue",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q06-S-C2",
+          "text": "Rien d'inquiétant : avec un pacemaker, un pouls lent est normal et attendu après un choc",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q06-S-C3",
+          "text": "Le faire marcher un peu pour accélérer son cœur, avant de réévaluer son pouls dans 10 minutes",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un pouls à 42 avec une tension basse malgré un pacemaker, après un choc thoracique, évoque une lésion du cœur ou un dysfonctionnement de l'appareil : urgence cardiologique. Allongé, surveillé, DAE à portée (électrodes à distance du boîtier).",
+        "incorrect": "❌ Un pacemaker est justement censé empêcher un pouls aussi lent. L'effort aggraverait un cœur défaillant.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q11",
+      "text": "Passager 45 ans sorti à pied du tunnel. Plaie du cuir chevelu qui saigne, conscient, orienté, FR 18. Catégorie START et geste ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 92,
+        "spo2": 97,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 132,
+          "diastolic": 84
+        },
+        "state": "conscient, marche"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q11-C1",
+          "text": "VERT : il marche ; pansement compressif sur la plaie, puis réévaluation en zone VERT",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q11-C2",
+          "text": "ROUGE : une plaie du crâne qui saigne autant signe toujours une lésion cérébrale grave",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q11-C3",
+          "text": "JAUNE d'office, car tout traumatisme crânien doit être classé au minimum en catégorie JAUNE",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le START commence par la marche : qui marche est VERT. Le cuir chevelu, très vascularisé, saigne beaucoup sans que ce soit un signe de gravité ; un pansement compressif suffit. La réévaluation en zone VERT rattrapera une aggravation (somnolence, vomissements).",
+        "incorrect": "❌ L'abondance du saignement du cuir chevelu impressionne mais ne classe pas. Le START s'applique dans l'ordre : marche, respiration, circulation, conscience. Classer ROUGE un ambulatoire mobilise des moyens qui manqueront aux vrais ROUGE.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q12",
+      "text": "Femme 30 ans, fracture ouverte de jambe. Le sang gicle malgré une compression directe bien faite. Consciente, FR 24, TA 100/60. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 124,
+        "spo2": 96,
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 100,
+          "diastolic": 60
+        },
+        "state": "consciente, saignement en jet"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q12-C1",
+          "text": "Garrot 5 à 7 cm au-dessus de la plaie, hors articulation, heure notée — catégorie ROUGE",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q12-C2",
+          "text": "Garrot posé directement sur la plaie, là où il comprime le vaisseau qui saigne",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q12-C3",
+          "text": "Compression et surélévation seules : en IMV, le garrot reste réservé aux seuls membres amputés",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hémorragie massive non contrôlée par la compression : le garrot s'impose, 5 à 7 cm au-dessus de la plaie et jamais sur une articulation. L'heure de pose est écrite sur le garrot et sur la fiche TRACER : elle conditionne la prise en charge à l'hôpital.",
+        "incorrect": "❌ Sur la plaie, le garrot comprime des tissus lésés sans fermer l'axe artériel. Le garrot n'est pas réservé aux amputations : toute hémorragie massive qui résiste à la compression le justifie.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q13",
+      "text": "Un passager a respiré la fumée de la motrice pendant 10 minutes. Il tousse, a mal à la tête. L'oxymètre affiche 96 %. Que retenez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 96,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "state": "conscient, céphalées, toux"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q13-C1",
+          "text": "Une SpO₂ normale n'exclut pas une intoxication au CO : O₂ selon consignes et avis médical",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q13-C2",
+          "text": "SpO₂ à 96 % : l'oxygénation est bonne, il peut rejoindre la zone VERT puis rentrer seul chez lui",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q13-C3",
+          "text": "Lui faire boire de l'eau fraîche pour calmer la toux, puis le libérer s'il se sent mieux",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'oxymètre de pouls ne distingue pas l'hémoglobine liée au CO de celle liée à l'oxygène : il affiche une valeur rassurante chez un intoxiqué. Maux de tête après exposition à la fumée = suspicion de CO : oxygène selon les consignes médicales et évaluation par le médecin du PMA.",
+        "incorrect": "❌ Chez une victime de fumées, une SpO₂ normale est un piège classique : la carboxyhémoglobine est lue comme de l'oxyhémoglobine. Le libérer sans avis médical expose à une intoxication méconnue.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q14",
+      "text": "Un patient JAUNE quitte le PMA pour une ambulance. Que devient sa fiche TRACER ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q14-C1",
+          "text": "Mise à jour (heure, destination, vecteur) et départ avec le patient ; le PMA garde son relevé",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q14-C2",
+          "text": "Elle reste au PMA pour l'archivage, et l'hôpital receveur établira de son côté son propre dossier",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q14-C3",
+          "text": "Elle sera complétée au débriefing final, quand tous les patients auront été évacués",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La fiche TRACER suit le patient : c'est elle qui transmet catégorie, gestes et heures à l'équipe suivante. Le PMA note le départ (heure, vecteur, destination) dans son propre registre : c'est ainsi qu'on sait à tout moment où se trouve chaque victime.",
+        "incorrect": "❌ Une fiche qui reste au PMA prive l'hôpital des gestes effectués et des heures clés. Remplie après coup, elle repose sur la mémoire : en IMV, ce qui n'est pas noté au moment n'existe pas.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q15",
+      "text": "Le train de secours CFF ramène 150 passagers VERT à l'entrée du tunnel. Comment les gérez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q15-C1",
+          "text": "Zone VERT encadrée : enregistrement nominatif, réévaluation régulière, eau et couvertures",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q15-C2",
+          "text": "Les laisser rentrer par leurs propres moyens : ils marchent, ils ne relèvent plus du dispositif",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q15-C3",
+          "text": "Les envoyer tous aux urgences d'Altdorf, pour qu'aucune lésion ne passe inaperçue ce soir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les VERT ne sont pas « sortis » du dispositif : ils doivent être recensés (les familles et les autorités les chercheront), et réévalués, car certains se dégradent (lésions internes, inhalation de fumée). Eau et couvertures : il fait 12 °C dans le tunnel, l'attente peut être longue.",
+        "incorrect": "❌ Laisser partir sans enregistrement rend impossible le décompte des victimes. Envoyer 150 VERT aux urgences sature les hôpitaux qui reçoivent les ROUGE.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
       "reviewed": false
     },
     {

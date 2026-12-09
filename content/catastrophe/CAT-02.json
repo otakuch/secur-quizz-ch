@@ -255,6 +255,66 @@
       "reviewed": false
     },
     {
+      "id": "CAT-02-Q05-S",
+      "text": "Victime extraite : homme 58 ans, intoxication au CO confirmée, maux de tête sévères. Lesquelles de ces actions sont correctes ?",
+      "phase": "ambulance",
+      "multiSelect": true,
+      "vitals": {
+        "hr": 108,
+        "spo2": 88,
+        "bp": {
+          "systolic": 138,
+          "diastolic": 88
+        },
+        "rr": 20,
+        "gcs": 14,
+        "ecg": "sinusal_tachy",
+        "state": "céphalée sévère"
+      },
+      "choices": [
+        {
+          "id": "CAT-02-Q05-S-C1",
+          "text": "O₂ à haute concentration selon les consignes, même si l'oxymètre affiche 88 %",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q05-S-C2",
+          "text": "Signaler au médecin : maux de tête et troubles neurologiques orientent vers un traitement spécialisé",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q05-S-C3",
+          "text": "Repos strict, surveillance continue de la conscience et de la respiration",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q05-S-C4",
+          "text": "O₂ à faible débit (2 L/min) : suffisant pour une intoxication légère à modérée",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q05-S-C5",
+          "text": "Le laisser rentrer chez lui dès que ses maux de tête commencent à diminuer",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le CO se combat par l'oxygène à haute concentration, sans se fier à l'oxymètre. Les signes neurologiques et la sévérité orientent vers un traitement hospitalier spécialisé : c'est au médecin d'en décider, sur vos observations.",
+        "incorrect": "❌ Un faible débit d'oxygène élimine trop lentement le CO. Des maux de tête qui diminuent ne signifient pas la fin de l'intoxication.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "inhalation-de-fumee-et-co",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-02-Q06",
       "text": "Une journaliste et un caméraman franchissent le cordon pour filmer. Que faites-vous ?",
       "phase": "ambulance",
@@ -440,6 +500,55 @@
         "sante"
       ],
       "patientRef": "B",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-02-Q08-S",
+      "text": "Patient B : détresse respiratoire croissante après un choc au thorax, trachée déviée sur le côté, tension qui chute. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 56,
+        "spo2": 84,
+        "bp": {
+          "systolic": 86,
+          "diastolic": 60
+        },
+        "rr": 10,
+        "gcs": 12,
+        "ecg": "sinusal_brady",
+        "state": "obnubilé"
+      },
+      "choices": [
+        {
+          "id": "CAT-02-Q08-S-C1",
+          "text": "Urgence vitale : médecin du PMA alerté immédiatement, demi-assis, O₂ selon consignes",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q08-S-C2",
+          "text": "Ponctionner vous-même le thorax à l'aiguille, puisque l'urgence vitale justifie l'acte",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q08-S-C3",
+          "text": "Attendre la radio du thorax à l'hôpital pour confirmer le diagnostic, avant d'alerter quiconque",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Détresse respiratoire croissante après un choc au thorax, trachée déviée, tension qui chute : un pneumothorax sous tension est probable, mortel en minutes. Le geste qui sauve est médical : votre rôle est d'alerter immédiatement et de soutenir la respiration.",
+        "incorrect": "❌ La ponction thoracique est un acte médical, même en urgence vitale. Attendre une radio peut coûter la vie : le diagnostic est clinique.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": "B",
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {

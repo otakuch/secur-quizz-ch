@@ -374,6 +374,341 @@
       "reviewed": false
     },
     {
+      "id": "CAT-06-Q07-S",
+      "text": "La digue montre des signes de nouvelle rupture. Le PC ordonne l'évacuation immédiate du PMA. Vous avez 3 patients ROUGE en cours de soins. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q07-S-C1",
+          "text": "Évacuer tout le monde, ROUGE compris : un PMA inondé n'aide plus personne",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q07-S-C2",
+          "text": "Continuer les soins sur place : une inondation prend toujours un peu de temps, on a quelques minutes",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q07-S-C3",
+          "text": "Évacuer les VERT et les JAUNE, et rester avec les ROUGE qui ne peuvent pas être déplacés",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La sécurité prime : si le PC ordonne l'évacuation, on part avec tous les patients, en poursuivant les gestes essentiels pendant le transfert. Rester, c'est risquer de perdre patients et soignants.",
+        "incorrect": "❌ Une crue peut monter de plusieurs dizaines de centimètres en minutes. Personne ne reste en arrière, ni patient ni soignant.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q09",
+      "text": "Homme 40 ans sorti de l'eau. Conscient, parle normalement, frissonne intensément, T° 34 °C. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 98,
+        "spo2": 96,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 134,
+          "diastolic": 82
+        },
+        "state": "conscient, frissons, T° 34 °C"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q09-C1",
+          "text": "Vêtements mouillés retirés, couvertures, abri ; boisson chaude sucrée s'il avale bien",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q09-C2",
+          "text": "Bain chaud immédiat dans le gymnase, pour remonter la température le plus vite possible",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q09-C3",
+          "text": "Frictionner vigoureusement bras et jambes, puis lui donner un petit alcool pour le réchauffer",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hypothermie légère : il frissonne, il est conscient. Retirer l'humidité, isoler, couvrir ; une boisson chaude sucrée est possible chez une victime parfaitement consciente. Les frissons montrent que le corps produit encore de la chaleur.",
+        "incorrect": "❌ Un réchauffement brutal ou la friction des membres renvoient du sang froid vers le cœur. L'alcool dilate les vaisseaux cutanés et accélère la perte de chaleur.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q10",
+      "text": "Femme 30 ans, enceinte de 32 semaines, tombée dans l'eau en évacuant. Douleur abdominale, TA 100/60, FC 110. Comment l'installez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 110,
+        "spo2": 97,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 100,
+          "diastolic": 60
+        },
+        "state": "consciente, enceinte 32 SA, douleur abdominale"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q10-C1",
+          "text": "Couchée sur le côté gauche, médecin du PMA alerté, évacuation obstétricale prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q10-C2",
+          "text": "Allongée sur le dos, jambes surélevées, comme pour tout état de choc débutant pris en charge au PMA",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q10-C3",
+          "text": "Assise, pour la rassurer, en attendant de voir si les douleurs passent dans l'heure",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Allongée sur le dos, l'utérus comprime la veine cave et fait chuter la tension : le décubitus latéral gauche l'évite. Douleur abdominale après traumatisme chez une femme enceinte = urgence obstétricale jusqu'à preuve du contraire (décollement placentaire).",
+        "incorrect": "❌ Sur le dos, après 20 semaines, la compression de la veine cave aggrave l'hypotension. Attendre que la douleur « passe » peut laisser évoluer un décollement placentaire.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q11",
+      "text": "Enfant 6 ans, a bu la tasse, tousse encore, SpO₂ 95 %. Ses parents veulent rentrer chez des amis. Que leur dites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 95,
+        "rr": 28,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 98,
+          "diastolic": 60
+        },
+        "state": "conscient, toux persistante"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q11-C1",
+          "text": "Une toux persistante après immersion impose un avis médical : risque d'aggravation différée",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q11-C2",
+          "text": "Ils peuvent partir : un enfant qui tousse évacue l'eau de ses poumons, c'est le signe que tout va bien",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q11-C3",
+          "text": "Ils peuvent partir s'ils reviennent demain matin pour un contrôle au centre d'accueil",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après une immersion, toute toux persistante, gêne respiratoire ou somnolence justifie une évaluation médicale : l'atteinte pulmonaire peut se révéler plusieurs heures plus tard. Expliquez-le simplement aux parents et faites évaluer l'enfant avant tout départ.",
+        "incorrect": "❌ La toux n'est pas une preuve de guérison. Les complications respiratoires après submersion peuvent apparaître dans les heures qui suivent, souvent la nuit.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q12",
+      "text": "Homme 50 ans, diabétique, plaie au pied causée par un débris dans l'eau de crue. Quelle prise en charge ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q12-C1",
+          "text": "Rinçage abondant à l'eau potable, pansement propre, signalement au médecin (infection, tétanos)",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q12-C2",
+          "text": "Désinfecter à l'alcool puis le laisser repartir : une petite plaie au pied guérit seule en quelques jours",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q12-C3",
+          "text": "Rincer avec l'eau de la crue, la plus disponible, puis fermer la plaie avec des sutures adhésives",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'eau de crue est souillée (égouts, terre) : le risque infectieux est élevé, surtout chez un diabétique dont la cicatrisation est fragile. Rinçage abondant à l'eau potable, pansement, et transmission au médecin pour décider de l'antibiothérapie et du rappel antitétanique.",
+        "incorrect": "❌ Rincer avec l'eau de crue contamine la plaie. Fermer une plaie souillée enferme les germes. Un diabétique avec une plaie au pied doit être vu par un médecin.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q13",
+      "text": "Un habitant vous supplie de l'accompagner dans la zone inondée pour sortir son voisin âgé. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q13-C1",
+          "text": "Vous refusez d'entrer dans l'eau et transmettez l'adresse exacte au PC pour les bateaux",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q13-C2",
+          "text": "Vous y allez avec lui en vous tenant par la main : à deux, le courant est moins dangereux",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q13-C3",
+          "text": "Vous lui conseillez d'y retourner seul, puisqu'il connaît bien le quartier et les accès",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'eau rapide et froide tue aussi les sauveteurs non équipés : 15 cm de courant suffisent à faire chuter un adulte. L'adresse précise, transmise au PC, permet d'envoyer les pompiers et leurs bateaux. Votre sécurité conditionne celle de toutes les victimes que vous prendrez en charge.",
+        "incorrect": "❌ Entrer dans une crue sans équipement ni formation ajoute des victimes. Renvoyer l'habitant seul l'expose au même danger.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q14",
+      "text": "Plusieurs personnes âgées évacuées sans leurs médicaments demandent quoi faire. Quelle est votre conduite ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q14-C1",
+          "text": "Recenser traitements et horaires, signaler au médecin les traitements vitaux (insuline, anticoagulant…)",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q14-C2",
+          "text": "Leur donner les médicaments de la trousse du PMA qui ressemblent le plus à leur traitement",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q14-C3",
+          "text": "Leur dire d'attendre la réouverture des pharmacies demain matin, une nuit sans traitement étant sans risque",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Certains traitements ne supportent pas l'interruption (insuline, anticoagulants, antiépileptiques, cardiaques). Votre rôle : une liste claire (nom, médicament, horaire) transmise au médecin, qui organisera la continuité avec la pharmacie de garde.",
+        "incorrect": "❌ Aucun médicament ne s'administre sans ordre médical, a fortiori « au plus proche ». Interrompre certains traitements pendant une nuit peut décompenser une maladie chronique.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q15",
+      "text": "Une heure après le début, la centrale 144 demande un point de situation. Que transmettez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q15-C1",
+          "text": "Un METHANE actualisé : victimes par catégorie, danger de la digue, accès, moyens nécessaires",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q15-C2",
+          "text": "Un récit chronologique détaillé de toutes les prises en charge réalisées depuis votre arrivée",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q15-C3",
+          "text": "Rien tant que le bilan n'est pas définitif, pour ne pas transmettre des chiffres encore faux",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le METHANE se répète à chaque évolution : nombre de victimes par catégorie, dangers (la digue menace de céder), accès, moyens présents et nécessaires. Des chiffres provisoires, annoncés comme tels, valent mieux que le silence.",
+        "incorrect": "❌ Un récit détaillé noie l'information utile. Attendre un bilan définitif prive la centrale des éléments pour dimensionner les renforts.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-06-Q08",
       "text": "Le bilan de l'inondation : 28 victimes dont 3 décès par noyade, 1 enfant retrouvé vivant par hypothermie sévère. Quelle information transmettez-vous au médecin cantonal valaisan dans les 24h ?",
       "phase": "pma",

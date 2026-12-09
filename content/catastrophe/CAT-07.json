@@ -321,6 +321,305 @@
       "reviewed": false
     },
     {
+      "id": "CAT-07-Q09",
+      "text": "Homme 45 ans, plaie par éclat à la cuisse, garrot posé en zone tiède il y a 40 minutes. Le saignement est arrêté. Que faites-vous du garrot ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 112,
+        "spo2": 97,
+        "rr": 22,
+        "gcs": 14,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 108,
+          "diastolic": 68
+        },
+        "state": "conscient, garrot cuisse depuis 40 min"
+      },
+      "choices": [
+        {
+          "id": "CAT-07-Q09-C1",
+          "text": "Vous le laissez serré, vérifiez qu'il tient et que l'heure de pose reste lisible",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q09-C2",
+          "text": "Vous le desserrez 10 minutes pour faire circuler le sang, puis vous le resserrez",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q09-C3",
+          "text": "Vous le retirez, puisque le saignement s'est arrêté et que le patient est stable",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un garrot posé ne se desserre pas au PMA : le relâcher peut relancer une hémorragie massive et libérer brutalement des toxines du membre. Seule l'équipe chirurgicale décide de son retrait. Vérifiez qu'il reste efficace et que l'heure de pose est visible.",
+        "incorrect": "❌ Desserrer « pour reperfuser » est une pratique abandonnée et dangereuse. Le saignement est arrêté précisément parce que le garrot fonctionne.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q10",
+      "text": "Homme 50 ans, aucune plaie visible, de plus en plus essoufflé 30 minutes après l'explosion. Il crache un peu de sang. FR 32. Que suspectez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 90,
+        "rr": 32,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 124,
+          "diastolic": 78
+        },
+        "state": "conscient, dyspnée croissante, hémoptysie"
+      },
+      "choices": [
+        {
+          "id": "CAT-07-Q10-C1",
+          "text": "Un blast pulmonaire : ROUGE, position assise, O₂ selon consignes, médecin alerté",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q10-C2",
+          "text": "Une crise d'angoisse liée à l'attentat : vous l'isolez au calme en zone VERT",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q10-C3",
+          "text": "Une simple irritation par la poussière : un verre d'eau et une réévaluation dans l'heure",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'onde de choc lèse les poumons sans laisser de trace extérieure, et les signes apparaissent souvent avec retard. Essoufflement croissant + crachats sanglants après une explosion = blast pulmonaire jusqu'à preuve du contraire. FR > 30 : ROUGE selon le START.",
+        "incorrect": "❌ Attribuer une détresse respiratoire à l'angoisse est l'erreur classique du blast. Une FR à 32 classe ROUGE, quelle qu'en soit la cause supposée.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q11",
+      "text": "Un blessé léger filme les victimes allongées au PMA pour les publier en ligne. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-07-Q11-C1",
+          "text": "Vous lui demandez d'arrêter, protégez les victimes de la vue et signalez-le à la police",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q11-C2",
+          "text": "Vous le laissez faire : il est dans l'espace public et a le droit de filmer ce qu'il voit",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q11-C3",
+          "text": "Vous lui confisquez son téléphone pour supprimer vous-même les images déjà enregistrées",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La dignité et la vie privée des victimes priment : demander d'arrêter et masquer la vue (couverture, paravent) relève de votre rôle. Confisquer ou effacer revient à la police, pas au secouriste.",
+        "incorrect": "❌ Laisser diffuser des images de victimes porte atteinte à leur dignité et peut informer un agresseur. Saisir un téléphone n'est pas dans vos prérogatives.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q12",
+      "text": "Vous devez découper les vêtements d'un blessé par balle. Que faites-vous des vêtements ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-07-Q12-C1",
+          "text": "Couper en évitant les trous de projectile, les mettre dans un sac en papier remis à la police",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q12-C2",
+          "text": "Les jeter avec les déchets médicaux pour libérer de la place au poste de soins",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q12-C3",
+          "text": "Les rendre à la famille du blessé dès son arrivée au PMA, avec ses papiers et ses autres effets personnels",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après un attentat, les vêtements sont des pièces à conviction. Couper à distance des orifices, conserver dans un sac en papier (le plastique favorise la dégradation des traces) et remettre à la police avec une étiquette. Les soins restent prioritaires, mais ces gestes ne coûtent que quelques secondes.",
+        "incorrect": "❌ Jeter ou restituer les vêtements détruit des preuves. La chaîne de preuve se joue dès le PMA.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q13",
+      "text": "Adolescente 15 ans, respire vite (FR 32), fourmillements des mains, SpO₂ 99 %, indemne en apparence. Quelle conduite ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 116,
+        "spo2": 99,
+        "rr": 32,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 122,
+          "diastolic": 76
+        },
+        "state": "consciente, paresthésies"
+      },
+      "choices": [
+        {
+          "id": "CAT-07-Q13-C1",
+          "text": "Écarter d'abord une lésion (blast), puis rassurer, au calme, respiration guidée, réévaluer",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q13-C2",
+          "text": "Lui faire respirer dans un sac en papier pour corriger l'hyperventilation au plus vite",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q13-C3",
+          "text": "Simple crise d'angoisse : zone VERT sans autre surveillance, pour libérer les secouristes pour les blessés",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une hyperventilation après une explosion peut être une réaction de stress, mais aussi un signe de lésion : on l'écarte avant de conclure. Ensuite : environnement calme, présence rassurante, respiration lente guidée, réévaluation. Le sac en papier n'est plus recommandé : il peut provoquer une hypoxie.",
+        "incorrect": "❌ Le sac en papier fait respirer un air appauvri en oxygène. Étiqueter « angoisse » sans examen fait manquer un blast pulmonaire.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q14",
+      "text": "À la réévaluation, un patient JAUNE respire à 34/min. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-07-Q14-C1",
+          "text": "Reclassement ROUGE, fiche TRACER et bracelet mis à jour, médecin du PMA prévenu",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q14-C2",
+          "text": "Rien : la catégorie fixée à l'entrée du PMA ne change plus jusqu'à l'évacuation",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q14-C3",
+          "text": "Vous notez la valeur et la signalerez au prochain tour de surveillance des JAUNE",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le triage est dynamique : une FR > 30 classe ROUGE. La catégorie, le bracelet et la fiche TRACER suivent l'état réel du patient, et le médecin doit savoir immédiatement qu'un patient s'aggrave.",
+        "incorrect": "❌ Un triage figé laisse un patient qui s'aggrave dans la file des JAUNE. Attendre le prochain tour peut coûter de longues minutes.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-07-Q15",
+      "text": "Fin d'intervention. Un collègue secouriste, très éprouvé, dit qu'il va « boire un verre pour oublier ». Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-07-Q15-C1",
+          "text": "Vous restez avec lui, l'orientez vers le défusing d'équipe et le soutien psychologique proposé",
+          "correct": true
+        },
+        {
+          "id": "CAT-07-Q15-C2",
+          "text": "Vous l'accompagnez boire un verre : c'est une manière éprouvée de décompresser après une intervention",
+          "correct": false
+        },
+        {
+          "id": "CAT-07-Q15-C3",
+          "text": "Vous le laissez rentrer seul chez lui : chacun gère le stress à sa manière, mieux vaut ne pas s'en mêler",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après un événement traumatique, le défusing à chaud (dans les heures qui suivent) et le soutien entre pairs réduisent le risque de stress post-traumatique. L'alcool est un mauvais régulateur du stress. Ne laissez pas un collègue éprouvé seul.",
+        "incorrect": "❌ L'alcool soulage sur le moment et aggrave ensuite. L'isolement est un facteur de risque de stress post-traumatique.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-07-Q08",
       "text": "Bilan 2h après : 3 décès, 11 ROUGE, 22 JAUNE, 45 VERT, tireur neutralisé, 0 NRBC confirmé. La direction de l'opération est reprise par le Regierungsrat zurichois. Quel est le rôle du médecin cantonal dans la phase de sortie de crise ?",
       "phase": "pma",

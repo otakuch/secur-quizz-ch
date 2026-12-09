@@ -101,6 +101,55 @@
       "reviewed": false
     },
     {
+      "id": "CAT-14-Q02-S",
+      "text": "Femme 42 ans dégagée après 40 min enfouie jusqu'au cou. Boue dans la bouche et les narines, SpO₂ 86%, GCS 10. Première priorité ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 138,
+        "spo2": 86,
+        "bp": {
+          "systolic": 82,
+          "diastolic": 50
+        },
+        "rr": 32,
+        "gcs": 10,
+        "ecg": "sinusal_tachy",
+        "state": "enfouie 40 min, boue dans les VAS"
+      },
+      "choices": [
+        {
+          "id": "CAT-14-Q02-S-C1",
+          "text": "Dégager la bouche et le nez de la boue, tête sur le côté, puis vérifier la respiration",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q02-S-C2",
+          "text": "Couverture et réchauffement d'abord, car elle est froide et en hypothermie après 40 minutes",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q02-S-C3",
+          "text": "Surélever ses jambes pour remonter la tension, la TA à 82/50 étant la priorité absolue",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ A avant tout : la boue obstrue les voies aériennes. On dégage bouche et nez, on tourne la tête sur le côté si l'axe le permet, puis on vérifie la respiration. Le froid et la tension viennent ensuite.",
+        "incorrect": "❌ Une victime qui ne peut pas respirer ne survivra pas au réchauffement. Les voies aériennes passent toujours en premier.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-14-Q03",
       "text": "12 personnes sont manquantes. Les SAR arrivent avec des chiens de recherche. Comment coordonnez-vous l'intervention médicale avec la recherche SAR ?",
       "phase": "pma",
@@ -219,6 +268,415 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q06",
+      "text": "Homme 50 ans sorti de la boue, conscient, grelotte, T° 33 °C. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 92,
+        "spo2": 95,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 124,
+          "diastolic": 78
+        },
+        "state": "conscient, frissons, T° 33 °C"
+      },
+      "choices": [
+        {
+          "id": "CAT-14-Q06-C1",
+          "text": "Vêtements mouillés et boueux retirés, isolé du sol, couvert, abrité, manipulé doucement",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q06-C2",
+          "text": "Le laisser dans ses vêtements pour ne pas perdre de temps et l'évacuer à pied vers le village",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q06-C3",
+          "text": "Le placer devant un chauffage d'appoint à pleine puissance pour le réchauffer rapidement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les vêtements mouillés accélèrent la perte de chaleur. On déshabille, on isole du sol, on couvre et on abrite. À 33 °C, la manipulation reste douce et le réchauffement progressif.",
+        "incorrect": "❌ Garder des vêtements trempés, c'est continuer à refroidir la victime. Une source de chaleur intense expose aux brûlures et à un réchauffement trop brutal.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q07",
+      "text": "Un secouriste veut s'avancer sur la coulée pour atteindre une maison ensevelie. Que lui dites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q07-C1",
+          "text": "Non : la zone reste instable, l'accès est réservé aux SAR assurés, avec un guetteur",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q07-C2",
+          "text": "Oui, s'il reste sur les blocs les plus gros, qui sont les plus stables de la coulée",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q07-C3",
+          "text": "Oui, mais seulement s'il y va avec un collègue, pour pouvoir s'aider en cas de problème",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une coulée de boue peut repartir à tout moment : les zones d'engagement sont décidées par le commandement, avec un poste de guet et un signal d'alerte. Les secouristes interviennent dans les zones sécurisées.",
+        "incorrect": "❌ À deux sans équipement ni assurage, on fait deux victimes. Rien ne garantit la stabilité des blocs.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q08",
+      "text": "Femme 30 ans, jambe écrasée par une poutre, déformée. Pied froid, pâle, pouls pédieux non perçu. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 96,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 112,
+          "diastolic": 70
+        },
+        "state": "consciente, ischémie distale"
+      },
+      "choices": [
+        {
+          "id": "CAT-14-Q08-C1",
+          "text": "Immobiliser dans la position trouvée, signaler en urgence au médecin (membre menacé), ROUGE",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q08-C2",
+          "text": "Réaligner la jambe en tirant fermement pour rétablir la circulation du sang dans le pied",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q08-C3",
+          "text": "Simple fracture : immobilisation, puis évacuation en catégorie VERT avec les autres blessés",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un pied froid, pâle et sans pouls après un écrasement signe une ischémie du membre : chaque heure compte pour le sauver. On immobilise sans manipuler et on signale en urgence au médecin, seul habilité à décider d'un réalignement.",
+        "incorrect": "❌ Réaligner une fracture est un geste médical. Une fracture avec membre sans pouls n'est pas une fracture simple : c'est une urgence vasculaire.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q09",
+      "text": "Plaie de la main souillée de boue chez un habitant. Quelle prise en charge ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q09-C1",
+          "text": "Rinçage abondant à l'eau potable, pansement propre, avis médical (infection, tétanos)",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q09-C2",
+          "text": "Brosser vigoureusement la plaie au savon, jusqu'à ce que toute la boue visible ait été enlevée",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q09-C3",
+          "text": "Couvrir sans nettoyer, la boue séchée protégeant naturellement la plaie des germes",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La boue contient de nombreux germes, dont celui du tétanos. Le rinçage abondant élimine l'essentiel sans léser les tissus ; le médecin décidera du rappel antitétanique et d'un éventuel nettoyage chirurgical.",
+        "incorrect": "❌ Le brossage vigoureux abîme les tissus et enfonce les débris. Couvrir une plaie souillée sans la rincer favorise l'infection.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q10",
+      "text": "Habitant 80 ans refuse de quitter sa maison située en zone rouge. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q10-C1",
+          "text": "L'informer clairement du danger, documenter son refus et signaler à la police, qui décide",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q10-C2",
+          "text": "Le forcer physiquement à partir avec l'aide d'un collègue, puisqu'il s'agit avant tout de lui sauver la vie",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q10-C3",
+          "text": "Le laisser, sans rien signaler : c'est sa maison et son droit de décider d'y rester",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les évacuations obligatoires relèvent des autorités (police, commune). Votre rôle : informer clairement, vérifier que la personne comprend, documenter et signaler. Si son discernement semble altéré, signalez-le aussi.",
+        "incorrect": "❌ La contrainte physique n'est pas de votre compétence. Ne pas signaler laisse une personne en danger sans que les autorités le sachent.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q11",
+      "text": "Un patient ROUGE doit être évacué, mais la Rega ne peut pas voler. Comment procédez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q11-C1",
+          "text": "Évacuation terrestre accompagnée, point de rendez-vous fixé avec l'ambulance via le 144",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q11-C2",
+          "text": "Garder le patient au PMA jusqu'à ce que la météo permette enfin à l'hélicoptère de voler",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q11-C3",
+          "text": "Le confier à un habitant disposant d'un 4×4 pour qu'il le conduise seul jusqu'à l'hôpital",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Quand l'hélicoptère ne peut pas voler, le patient part par voie terrestre, accompagné, avec un point de rendez-vous coordonné par la centrale 144 avec une ambulance de l'autre côté de la zone coupée.",
+        "incorrect": "❌ Attendre une amélioration météo incertaine laisse un ROUGE sans traitement hospitalier. Un transport non sanitaire, sans accompagnement, expose le patient sans surveillance.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q12",
+      "text": "Garçon 10 ans, sauvé indemne, reste silencieux, immobile, le regard fixe. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 98,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 108,
+          "diastolic": 66
+        },
+        "state": "sidéré, mutique"
+      },
+      "choices": [
+        {
+          "id": "CAT-14-Q12-C1",
+          "text": "Présence calme d'un adulte référent, à l'écart du spectacle, sans le laisser seul",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q12-C2",
+          "text": "Le secouer doucement et l'interroger sur ce qu'il a vu, pour le faire réagir au plus vite",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q12-C3",
+          "text": "Il n'est pas blessé : il attend seul ses parents dans un coin calme du gymnase",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La sidération est une réaction aiguë de stress fréquente chez l'enfant. Une présence calme et rassurante, un lieu à l'écart, des besoins simples (chaleur, boisson) : c'est le premier secours psychologique. On ne le pousse pas à raconter.",
+        "incorrect": "❌ Forcer le récit peut aggraver le traumatisme. Un enfant sidéré ne doit jamais rester seul.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q13",
+      "text": "Les équipes cynophiles commencent leurs recherches. Qu'est-ce qui est demandé autour de la zone ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q13-C1",
+          "text": "Silence et circulation réduite, pour ne pas gêner les chiens ni couvrir les appels des victimes",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q13-C2",
+          "text": "Rien de particulier : les chiens travaillent uniquement à l'odorat, le bruit ne les dérange donc pas du tout",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q13-C3",
+          "text": "Allumer les moteurs des véhicules, pour éclairer et réchauffer les équipes qui cherchent",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Lors des recherches, le silence permet d'entendre d'éventuels appels de victimes ensevelies, et la circulation limitée évite de brouiller les odeurs et de distraire les chiens. Les consignes des équipes SAR s'appliquent à tous.",
+        "incorrect": "❌ Le bruit et les gaz d'échappement gênent l'écoute et le travail olfactif des chiens.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q14",
+      "text": "Panne de courant de nuit au PMA. Quelles sont vos priorités ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q14-C1",
+          "text": "Éclairage de secours, chauffage des patients, matériel sur batterie vérifié, patients fragiles d'abord",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q14-C2",
+          "text": "Attendre le retour du courant pour reprendre les soins, impossibles à réaliser correctement dans l'obscurité",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q14-C3",
+          "text": "Évacuer tous les patients vers le village sans délai, de nuit et par les chemins forestiers",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un PMA doit fonctionner sans réseau : lampes frontales, éclairage de secours, couvertures et sources de chaleur, matériel sur batterie (oxymètres, aspiration). Les patients les plus fragiles (hypothermes, oxygénodépendants) sont vérifiés en premier.",
+        "incorrect": "❌ Les soins ne s'arrêtent pas faute de courant. Une évacuation improvisée de nuit sur des chemins dangereux crée de nouveaux risques.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-14-Q15",
+      "text": "Des bénévoles spontanés arrivent du village voisin pour aider. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-14-Q15-C1",
+          "text": "Les enregistrer, les encadrer et leur confier des tâches hors zone dangereuse (logistique, accueil)",
+          "correct": true
+        },
+        {
+          "id": "CAT-14-Q15-C2",
+          "text": "Les envoyer directement aider à creuser sur la coulée, où les bras manquent le plus",
+          "correct": false
+        },
+        {
+          "id": "CAT-14-Q15-C3",
+          "text": "Les renvoyer chez eux : seuls les professionnels formés peuvent intervenir dans un événement de cette ampleur",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les bénévoles spontanés sont une ressource s'ils sont encadrés : enregistrés (on sait qui est sur site), affectés à des tâches adaptées hors des zones dangereuses, sous la responsabilité d'un chef d'équipe.",
+        "incorrect": "❌ Envoyer des volontaires non équipés sur une coulée instable multiplie les victimes potentielles. Les renvoyer tous prive le dispositif d'une aide précieuse en logistique.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
       "reviewed": false
     }
   ]

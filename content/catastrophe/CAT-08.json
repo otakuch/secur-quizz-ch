@@ -196,6 +196,52 @@
       "reviewed": false
     },
     {
+      "id": "CAT-08-Q04-S",
+      "text": "Femme 67 ans asthmatique, exposée au chlore 30 secondes : sifflements, FR 28, SpO₂ 88 %. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 108,
+        "spo2": 88,
+        "bp": {
+          "systolic": 128,
+          "diastolic": 78
+        },
+        "rr": 28,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "state": "bronchospasme sévère, inhalation faible dose"
+      },
+      "choices": [
+        {
+          "id": "CAT-08-Q04-S-C1",
+          "text": "Assise, O₂ selon consignes, médecin alerté pour le traitement bronchodilatateur",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q04-S-C2",
+          "text": "Allongée à plat pour qu'elle se repose, puis réévaluation dans un bon quart d'heure",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q04-S-C3",
+          "text": "Lui faire boire de l'eau gazeuse pour dégager sa gorge, irritée par le chlore inhalé",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Crise d'asthme déclenchée par le chlore : position assise, oxygène selon les consignes, et alerte au médecin, qui décidera du traitement bronchodilatateur. Une SpO₂ à 88 % ne permet pas d'attendre.",
+        "incorrect": "❌ Allongée, une patiente en bronchospasme respire plus mal. Boire n'agit pas sur des bronches contractées.",
+        "naca": null
+      },
+      "domains": [],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-08-Q05",
       "text": "L'industrie chimique bâloise (NOVARTIS, ROCHE, CLARIANT) a des plans d'intervention chimique internes. Comment se coordonnent-ils avec les secours publics ?",
       "phase": "pma",
@@ -228,6 +274,387 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q07",
+      "text": "Une victime exposée au chlore sort de la zone contaminée. Quel est le premier geste de décontamination ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-08-Q07-C1",
+          "text": "Retirer ses vêtements et les enfermer dans un sac, puis rinçage abondant à l'eau tiède",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q07-C2",
+          "text": "Neutraliser la peau avec une solution de bicarbonate avant tout rinçage à l'eau courante",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q07-C3",
+          "text": "Garder les vêtements, pour éviter l'hypothermie, et rincer seulement le visage et les mains",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le simple retrait des vêtements élimine la plus grande partie de la contamination. Les vêtements sont enfermés dans un sac, puis la peau est rincée abondamment à l'eau tiède. La décontamination se fait avant l'entrée au PMA, sinon c'est le PMA qui est contaminé.",
+        "incorrect": "❌ Chercher à neutraliser chimiquement retarde le rinçage et peut aggraver la brûlure. Des vêtements imprégnés continuent d'exposer la victime et les soignants.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q08",
+      "text": "Travailleur 35 ans, les yeux brûlent après projection de chlore. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 97,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 138,
+          "diastolic": 86
+        },
+        "state": "conscient, brûlure oculaire"
+      },
+      "choices": [
+        {
+          "id": "CAT-08-Q08-C1",
+          "text": "Rinçage immédiat à l'eau, au moins 15 minutes, lentilles retirées, puis avis médical",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q08-C2",
+          "text": "Quelques gouttes de collyre apaisant, puis un pansement occlusif sur les deux yeux",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q08-C3",
+          "text": "Lui demander de bien frotter ses yeux pour éliminer le produit, puis rincer brièvement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une brûlure chimique de l'œil se rince immédiatement et longuement — au moins 15 minutes, paupières écartées, lentilles retirées. Chaque minute compte pour la cornée. Ensuite, évaluation médicale ophtalmologique.",
+        "incorrect": "❌ Le collyre et le pansement retardent le rinçage. Frotter étale le produit et lèse la cornée.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q09",
+      "text": "Habitant du quartier : légère toux, gorge irritée, SpO₂ 97 %, il veut rentrer. Quelle conduite ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 84,
+        "spo2": 97,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 126,
+          "diastolic": 78
+        },
+        "state": "conscient, toux légère"
+      },
+      "choices": [
+        {
+          "id": "CAT-08-Q09-C1",
+          "text": "VERT, mais consignes écrites : revenir ou appeler le 144 si gêne respiratoire dans les 24 h",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q09-C2",
+          "text": "Il peut rentrer sans consigne : des symptômes aussi légers excluent toute complication",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q09-C3",
+          "text": "Évacuation ROUGE vers l'hôpital : toute exposition au chlore, même légère, impose une hospitalisation",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après une exposition au chlore, une atteinte pulmonaire peut apparaître des heures plus tard (œdème pulmonaire différé). Un habitant peu symptomatique peut rentrer, mais avec des consignes claires sur les signes qui doivent le faire revenir.",
+        "incorrect": "❌ Des symptômes légers à l'instant T n'excluent pas une aggravation différée. À l'inverse, hospitaliser tous les exposés saturerait les hôpitaux.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "inhalation-de-fumee-et-co"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q10",
+      "text": "Un secouriste bénévole sans protection respiratoire veut aller chercher une victime dans la zone contaminée. Que lui dites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-08-Q10-C1",
+          "text": "Non : la zone contaminée est réservée aux équipes CBRN équipées, il attend en zone froide",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q10-C2",
+          "text": "Il peut y aller s'il retient sa respiration et reste moins d'une minute dans le nuage",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q10-C3",
+          "text": "Il peut y aller avec un masque chirurgical bien mouillé, qui filtre efficacement le chlore du nuage",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Sans protection respiratoire adaptée, un sauveteur devient une victime de plus. La zone contaminée est réservée aux pompiers CBRN ; les secouristes prennent en charge les victimes décontaminées en zone froide.",
+        "incorrect": "❌ Ni l'apnée ni un masque chirurgical, même mouillé, ne protègent d'un gaz toxique. Le sur-accident est l'une des premières causes de décès de sauveteurs en accident chimique.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "inhalation-de-fumee-et-co"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q11",
+      "text": "Fillette 4 ans du quartier, toux, respiration rapide (FR 44), tirage. Que retenez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 150,
+        "spo2": 91,
+        "rr": 44,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 96,
+          "diastolic": 60
+        },
+        "state": "consciente, tirage"
+      },
+      "choices": [
+        {
+          "id": "CAT-08-Q11-C1",
+          "text": "Les enfants sont plus exposés : ROUGE, assise sur un parent, O₂ selon consignes, médecin prévenu",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q11-C2",
+          "text": "Une toux banale chez l'enfant : zone VERT avec ses parents, puis réévaluation tranquille dans une heure",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q11-C3",
+          "text": "Allongée à plat sur le dos, pour faciliter l'examen de la respiration par le médecin",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le chlore, plus lourd que l'air, s'accumule près du sol, à hauteur d'enfant, et un enfant respire plus vite : il inhale proportionnellement plus. Tirage et FR très élevée = détresse respiratoire. On laisse l'enfant dans la position qu'il choisit, dans les bras d'un parent.",
+        "incorrect": "❌ Chez l'enfant, la détresse respiratoire se décompense vite. La position allongée gêne la respiration et angoisse l'enfant.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q12",
+      "text": "Pour les habitants qui ne peuvent pas être évacués, où leur conseiller de se mettre à l'abri ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-08-Q12-C1",
+          "text": "Dans une pièce en étage, fenêtres fermées, ventilation et climatisation coupées",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q12-C2",
+          "text": "À la cave ou au sous-sol, plus loin des fenêtres et donc mieux protégés du nuage",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q12-C3",
+          "text": "Dehors, en courant face au vent, pour quitter le nuage le plus rapidement possible",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le chlore est plus lourd que l'air : il descend et s'accumule dans les caves et les points bas. Un confinement en étage, ouvertures fermées et ventilation coupée, protège mieux. En cas de fuite, s'éloigner perpendiculairement au vent, jamais face à lui ni sous le nuage.",
+        "incorrect": "❌ La cave est le pire refuge face à un gaz plus lourd que l'air. Courir face au vent fait traverser le nuage.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q13",
+      "text": "Le médecin du PMA veut un avis toxicologique spécialisé. Quel service contacter ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-08-Q13-C1",
+          "text": "Tox Info Suisse, au 145",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q13-C2",
+          "text": "La centrale sanitaire 144, qui dispose de toxicologues joignables en permanence",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q13-C3",
+          "text": "La police, au 117, qui coordonne les intoxications liées à un accident industriel",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Tox Info Suisse (145) est le centre national d'information toxicologique, joignable 24 h sur 24, pour les particuliers comme pour les professionnels. La centrale 144 engage et coordonne les moyens ; elle ne remplace pas l'expertise toxicologique.",
+        "incorrect": "❌ Le 144 coordonne les secours, le 117 la sécurité : ni l'un ni l'autre n'est le centre d'expertise toxicologique.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q14",
+      "text": "Victime décontaminée, inconsciente, ne respire plus normalement. Comment ventilez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": null,
+        "spo2": null,
+        "rr": 2,
+        "gcs": 3,
+        "ecg": "asystolie",
+        "state": "inconsciente, respiration agonique"
+      },
+      "choices": [
+        {
+          "id": "CAT-08-Q14-C1",
+          "text": "RCP selon le SRC, insufflations au masque de poche à valve, jamais en bouche-à-bouche",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q14-C2",
+          "text": "Bouche-à-bouche immédiat : la décontamination a supprimé tout risque pour le sauveteur",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q14-C3",
+          "text": "Compressions seules sans aucune insufflation, puisque le chlore a détruit les poumons",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Même décontaminée, une victime de gaz toxique peut exposer le sauveteur (résidus, gaz expiré). Le masque de poche à valve unidirectionnelle protège tout en permettant les insufflations, essentielles dans un arrêt d'origine respiratoire.",
+        "incorrect": "❌ Le bouche-à-bouche expose le sauveteur aux résidus toxiques. Dans un arrêt d'origine respiratoire, les insufflations ne sont pas facultatives.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021",
+        "inhalation-de-fumee-et-co"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q15",
+      "text": "500 personnes sont passées par le point de contrôle du quartier. Que faut-il enregistrer pour chacune ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-08-Q15-C1",
+          "text": "Identité, contact, lieu et heure d'exposition, symptômes, orientation donnée",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q15-C2",
+          "text": "Rien pour les personnes sans symptômes, afin de ne pas ralentir le point de contrôle",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q15-C3",
+          "text": "Uniquement le nombre total de personnes, pour le rapport statistique de fin d'événement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le registre des exposés permet de rappeler ceux qui développeraient des symptômes différés, de répondre aux familles et de documenter l'événement. Une personne asymptomatique aujourd'hui peut être malade cette nuit.",
+        "incorrect": "❌ Sans registre nominatif, impossible de recontacter une personne exposée qui s'aggrave. Un simple décompte ne sert ni au suivi ni aux familles.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
       "reviewed": false
     },
     {
@@ -264,6 +691,42 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-08-Q06-S",
+      "text": "6 heures après l'accident, un des 3 travailleurs initialement bien portant présente une SpO₂ à 81% et une détresse respiratoire sévère. Explication et prise en charge ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-08-Q06-S-C1",
+          "text": "Œdème pulmonaire différé dû au chlore : ROUGE, assis, O₂ selon consignes, médecin alerté",
+          "correct": true
+        },
+        {
+          "id": "CAT-08-Q06-S-C2",
+          "text": "Une réaction allergique tardive sans gravité : quelques heures de repos devraient suffire",
+          "correct": false
+        },
+        {
+          "id": "CAT-08-Q06-S-C3",
+          "text": "Une coïncidence : il était sans symptôme, le chlore ne peut donc pas en être la cause",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le chlore peut léser les poumons avec un délai de plusieurs heures : un exposé « bien portant » peut se dégrader secondairement. SpO₂ à 81 % et détresse : ROUGE, oxygène, médecin. C'est pour cela que les exposés reçoivent des consignes de surveillance.",
+        "incorrect": "❌ L'absence de symptôme initial n'exclut pas une atteinte différée. Une détresse respiratoire n'est jamais « sans gravité ».",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     }
   ]

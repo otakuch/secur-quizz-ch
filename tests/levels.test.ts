@@ -94,3 +94,24 @@ describe('variantes secouriste', () => {
     }
   });
 });
+
+describe('médecine de catastrophe', () => {
+  it('chaque cas publié compte 15 questions, à chaque niveau', () => {
+    for (const c of published.filter((k) => k.id.startsWith('CAT-'))) {
+      for (const level of ['secouriste', 'sante']) {
+        expect(c.questions.filter((q) => q.levels.includes(level)).length, `${c.id} ${level}`).toBe(15);
+      }
+    }
+  });
+
+  it('les questions ajoutées restent dans le déroulé : aucune phase « 1er arrivé » après le PMA', () => {
+    for (const c of published.filter((k) => k.id.startsWith('CAT-'))) {
+      const phases = (c.questions as (Q & { phase?: string })[]).map((q) => q.phase);
+      const firstPma = phases.indexOf('pma');
+      if (firstPma < 0) continue;
+      const late = c.questions.filter((_q, i) => i > firstPma && phases[i] === 'ambulance').map((q) => q.id);
+      // Seule exception héritée du legacy : CAT-02-Q12 (retour sur le terrain).
+      expect(late.filter((id) => id !== 'CAT-02-Q12'), c.id).toEqual([]);
+    }
+  });
+});
