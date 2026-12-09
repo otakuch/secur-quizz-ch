@@ -28,6 +28,14 @@ async function pickLevel(user: ReturnType<typeof userEvent.setup>, label = 'Seco
 }
 
 
+/** Lance un scénario IAS 3 et franchit son briefing clinique. */
+async function startIas3(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByText('Urgence individuelle'));
+  await waitFor(() => screen.getByText('Engager'));
+  await user.click(screen.getByText('Engager'));
+  await waitFor(() => screen.getByRole('progressbar'));
+}
+
 /** Ouvre l'écran Entraînement, où vit le rejeu par code de session. */
 async function openTraining(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: /^Entraînement$/ }));
@@ -65,8 +73,7 @@ describe('parcours utilisateur', () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
-    await user.click(screen.getByText('Urgence individuelle'));
-    await waitFor(() => expect(screen.getByRole('progressbar')).toBeDefined());
+    await startIas3(user);
     const choices = screen.getAllByRole('button').filter(b => b.className.includes('choice'));
     expect(choices.length).toBeGreaterThanOrEqual(2);
   });
@@ -75,8 +82,7 @@ describe('parcours utilisateur', () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
-    await user.click(screen.getByText('Urgence individuelle'));
-    await waitFor(() => screen.getByRole('progressbar'));
+    await startIas3(user);
     const choices = screen.getAllByRole('button').filter(b => b.className.includes('choice'));
     await user.click(choices[0]);
     await waitFor(() => {
@@ -89,8 +95,7 @@ describe('parcours utilisateur', () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
-    await user.click(screen.getByText('Urgence individuelle'));
-    await waitFor(() => screen.getByRole('progressbar'));
+    await startIas3(user);
     expect(screen.getByText('Poser le scope')).toBeDefined();
     expect(screen.queryByText('FC')).toBeNull();
     await user.click(screen.getByText('Poser le scope'));
@@ -247,24 +252,29 @@ describe('parcours utilisateur', () => {
     expect(Number(depth)).toBeLessThanOrEqual(3);
   });
 
-  it('ouvre les exercices pratiques et se replie sans WebGL', async () => {
+  it('masque les ateliers pratiques désactivés, partout', async () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
-    await user.click(screen.getByText('Exercices de placement'));
+    expect(screen.queryByRole('button', { name: /^Exercices$/ })).toBeNull();
+    expect(screen.queryByText('Exercices de placement')).toBeNull();
+    expect(screen.queryByText('Atelier pratique')).toBeNull();
+    expect(screen.queryByText(/Exercice garrot/)).toBeNull();
+    expect(screen.queryAllByRole('button', { name: /ouvrir l'exercice/ })).toHaveLength(0);
+  });
 
-    // Le module 3D est chargé paresseusement : il faut attendre.
-    await waitFor(() => expect(screen.getByText('Brancher un scope 3 brins')).toBeDefined(), {
-      timeout: 5000,
-    });
-    await user.click(screen.getByText('Brancher un scope 3 brins'));
-
-    // jsdom ne fournit pas de contexte WebGL : c'est exactement la
-    // situation d'un appareil sans 3D. L'exercice doit se replier sur
-    // les repères textuels, jamais planter ni afficher un cadre vide.
-    await waitFor(() => expect(screen.getByText(/Visualisation 3D indisponible/)).toBeDefined());
-    expect(screen.getByText(/Sous la clavicule droite/)).toBeDefined();
-    expect(screen.getByText(/Flanc gauche/)).toBeDefined();
+  it('ouvre un cas IAS 3 sur son contexte clinique, illustration comprise si affectée', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Urgence individuelle'));
+    await waitFor(() => screen.getByText('Engager'));
+    // Le contexte (lieu, heure, témoins) précède la première question.
+    expect(screen.getByText(/Prise en charge ·/)).toBeDefined();
+    expect(document.querySelector('.briefing__desc')!.textContent!.length).toBeGreaterThan(40);
+    expect(screen.queryByRole('progressbar')).toBeNull();
+    const img = document.querySelector('.briefing__scene img');
+    if (img) expect(img.getAttribute('alt')).toBeTruthy();
   });
 
   it('affiche la famille et le niveau cognitif sur la carte', async () => {
@@ -286,8 +296,7 @@ describe('parcours utilisateur', () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
-    await user.click(screen.getByText('Urgence individuelle'));
-    await waitFor(() => screen.getByRole('progressbar'));
+    await startIas3(user);
 
     // Répondre à toutes les questions jusqu'au débriefing.
     for (let i = 0; i < 30; i++) {
@@ -367,8 +376,7 @@ describe('parcours utilisateur', () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
-    await user.click(screen.getByText('Urgence individuelle'));
-    await waitFor(() => screen.getByRole('progressbar'));
+    await startIas3(user);
 
     const first = screen
       .getAllByRole('button')
@@ -390,20 +398,6 @@ describe('parcours utilisateur', () => {
       '.triage-band__seg[data-state="correct"], .triage-band__seg[data-state="wrong"]'
     );
     expect(answered).toHaveLength(1);
-  });
-
-  it('le mannequin n’ouvre que des exercices qui existent', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await pickLevel(user);
-
-    const regions = screen.getAllByRole('button', { name: /ouvrir l'exercice/ });
-    expect(regions).toHaveLength(2);
-
-    await user.click(screen.getByRole('button', { name: /Cuisse — ouvrir l'exercice Garrot/ }));
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'Poser un garrot' })).toBeDefined(), {
-      timeout: 5000,
-    });
   });
 
   it('filtre les cartes par niveau', async () => {

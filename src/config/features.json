@@ -1,0 +1,4 @@
+{
+  "$comment": "Fonctionnalités activables. practice : ateliers 3D (scope 3 brins, garrot), désactivés en attendant la relecture de la calibration par un instructeur. Lu par l'application ET par vite.config.ts (précache du mannequin).",
+  "practice": false
+}

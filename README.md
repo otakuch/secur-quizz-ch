@@ -143,7 +143,15 @@ En IAS 3, l'interface le dit explicitement (« Aide facultative », bouton secon
 
 Le rapprochement repose sur `patientRef`, extrait de l'énoncé à la migration. Non identifié → `null`, et la comparaison est simplement désactivée : mieux vaut aucune tendance qu'un rapprochement entre deux patients différents.
 
-## 🖐 Exercices pratiques 3D (niveau secouriste)
+## 🖼 Illustrations de cas
+
+Chaque cas s'ouvre sur son contexte (lieu, heure, témoins), illustré quand une image concordante existe. Les illustrations sont générées par IA, marquées « Illustration », et affectées dans `content/illustrations.json` selon un critère explicite : jamais d'image qui contredise un élément utile à la décision. Détail et images écartées : `docs/design/ASSETS.md`.
+
+Correction au passage : le contexte des cas IAS 3 n'était **jamais affiché** — le cas s'ouvrait directement sur « l'homme est conscient, pâle, sudorifère », sans dire où ni ce que rapportaient les témoins.
+
+## 🖐 Exercices pratiques 3D (désactivés)
+
+> **Module désactivé** (`src/config/features.json` → `"practice": false`) en attendant la relecture de la calibration par un instructeur. Il disparaît de la navigation, du tableau de bord et des accès rapides ; three.js et le mannequin ne sont plus ni téléchargés ni précachés. Le code reste en place et testé (`tests/practice-disabled.test.tsx`, `tests/anatomy.test.ts`) : passer la valeur à `true` le réactive.
 
 Deux gestes du programme ne se testent pas honnêtement par QCM : **poser un garrot** et **brancher un scope 3 brins**. Ils consistent à choisir un endroit sur un corps, pas une phrase dans une liste. Ils ont donc leur propre format, sur un modèle 3D orientable.
 

@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "note": "Les références IAS3-01 et CAT-01 à CAT-03 désignent les questions du prototype HTML, non des identifiants vérifiés du corpus final. Affectation réelle aux cas : content/illustrations.json.",
+  "images": [
+    {
+      "id": "ias3-demo-01-douleur-thoracique",
+      "demoReferences": [
+        "IAS3-DEMO-01"
+      ],
+      "title": "Douleur thoracique",
+      "alt": "Homme adulte assis, une main sur la poitrine, face à une secouriste.",
+      "variants": [
+        {
+          "path": "assets/secur-quiz/cases/ias3-demo-01-douleur-thoracique-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 11168,
+          "sha256": "d59e4cab580522dce66fec447479ffd3b9ee3934ec90bcf95bb6eca41162c425"
+        },
+        {
+          "path": "assets/secur-quiz/cases/ias3-demo-01-douleur-thoracique-800.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 31064,
+          "sha256": "3e121bbf6c62b11992698ae219a5e838f9882ccd5be28f462f2721702d0cbb97"
+        }
+      ],
+      "status": "illustration IA à relire; non clinique"
+    },
+    {
+      "id": "cat-demo-01-collision-multiple",
+      "demoReferences": [
+        "CAT-DEMO-01",
+        "CAT-01"
+      ],
+      "title": "Collision multiple",
+      "alt": "Autocar et véhicule léger accidentés, équipes de secours sur une route alpine.",
+      "variants": [
+        {
+          "path": "assets/secur-quiz/cases/cat-demo-01-collision-multiple-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 22058,
+          "sha256": "bbc458ea75f1630335138c0c27505c9261c20a29fc4571d7325e4fe01dfa3d6e"
+        },
+        {
+          "path": "assets/secur-quiz/cases/cat-demo-01-collision-multiple-800.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 72982,
+          "sha256": "72acc46eceef46a6aa49bf4faa96ff7b12aa306a18ded2e2bb447a8759493681"
+        }
+      ],
+      "status": "illustration IA à relire; non clinique"
+    },
+    {
+      "id": "ias3-demo-hemorragie-jambe",
+      "demoReferences": [
+        "IAS3-01"
+      ],
+      "title": "Hémorragie de la jambe",
+      "alt": "Homme assis présentant un saignement visible sur le pantalon, secouriste à proximité.",
+      "variants": [
+        {
+          "path": "assets/secur-quiz/cases/ias3-demo-hemorragie-jambe-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 18782,
+          "sha256": "e75b9a8dc3bec3f0b94c96296a5872e5f803b439ee86c9382a2c239d7add3bff"
+        },
+        {
+          "path": "assets/secur-quiz/cases/ias3-demo-hemorragie-jambe-800.webp",
+          "width": 800,
+          "height": 451,
+          "bytes": 53250,
+          "sha256": "066eda8340e0fb84e8f53bd8b44fee8b71540c031c31f63b8a8eb63e0c27fed8"
+        }
+      ],
+      "status": "illustration IA à relire; non clinique"
+    },
+    {
+      "id": "cat-demo-pma",
+      "demoReferences": [
+        "CAT-02",
+        "CAT-03"
+      ],
+      "title": "Accueil et réévaluation au PMA",
+      "alt": "Patient couvert d’une couverture de survie à l’entrée d’une tente de secours.",
+      "variants": [
+        {
+          "path": "assets/secur-quiz/cases/cat-demo-pma-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 18880,
+          "sha256": "dd3f320f029c220360e2852a9883157858006df767fc178b970e1d5ce87d9cfd"
+        },
+        {
+          "path": "assets/secur-quiz/cases/cat-demo-pma-800.webp",
+          "width": 800,
+          "height": 451,
+          "bytes": 54402,
+          "sha256": "3be2dd343d405099a87d41b6baa05ab41352ed5478e6a3d395e7b7c086347064"
+        }
+      ],
+      "status": "illustration IA à relire; non clinique"
+    }
+  ],
+  "source": "SECUR_QUIZ_Illustrations_Cas_Demo.zip (décembre 2026)"
+}

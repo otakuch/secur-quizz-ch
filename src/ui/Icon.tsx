@@ -1,4 +1,5 @@
 import { asset, PHOTOS, photoSources, type IconName, type PhotoName } from './assets';
+import { caseImageSources, type CaseImage } from '../content/illustrations';
 
 /**
  * Pictogramme du sprite local.
@@ -63,6 +64,41 @@ export function Photo({
         decoding="async"
       />
       {/* Les photos sont générées : le dire évite qu'on y lise une doctrine. */}
+      <figcaption className="sq-photo-note">Illustration</figcaption>
+    </figure>
+  );
+}
+
+/**
+ * Illustration de cas. Même contrat que `Photo` (400/800 px, place réservée,
+ * mention « Illustration ») : l'image situe une scène, elle ne documente ni
+ * le lieu exact ni le geste attendu.
+ */
+export function CaseFigure({
+  image,
+  sizes,
+  eager = false,
+  className,
+}: {
+  image: CaseImage;
+  sizes: string;
+  eager?: boolean;
+  className?: string;
+}) {
+  const { src, srcSet } = caseImageSources(image.id);
+  return (
+    <figure className={className ? `sq-photo-frame ${className}` : 'sq-photo-frame'}>
+      <img
+        className="sq-photo"
+        src={src}
+        srcSet={srcSet}
+        sizes={sizes}
+        width={image.width}
+        height={image.height}
+        alt={image.alt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
       <figcaption className="sq-photo-note">Illustration</figcaption>
     </figure>
   );

@@ -639,6 +639,35 @@ h3 {
   }
 }
 
+/* Ateliers pratiques désactivés : pas de colonne anatomique vide. */
+.sq-dashboard[data-practice='off'] {
+  grid-template-areas:
+    'session'
+    'modules'
+    'quick';
+}
+@media (min-width: 768px) {
+  .sq-dashboard[data-practice='off'] {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-areas:
+      'modules session'
+      'modules quick';
+    grid-template-rows: auto 1fr;
+  }
+}
+
+/* Illustrations de cas : briefing et bascule au PMA. */
+/* Sélecteurs doublés : .sq-photo-frame (plus bas) remet la marge à zéro. */
+.briefing .briefing__scene {
+  margin-block: var(--sq-space-4);
+}
+.quiz .quiz__scene {
+  margin-bottom: var(--sq-space-4);
+}
+.quiz__scene .sq-photo {
+  aspect-ratio: 21 / 9;
+}
+
 .sq-session__mode {
   font-size: 0.78rem;
   font-weight: 600;

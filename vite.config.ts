@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+import features from './src/config/features.json';
 
 // SINGLEFILE=1 produit une démo autonome, ouvrable sans serveur.
 const singleFile = process.env.SINGLEFILE === '1';
@@ -13,6 +14,11 @@ export default defineConfig({
   // Base relative : le même build fonctionne à la racine d'un domaine et
   // dans le sous-répertoire GitHub Pages (/secur-quizz-ch/).
   base: './',
+  // Interrupteurs de fonctionnalités, remplacés par des littéraux : le code
+  // d'un module désactivé est éliminé du bundle.
+  define: {
+    __FEATURE_PRACTICE__: JSON.stringify(features.practice === true),
+  },
   plugins: [
     react(),
     ...(singleFile
@@ -31,9 +37,12 @@ export default defineConfig({
               // graphiques compris : l'application doit rester complète en
               // tunnel, en montagne ou en sous-sol. Le manifest est ajouté
               // par le plugin lui-même : pas de « webmanifest » ici.
-              // Le mannequin anatomique (GLB, ~0,5 Mo) aussi : sans lui,
-              // l'atelier retombe sur la silhouette procédurale.
-              globPatterns: ['**/*.{js,css,html,woff2,svg,webp,png,glb}'],
+              // Le mannequin anatomique (GLB, ~0,4 Mo) seulement si les
+              // ateliers pratiques sont actifs : inutile de le faire
+              // télécharger à tous pour un module masqué.
+              globPatterns: [
+                `**/*.{js,css,html,woff2,svg,webp,png${features.practice === true ? ',glb' : ''}}`,
+              ],
               // Seuls les fichiers émis et hachés par Vite (assets/nom-HASH.ext,
               // à plat) sont immuables. Le pack graphique vit lui aussi sous
               // assets/, mais avec des noms fixes : sans cette règle, ses

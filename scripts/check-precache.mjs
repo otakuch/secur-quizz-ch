@@ -58,10 +58,22 @@ const REQUIRED = [
   'assets/secur-quiz/anatomy/mannequin-front.svg',
   'assets/secur-quiz/flashcards/frame-front.svg',
   'assets/secur-quiz/monitor/grid.svg',
-  'models/practice/mannequin.glb',
   'assets/secur-quiz/pwa/icon-192.png',
   'assets/secur-quiz/pwa/icon-512-maskable.png',
 ];
+// Illustrations de cas affectées : un briefing hors ligne sans son image
+// afficherait un cadre vide.
+const illustrations = JSON.parse(fs.readFileSync('content/illustrations.json', 'utf8'));
+for (const moments of Object.values(illustrations.cases)) {
+  for (const id of Object.values(moments)) {
+    for (const w of [400, 800]) REQUIRED.push(`assets/secur-quiz/cases/${id}-${w}.webp`);
+  }
+}
+// Le mannequin 3D suit l'interrupteur des ateliers pratiques.
+const features = JSON.parse(fs.readFileSync('src/config/features.json', 'utf8'));
+const glb = 'models/practice/mannequin.glb';
+if (features.practice === true) REQUIRED.push(glb);
+else if (seen.has(glb)) errors.push(`${glb} précaché alors que les ateliers sont désactivés`);
 for (const r of REQUIRED) if (!seen.has(r)) errors.push(`absent du précache : ${r}`);
 if (!entries.some((e) => /\.woff2$/.test(e.url))) errors.push('aucune police dans le précache');
 
