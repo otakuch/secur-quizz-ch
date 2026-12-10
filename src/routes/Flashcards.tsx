@@ -49,6 +49,7 @@ export function Flashcards({
   initialDomain?: string | null;
 }) {
   const [cases, setCases] = useState<Case[] | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode | 'tous'>('tous');
   const [domain, setDomain] = useState<string | null>(initialDomain);
   const [deck, setDeck] = useState<DeckState | null>(null);
@@ -77,9 +78,16 @@ export function Flashcards({
       caseIndex
         .filter((c) => c.status === 'published')
         .map((c) => loadCase(c.mode, c.id))
-    ).then((loaded) => {
-      if (!cancelled) setCases(loaded);
-    });
+    ).then(
+      (loaded) => {
+        if (!cancelled) setCases(loaded);
+      },
+      // Un seul scénario manquant suffisait à bloquer l'écran sur
+      // « Chargement du corpus… », sans message ni issue.
+      (e: unknown) => {
+        if (!cancelled) setLoadError(e instanceof Error ? e.message : 'Chargement impossible.');
+      }
+    );
     return () => {
       cancelled = true;
     };
@@ -128,6 +136,25 @@ export function Flashcards({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
+
+  if (loadError) {
+    return (
+      <main className="sq-page">
+        <p className="sq-eyebrow">Révision · cartes</p>
+        <p role="alert" className="sq-note sq-note--error">
+          Les cartes de révision n'ont pas pu être chargées. {loadError}
+        </p>
+        <div className="actions">
+          <button className="sq-btn sq-btn--primary" onClick={() => window.location.reload()}>
+            Recharger la page
+          </button>
+          <button className="sq-btn sq-btn--ghost" onClick={onExit}>
+            Retour
+          </button>
+        </div>
+      </main>
+    );
+  }
 
   if (!cases) {
     return (

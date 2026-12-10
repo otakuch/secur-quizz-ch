@@ -11,6 +11,35 @@ const modules = import.meta.glob<{ default: unknown }>('../../content/*/*.json')
 
 const cache = new Map<string, Case>();
 
+/** Un scénario n'a pas pu être téléchargé (réseau coupé, version périmée). */
+export class ContentLoadError extends Error {
+  constructor(
+    readonly caseId: string,
+    readonly cause?: unknown
+  ) {
+    super(
+      "Le contenu n'a pas pu être chargé. Vérifiez la connexion, puis rechargez la page."
+    );
+    this.name = 'ContentLoadError';
+  }
+}
+
+const RELOAD_KEY = 'sq_reload_at';
+
+/** Recharge la page, au plus une fois par minute. Renvoie true si le rechargement est lancé. */
+function reloadOnce(): boolean {
+  if (typeof window === 'undefined' || !navigator.onLine) return false;
+  try {
+    const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? 0);
+    if (Date.now() - last < 60_000) return false;
+    sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+  } catch {
+    return false;
+  }
+  window.location.reload();
+  return true;
+}
+
 export async function loadCase(mode: Mode, id: string): Promise<Case> {
   const cached = cache.get(id);
   if (cached) return cached;
@@ -19,7 +48,18 @@ export async function loadCase(mode: Mode, id: string): Promise<Case> {
   const loader = modules[path];
   if (!loader) throw new Error(`Scénario introuvable : ${id}`);
 
-  const parsed = CaseSchema.parse((await loader()).default);
+  let raw: unknown;
+  try {
+    raw = (await loader()).default;
+  } catch (cause) {
+    // Le fichier du scénario n'a pas pu être récupéré. Cause la plus
+    // fréquente : une page ouverte avant une mise en ligne, qui demande des
+    // fichiers que le serveur ne publie plus. Un rechargement suffit ; il
+    // n'est tenté qu'une fois par minute, pour ne jamais boucler hors ligne.
+    if (reloadOnce()) await new Promise(() => {});
+    throw new ContentLoadError(id, cause);
+  }
+  const parsed = CaseSchema.parse(raw);
   cache.set(id, parsed);
   return parsed;
 }

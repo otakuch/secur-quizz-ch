@@ -294,7 +294,12 @@ function Board({
   // Le cas de la séance, retrouvé par le même tirage que celui des participants.
   useEffect(() => {
     let alive = true;
-    drawCase(params.mode, params.seed, [], params.level).then((c) => alive && setKase(c));
+    // En cas d'échec, le tableau reste utilisable : il compare les codes sans
+    // afficher le libellé des questions.
+    drawCase(params.mode, params.seed, [], params.level).then(
+      (c) => alive && setKase(c),
+      () => undefined
+    );
     return () => {
       alive = false;
     };
