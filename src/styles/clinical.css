@@ -1162,6 +1162,17 @@ h3 {
 .verdict__naca {
   border-radius: 6px;
 }
+.verdict__subhead {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--sq-success);
+}
+.verdict__ref {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--sq-text-secondary);
+}
 
 /* Progression : états pédagogiques */
 .triage-band {
@@ -1584,4 +1595,7 @@ h3 {
 .sq-seance-join > .sq-panel__title,
 .sq-resultcode > .sq-panel__title {
   margin-bottom: 12px;
+}
+.verdict > p {
+  white-space: pre-line;
 }

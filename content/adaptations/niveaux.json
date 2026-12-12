@@ -41,6 +41,16 @@
       "question": "IAS3-01-Q02",
       "from": "Signaler le traitement anticoagulant",
       "to": "Signaler le traitement antiagrégant"
+    },
+    {
+      "question": "IAS3-07-Q04",
+      "from": "Les soins médicaux sont prioritaires.",
+      "to": "Soins d'abord : la police l'entendra une fois son état stabilisé"
+    },
+    {
+      "question": "IAS3-07-Q04",
+      "from": "Informer la police qu'elle peut interroger le patient une fois médicalement autorisé, pas pendant les soins.\n\n✅ Les soins primés sur l'enquête.",
+      "to": "Les soins passent avant l'enquête : on indique à la police que le patient pourra être entendu une fois son état stabilisé, pas pendant les soins.\n\n✅"
     }
   ],
   "variants": [

@@ -864,7 +864,19 @@ function Quiz({
                 {verdict ? 'Conduite adaptée' : 'Conduite à revoir'}
               </p>
               <p>{verdict ? q.feedback.correct : q.feedback.incorrect}</p>
+              {/* Après une erreur, on ne montrait que ce qui n'allait pas :
+                  la justification de la bonne conduite (souvent le cœur de
+                  la réponse, déplacé là lors du rééquilibrage des
+                  propositions) restait invisible, et la bonne réponse
+                  paraissait arbitraire. */}
+              {!verdict && q.feedback.correct && (
+                <>
+                  <p className="verdict__subhead">Ce qui était attendu</p>
+                  <p>{q.feedback.correct}</p>
+                </>
+              )}
               {q.feedback.naca && <p className="verdict__naca">{q.feedback.naca}</p>}
+              <p className="verdict__ref">Réf. {q.id}</p>
               <div className="actions">
                 <button className="sq-btn sq-btn--primary" onClick={onNext} autoFocus>
                   {presented.isLast ? 'Voir le débriefing' : 'Question suivante'}
