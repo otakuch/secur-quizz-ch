@@ -10,7 +10,8 @@
  *
  *   publish      cas à servir (contenu récupéré relu pour le niveau secouriste)
  *   levels       niveaux imposés à une question existante
- *   corrections  remplacements de texte ciblés (coquilles du legacy)
+ *   corrections  remplacements de texte ciblés (coquilles du legacy, réponses
+ *                discutables) : énoncé, propositions et textes de correction
  *   additions    questions nouvelles (content/adaptations/*.json, clé
  *                « additions »), insérées avant une question donnée ou en
  *                fin de cas
@@ -101,7 +102,15 @@ for (const fix of spec.corrections ?? []) {
     fail(`correction : question inconnue ${fix.question}`);
     continue;
   }
-  const targets = [hit.q, ...hit.q.choices];
+  // Énoncé, propositions, puis textes de correction.
+  const fb = hit.q.feedback;
+  const targets = [
+    hit.q,
+    ...hit.q.choices,
+    ...['correct', 'incorrect']
+      .filter((k) => typeof fb[k] === 'string')
+      .map((k) => ({ get text() { return fb[k]; }, set text(v) { fb[k] = v; } })),
+  ];
   const holder = targets.find((t) => t.text.includes(fix.from));
   if (holder) {
     holder.text = holder.text.replace(fix.from, fix.to);

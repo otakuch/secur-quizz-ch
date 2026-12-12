@@ -216,7 +216,7 @@
       "choices": [
         {
           "id": "IAS3-07-Q04-C1",
-          "text": "Les soins médicaux sont prioritaires.",
+          "text": "Soins d'abord : la police l'entendra une fois son état stabilisé",
           "correct": true
         },
         {
@@ -231,7 +231,7 @@
         }
       ],
       "feedback": {
-        "correct": "Informer la police qu'elle peut interroger le patient une fois médicalement autorisé, pas pendant les soins.\n\n✅ Les soins primés sur l'enquête. Le secret médical protège les informations confiées dans le cadre des soins. La police peut être informée que le patient sera disponible pour audition après stabilisation médicale.",
+        "correct": "Les soins passent avant l'enquête : on indique à la police que le patient pourra être entendu une fois son état stabilisé, pas pendant les soins.\n\n✅ Le secret médical protège les informations confiées dans le cadre des soins. La police peut être informée que le patient sera disponible pour audition après stabilisation médicale.",
         "incorrect": "❌ Interrompre les soins pour une audition policière viole l'éthique médicale et met en danger le patient. Le secret médical ne couvre pas l'identité du patient (déjà connue) mais les informations de santé.",
         "naca": "NACA IV"
       },

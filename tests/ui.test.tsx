@@ -266,6 +266,7 @@ describe('parcours utilisateur', () => {
     await user.click(screen.getByText('Cartes'));
     await waitFor(() => expect(screen.getByText(/Restituer, pas reconnaître/)).toBeDefined());
 
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
     await user.click(screen.getByRole('button', { name: /Commencer/ }));
     await waitFor(() => expect(screen.getByText('Retourner la carte')).toBeDefined());
 
@@ -289,12 +290,36 @@ describe('parcours utilisateur', () => {
     expect(screen.getByRole('button', { name: /Acquis/ })).toBeDefined();
   });
 
+  it('révision : un thème est à choisir, et chaque carte rappelle la situation du scénario', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Cartes'));
+    const startBtn = await screen.findByRole('button', { name: /Commencer/ });
+    // Sans thème choisi, pas de paquet : c'était le mélange par défaut qui
+    // déroutait les premiers testeurs.
+    expect((startBtn as HTMLButtonElement).disabled).toBe(true);
+    const theme = screen
+      .getAllByRole('button')
+      .find((b) => b.classList.contains('fc-theme') && !b.classList.contains('fc-theme--all'))!;
+    await user.click(theme);
+    expect(theme.getAttribute('aria-pressed')).toBe('true');
+    expect((startBtn as HTMLButtonElement).disabled).toBe(false);
+    await user.click(startBtn);
+    await waitFor(() => screen.getByText('Retourner la carte'));
+    const situation = document.querySelector('.card-flip__face--front .card__situation');
+    expect(situation?.querySelector('.card__face-title')?.textContent).toBe('Situation');
+    expect(situation?.querySelector('.card__situation-text')?.textContent?.length).toBeGreaterThan(0);
+    expect(document.querySelector('.card-flip__face--back .card__ref-id')?.textContent).toMatch(/^Réf\. (IAS3|CAT)-/);
+  });
+
   it('relance l’animation à chaque retournement', async () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
     await user.click(screen.getByText('Cartes'));
     await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
     await user.click(screen.getByRole('button', { name: /Commencer/ }));
     await waitFor(() => screen.getByText('Retourner la carte'));
 
@@ -322,6 +347,7 @@ describe('parcours utilisateur', () => {
     await pickLevel(user);
     await user.click(screen.getByText('Cartes'));
     await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
     await user.click(screen.getByRole('button', { name: /Commencer/ }));
     await waitFor(() => screen.getByText('Retourner la carte'));
 
@@ -367,6 +393,7 @@ describe('parcours utilisateur', () => {
     await pickLevel(user);
     await user.click(screen.getByText('Cartes'));
     await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
     await user.click(screen.getByRole('button', { name: /Commencer/ }));
     await waitFor(() => screen.getByText('Retourner la carte'));
 
@@ -417,6 +444,7 @@ describe('parcours utilisateur', () => {
     await pickLevel(user);
     await user.click(screen.getByText('Cartes'));
     await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
     await user.click(screen.getByRole('button', { name: /Commencer/ }));
     await waitFor(() => screen.getByText('Retourner la carte'));
 
@@ -434,6 +462,7 @@ describe('parcours utilisateur', () => {
     await pickLevel(user);
     await user.click(screen.getByText('Cartes'));
     await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
     await user.click(screen.getByRole('button', { name: /Commencer/ }));
     await waitFor(() => screen.getByText('Retourner la carte'));
 
@@ -489,16 +518,16 @@ describe('parcours utilisateur', () => {
     const first = render(<App />);
     await pickLevel(user, 'Secouriste');
     await user.click(screen.getByText('Cartes'));
-    await waitFor(() => screen.getByText(/carte.* pour ce filtre/));
-    const secouriste = screen.getByText(/carte.* pour ce filtre/).textContent!;
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
+    const secouriste = (await screen.findByText(/cartes? · /)).textContent!;
     first.unmount();
     localStorage.clear();
 
     render(<App />);
     await pickLevel(user, 'Professionnel');
     await user.click(screen.getByText('Cartes'));
-    await waitFor(() => screen.getByText(/carte.* pour ce filtre/));
-    const sante = screen.getByText(/carte.* pour ce filtre/).textContent!;
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
+    const sante = (await screen.findByText(/cartes? · /)).textContent!;
 
     const n = (s: string) => parseInt(s.match(/\d+/)![0], 10);
     expect(n(sante)).toBeGreaterThan(n(secouriste));
