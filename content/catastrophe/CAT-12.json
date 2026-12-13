@@ -2,7 +2,7 @@
   "id": "CAT-12",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Incident aérien — Aéroport de Genève-Cointrin",
+  "title": "Incident aérien : Aéroport de Genève-Cointrin",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -27,12 +27,12 @@
         },
         {
           "id": "CAT-12-Q01-C2",
-          "text": "Hypothermie des passagers — la priorité est de les couvrir avant tout.",
+          "text": "Hypothermie des passagers : la priorité est de les couvrir avant tout.",
           "correct": false
         },
         {
           "id": "CAT-12-Q01-C3",
-          "text": "Le feu est contrôlé par les pompiers — il n'y a plus de risque incendie.",
+          "text": "Le feu est contrôlé par les pompiers : il n'y a plus de risque incendie.",
           "correct": false
         }
       ],
@@ -76,12 +76,12 @@
         },
         {
           "id": "CAT-12-Q02-C4",
-          "text": "Examiner chaque passager systématiquement — une blessure cachée peut être mortelle",
+          "text": "Examiner chaque passager systématiquement : une blessure cachée peut être mortelle",
           "correct": false
         },
         {
           "id": "CAT-12-Q02-C5",
-          "text": "Concentrer toutes les ressources sur les blessés graves — ignorer les VERTS pour l'instant",
+          "text": "Concentrer toutes les ressources sur les blessés graves : ignorer les VERTS pour l'instant",
           "correct": false
         }
       ],
@@ -126,17 +126,17 @@
         },
         {
           "id": "CAT-12-Q03-C2",
-          "text": "Il marche = pas de fracture grave. Simple contusion — anti-inflammatoires et repos.",
+          "text": "Il marche = pas de fracture grave. Simple contusion : anti-inflammatoires et repos.",
           "correct": false
         },
         {
           "id": "CAT-12-Q03-C3",
-          "text": "Position allongée sur le dos et transport rapide — pas besoin d'immobilisation si fracture stable.",
+          "text": "Position allongée sur le dos et transport rapide : pas besoin d'immobilisation si fracture stable.",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Marche possible n'exclut pas une fracture stable. Immobilisation en axe tête-cou-tronc, matelas coquille, collier cervical. Éviter la rotation lombaire. Antalgie. Orientation radiologie rachis complet. Ne pas forcer la marche.\n\n✅ Une fracture-tassement vertébrale stable permet parfois la marche — ce n'est pas un indicateur d'absence de fracture. Immobilisation systématique de tout trauma axial (chute de hauteur > 3m ou choc direct rachis). Le matelas coquille vacuum immobilise le rachis en respectant la courbure naturelle. Antalgie obligatoire (douleur = mouvement antalgique = aggravation).",
+        "correct": "Marche possible n'exclut pas une fracture stable. Immobilisation en axe tête-cou-tronc, matelas coquille, collier cervical. Éviter la rotation lombaire. Antalgie. Orientation radiologie rachis complet. Ne pas forcer la marche.\n\n✅ Une fracture-tassement vertébrale stable permet parfois la marche : ce n'est pas un indicateur d'absence de fracture. Immobilisation systématique de tout trauma axial (chute de hauteur > 3m ou choc direct rachis). Le matelas coquille vacuum immobilise le rachis en respectant la courbure naturelle. Antalgie obligatoire (douleur = mouvement antalgique = aggravation).",
         "incorrect": "❌ La marche post-trauma n'exclut pas une fracture vertébrale. Un tassement L2 peut devenir instable si manipulé sans immobilisation. Le transport couché sur civière standard sans vacuum aggrave la lésion.",
         "naca": null
       },
@@ -164,18 +164,18 @@
         },
         {
           "id": "CAT-12-Q04-C2",
-          "text": "Le CARE Team gère les soins médicaux en parallèle des ambulances — double système de secours.",
+          "text": "Le CARE Team gère les soins médicaux en parallèle des ambulances : double système de secours.",
           "correct": false
         },
         {
           "id": "CAT-12-Q04-C3",
-          "text": "Le CARE Team ne s'active que si des décès sont confirmés — inutile pour les seuls blessés.",
+          "text": "Le CARE Team ne s'active que si des décès sont confirmés : inutile pour les seuls blessés.",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "✅ Le CARE Team (obligation IATA pour les compagnies après l'ATAP Act) est un service de soutien humanitaire non-médical. Il gère l'humain derrière le passager : familles en attente, perte des documents, soutien psychologique, hôtels. L'OFAC (Office Fédéral de l'Aviation Civile) coordonne l'enquête technique.",
-        "incorrect": "❌ Le CARE Team ne fait pas de soins médicaux — c'est un service psychosocial et logistique. Il s'active pour tout incident passagers significatif, pas seulement les décès.",
+        "incorrect": "❌ Le CARE Team ne fait pas de soins médicaux : c'est un service psychosocial et logistique. Il s'active pour tout incident passagers significatif, pas seulement les décès.",
         "naca": null
       },
       "domains": [
@@ -209,18 +209,18 @@
         },
         {
           "id": "CAT-12-Q05-C2",
-          "text": "La laisser dans la zone VERT — VERT = stable, pas de soins médicaux urgents, elle attendra.",
+          "text": "La laisser dans la zone VERT : VERT = stable, pas de soins médicaux urgents, elle attendra.",
           "correct": false
         },
         {
           "id": "CAT-12-Q05-C3",
-          "text": "Appeler la police pour gérer l'enfant non-accompagnée — ce n'est pas un rôle médical.",
+          "text": "Appeler la police pour gérer l'enfant non-accompagnée : ce n'est pas un rôle médical.",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Rester avec elle constamment, ne pas la laisser seule dans le chaos. Chercher son dossier UMNR (étiquette, documents bord) pour contacter la famille. Soins du genou avec douceur en lui expliquant chaque geste.\n\n✅ Un enfant non-accompagné en état de choc émotionnel nécessite une présence continue — la laisser seule dans un chaos de 170 personnes est une faute professionnelle. Le dossier UMNR (identification, contact famille) est dans les documents de bord récupérés par le personnel. Les soins physiques du genou sont secondaires à la sécurité émotionnelle.",
-        "incorrect": "❌ VERT médicalement ne signifie pas 'ignoré'. Un enfant seul et terrorisé est une urgence psychologique. La police n'a pas le rôle de soignant — elle peut identifier, mais pas soutenir émotionnellement.",
+        "correct": "Rester avec elle constamment, ne pas la laisser seule dans le chaos. Chercher son dossier UMNR (étiquette, documents bord) pour contacter la famille. Soins du genou avec douceur en lui expliquant chaque geste.\n\n✅ Un enfant non-accompagné en état de choc émotionnel nécessite une présence continue : la laisser seule dans un chaos de 170 personnes est une faute professionnelle. Le dossier UMNR (identification, contact famille) est dans les documents de bord récupérés par le personnel. Les soins physiques du genou sont secondaires à la sécurité émotionnelle.",
+        "incorrect": "❌ VERT médicalement ne signifie pas 'ignoré'. Un enfant seul et terrorisé est une urgence psychologique. La police n'a pas le rôle de soignant : elle peut identifier, mais pas soutenir émotionnellement.",
         "naca": null
       },
       "domains": [
@@ -527,7 +527,7 @@
       "choices": [
         {
           "id": "CAT-12-Q12-C1",
-          "text": "Garrot 5 à 7 cm au-dessus de la plaie, hors du coude, heure de pose notée — ROUGE",
+          "text": "Garrot 5 à 7 cm au-dessus de la plaie, hors du coude, heure de pose notée : ROUGE",
           "correct": true
         },
         {

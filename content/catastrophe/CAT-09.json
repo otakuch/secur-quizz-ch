@@ -2,7 +2,7 @@
   "id": "CAT-09",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Séisme Mw 5.8 — Sierre, Valais",
+  "title": "Séisme Mw 5.8 : Sierre, Valais",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -10,7 +10,7 @@
     "time": "T0 + 12 min",
     "weather": "Matin, 8°C, ciel couvert, sol gelé",
     "incident": "Séisme de magnitude 5.8 à 08h15. Épicentre sous Sierre. Deux immeubles résidentiels effondrés partiellement. Ruptures de canalisations de gaz signalées. Pannes électriques généralisées.",
-    "estimatedVictims": "Inconnu — appels multiples de victimes sous les décombres. Estimations : 30-80 personnes.",
+    "estimatedVictims": "Inconnu : appels multiples de victimes sous les décombres. Estimations : 30-80 personnes.",
     "description": "Le plan ORCA Valais est activé. Les équipes SAR (Search and Rescue) de Sion sont en route (ETA 25 min). La topographie alpine complique les accès. Répliques possibles. Risque d'effondrement secondaire des bâtiments fragilisés."
   },
   "questions": [
@@ -27,12 +27,12 @@
         },
         {
           "id": "CAT-09-Q01-C2",
-          "text": "Entrer immédiatement pour extraire les victimes accessibles — chaque minute compte.",
+          "text": "Entrer immédiatement pour extraire les victimes accessibles : chaque minute compte.",
           "correct": false
         },
         {
           "id": "CAT-09-Q01-C3",
-          "text": "Entrer avec une lampe de poche et des cordes — avec prudence, c'est sécurisable.",
+          "text": "Entrer avec une lampe de poche et des cordes : avec prudence, c'est sécurisable.",
           "correct": false
         }
       ],
@@ -78,18 +78,18 @@
         },
         {
           "id": "CAT-09-Q02-C2",
-          "text": "Hématurie traumatique — signe de rupture vésicale, surveiller sans urgence immédiate.",
+          "text": "Hématurie traumatique : signe de rupture vésicale, surveiller sans urgence immédiate.",
           "correct": false
         },
         {
           "id": "CAT-09-Q02-C3",
-          "text": "Déshydratation post-compression — remplissage standard 500 mL et observer.",
+          "text": "Déshydratation post-compression : remplissage standard 500 mL et observer.",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "La myoglobine libérée des muscles comprimés obstrue les tubules rénaux = IRA aiguë. Remplissage intensif immédiat (NaCl 0.9% ou Ringer Lactate 1-2L/h) AVANT la libération complète si possible. Scope ECG (hyperkaliémie = FV imminente). Hospitalisation urgente néphro/dialyse.\n\n✅ Crush syndrome = urgence vitale après compression prolongée. Myoglobine = pigment musculaire → urines brun-thé. Hyperkaliémie mortelle libérée des cellules détruites (FV sur ECG). Remplissage agressif AVANT libération complète dilue la myoglobine. Alcalinisation des urines (bicarbonate) si disponible. Dialyse urgente si anurie persistante.",
-        "incorrect": "❌ Urines 'thé foncé' après compression longue = rhabdomyolyse, pas hématurie simple. Standard 500 mL est insuffisant — il faut 1-2L/h pour prévenir l'IRA.",
+        "incorrect": "❌ Urines 'thé foncé' après compression longue = rhabdomyolyse, pas hématurie simple. Standard 500 mL est insuffisant : il faut 1-2L/h pour prévenir l'IRA.",
         "naca": null
       },
       "domains": [
@@ -116,18 +116,18 @@
         },
         {
           "id": "CAT-09-Q03-C2",
-          "text": "Continuer les soins — une réplique 4.2 est mineure et ne menace pas la zone extérieure.",
+          "text": "Continuer les soins : une réplique 4.2 est mineure et ne menace pas la zone extérieure.",
           "correct": false
         },
         {
           "id": "CAT-09-Q03-C3",
-          "text": "Se réfugier dans l'ambulance — elle résiste aux tremblements.",
+          "text": "Se réfugier dans l'ambulance : elle résiste aux tremblements.",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "Éloigner de tout mur ou structure. Attendre la fin de la réplique avant de reprendre les soins. Réévaluer la stabilité des bâtiments environnants. Pré-alerter le PMA de possibles nouvelles victimes.\n\n✅ Lors de toute réplique, même mineure : protection au sol (loin des murs et objets), arrêt temporaire des soins (chute possible du secouriste = sur-accident), réévaluation structurelle post-réplique (des bâtiments apparemment stables peuvent s'effondrer sur une réplique). L'ambulance peut être renversée par une réplique forte.",
-        "incorrect": "❌ Une réplique 4.2 peut déstabiliser des structures déjà fragilisées. L'ambulance n'est pas un refuge sismique — elle peut se renverser ou être touchée par des débris.",
+        "incorrect": "❌ Une réplique 4.2 peut déstabiliser des structures déjà fragilisées. L'ambulance n'est pas un refuge sismique : elle peut se renverser ou être touchée par des débris.",
         "naca": null
       },
       "domains": [
@@ -169,12 +169,12 @@
         },
         {
           "id": "CAT-09-Q04-C5",
-          "text": "Les robots DARPA de recherche sous décombres — disponibles via la CEDU",
+          "text": "Les robots DARPA de recherche sous décombres : disponibles via la CEDU",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Rega, Air Zermatt/Air Glacier, SAR cantonaux et l'armée suisse (militaires de montagne formés SAR) sont les 4 ressources réelles disponibles. Les robots DARPA sont américains et non disponibles en Suisse via la CEDU (Commission Européenne de Droit d'Urgence — entité fictive).",
+        "correct": "Rega, Air Zermatt/Air Glacier, SAR cantonaux et l'armée suisse (militaires de montagne formés SAR) sont les 4 ressources réelles disponibles. Les robots DARPA sont américains et non disponibles en Suisse via la CEDU (Commission Européenne de Droit d'Urgence : entité fictive).",
         "incorrect": "Les robots DARPA n'existent pas en Suisse et la CEDU est fictive dans ce contexte. L'armée suisse dispose de brigades de montagne formées aux opérations SAR alpines.",
         "naca": null
       },
@@ -202,7 +202,7 @@
         },
         {
           "id": "CAT-09-Q05-C2",
-          "text": "Elle est vivante donc stable — la prise en charge standard suffit.",
+          "text": "Elle est vivante donc stable : la prise en charge standard suffit.",
           "correct": false
         },
         {
@@ -547,7 +547,7 @@
       "choices": [
         {
           "id": "CAT-09-Q14-C1",
-          "text": "L'hypothermie : isoler du sol, couvrir, abriter — elle aggrave saignements et pronostic",
+          "text": "L'hypothermie : isoler du sol, couvrir, abriter, elle aggrave saignements et pronostic",
           "correct": true
         },
         {
@@ -627,7 +627,7 @@
         },
         {
           "id": "CAT-09-Q06-C2",
-          "text": "Un seul hôpital par canton suffit pour n'importe quel IMV — le plan blanc couvre tout.",
+          "text": "Un seul hôpital par canton suffit pour n'importe quel IMV : le plan blanc couvre tout.",
           "correct": false
         },
         {

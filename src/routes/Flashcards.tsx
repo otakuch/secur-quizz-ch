@@ -272,7 +272,7 @@ export function Flashcards({
         <p style={{ fontSize: 'var(--step-1)', color: 'var(--ink-soft)' }}>
           {progress.struggled === 0
             ? 'Tout acquis du premier coup.'
-            : `${progress.struggled} carte${progress.struggled > 1 ? 's ont' : ' a'} demandé plusieurs passages — c'est la matière à retravailler.`}
+            : `${progress.struggled} carte${progress.struggled > 1 ? 's ont' : ' a'} demandé plusieurs passages : c'est la matière à retravailler.`}
         </p>
         <div className="actions">
           <button className="sq-btn sq-btn--primary" onClick={start}>
@@ -311,7 +311,8 @@ export function Flashcards({
       <main className="sq-page flashcard">
         <div className="quiz__status">
           <span className="tag tag--id">
-            {card.caseId} · {progress.remaining} restante{progress.remaining > 1 ? 's' : ''}
+            {card.caseId} · {progress.remaining} restante
+            {progress.remaining > 1 ? 's' : ''}
           </span>
           {card.domains.slice(0, 2).map((d) => (
             <span className="tag tag--phase" key={d}>

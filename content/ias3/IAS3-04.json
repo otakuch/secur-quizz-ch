@@ -2,7 +2,7 @@
   "id": "IAS3-04",
   "mode": "ias3",
   "status": "published",
-  "title": "Hypoglycémie sévère — Homme 44 ans",
+  "title": "Hypoglycémie sévère : homme de 44 ans",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -140,8 +140,8 @@
         }
       ],
       "feedback": {
-        "correct": "✅ GCS 10 = déglutition compromise. Gel gingival absorbe par la muqueuse sans déglutition — sécurisé. La VVP prépare la voie pour glucosé IV si dégradation. Jamais de voie orale sur GCS <12 sans évaluation de la déglutition.",
-        "incorrect": "❌ Donner à boire à un patient avec GCS 10 = risque d'inhalation. Attendre la perte de conscience aggrave l'hypoglycémie cérébrale — chaque minute compte.",
+        "correct": "✅ GCS 10 = déglutition compromise. Gel gingival absorbe par la muqueuse sans déglutition : sécurisé. La VVP prépare la voie pour glucosé IV si dégradation. Jamais de voie orale sur GCS <12 sans évaluation de la déglutition.",
+        "incorrect": "❌ Donner à boire à un patient avec GCS 10 = risque d'inhalation. Attendre la perte de conscience aggrave l'hypoglycémie cérébrale : chaque minute compte.",
         "naca": "NACA IV"
       },
       "domains": [],
@@ -276,7 +276,7 @@
       ],
       "feedback": {
         "correct": "✅ Une glycémie à 4,2 mmol/L reste à la limite, et le sucre rapide s'épuise vite : la récidive est fréquente, surtout sous insuline. Il mange un sucre lent, reste accompagné et ne conduit pas ; un avis médical est nécessaire.",
-        "incorrect": "❌ Conduire après une hypoglycémie avec troubles de la conscience met en danger le patient et les autres. Il peut refuser des soins, mais il doit être clairement informé du risque — et vous le documentez.",
+        "incorrect": "❌ Conduire après une hypoglycémie avec troubles de la conscience met en danger le patient et les autres. Il peut refuser des soins, mais il doit être clairement informé du risque : et vous le documentez.",
         "naca": "NACA III"
       },
       "domains": [],
@@ -325,7 +325,7 @@
         "naca": "NACA III"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv"
+        "alerte-et-transmission-du-bilan"
       ],
       "levels": [
         "secouriste",

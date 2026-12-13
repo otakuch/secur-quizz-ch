@@ -1,6 +1,64 @@
 {
   "$comment": "Adaptations au niveau secouriste IAS 3, appliquées par scripts/adapt-levels.mjs après content:migrate et content:balance. Référence du champ de compétence : Règlement IAS niveau 3 (144.ch). Toutes les variantes sont à relire par un instructeur (reviewed: false).",
   "reference": "https://www.144.ch/wp-content/uploads/2023/04/First-Aid-IVR-Doc.-30-Kursreglement-IVR-Stufe-3-f.pdf",
+  "titles": {
+    "IAS3-01": "Douleur thoracique : homme de 58 ans",
+    "IAS3-02": "Traumatisme crânien : cycliste de 34 ans",
+    "IAS3-03": "Asthme aigu grave : femme de 27 ans",
+    "IAS3-04": "Hypoglycémie sévère : homme de 44 ans",
+    "IAS3-05": "Noyade : enfant de 6 ans",
+    "IAS3-06": "Accident de moto contre un camion : homme de 31 ans",
+    "IAS3-07": "Intoxication aux opioïdes : homme de 29 ans",
+    "IAS3-08": "Brûlures : homme de 52 ans, incendie d'appartement",
+    "IAS3-A-R": "Accident de voiture : conducteur de 38 ans coincé",
+    "IAS3-B-R": "Malaise en réunion : homme de 64 ans",
+    "IAS3-C-R": "Urgences respiratoires : adulte asthmatique et enfant en détresse",
+    "IAS3-D-R": "Randonnée en montagne : trois urgences en fin de journée",
+    "CAT-10": "Naufrage CGN : Lac Léman, Lausanne-Ouchy"
+  },
+  "domains": {
+    "taxonomy": [
+      {
+        "id": "alerte-et-transmission-du-bilan",
+        "label": "Alerte et transmission du bilan"
+      }
+    ],
+    "excludeInMode": {
+      "ias3": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ]
+    },
+    "add": {
+      "IAS3-02-Q05": [
+        "alerte-et-transmission-du-bilan"
+      ],
+      "IAS3-05-Q05": [
+        "alerte-et-transmission-du-bilan"
+      ],
+      "IAS3-A-R-Q10": [
+        "alerte-et-transmission-du-bilan"
+      ],
+      "IAS3-A-R-Q15": [
+        "alerte-et-transmission-du-bilan"
+      ],
+      "IAS3-B-R-Q15": [
+        "alerte-et-transmission-du-bilan"
+      ],
+      "IAS3-04-Q04": [
+        "alerte-et-transmission-du-bilan"
+      ],
+      "IAS3-07-Q03": [
+        "alerte-et-transmission-du-bilan"
+      ],
+      "IAS3-07-Q05": [
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "IAS3-D-R-Q13": [
+        "ethique-medicale-et-consentement"
+      ]
+    }
+  },
   "publish": [
     "IAS3-A-R",
     "IAS3-B-R",

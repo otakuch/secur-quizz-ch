@@ -2,7 +2,7 @@
   "id": "CAT-01",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Carambolage car scolaire — Route du Grand-Saint-Bernard",
+  "title": "Carambolage car scolaire : Route du Grand-Saint-Bernard",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -27,7 +27,7 @@
         },
         {
           "id": "CAT-01-Q01-C2",
-          "text": "Appeler le nombre exact de blessés avant transmission — précision avant tout",
+          "text": "Appeler le nombre exact de blessés avant transmission : précision avant tout",
           "correct": false
         },
         {
@@ -38,7 +38,7 @@
       ],
       "feedback": {
         "correct": "✅ METHANE = outil de transmission IMV. La précision n'est pas possible à T0. L'estimation rapide et la demande de renforts adaptés sont plus importantes que l'exactitude. La centrale a besoin des infos pour déclencher le plan ORCA (Suisse).",
-        "incorrect": "❌ Attendre d'avoir toutes les informations = retarder les renforts. METHANE se transmet incomplet si nécessaire — le 'H' (ressources) et le 'E' (secours demandés) sont critiques pour déclencher le plan ORCA.",
+        "incorrect": "❌ Attendre d'avoir toutes les informations = retarder les renforts. METHANE se transmet incomplet si nécessaire : le 'H' (ressources) et le 'E' (secours demandés) sont critiques pour déclencher le plan ORCA.",
         "naca": null
       },
       "domains": [
@@ -70,12 +70,12 @@
         },
         {
           "id": "CAT-01-Q02-C3",
-          "text": "Ne pas entrer dans le car sans équipement de protection incendie — attendre les pompiers pour la zone chaude",
+          "text": "Ne pas entrer dans le car sans équipement de protection incendie : attendre les pompiers pour la zone chaude",
           "correct": true
         },
         {
           "id": "CAT-01-Q02-C4",
-          "text": "Entrer immédiatement dans le car pour traiter les victimes — l'urgence prime sur la sécurité personnelle",
+          "text": "Entrer immédiatement dans le car pour traiter les victimes : l'urgence prime sur la sécurité personnelle",
           "correct": false
         },
         {
@@ -155,17 +155,17 @@
       "choices": [
         {
           "id": "CAT-01-Q04-C1",
-          "text": "ROUGE — FR >30 + pouls filant + GCS altéré = détresse vitale immédiate",
+          "text": "ROUGE : FR >30 + pouls filant + GCS altéré = détresse vitale immédiate",
           "correct": true
         },
         {
           "id": "CAT-01-Q04-C2",
-          "text": "JAUNE — conscient, peut attendre",
+          "text": "JAUNE : conscient, peut attendre",
           "correct": false
         },
         {
           "id": "CAT-01-Q04-C3",
-          "text": "NOIR — trop instable pour survie",
+          "text": "NOIR : trop instable pour survie",
           "correct": false
         }
       ],
@@ -201,23 +201,23 @@
       "choices": [
         {
           "id": "CAT-01-Q05-C1",
-          "text": "NOIR — victime en apnée malgré libération des voies aériennes en IMV = non-prioritaire",
+          "text": "NOIR : victime en apnée malgré libération des voies aériennes en IMV = non-prioritaire",
           "correct": true
         },
         {
           "id": "CAT-01-Q05-C2",
-          "text": "ROUGE — commencer RCP immédiate",
+          "text": "ROUGE : commencer RCP immédiate",
           "correct": false
         },
         {
           "id": "CAT-01-Q05-C3",
-          "text": "JAUNE — inconscient mais peut se révéler",
+          "text": "JAUNE : inconscient mais peut se révéler",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "✅ En IMV avec ressources limitées : victime apnéique malgré libération des VAS = NOIR. La RCP monopolise 2 secouristes pour 1 victime à pronostic incertain quand d'autres ROUGE peuvent être sauvés. Décision difficile mais éthiquement défendable.",
-        "incorrect": "❌ En IMV, la RCP immédiate sur chaque arrêt est impossible — elle utiliserait toutes les ressources pour une victime. Le triage START classe cette victime NOIR. Cette décision sera réévaluée si renforts suffisants.",
+        "incorrect": "❌ En IMV, la RCP immédiate sur chaque arrêt est impossible : elle utiliserait toutes les ressources pour une victime. Le triage START classe cette victime NOIR. Cette décision sera réévaluée si renforts suffisants.",
         "naca": null
       },
       "domains": [
@@ -248,17 +248,17 @@
       "choices": [
         {
           "id": "CAT-01-Q06-C1",
-          "text": "VERT — victimes ambulatoires en IMV START. Les diriger vers zone froide sans examen individuel complet",
+          "text": "VERT : victimes ambulatoires en IMV START. Les diriger vers zone froide sans examen individuel complet",
           "correct": true
         },
         {
           "id": "CAT-01-Q06-C2",
-          "text": "Examiner chaque enfant individuellement malgré le nombre — les enfants peuvent masquer des lésions",
+          "text": "Examiner chaque enfant individuellement malgré le nombre : les enfants peuvent masquer des lésions",
           "correct": false
         },
         {
           "id": "CAT-01-Q06-C3",
-          "text": "Jaune — les enfants sont fragiles, prudence systématique",
+          "text": "Jaune : les enfants sont fragiles, prudence systématique",
           "correct": false
         }
       ],
@@ -331,7 +331,7 @@
         },
         {
           "id": "CAT-01-Q08-C2",
-          "text": "Interdire tout accès à la zone — les secouristes sont seuls responsables",
+          "text": "Interdire tout accès à la zone : les secouristes sont seuls responsables",
           "correct": false
         },
         {
@@ -388,17 +388,17 @@
         },
         {
           "id": "CAT-01-Q09-C4",
-          "text": "Commencer la réanimation sans fiche TRACER — la paperasse peut attendre",
+          "text": "Commencer la réanimation sans fiche TRACER : la paperasse peut attendre",
           "correct": false
         },
         {
           "id": "CAT-01-Q09-C5",
-          "text": "Attendre le médecin PMA avant d'initier tout soin — hors compétence IAS3",
+          "text": "Attendre le médecin PMA avant d'initier tout soin : hors compétence IAS3",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Excellent. TRACER + O₂/monitoring + VVP sont les 3 piliers d'accueil au PMA. La fiche TRACER est une exigence légalo-médicale — elle permet la traçabilité des soins et l'évacuation coordonnée.",
+        "correct": "Excellent. TRACER + O₂/monitoring + VVP sont les 3 piliers d'accueil au PMA. La fiche TRACER est une exigence légalo-médicale : elle permet la traçabilité des soins et l'évacuation coordonnée.",
         "incorrect": "Incomplet. Au PMA, toute action doit être tracée, l'O₂ et le monitoring sont immédiats, et la VVP prépare toute thérapeutique médicale. Ces 3 actions sont simultanées, pas séquentielles.",
         "naca": null
       },
@@ -449,7 +449,7 @@
         },
         {
           "id": "CAT-01-Q09-S-C4",
-          "text": "Commencer la réanimation sans fiche TRACER — la paperasse peut attendre",
+          "text": "Commencer la réanimation sans fiche TRACER : la paperasse peut attendre",
           "correct": false
         },
         {
@@ -477,7 +477,7 @@
     },
     {
       "id": "CAT-01-Q10",
-      "text": "Enfant A — choc hémorragique suspecté (trauma abdominal, abdomen tendu). Remplissage vasculaire ?",
+      "text": "Enfant A : choc hémorragique suspecté (trauma abdominal, abdomen tendu). Remplissage vasculaire ?",
       "phase": "pma",
       "multiSelect": false,
       "vitals": {
@@ -505,7 +505,7 @@
         },
         {
           "id": "CAT-01-Q10-C3",
-          "text": "Éviter tout remplissage — risque de dilution des facteurs coagulation",
+          "text": "Éviter tout remplissage : risque de dilution des facteurs coagulation",
           "correct": false
         }
       ],
@@ -527,7 +527,7 @@
     },
     {
       "id": "CAT-01-Q10-S",
-      "text": "Enfant A — choc hémorragique suspecté (traumatisme abdominal, ventre tendu), pouls à 144, TA 80/46. Que faites-vous en attendant le médecin ?",
+      "text": "Enfant A : choc hémorragique suspecté (traumatisme abdominal, ventre tendu), pouls à 144, TA 80/46. Que faites-vous en attendant le médecin ?",
       "phase": "pma",
       "multiSelect": false,
       "vitals": {
@@ -600,7 +600,7 @@
         },
         {
           "id": "CAT-01-Q11-C2",
-          "text": "Refroidir avec la neige disponible sur place — eau fraiche naturelle idéale",
+          "text": "Refroidir avec la neige disponible sur place : eau fraiche naturelle idéale",
           "correct": false
         },
         {
@@ -700,12 +700,12 @@
         },
         {
           "id": "CAT-01-Q12-C2",
-          "text": "Sédation légère (midazolam 2mg) pour calmer la crise — efficacité immédiate",
+          "text": "Sédation légère (midazolam 2mg) pour calmer la crise : efficacité immédiate",
           "correct": false
         },
         {
           "id": "CAT-01-Q12-C3",
-          "text": "Ignorer pour l'instant — les ROUGE sont prioritaires, elle est VERTE",
+          "text": "Ignorer pour l'instant : les ROUGE sont prioritaires, elle est VERTE",
           "correct": false
         }
       ],
@@ -727,7 +727,7 @@
     },
     {
       "id": "CAT-01-Q13",
-      "text": "Réévaluation Patient A (enfant) après 15 min : amélioration — TA 108/68, HR 88. Comment reclassez-vous ce patient ?",
+      "text": "Réévaluation Patient A (enfant) après 15 min : amélioration, TA 108/68, HR 88. Comment reclassez-vous ce patient ?",
       "phase": "pma",
       "multiSelect": false,
       "vitals": {
@@ -745,23 +745,23 @@
       "choices": [
         {
           "id": "CAT-01-Q13-C1",
-          "text": "Réévaluation triage : JAUNE si stable, aucune urgence vitale immédiate — modifier la fiche TRACER et réorganiser l'évacuation",
+          "text": "Réévaluation triage : JAUNE si stable, aucune urgence vitale immédiate, modifier la fiche TRACER et réorganiser l'évacuation",
           "correct": true
         },
         {
           "id": "CAT-01-Q13-C2",
-          "text": "Garder ROUGE — le triage initial ne change jamais",
+          "text": "Garder ROUGE : le triage initial ne change jamais",
           "correct": false
         },
         {
           "id": "CAT-01-Q13-C3",
-          "text": "Reclasser VERT si TA normalisée — évacuation non urgente",
+          "text": "Reclasser VERT si TA normalisée : évacuation non urgente",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "✅ Le triage est dynamique en IMV. Un patient stabilisé peut être reclassé. ROUGE → JAUNE = optimisation des ressources. La fiche TRACER documente l'évolution. L'évacuation est réorganisée selon la nouvelle priorité.",
-        "incorrect": "❌ Le triage fixe est une erreur. Un patient qui s'améliore libère des ressources ROUGE pour d'autres. Reclasser VERT trop tôt est prématuré — l'enfant a un trauma abdominal non encore exploré.",
+        "incorrect": "❌ Le triage fixe est une erreur. Un patient qui s'améliore libère des ressources ROUGE pour d'autres. Reclasser VERT trop tôt est prématuré : l'enfant a un trauma abdominal non encore exploré.",
         "naca": null
       },
       "domains": [
@@ -1055,12 +1055,12 @@
         },
         {
           "id": "CAT-01-Q15-C4",
-          "text": "Uniquement les noms et prénoms des victimes hospitalisées — les autres ne comptent pas",
+          "text": "Uniquement les noms et prénoms des victimes hospitalisées : les autres ne comptent pas",
           "correct": false
         },
         {
           "id": "CAT-01-Q15-C5",
-          "text": "Les erreurs de triage — usage interne uniquement, à exclure du rapport officiel",
+          "text": "Les erreurs de triage : usage interne uniquement, à exclure du rapport officiel",
           "correct": false
         }
       ],

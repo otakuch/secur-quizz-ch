@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { describe, it, expect, beforeAll, afterEach } from 'vitest';
-import { render, screen, waitFor, cleanup } from '@testing-library/react';
+import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
+import { render, screen, waitFor, cleanup, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../src/App';
 
@@ -541,5 +541,45 @@ describe('parcours utilisateur', () => {
     await waitFor(() => expect(screen.getByText('Engager')).toBeDefined());
     expect(screen.getByText(/Victimes estimées/i)).toBeDefined();
     expect(document.querySelector('.briefing__scene img')).not.toBeNull();
+  });
+
+  it('difficulté Expert : chronomètre, pas de moniteur d’aide, et temps écoulé compté faux', async () => {
+    localStorage.setItem('sq_difficulty', 'expert');
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      render(<App />);
+      await pickLevel(user);
+      await user.click(screen.getByText('Urgence individuelle'));
+      await waitFor(() => screen.getByText('Engager'));
+      expect(screen.getByText(/Difficulté Expert\./)).toBeDefined();
+      await user.click(screen.getByText('Engager'));
+      await waitFor(() => screen.getByRole('timer'));
+      expect(screen.queryByText('Aide facultative')).toBeNull();
+
+      await act(async () => {
+        vi.advanceTimersByTime(61_000);
+      });
+      await waitFor(() => screen.getByText('Temps écoulé'));
+      const choices = screen.getAllByRole('button').filter((b) => b.className.includes('choice'));
+      expect(choices.every((b) => (b as HTMLButtonElement).disabled)).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('débriefing d’une session courte : pas de « aucune fragilité » ni de « données insuffisantes »', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await startIas3(user);
+    await answerAll(user);
+    expect(screen.queryByText(/Aucune fragilité marquée/)).toBeNull();
+    expect(screen.queryByText(/Données insuffisantes/)).toBeNull();
+    const lede = document.querySelector('.results__lede')!.textContent!;
+    if (document.querySelector('.missed')) {
+      expect(lede).not.toMatch(/Toutes les réponses sont justes/);
+      expect(document.querySelector('.missed__ref')!.textContent).toMatch(/^Réf\. IAS3-/);
+    }
   });
 });

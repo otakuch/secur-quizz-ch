@@ -2,7 +2,7 @@
   "id": "CAT-06",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Inondation soudaine — Quartier des Îles, Sion",
+  "title": "Inondation soudaine : Quartier des Îles, Sion",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -27,12 +27,12 @@
         },
         {
           "id": "CAT-06-Q01-C2",
-          "text": "Wader dans l'eau pour rejoindre les victimes — leur état est trop urgent pour attendre.",
+          "text": "Wader dans l'eau pour rejoindre les victimes : leur état est trop urgent pour attendre.",
           "correct": false
         },
         {
           "id": "CAT-06-Q01-C3",
-          "text": "Attendre que l'eau redescende avant toute intervention — la sécurité prime.",
+          "text": "Attendre que l'eau redescende avant toute intervention : la sécurité prime.",
           "correct": false
         }
       ],
@@ -72,17 +72,17 @@
       "choices": [
         {
           "id": "CAT-06-Q02-C1",
-          "text": "ROUGE — hypothermie profonde stade III (T° 28°C).",
+          "text": "ROUGE : hypothermie profonde stade III (T° 28°C).",
           "correct": true
         },
         {
           "id": "CAT-06-Q02-C2",
-          "text": "JAUNE — hypothermie légère, réchauffer avec couvertures chauffantes standards et observer.",
+          "text": "JAUNE : hypothermie légère, réchauffer avec couvertures chauffantes standards et observer.",
           "correct": false
         },
         {
           "id": "CAT-06-Q02-C3",
-          "text": "ROUGE — RCP immédiate, la FC 42 est incompatible avec la vie.",
+          "text": "ROUGE : RCP immédiate, la FC 42 est incompatible avec la vie.",
           "correct": false
         }
       ],
@@ -128,7 +128,7 @@
         },
         {
           "id": "CAT-06-Q03-C2",
-          "text": "Il va mieux — laisser partir avec ses parents sous surveillance familiale.",
+          "text": "Il va mieux : laisser partir avec ses parents sous surveillance familiale.",
           "correct": false
         },
         {
@@ -176,7 +176,7 @@
         },
         {
           "id": "CAT-06-Q04-C4",
-          "text": "Risque de paludisme — l'eau stagnante attire les moustiques vecteurs",
+          "text": "Risque de paludisme : l'eau stagnante attire les moustiques vecteurs",
           "correct": false
         },
         {
@@ -186,7 +186,7 @@
         }
       ],
       "feedback": {
-        "correct": "Hypothermie différée, infections cutanées (eaux de crue = souillées), décompensation chronique et leptospirose sont les 4 menaces documentées en post-inondation suisse. Le paludisme n'est pas endémique en Suisse — les vecteurs (Anopheles) ne sont pas présents à cette altitude/latitude.",
+        "correct": "Hypothermie différée, infections cutanées (eaux de crue = souillées), décompensation chronique et leptospirose sont les 4 menaces documentées en post-inondation suisse. Le paludisme n'est pas endémique en Suisse : les vecteurs (Anopheles) ne sont pas présents à cette altitude/latitude.",
         "incorrect": "Le paludisme est absent de Suisse. Leptospirose (bactérie transmise par les urines de rongeurs dans l'eau) est un risque réel post-inondation, même en Suisse.",
         "naca": null
       },
@@ -213,12 +213,12 @@
         },
         {
           "id": "CAT-06-Q05-C2",
-          "text": "Chaque service (police, pompiers, SMUR) gère sa propre recherche — la coordination vient ensuite.",
+          "text": "Chaque service (police, pompiers, SMUR) gère sa propre recherche : la coordination vient ensuite.",
           "correct": false
         },
         {
           "id": "CAT-06-Q05-C3",
-          "text": "Attendre le retour de l'eau pour récupérer l'enfant — pas d'action possible dans l'eau.",
+          "text": "Attendre le retour de l'eau pour récupérer l'enfant : pas d'action possible dans l'eau.",
           "correct": false
         }
       ],
@@ -264,12 +264,12 @@
         },
         {
           "id": "CAT-06-Q06-C2",
-          "text": "Jus de fruits et biscuits — suffisant pour une hypoglycémie légère.",
+          "text": "Jus de fruits et biscuits : suffisant pour une hypoglycémie légère.",
           "correct": false
         },
         {
           "id": "CAT-06-Q06-C3",
-          "text": "Attendre — la confusion est probablement liée au choc émotionnel, pas au sucre.",
+          "text": "Attendre : la confusion est probablement liée au choc émotionnel, pas au sucre.",
           "correct": false
         }
       ],
@@ -323,7 +323,7 @@
       ],
       "feedback": {
         "correct": "✅ Conscient et capable d'avaler : le sucre rapide par la bouche (comprimés, gel, boisson sucrée) est votre geste, suivi d'un contrôle à 15 minutes et d'un sucre lent. S'il ne peut plus avaler : plus rien par la bouche, PLS et médecin du PMA. Signalez l'absence d'insuline : elle devra être remplacée.",
-        "incorrect": "❌ Tant qu'il avale, ne pas attendre : le cerveau manque de sucre. L'insuline ferait baisser encore la glycémie — et aucun médicament ne s'administre sans ordre médical.",
+        "incorrect": "❌ Tant qu'il avale, ne pas attendre : le cerveau manque de sucre. L'insuline ferait baisser encore la glycémie : et aucun médicament ne s'administre sans ordre médical.",
         "naca": null
       },
       "domains": [
@@ -348,7 +348,7 @@
         },
         {
           "id": "CAT-06-Q07-C2",
-          "text": "Continuer les soins sur place — une inondation prend du temps, on a quelques minutes.",
+          "text": "Continuer les soins sur place : une inondation prend du temps, on a quelques minutes.",
           "correct": false
         },
         {
@@ -937,13 +937,13 @@
         },
         {
           "id": "CAT-06-Q08-C3",
-          "text": "La police rédige le rapport — les secouristes ne font pas de rapport dans les IMV climatiques.",
+          "text": "La police rédige le rapport : les secouristes ne font pas de rapport dans les IMV climatiques.",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "✅ Le rapport IMV est une obligation légale et une source d'amélioration des plans ORCA cantonaux. Les inondations valaisannes (1993, 2000, 2005) ont chacune modifié les procédures suite aux analyses post-événement. La documentation des manques (pas assez de matériel hypothermie, accès trop lents) alimente directement les stocks de précaution.",
-        "incorrect": "❌ Un appel téléphonique ne remplace pas un rapport structuré. La police rédige un rapport pénal/d'enquête — les secouristes rédigent le rapport médical qui est une source d'information différente et complémentaire.",
+        "incorrect": "❌ Un appel téléphonique ne remplace pas un rapport structuré. La police rédige un rapport pénal/d'enquête : les secouristes rédigent le rapport médical qui est une source d'information différente et complémentaire.",
         "naca": null
       },
       "domains": [

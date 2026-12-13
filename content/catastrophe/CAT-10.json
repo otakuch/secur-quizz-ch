@@ -2,7 +2,7 @@
   "id": "CAT-10",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Naufrage CGN — Lac Léman, Lausanne–Ouchy",
+  "title": "Naufrage CGN : Lac Léman, Lausanne-Ouchy",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -27,12 +27,12 @@
         },
         {
           "id": "CAT-10-Q01-C2",
-          "text": "Attendre que tous les naufragés soient récupérés avant de commencer les soins — cohérence de prise en charge.",
+          "text": "Attendre que tous les naufragés soient récupérés avant de commencer les soins : cohérence de prise en charge.",
           "correct": false
         },
         {
           "id": "CAT-10-Q01-C3",
-          "text": "La priorité est les traumatismes physiques (chutes, chocs) — l'hypothermie se traite lentement.",
+          "text": "La priorité est les traumatismes physiques (chutes, chocs) : l'hypothermie se traite lentement.",
           "correct": false
         }
       ],
@@ -111,17 +111,17 @@
         },
         {
           "id": "CAT-10-Q02-C2",
-          "text": "3 chocs de défibrillation successifs immédiatement — le protocole ACLS standard.",
+          "text": "3 chocs de défibrillation successifs immédiatement : le protocole ACLS standard.",
           "correct": false
         },
         {
           "id": "CAT-10-Q02-C3",
-          "text": "Pas de RCP — FV + hypothermie profonde = non survivable.",
+          "text": "Pas de RCP : FV + hypothermie profonde = non survivable.",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "UNE seule tentative de défibrillation si FV. Si FV réfractaire sur hypothermie profonde < 28°C : continuer RCP sans chocs supplémentaires et évacuer vers hôpital avec CEC/ECMO pour réchauffement cardiaque. L'hypothermie est neuroprotectrice — continuer RCP jusqu'au réchauffement ('not dead until warm and dead').\n\n✅ 'Not dead until warm and dead' = règle fondamentale hypothermie profonde. La FV hypothermique est réfractaire aux chocs < 30°C. 1 tentative de défibrillation, puis RCP continue jusqu'au réchauffement actif sur CEC. Des survivants neurologiquement intacts après 90 min de RCP + hypothermie profonde sont documentés (Helsinki 2010). Évacuation d'urgence vers CHUV pour ECMO.",
+        "correct": "UNE seule tentative de défibrillation si FV. Si FV réfractaire sur hypothermie profonde < 28°C : continuer RCP sans chocs supplémentaires et évacuer vers hôpital avec CEC/ECMO pour réchauffement cardiaque. L'hypothermie est neuroprotectrice : continuer RCP jusqu'au réchauffement ('not dead until warm and dead').\n\n✅ 'Not dead until warm and dead' = règle fondamentale hypothermie profonde. La FV hypothermique est réfractaire aux chocs < 30°C. 1 tentative de défibrillation, puis RCP continue jusqu'au réchauffement actif sur CEC. Des survivants neurologiquement intacts après 90 min de RCP + hypothermie profonde sont documentés (Helsinki 2010). Évacuation d'urgence vers CHUV pour ECMO.",
         "incorrect": "❌ 3 chocs successifs sur FV < 28°C = inefficaces et peuvent causer des arythmies additionnelles. Pas de RCP = abandon d'un patient potentiellement sauvable si réchauffé.",
         "naca": null
       },
@@ -195,7 +195,7 @@
         },
         {
           "id": "CAT-10-Q03-C2",
-          "text": "Priorité aux adultes valides — ils ont plus de chances de survie dans l'eau froide.",
+          "text": "Priorité aux adultes valides : ils ont plus de chances de survie dans l'eau froide.",
           "correct": false
         },
         {
@@ -206,7 +206,7 @@
       ],
       "feedback": {
         "correct": "2) Conscients mais ne nagent plus (épuisement). 3) Conscients qui nagent activement (peuvent tenir quelques minutes). Les enfants et les personnes âgées sont physiologiquement plus vulnérables à l'hypothermie.\n\n✅ Triage aquatique : inconscient flottant face vers le bas = apnée imminente (2-3 min). Épuisé mais conscient = 5-10 min max. Nageur actif = 10-20 min (selon âge et morphologie). Enfants et personnes âgées ont une surface cutanée proportionnellement plus grande = refroidissement plus rapide.",
-        "incorrect": "❌ Les adultes valides ne survivent pas mieux que les enfants dans l'eau froide — la survie dépend de la morphologie (masse grasse isolante) et de la condition physique, pas de l'âge adulte seul.",
+        "incorrect": "❌ Les adultes valides ne survivent pas mieux que les enfants dans l'eau froide : la survie dépend de la morphologie (masse grasse isolante) et de la condition physique, pas de l'âge adulte seul.",
         "naca": null
       },
       "domains": [
@@ -246,12 +246,12 @@
         },
         {
           "id": "CAT-10-Q04-C2",
-          "text": "Dire au père 'tout va bien' pour le calmer — il ne peut pas aider et sa panique gêne les soins.",
+          "text": "Dire au père 'tout va bien' pour le calmer : il ne peut pas aider et sa panique gêne les soins.",
           "correct": false
         },
         {
           "id": "CAT-10-Q04-C3",
-          "text": "Ignorer le père maintenant — la communication se fera à l'hôpital.",
+          "text": "Ignorer le père maintenant : la communication se fera à l'hôpital.",
           "correct": false
         }
       ],
@@ -284,17 +284,17 @@
         },
         {
           "id": "CAT-10-Q05-C2",
-          "text": "Le forcer à aller à l'hôpital — son état ne lui permet pas de décider correctement.",
+          "text": "Le forcer à aller à l'hôpital : son état ne lui permet pas de décider correctement.",
           "correct": false
         },
         {
           "id": "CAT-10-Q05-C3",
-          "text": "Le laisser partir sans information — adulte capable, plein droit de refus.",
+          "text": "Le laisser partir sans information : adulte capable, plein droit de refus.",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "S'il refuse l'hospitalisation : faire signer une décharge de refus de soins (formulaire IAS3/SMUR), noter son identité, lui donner le numéro 144, recommander fortement à un proche de le surveiller 24h.\n\n✅ Le droit suisse (droit des patients, LPD, Code Civil) protège le droit au refus de soins d'un adulte capable. MAIS l'équipe a le devoir d'information complète sur les risques. Décharge signée = traçabilité médico-légale. La noyade secondaire est une urgence mortelle — l'information est un devoir éthique.",
+        "correct": "S'il refuse l'hospitalisation : faire signer une décharge de refus de soins (formulaire IAS3/SMUR), noter son identité, lui donner le numéro 144, recommander fortement à un proche de le surveiller 24h.\n\n✅ Le droit suisse (droit des patients, LPD, Code Civil) protège le droit au refus de soins d'un adulte capable. MAIS l'équipe a le devoir d'information complète sur les risques. Décharge signée = traçabilité médico-légale. La noyade secondaire est une urgence mortelle : l'information est un devoir éthique.",
         "incorrect": "❌ Forcer une hospitalisation sans consentement = violation des droits du patient sauf urgence vitale immédiate (article 379 CCS pour majeur incapable). Laisser partir sans info = faute d'omission médicale.",
         "naca": null
       },

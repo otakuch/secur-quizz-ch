@@ -85,6 +85,7 @@ export const DOMAIN_LABELS: Record<string, string> = Object.fromEntries(
       ['score-naca-et-classification-de-gravite', 'Score NACA et gravité'],
       ['protocoles-traumatologie-et-immobilisation', 'Traumatologie et immobilisation'],
       ['gestion-psychologique-des-victimes-et-collegues', 'Gestion psychologique'],
+      ['alerte-et-transmission-du-bilan', 'Alerte et transmission du bilan'],
     ] as const
   ).map(([k, v]) => [k, v])
 );
