@@ -2,7 +2,7 @@
   "id": "CAT-07",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Attentat — Zurich Hauptbahnhof",
+  "title": "Attentat : Zurich Hauptbahnhof",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -27,12 +27,12 @@
         },
         {
           "id": "CAT-07-Q01-C2",
-          "text": "Zone tiède immédiatement — les blessés ne peuvent pas attendre la police.",
+          "text": "Zone tiède immédiatement : les blessés ne peuvent pas attendre la police.",
           "correct": false
         },
         {
           "id": "CAT-07-Q01-C3",
-          "text": "Entrer en zone chaude avec un gilet vert 'Médecin' — la neutralité médicale est reconnue dans tous les conflits.",
+          "text": "Entrer en zone chaude avec un gilet vert 'Médecin' : la neutralité médicale est reconnue dans tous les conflits.",
           "correct": false
         }
       ],
@@ -76,18 +76,18 @@
         },
         {
           "id": "CAT-07-Q02-C2",
-          "text": "Garrot sur le thorax pour contrôler le saignement — le garrot s'applique à tous les membres et zones.",
+          "text": "Garrot sur le thorax pour contrôler le saignement : le garrot s'applique à tous les membres et zones.",
           "correct": false
         },
         {
           "id": "CAT-07-Q02-C3",
-          "text": "Examen complet ABCDE avant tout geste — l'évaluation primaire est prioritaire sur les gestes.",
+          "text": "Examen complet ABCDE avant tout geste : l'évaluation primaire est prioritaire sur les gestes.",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "O₂ 15L/min, VVP large calibre, remplissage prudent (cible TA syst 80-90 mmHg). Scope ECG (tamponnade?). Évacuation immédiate vers HUS Zurich (trauma center).\n\n✅ Plaie thoracique soufflante = pneumothorax ouvert. Pansement 3 côtés (Asherman) pour prévenir le pneumothorax à valve. Hémostase externe. Le garrot thoracique n'existe pas (anatomiquement impossible). Remplissage permissif : cible TA 80-90 sur trauma hémorragique non contrôlé. HUS = Trauma Center niveau I Zurich.",
-        "incorrect": "❌ Le garrot s'applique aux membres uniquement — impossible sur le thorax. L'ABCDE 'complet' avant tout geste = retarder l'arrêt d'hémorragie, qui tue en 3-5 minutes.",
+        "incorrect": "❌ Le garrot s'applique aux membres uniquement : impossible sur le thorax. L'ABCDE 'complet' avant tout geste = retarder l'arrêt d'hémorragie, qui tue en 3-5 minutes.",
         "naca": null
       },
       "domains": [
@@ -129,7 +129,7 @@
         },
         {
           "id": "CAT-07-Q03-C5",
-          "text": "Risque d'incendie des fontaines du hall — l'eau sous pression est inflammable",
+          "text": "Risque d'incendie des fontaines du hall : l'eau sous pression est inflammable",
           "correct": false
         }
       ],
@@ -209,7 +209,7 @@
         },
         {
           "id": "CAT-07-Q05-C2",
-          "text": "Les blessures d'explosion sont toujours visibles — si pas de plaie, pas de lésion.",
+          "text": "Les blessures d'explosion sont toujours visibles : si pas de plaie, pas de lésion.",
           "correct": false
         },
         {
@@ -246,12 +246,12 @@
         },
         {
           "id": "CAT-07-Q06-C2",
-          "text": "Continuer normalement — la police vérifiera plus tard si c'est dangereux.",
+          "text": "Continuer normalement : la police vérifiera plus tard si c'est dangereux.",
           "correct": false
         },
         {
           "id": "CAT-07-Q06-C3",
-          "text": "Évacuer tout le PMA immédiatement — le risque NRBC rend toute intervention impossible.",
+          "text": "Évacuer tout le PMA immédiatement : le risque NRBC rend toute intervention impossible.",
           "correct": false
         }
       ],
@@ -289,12 +289,12 @@
         },
         {
           "id": "CAT-07-Q07-C3",
-          "text": "Débriefing collectif immédiat sur les événements — verbaliser aide à traiter le choc",
+          "text": "Débriefing collectif immédiat sur les événements : verbaliser aide à traiter le choc",
           "correct": false
         },
         {
           "id": "CAT-07-Q07-C4",
-          "text": "Protéger les enfants présents de toute information sur l'événement — la vérité est traumatisante",
+          "text": "Protéger les enfants présents de toute information sur l'événement : la vérité est traumatisante",
           "correct": false
         },
         {
@@ -304,7 +304,7 @@
         }
       ],
       "feedback": {
-        "correct": "L'identification des personnes à risque, l'information sur les ressources et le retour vers les proches sont les 3 piliers du soutien psychologique immédiat. Le débriefing collectif précoce (Debriefing Mitchell) a été invalidé par les études scientifiques — il peut aggraver le PTSD. Les enfants ont besoin d'informations adaptées à leur âge, pas de silence total qui alimente l'imagination.",
+        "correct": "L'identification des personnes à risque, l'information sur les ressources et le retour vers les proches sont les 3 piliers du soutien psychologique immédiat. Le débriefing collectif précoce (Debriefing Mitchell) a été invalidé par les études scientifiques : il peut aggraver le PTSD. Les enfants ont besoin d'informations adaptées à leur âge, pas de silence total qui alimente l'imagination.",
         "incorrect": "Le débriefing collectif Mitchell a été retiré des bonnes pratiques (Cochrane Review 2019). Les enfants sans information développent des fantasmes parfois plus traumatisants que la réalité présentée avec soin.",
         "naca": null
       },
@@ -846,12 +846,12 @@
         },
         {
           "id": "CAT-07-Q08-C2",
-          "text": "Le médecin cantonal n'intervient pas dans les attentats — compétence police et parquet.",
+          "text": "Le médecin cantonal n'intervient pas dans les attentats : compétence police et parquet.",
           "correct": false
         },
         {
           "id": "CAT-07-Q08-C3",
-          "text": "Seulement communication avec les médias — pas de rôle médical direct en post-attentat.",
+          "text": "Seulement communication avec les médias : pas de rôle médical direct en post-attentat.",
           "correct": false
         }
       ],

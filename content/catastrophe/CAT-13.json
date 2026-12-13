@@ -2,7 +2,7 @@
   "id": "CAT-13",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Intoxication collective — Stade de Berne, Wankdorf",
+  "title": "Intoxication collective : Stade de Berne, Wankdorf",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -27,12 +27,12 @@
         },
         {
           "id": "CAT-13-Q01-C2",
-          "text": "Salmonella typhi — délai classique de 30 minutes sur poulet.",
+          "text": "Salmonella typhi : délai classique de 30 minutes sur poulet.",
           "correct": false
         },
         {
           "id": "CAT-13-Q01-C3",
-          "text": "Botulisme — symptômes gastro-intestinaux dans les 30 premières minutes.",
+          "text": "Botulisme : symptômes gastro-intestinaux dans les 30 premières minutes.",
           "correct": false
         }
       ],
@@ -69,17 +69,17 @@
       "choices": [
         {
           "id": "CAT-13-Q02-C1",
-          "text": "VVP, remplissage NaCl 0.9% ou Ringer Lactate (500 mL bolus), antiémétiques IV (ondansétron ou métoclopramide), correction électrolytique si possible (K⁺ perdu dans vomissements). Scope ECG (hypokaliémie sur vomissements = QT long, FV possible). Traitement symptomatique — pas d'antibiotique initial sans identification de l'agent.",
+          "text": "VVP, remplissage NaCl 0.9% ou Ringer Lactate (500 mL bolus), antiémétiques IV (ondansétron ou métoclopramide), correction électrolytique si possible (K⁺ perdu dans vomissements). Scope ECG (hypokaliémie sur vomissements = QT long, FV possible). Traitement symptomatique : pas d'antibiotique initial sans identification de l'agent.",
           "correct": true
         },
         {
           "id": "CAT-13-Q02-C2",
-          "text": "Antibiotiques immédiats — toute intoxication alimentaire bactérienne nécessite des antibiotiques.",
+          "text": "Antibiotiques immédiats : toute intoxication alimentaire bactérienne nécessite des antibiotiques.",
           "correct": false
         },
         {
           "id": "CAT-13-Q02-C3",
-          "text": "Forcer la réhydratation orale — l'IV n'est pas indiquée si conscient.",
+          "text": "Forcer la réhydratation orale : l'IV n'est pas indiquée si conscient.",
           "correct": false
         }
       ],
@@ -158,12 +158,12 @@
         },
         {
           "id": "CAT-13-Q03-C2",
-          "text": "Attendre les résultats des analyses avant d'agir — on ne ferme pas un stand sans preuve.",
+          "text": "Attendre les résultats des analyses avant d'agir : on ne ferme pas un stand sans preuve.",
           "correct": false
         },
         {
           "id": "CAT-13-Q03-C3",
-          "text": "L'épidémiologie se fait après la crise — pendant l'urgence, on soigne.",
+          "text": "L'épidémiologie se fait après la crise : pendant l'urgence, on soigne.",
           "correct": false
         }
       ],
@@ -188,7 +188,7 @@
       "choices": [
         {
           "id": "CAT-13-Q04-C1",
-          "text": "Femmes enceintes (risque fœtal pour certains agents bactériens — Listeria, Salmonella)",
+          "text": "Femmes enceintes (risque fœtal pour certains agents bactériens : Listeria, Salmonella)",
           "correct": true
         },
         {
@@ -203,7 +203,7 @@
         },
         {
           "id": "CAT-13-Q04-C4",
-          "text": "Tout spectateur symptomatique — l'intoxication alimentaire est toujours grave",
+          "text": "Tout spectateur symptomatique : l'intoxication alimentaire est toujours grave",
           "correct": false
         },
         {
@@ -241,12 +241,12 @@
         },
         {
           "id": "CAT-13-Q05-C2",
-          "text": "Adapter légèrement la documentation pour 'simplifier' — ça protège aussi les victimes d'une procédure complexe.",
+          "text": "Adapter légèrement la documentation pour 'simplifier' : ça protège aussi les victimes d'une procédure complexe.",
           "correct": false
         },
         {
           "id": "CAT-13-Q05-C3",
-          "text": "Suivre les conseils du stade — ils ont une responsabilité légale envers leur personnel aussi.",
+          "text": "Suivre les conseils du stade : ils ont une responsabilité légale envers leur personnel aussi.",
           "correct": false
         }
       ],

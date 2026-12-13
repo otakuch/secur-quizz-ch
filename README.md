@@ -104,8 +104,12 @@ La CI utilise un **cliquet** (`content/.length-bias-baseline.json`) : elle écho
 ⚠️ `content:migrate` régénère depuis le monolithe v3 et **écrase le contenu curé**. Ne jamais le lancer seul :
 
 ```bash
-npm run content:rebuild   # migrate → balance → adapt → lint → audit, dans cet ordre
+npm run content:rebuild   # migrate → balance → adapt → typo → lint → audit, dans cet ordre
 ```
+
+**Typographie.** Aucun tiret long (« — ») ni demi-cadratin à l'écran : `content:typo` (`scripts/typography.mjs`) les remplace par « : », une virgule ou « à » selon la phrase ; `content:adapt` l'applique aussi en écrivant. La CI vérifie le contenu (`typography.mjs --check`) et les textes de l'interface (`scripts/ui-dashes.mjs`, commentaires exclus).
+
+**Titres et domaines.** `niveaux.json` réécrit les titres de cas incohérents (`titles`) et corrige le tagging automatique (`domains`) : METHANE et TRACER n'existent qu'en afflux de victimes ; les questions de transmission en urgence individuelle relèvent du domaine « Alerte et transmission du bilan ».
 
 ## 🗂 Mode révision (cartes)
 
@@ -142,6 +146,20 @@ En IAS 3, l'interface le dit explicitement (« Aide facultative », bouton secon
 **Réévaluation.** Quand un patient déjà vu revient (« Réévaluation Patient A après 15 min »), l'écart avec le relevé précédent s'affiche. La flèche donne le sens de la variation, la couleur son interprétation clinique — les deux ne coïncident pas : une FC qui descend de 144 à 88 baisse (▼) et c'est une amélioration.
 
 Le rapprochement repose sur `patientRef`, extrait de l'énoncé à la migration. Non identifié → `null`, et la comparaison est simplement désactivée : mieux vaut aucune tendance qu'un rapprochement entre deux patients différents.
+
+## ⏱ Difficulté
+
+Indépendante du niveau (secouriste / santé), qui choisit les questions. La difficulté fixe les conditions, et se choisit sur l'accueil, l'écran Entraînement ou à la création d'une séance :
+
+| | Chronomètre | Aides |
+|---|---|---|
+| Découverte | aucun | toutes |
+| Confirmé | 15 s + lecture (≈ 12 caractères/s), de 30 à 90 s ; +10 s si l'évaluation est exigée au PMA, +15 s en réponses multiples | toutes |
+| Expert | 60 % du temps Confirmé, de 20 à 60 s | sans moniteur d'aide en urgence individuelle (au PMA, l'évaluation reste exigée) |
+
+Temps écoulé : la question est verrouillée, comptée non réussie, et la correction s'affiche. Le code de séance porte la difficulté ; un code créé avant reste valide, en Découverte. Code : `src/engine/difficulty.ts`.
+
+**Débriefing.** Il ne conclut que sur ce que la session permet : thèmes vus au moins deux fois, puis la liste des questions manquées avec la conduite attendue et leur référence.
 
 ## 👥 Sessions multiples et séance de groupe
 

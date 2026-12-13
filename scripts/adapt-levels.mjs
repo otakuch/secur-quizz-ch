@@ -9,6 +9,11 @@
  * `content/adaptations/niveaux.json`, appliqué ici en dernier :
  *
  *   publish      cas à servir (contenu récupéré relu pour le niveau secouriste)
+ *   titles       titres de cas réécrits (titres hérités incohérents)
+ *   domains      retouches du tagging automatique : domaines retirés d'un
+ *                mode (METHANE et TRACER n'existent qu'en afflux de
+ *                victimes), domaines ajoutés à une question, nouveaux
+ *                domaines de la taxonomie
  *   levels       niveaux imposés à une question existante
  *   corrections  remplacements de texte ciblés (coquilles du legacy, réponses
  *                discutables) : énoncé, propositions et textes de correction
@@ -25,6 +30,7 @@
  * Usage : node scripts/adapt-levels.mjs [dossier-contenu] [--apply]
  */
 import fs from 'node:fs';
+import { untangle, typeset } from './typography.mjs';
 import path from 'node:path';
 
 const DIR = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'content';
@@ -50,7 +56,7 @@ for (const c of cases) for (const q of c.data.questions) byQuestion.set(q.id, { 
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
-const stats = { publish: 0, levels: 0, corrections: 0, variants: 0, additions: 0 };
+const stats = { titles: 0, domains: 0, publish: 0, levels: 0, corrections: 0, variants: 0, additions: 0 };
 
 // 0. Questions ajoutées — avant les variantes, qui peuvent les viser.
 for (const a of additions) {
@@ -95,6 +101,16 @@ for (const id of spec.publish ?? []) {
   }
 }
 
+// 1 bis. Titres réécrits
+for (const [id, title] of Object.entries(spec.titles ?? {})) {
+  const c = cases.find((k) => k.data.id === id);
+  if (!c) fail(`titles : cas inconnu ${id}`);
+  else if (c.data.title !== title) {
+    c.data.title = title;
+    stats.titles++;
+  }
+}
+
 // 2. Corrections de texte
 for (const fix of spec.corrections ?? []) {
   const hit = byQuestion.get(fix.question);
@@ -115,10 +131,33 @@ for (const fix of spec.corrections ?? []) {
   if (holder) {
     holder.text = holder.text.replace(fix.from, fix.to);
     stats.corrections++;
-  } else if (!targets.some((t) => t.text.includes(fix.to))) {
+  } else if (!targets.some((t) => t.text.includes(fix.to) || t.text.includes(untangle(fix.to)))) {
+    // Déjà appliquée, y compris après le passage typographique (tirets).
     fail(`correction : « ${fix.from} » introuvable dans ${fix.question}`);
   }
 }
+
+// 2 bis. Domaines
+const dspec = spec.domains ?? {};
+const taxonomyFile = path.join(DIR, 'taxonomy.json');
+if (dspec.taxonomy?.length && fs.existsSync(taxonomyFile)) {
+  const taxonomy = JSON.parse(fs.readFileSync(taxonomyFile, 'utf8'));
+  for (const t of dspec.taxonomy) if (!taxonomy.some((x) => x.id === t.id)) taxonomy.push(t);
+  if (APPLY) fs.writeFileSync(taxonomyFile, JSON.stringify(taxonomy, null, 2) + '\n');
+}
+for (const c of cases) {
+  const drop = new Set(dspec.excludeInMode?.[c.data.mode] ?? []);
+  for (const q of c.data.questions) {
+    const base = q.id.replace(/-S$/, '');
+    const add = dspec.add?.[base] ?? [];
+    const next = [...new Set([...q.domains.filter((d) => !drop.has(d)), ...add])];
+    if (next.join() !== q.domains.join()) {
+      q.domains = next;
+      stats.domains++;
+    }
+  }
+}
+for (const id of Object.keys(dspec.add ?? {})) if (!byQuestion.has(id)) fail(`domains : question inconnue ${id}`);
 
 // 3. Niveaux imposés
 for (const [id, levels] of Object.entries(spec.levels ?? {})) {
@@ -179,6 +218,8 @@ for (const entry of index) {
   const c = cases.find((k) => k.data.id === entry.id);
   if (!c) continue;
   entry.status = c.data.status;
+  entry.title = c.data.title;
+  entry.domains = [...new Set(c.data.questions.flatMap((q) => q.domains))].sort();
   entry.questionCount = c.data.questions.length;
   entry.levelCounts = {
     secouriste: c.data.questions.filter((q) => q.levels.includes('secouriste')).length,
@@ -191,12 +232,14 @@ const count = (level) =>
   published.reduce((n, c) => n + c.data.questions.filter((q) => q.levels.includes(level)).length, 0);
 
 if (APPLY) {
-  for (const c of cases) fs.writeFileSync(c.file, JSON.stringify(c.data, null, 2) + '\n');
+  // Passage typographique intégré : une adaptation ne réintroduit jamais
+  // de tiret long, même lancée seule.
+  for (const c of cases) fs.writeFileSync(c.file, JSON.stringify(typeset(c.data), null, 2) + '\n');
   fs.writeFileSync(indexFile, JSON.stringify(index, null, 2) + '\n');
 }
 console.log(
   `${APPLY ? '✓ appliqué' : 'simulation (--apply pour écrire)'} : ` +
-    `${stats.publish} cas publiés, ${stats.variants} variantes secouriste, ` +
+    `${stats.titles} titres, ${stats.domains} questions retaguées, ${stats.publish} cas publiés, ${stats.variants} variantes secouriste, ` +
     `${stats.levels} niveaux imposés, ${stats.corrections} corrections, ${stats.additions} questions ajoutées`
 );
 console.log(`  questions servies — secouriste : ${count('secouriste')}, santé : ${count('sante')}`);

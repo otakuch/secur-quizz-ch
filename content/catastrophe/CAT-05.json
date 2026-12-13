@@ -2,13 +2,13 @@
   "id": "CAT-05",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Déraillement CFF — Tunnel de base du Gothard",
+  "title": "Déraillement CFF : Tunnel de base du Gothard",
   "difficulty": null,
   "location": null,
   "briefing": {
     "kind": "incident",
     "time": "T0 + 6 min",
-    "weather": "Été, 26°C en surface — 12°C dans le tunnel, air raréfié",
+    "weather": "Été, 26°C en surface : 12°C dans le tunnel, air raréfié",
     "incident": "Déraillement partiel d'un IC2000 à 45 km/h à 12 km de l'entrée nord (Erstfeld). 6 wagons déversés, train bloqué. Fumée légère visible côté motrice.",
     "estimatedVictims": "~60 blessés dont 8-10 graves estimés. 400 passagers à évacuer.",
     "description": "Vous êtes informé par la centrale 144 Uri. Accès tunnel fermé aux ambulances (hauteur insuffisante). Les CFF activent leur plan d'urgence. Un train de secours CFF est en route (ETA 18 min). Des passagers évacuent à pied dans le tunnel obscur."
@@ -27,12 +27,12 @@
         },
         {
           "id": "CAT-05-Q01-C2",
-          "text": "Attendre l'arrivée du train de secours CFF avant toute action — sans accès au tunnel, impossible d'agir.",
+          "text": "Attendre l'arrivée du train de secours CFF avant toute action : sans accès au tunnel, impossible d'agir.",
           "correct": false
         },
         {
           "id": "CAT-05-Q01-C3",
-          "text": "Entrer à pied dans le tunnel pour rejoindre les victimes — la distance est gérable.",
+          "text": "Entrer à pied dans le tunnel pour rejoindre les victimes : la distance est gérable.",
           "correct": false
         }
       ],
@@ -78,18 +78,18 @@
         },
         {
           "id": "CAT-05-Q02-C2",
-          "text": "JAUNE — conscient malgré SpO₂ 87%, peut attendre l'arrivée de renforts.",
+          "text": "JAUNE : conscient malgré SpO₂ 87%, peut attendre l'arrivée de renforts.",
           "correct": false
         },
         {
           "id": "CAT-05-Q02-C3",
-          "text": "ROUGE mais attendre le médecin SMUR avant tout geste — aucune action sans prescription.",
+          "text": "ROUGE mais attendre le médecin SMUR avant tout geste : aucune action sans prescription.",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "O₂ 15L/min, position demi-assise, VVP, scope. Décision exsufflation ou drain par médecin SMUR. Rega pour évacuation rapide vers l'hôpital cantonal d'Uri à Altdorf.\n\n✅ Triade trauma thoracique + hémodynamique instable = ROUGE urgent. O₂ haut débit immédiat, scope pour détecter tamponnade possible (choc cardiogénique). Exsufflation/drain = acte médical SMUR. Rega critique sur un trauma thoracique en zone alpine : Altdorf à 8 min, CHUV à 20 min voie aérienne.",
-        "incorrect": "❌ SpO₂ 87% + TA 88/52 = détresse hémodynamique non compensée. Un JAUNE implique un patient stable pouvant attendre — ce n'est pas ce tableau.",
+        "incorrect": "❌ SpO₂ 87% + TA 88/52 = détresse hémodynamique non compensée. Un JAUNE implique un patient stable pouvant attendre : ce n'est pas ce tableau.",
         "naca": null
       },
       "domains": [
@@ -124,7 +124,7 @@
       "choices": [
         {
           "id": "CAT-05-Q02-S-C1",
-          "text": "ROUGE : FR > 30 — demi-assis s'il le tolère, O₂ selon consignes, médecin prévenu",
+          "text": "ROUGE : FR > 30, demi-assis s'il le tolère, O₂ selon consignes, médecin prévenu",
           "correct": true
         },
         {
@@ -178,12 +178,12 @@
         },
         {
           "id": "CAT-05-Q03-C4",
-          "text": "Laisser partir tous les valides immédiatement — ils obstruent la zone de secours",
+          "text": "Laisser partir tous les valides immédiatement : ils obstruent la zone de secours",
           "correct": false
         },
         {
           "id": "CAT-05-Q03-C5",
-          "text": "Administrer une antalgie systématique à tous les sortants — le tunnel génère des traumatismes diffus",
+          "text": "Administrer une antalgie systématique à tous les sortants : le tunnel génère des traumatismes diffus",
           "correct": false
         }
       ],
@@ -229,12 +229,12 @@
         },
         {
           "id": "CAT-05-Q04-C2",
-          "text": "Anisocorie légère = variante normale chez l'enfant — surveiller sans s'alarmer.",
+          "text": "Anisocorie légère = variante normale chez l'enfant : surveiller sans s'alarmer.",
           "correct": false
         },
         {
           "id": "CAT-05-Q04-C3",
-          "text": "Signe mineur — l'urgence est la TA basse, traiter le choc en premier.",
+          "text": "Signe mineur : l'urgence est la TA basse, traiter le choc en premier.",
           "correct": false
         }
       ],
@@ -268,7 +268,7 @@
         },
         {
           "id": "CAT-05-Q05-C2",
-          "text": "Concentrer tous les patients à Altdorf — c'est l'hôpital de référence de la zone.",
+          "text": "Concentrer tous les patients à Altdorf : c'est l'hôpital de référence de la zone.",
           "correct": false
         },
         {
@@ -278,7 +278,7 @@
         }
       ],
       "feedback": {
-        "correct": "✅ Saturation hospitalière locale = régulation cantonale élargie via SIRIO. Le Gothard est à la jonction de 4 cantons (Uri, Schwyz, Ticino, Graubünden) — le SIRIO inter-cantonal permet de distribuer sur Lucerne, Zurich et Berne. POLYPOINT active les capacités nationales si l'événement dépasse les ressources romandes.",
+        "correct": "✅ Saturation hospitalière locale = régulation cantonale élargie via SIRIO. Le Gothard est à la jonction de 4 cantons (Uri, Schwyz, Ticino, Graubünden) : le SIRIO inter-cantonal permet de distribuer sur Lucerne, Zurich et Berne. POLYPOINT active les capacités nationales si l'événement dépasse les ressources romandes.",
         "incorrect": "❌ Saturer Altdorf avec 18+ ROUGE = dégradation de la qualité des soins pour tous. Attendre = victimes stables qui décompensent.",
         "naca": null
       },
@@ -317,12 +317,12 @@
         },
         {
           "id": "CAT-05-Q06-C2",
-          "text": "Bradycardie vagale classique post-traumatisme — atropine 0.5mg IV et surveiller.",
+          "text": "Bradycardie vagale classique post-traumatisme : atropine 0.5mg IV et surveiller.",
           "correct": false
         },
         {
           "id": "CAT-05-Q06-C3",
-          "text": "Le pacemaker garantit une FC stable — la bradycardie 42 est impossible avec un pacemaker fonctionnel.",
+          "text": "Le pacemaker garantit une FC stable : la bradycardie 42 est impossible avec un pacemaker fonctionnel.",
           "correct": false
         }
       ],
@@ -458,7 +458,7 @@
       "choices": [
         {
           "id": "CAT-05-Q12-C1",
-          "text": "Garrot 5 à 7 cm au-dessus de la plaie, hors articulation, heure notée — catégorie ROUGE",
+          "text": "Garrot 5 à 7 cm au-dessus de la plaie, hors articulation, heure notée : catégorie ROUGE",
           "correct": true
         },
         {
@@ -632,7 +632,7 @@
         },
         {
           "id": "CAT-05-Q07-C3",
-          "text": "Interdire toute information jusqu'à la conférence de presse officielle — évite les erreurs.",
+          "text": "Interdire toute information jusqu'à la conférence de presse officielle : évite les erreurs.",
           "correct": false
         }
       ],
@@ -677,12 +677,12 @@
         },
         {
           "id": "CAT-05-Q08-C2",
-          "text": "Il est indemne physiquement — lui dire de s'asseoir et d'attendre, l'urgence est aux blessés physiques.",
+          "text": "Il est indemne physiquement : lui dire de s'asseoir et d'attendre, l'urgence est aux blessés physiques.",
           "correct": false
         },
         {
           "id": "CAT-05-Q08-C3",
-          "text": "Sédation légère pour stopper la dissociation — le midazolam est efficace sur ce type de réaction.",
+          "text": "Sédation légère pour stopper la dissociation : le midazolam est efficace sur ce type de réaction.",
           "correct": false
         }
       ],
@@ -717,7 +717,7 @@
         },
         {
           "id": "CAT-05-Q09-C2",
-          "text": "Préservation de la scène pour enquête pénale (police cantonale) — aucune modification de la zone avant autorisation judiciaire",
+          "text": "Préservation de la scène pour enquête pénale (police cantonale) : aucune modification de la zone avant autorisation judiciaire",
           "correct": false
         },
         {
@@ -737,7 +737,7 @@
         }
       ],
       "feedback": {
-        "correct": "En Suisse, tout décès accidentel potentiellement non naturel nécessite un constat médico-légal officiel, la préservation des lieux pour enquête, le signalement au Ministère Public et une identification formelle par le service de médecine légale. L'information des familles se fait en personne par un officier de police accompagné d'un professionnel de santé — jamais par téléphone seul.",
+        "correct": "En Suisse, tout décès accidentel potentiellement non naturel nécessite un constat médico-légal officiel, la préservation des lieux pour enquête, le signalement au Ministère Public et une identification formelle par le service de médecine légale. L'information des familles se fait en personne par un officier de police accompagné d'un professionnel de santé : jamais par téléphone seul.",
         "incorrect": "L'information téléphonique d'un décès est contraire aux bonnes pratiques suisses d'annonce d'un deuil. La préservation de la scène est une décision judiciaire, non médicale.",
         "naca": null
       },
@@ -978,7 +978,7 @@
         },
         {
           "id": "CAT-05-Q10-C2",
-          "text": "Le débriefing est facultatif — les professionnels de secours sont formés à gérer le stress seuls.",
+          "text": "Le débriefing est facultatif : les professionnels de secours sont formés à gérer le stress seuls.",
           "correct": false
         },
         {
@@ -989,7 +989,7 @@
       ],
       "feedback": {
         "correct": "Débriefing psychologique CISM (Critical Incident Stress Management) dans les 24-72h pour toutes les équipes exposées. Rapport d'intervention IMV transmis à la centrale 144 et au médecin cantonal.\n\n✅ Le CISM (Critical Incident Stress Management) est le standard suisse pour la santé psychologique des secouristes post-IMV. L'exposition à des décès multiples, des enfants blessés ou des situations de triage difficile est un facteur de PTSD professionnel documenté. Le rapport IMV alimente les bases de données de médecine de catastrophe pour améliorer les futurs plans.",
-        "incorrect": "❌ Les professionnels de secours ne sont pas immunisés contre le PTSD — ils y sont même plus exposés. Un seul débriefing immédiat ne suffit pas : la réaction de stress différée (24-72h) est le pattern le plus fréquent.",
+        "incorrect": "❌ Les professionnels de secours ne sont pas immunisés contre le PTSD : ils y sont même plus exposés. Un seul débriefing immédiat ne suffit pas : la réaction de stress différée (24-72h) est le pattern le plus fréquent.",
         "naca": null
       },
       "domains": [

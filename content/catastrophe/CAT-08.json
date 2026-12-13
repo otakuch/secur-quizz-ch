@@ -2,7 +2,7 @@
   "id": "CAT-08",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Accident chimique — Zone portuaire, Bâle",
+  "title": "Accident chimique : Zone portuaire, Bâle",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -32,13 +32,13 @@
         },
         {
           "id": "CAT-08-Q01-C3",
-          "text": "Dans la zone tiède, le chlore se dilue rapidement dans l'air — le danger diminue vite.",
+          "text": "Dans la zone tiède, le chlore se dilue rapidement dans l'air : le danger diminue vite.",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "Le chlore est plus lourd que l'air : il s'accumule dans les zones basses. Ne jamais se positionner sous le vent ni en contrebas. PMA en zone froide surélevée, dos au vent.\n\n✅ Le chlore (densité 2.5 vs air = 1) s'accumule en bas. Zone froide UPWIND (amont du vent). Ne jamais en contrebas (souterrains, sous-sols exposés). PMA sur terrain surélevé ou en zone ventilée naturellement. Identification de la direction du vent = premier geste sur tout accident chimique.",
-        "incorrect": "❌ Approcher le réservoir sans EPI NRBC = intoxication certaine. Le chlore ne se dilue pas rapidement dans l'air calme — sa densité le maintient bas et concentré.",
+        "incorrect": "❌ Approcher le réservoir sans EPI NRBC = intoxication certaine. Le chlore ne se dilue pas rapidement dans l'air calme : sa densité le maintient bas et concentré.",
         "naca": null
       },
       "domains": [
@@ -77,12 +77,12 @@
         },
         {
           "id": "CAT-08-Q02-C2",
-          "text": "O₂ et traitement immédiatement sans décontamination — l'état est trop grave pour attendre.",
+          "text": "O₂ et traitement immédiatement sans décontamination : l'état est trop grave pour attendre.",
           "correct": false
         },
         {
           "id": "CAT-08-Q02-C3",
-          "text": "L'irrigation oculaire attendra l'hôpital — priorité respiratoire.",
+          "text": "L'irrigation oculaire attendra l'hôpital : priorité respiratoire.",
           "correct": false
         }
       ],
@@ -115,7 +115,7 @@
         },
         {
           "id": "CAT-08-Q03-C2",
-          "text": "Ne pas utiliser les sous-sols, caves ou garages — le chlore s'y accumule en priorité",
+          "text": "Ne pas utiliser les sous-sols, caves ou garages : le chlore s'y accumule en priorité",
           "correct": false
         },
         {
@@ -130,13 +130,13 @@
         },
         {
           "id": "CAT-08-Q03-C5",
-          "text": "Mettre un masque FFP2 — il protège efficacement contre le chlore gazeux",
+          "text": "Mettre un masque FFP2 : il protège efficacement contre le chlore gazeux",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Le confinement, l'évacuation transversale au vent, et le rinçage oculaire immédiat sont les 3 messages corrects. Les sous-sols accumulent le chlore (densité). Le FFP2 est un masque à particules — il ne filtre PAS les gaz toxiques (il faudrait un masque à cartouches gaz chlore).",
-        "incorrect": "Les sous-sols sont les zones les plus dangereuses avec le chlore. Le FFP2 ne filtre pas les gaz — il protège contre les particules uniquement.",
+        "correct": "Le confinement, l'évacuation transversale au vent, et le rinçage oculaire immédiat sont les 3 messages corrects. Les sous-sols accumulent le chlore (densité). Le FFP2 est un masque à particules : il ne filtre PAS les gaz toxiques (il faudrait un masque à cartouches gaz chlore).",
+        "incorrect": "Les sous-sols sont les zones les plus dangereuses avec le chlore. Le FFP2 ne filtre pas les gaz : il protège contre les particules uniquement.",
         "naca": null
       },
       "domains": [
@@ -174,18 +174,18 @@
         },
         {
           "id": "CAT-08-Q04-C2",
-          "text": "O₂ 15L/min masque HC — plus d'oxygène = mieux sur SpO₂ 88%.",
+          "text": "O₂ 15L/min masque HC : plus d'oxygène = mieux sur SpO₂ 88%.",
           "correct": false
         },
         {
           "id": "CAT-08-Q04-C3",
-          "text": "Adrénaline IM — traitement de l'anaphylaxie chimique au chlore.",
+          "text": "Adrénaline IM : traitement de l'anaphylaxie chimique au chlore.",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "O₂ 2L/min d'abord (BPCO/asthme chronique), ajuster selon SpO₂ cible 92-95%. VNI si SpO₂ < 88% malgré bronchodilatateurs. Corticoïdes IV (méthylprednisolone 80 mg) si bronchospasme réfractaire. Surveillance OAP différé.\n\n✅ Le bronchospasme sur asthme + Cl₂ = double bronchospasme. Salbutamol nébulisé = 1ère ligne. O₂ prudent sur asthme chronique (drive hypoxique). VNI si SpO₂ < 88% malgré bronchodilatateurs. Corticoïdes pour réduire l'inflammation. OAP toxique différé = hospitalisation 24h.",
-        "incorrect": "❌ 15L/min sur asthmatique chronique = risque de narcose CO₂ (dépression du drive ventilatoire). L'adrénaline est pour l'anaphylaxie — le bronchospasme sur Cl₂ n'est pas une anaphylaxie.",
+        "incorrect": "❌ 15L/min sur asthmatique chronique = risque de narcose CO₂ (dépression du drive ventilatoire). L'adrénaline est pour l'anaphylaxie : le bronchospasme sur Cl₂ n'est pas une anaphylaxie.",
         "naca": null
       },
       "domains": [],
@@ -254,12 +254,12 @@
         },
         {
           "id": "CAT-08-Q05-C2",
-          "text": "L'industrie gère seule ses accidents — les secours publics n'interviennent pas dans les zones privées.",
+          "text": "L'industrie gère seule ses accidents : les secours publics n'interviennent pas dans les zones privées.",
           "correct": false
         },
         {
           "id": "CAT-08-Q05-C3",
-          "text": "Aucune coordination préalable — chaque acteur agit de son côté puis fait le bilan.",
+          "text": "Aucune coordination préalable : chaque acteur agit de son côté puis fait le bilan.",
           "correct": false
         }
       ],
@@ -348,7 +348,7 @@
         }
       ],
       "feedback": {
-        "correct": "✅ Une brûlure chimique de l'œil se rince immédiatement et longuement — au moins 15 minutes, paupières écartées, lentilles retirées. Chaque minute compte pour la cornée. Ensuite, évaluation médicale ophtalmologique.",
+        "correct": "✅ Une brûlure chimique de l'œil se rince immédiatement et longuement : au moins 15 minutes, paupières écartées, lentilles retirées. Chaque minute compte pour la cornée. Ensuite, évaluation médicale ophtalmologique.",
         "incorrect": "❌ Le collyre et le pansement retardent le rinçage. Frotter étale le produit et lèse la cornée.",
         "naca": null
       },
@@ -882,18 +882,18 @@
         },
         {
           "id": "CAT-08-Q06-C2",
-          "text": "Réaction allergique tardive au chlore — antihistaminiques et corticoïdes suffisent.",
+          "text": "Réaction allergique tardive au chlore : antihistaminiques et corticoïdes suffisent.",
           "correct": false
         },
         {
           "id": "CAT-08-Q06-C3",
-          "text": "Impossible — il était asymptomatique donc pas de lésion. C'est une coïncidence.",
+          "text": "Impossible : il était asymptomatique donc pas de lésion. C'est une coïncidence.",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Le Cl₂ en haute dose détruit les alvéoles pulmonaires avec un délai de 4-24h. Intubation et ventilation mécanique en SI. Aucun antidote spécifique au chlore — traitement de support (PEEP élevée, ventilation protectrice).\n\n✅ L'OAP toxique différé est LE piège classique des intoxications au Cl₂ haute dose. La lésion alvéolaire progresse silencieusement pendant 4-24h (syndrome de Looser). Tout travailleur exposé à haute dose DOIT être surveillé en milieu hospitalier 24h minimum même si asymptomatique. Aucun antidote au chlore : ventilation protectrice SDRA.",
-        "incorrect": "❌ Ce n'est pas allergique — c'est toxique direct. L'asymptomatologie initiale est précisément la traîtrise de l'intoxication au Cl₂ haute dose. La surveillance 24h aurait dû être faite dès le début.",
+        "correct": "Le Cl₂ en haute dose détruit les alvéoles pulmonaires avec un délai de 4-24h. Intubation et ventilation mécanique en SI. Aucun antidote spécifique au chlore : traitement de support (PEEP élevée, ventilation protectrice).\n\n✅ L'OAP toxique différé est LE piège classique des intoxications au Cl₂ haute dose. La lésion alvéolaire progresse silencieusement pendant 4-24h (syndrome de Looser). Tout travailleur exposé à haute dose DOIT être surveillé en milieu hospitalier 24h minimum même si asymptomatique. Aucun antidote au chlore : ventilation protectrice SDRA.",
+        "incorrect": "❌ Ce n'est pas allergique : c'est toxique direct. L'asymptomatologie initiale est précisément la traîtrise de l'intoxication au Cl₂ haute dose. La surveillance 24h aurait dû être faite dès le début.",
         "naca": null
       },
       "domains": [

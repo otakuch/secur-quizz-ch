@@ -22,7 +22,12 @@ import {
   type SessionRecord,
 } from '../src/engine/store';
 
-const seance = { mode: 'catastrophe' as const, level: 'secouriste' as const, seed: 0xdeadbeef };
+const seance = {
+  mode: 'catastrophe' as const,
+  level: 'secouriste' as const,
+  seed: 0xdeadbeef,
+  difficulty: 'decouverte' as const,
+};
 const code = encodeSeance(seance);
 const hash = caseHash('CAT-03');
 
@@ -35,14 +40,31 @@ const result = (pseudo: string, answers: boolean[], durationSec = 600): Particip
 });
 
 describe('code de séance', () => {
-  it('fait l’aller-retour pour tous les modes et niveaux', () => {
+  it('fait l’aller-retour pour tous les modes, niveaux et difficultés', () => {
     for (const mode of ['ias3', 'catastrophe'] as const) {
       for (const level of ['secouriste', 'sante'] as const) {
-        for (const seed of [0, 1, 0xffffffff, 123456789]) {
-          expect(decodeSeance(encodeSeance({ mode, level, seed }))).toEqual({ mode, level, seed });
+        for (const difficulty of ['decouverte', 'confirme', 'expert'] as const) {
+          for (const seed of [0, 1, 0xffffffff, 123456789]) {
+            const s = { mode, level, seed, difficulty };
+            expect(decodeSeance(encodeSeance(s))).toEqual(s);
+            const r = { seance: s, caseHash: 7, pseudo: 'A', answers: [true], durationSec: 1 };
+            expect(decodeResult(encodeResult(r))).toEqual(r);
+          }
         }
       }
     }
+  });
+
+  it('un code créé avant les difficultés reste valide, en Découverte', () => {
+    const legacy = encodeSeance({ mode: 'ias3', level: 'sante', seed: 42 });
+    expect(decodeSeance(legacy)).toEqual({ mode: 'ias3', level: 'sante', seed: 42, difficulty: 'decouverte' });
+  });
+
+  it('refuse au tableau un code joué dans une autre difficulté', () => {
+    const expert = { ...seance, difficulty: 'expert' as const };
+    const other = encodeResult({ seance: expert, caseHash: hash, pseudo: 'Zoé', answers: [true], durationSec: 9 });
+    const board = buildBoard(code, hash, [other]);
+    expect(board.rejected.map((x) => x.reason)).toEqual(['Zoé : code d’une autre séance'.replace('’', "'")]);
   });
 
   it('se tape avec ou sans tirets, en minuscules', () => {

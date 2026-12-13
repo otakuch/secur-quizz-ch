@@ -119,7 +119,7 @@ export function Scope({
       `Glasgow ${vitals.gcs ?? 'non applicable'}. Rythme ${RHYTHM_LABEL[rhythm]}.` +
       (isRecheck ? ' Deuxième relevé : les écarts avec le précédent sont indiqués.' : '')
     : required
-      ? `${patientLabel}. Constantes non relevées — évaluation requise avant de trier.`
+      ? `${patientLabel}. Constantes non relevées : évaluation requise avant de trier.`
       : 'Scope non posé.';
 
   return (
@@ -160,7 +160,7 @@ export function Scope({
         <>
           {isRecheck && <p className="scope__recheck">Deuxième relevé · écart avec le précédent</p>}
           {!required && !isRecheck && (
-            <p className="scope__hint">Appui à l'évaluation — non requis pour répondre</p>
+            <p className="scope__hint">Appui à l'évaluation : non requis pour répondre</p>
           )}
 
           <div className="scope__traces">

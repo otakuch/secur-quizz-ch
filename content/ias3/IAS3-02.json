@@ -2,7 +2,7 @@
   "id": "IAS3-02",
   "mode": "ias3",
   "status": "published",
-  "title": "Traumatisme crânien — Cycliste 34 ans",
+  "title": "Traumatisme crânien : cycliste de 34 ans",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -44,9 +44,9 @@
         }
       ],
       "feedback": {
-        "correct": "✅ Tout trauma crânien avec mécanisme violent = suspicion lésion rachidienne. Stabilisation cervicale AVANT toute mobilisation. Airway + O₂ prioritaires. La triade de Cushing (HTA-Brady-Irrégularité respi) évoque HTIC — ne pas aggraver.",
+        "correct": "✅ Tout trauma crânien avec mécanisme violent = suspicion lésion rachidienne. Stabilisation cervicale AVANT toute mobilisation. Airway + O₂ prioritaires. La triade de Cushing (HTA-Brady-Irrégularité respi) évoque HTIC : ne pas aggraver.",
         "incorrect": "❌ La PLS sans stabilisation cervicale est contre-indiquée sur trauma. Stimuler un patient avec HTIC peut aggraver la pression intracrânienne. Airway sécurisé et immobilisation d'abord.",
-        "naca": "NACA V – TC grave avec HTIC probable"
+        "naca": "NACA V : TC grave avec HTIC probable"
       },
       "domains": [
         "gestion-de-l-airway-et-spo"
@@ -93,11 +93,10 @@
       ],
       "feedback": {
         "correct": "✅ Anisocorie post-trauma = engagement temporal homolatéral à la mydriase jusqu'à preuve du contraire. Ventilation assistée pour maintenir EtCO2 35-40 mmHg. Transmission chirurgie urgente (hématome épidural probable).",
-        "incorrect": "❌ Une pupille dilatée unilatérale sur TC n'est pas la mort cérébrale. C'est un signe d'alerte d'engagement temporal — engagement neurochirurgical urgent. Ne jamais arrêter sur anisocorie seule.",
-        "naca": "NACA VI – Engagement temporal, urgence neurochirurgicale"
+        "incorrect": "❌ Une pupille dilatée unilatérale sur TC n'est pas la mort cérébrale. C'est un signe d'alerte d'engagement temporal : engagement neurochirurgical urgent. Ne jamais arrêter sur anisocorie seule.",
+        "naca": "NACA VI : Engagement temporal, urgence neurochirurgicale"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv",
         "gestion-de-l-airway-et-spo"
       ],
       "levels": [
@@ -142,10 +141,9 @@
       "feedback": {
         "correct": "✅ Une pupille dilatée d'un seul côté après un traumatisme crânien, avec une conscience qui baisse, signale une compression du cerveau : urgence neurochirurgicale. Votre rôle : signaler l'aggravation au 144, maintenir l'axe tête-cou, garder les voies aériennes libres et être prêt à insuffler si la respiration devient insuffisante.",
         "incorrect": "❌ Une asymétrie des pupilles après un choc à la tête n'est jamais banale. Mobiliser la tête ou le buste d'un traumatisé non immobilisé expose la moelle épinière : l'axe tête-cou reste maintenu.",
-        "naca": "NACA VI – Engagement temporal, urgence neurochirurgicale"
+        "naca": "NACA VI : Engagement temporal, urgence neurochirurgicale"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv",
         "gestion-de-l-airway-et-spo"
       ],
       "patientRef": null,
@@ -331,10 +329,10 @@
         "naca": "NACA V-VI"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv",
         "approche-c-abcde-et-hemorragies",
         "reanimation-cardiopulmonaire-src-2021",
-        "gestion-de-l-airway-et-spo"
+        "gestion-de-l-airway-et-spo",
+        "alerte-et-transmission-du-bilan"
       ],
       "levels": [
         "sante"
@@ -376,15 +374,15 @@
         }
       ],
       "feedback": {
-        "correct": "✅ L'évolution compte plus qu'une valeur isolée : un GCS passé de 9 à 8 et une pupille qui se dilate orientent l'urgence chirurgicale. Une transmission structurée — mécanisme, état initial, évolution, gestes, heures — est précisément ce que l'IAS attend de votre rapport.",
+        "correct": "✅ L'évolution compte plus qu'une valeur isolée : un GCS passé de 9 à 8 et une pupille qui se dilate orientent l'urgence chirurgicale. Une transmission structurée, mécanisme, état initial, évolution, gestes, heures, est précisément ce que l'IAS attend de votre rapport.",
         "incorrect": "❌ Le médecin a besoin de la chronologie complète, pas d'une photo de l'instant. Le diagnostic lui revient : transmettez des faits observés et mesurés, horodatés.",
         "naca": "NACA V-VI"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv",
         "approche-c-abcde-et-hemorragies",
         "reanimation-cardiopulmonaire-src-2021",
-        "gestion-de-l-airway-et-spo"
+        "gestion-de-l-airway-et-spo",
+        "alerte-et-transmission-du-bilan"
       ],
       "patientRef": null,
       "levels": [

@@ -2,7 +2,7 @@
   "id": "CAT-03",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Mouvement de foule — Festival Paléo, Nyon",
+  "title": "Mouvement de foule : Festival Paléo, Nyon",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -27,12 +27,12 @@
         },
         {
           "id": "CAT-03-Q01-C2",
-          "text": "Attendre de compter exactement les victimes avant de transmettre — la précision est essentielle pour dimensionner les secours",
+          "text": "Attendre de compter exactement les victimes avant de transmettre : la précision est essentielle pour dimensionner les secours",
           "correct": false
         },
         {
           "id": "CAT-03-Q01-C3",
-          "text": "Appeler directement le médecin-chef cantonal — un événement festivalier nécessite une autorisation préalable",
+          "text": "Appeler directement le médecin-chef cantonal : un événement festivalier nécessite une autorisation préalable",
           "correct": false
         }
       ],
@@ -76,8 +76,8 @@
         }
       ],
       "feedback": {
-        "correct": "2) Reste = respiration → FR → pouls radial → conscience → ROUGE/JAUNE/NOIR. Règle d'or : aucun soin pendant le triage, sauf libération des voies aériennes\n\n✅ START suisse : 30 secondes maximum par victime, aucun soin (sauf subluxation mandibulaire/triple manœuvre si apnée). Les catégories : ROUGE=urgence absolue, JAUNE=urgence relative, VERT=ambulatoire, NOIR=décédé ou survie improbable en IMV. Résistez à l'instinct de soigner — trier d'abord sauve plus de vies.",
-        "incorrect": "❌ Stabiliser complètement chaque victime avant de passer à la suivante = erreur stratégique mortelle en IMV. Le triage START n'est pas une évaluation ABCDE approfondie — c'est un outil de 30 secondes par victime.",
+        "correct": "2) Reste = respiration → FR → pouls radial → conscience → ROUGE/JAUNE/NOIR. Règle d'or : aucun soin pendant le triage, sauf libération des voies aériennes\n\n✅ START suisse : 30 secondes maximum par victime, aucun soin (sauf subluxation mandibulaire/triple manœuvre si apnée). Les catégories : ROUGE=urgence absolue, JAUNE=urgence relative, VERT=ambulatoire, NOIR=décédé ou survie improbable en IMV. Résistez à l'instinct de soigner : trier d'abord sauve plus de vies.",
+        "incorrect": "❌ Stabiliser complètement chaque victime avant de passer à la suivante = erreur stratégique mortelle en IMV. Le triage START n'est pas une évaluation ABCDE approfondie : c'est un outil de 30 secondes par victime.",
         "naca": null
       },
       "domains": [
@@ -119,18 +119,18 @@
         },
         {
           "id": "CAT-03-Q03-C2",
-          "text": "ROUGE pour SpO₂ 85%, mais diagnostic à confirmer à l'hôpital — pas d'intervention sur le terrain",
+          "text": "ROUGE pour SpO₂ 85%, mais diagnostic à confirmer à l'hôpital : pas d'intervention sur le terrain",
           "correct": false
         },
         {
           "id": "CAT-03-Q03-C3",
-          "text": "JAUNE — conscient et parle, peut attendre le PMA sans intervention urgente",
+          "text": "JAUNE : conscient et parle, peut attendre le PMA sans intervention urgente",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "Action PMA : exsufflation à l'aiguille en 2ème EIC ligne médio-claviculaire (acte médical SMUR)\n\n✅ Pneumothorax compressif = urgence vitale absolue. La triade : trachée déviée + MV absent unilatéral + choc hémodynamique. Sur le terrain : exsufflation à l'aiguille (médecin SMUR) en 2ème espace intercostal ligne médio-claviculaire côté atteint, puis drain thoracique au PMA. ROUGE confirmé.",
-        "incorrect": "❌ Attendre le diagnostic hospitalier sur un pneumothorax compressif = décès assuré en quelques minutes. Conscient ne signifie pas stable — TA 85/50 + SpO₂ 85% indiquent un état hémodynamique critique.",
+        "incorrect": "❌ Attendre le diagnostic hospitalier sur un pneumothorax compressif = décès assuré en quelques minutes. Conscient ne signifie pas stable : TA 85/50 + SpO₂ 85% indiquent un état hémodynamique critique.",
         "naca": null
       },
       "domains": [
@@ -165,7 +165,7 @@
       "choices": [
         {
           "id": "CAT-03-Q03-S-C1",
-          "text": "ROUGE : FR supérieure à 30 — signalement immédiat au médecin, O₂ selon consignes",
+          "text": "ROUGE : FR supérieure à 30, signalement immédiat au médecin, O₂ selon consignes",
           "correct": true
         },
         {
@@ -216,17 +216,17 @@
       "choices": [
         {
           "id": "CAT-03-Q04-C1",
-          "text": "NOIR en contexte IMV — victime apnéique malgré libération des voies aériennes, avec purpura cervico-facial évoquant un syndrome d'asphyxie traumatique sévère. La RCP mobilise 2 secouristes inutilement quand des ROUGE peuvent être sauvés",
+          "text": "NOIR en contexte IMV : victime apnéique malgré libération des voies aériennes, avec purpura cervico-facial évoquant un syndrome d'asphyxie traumatique sévère. La RCP mobilise 2 secouristes inutilement quand des ROUGE peuvent être sauvés",
           "correct": true
         },
         {
           "id": "CAT-03-Q04-C2",
-          "text": "ROUGE — commencer RCP immédiate, le purpura n'est pas une contre-indication",
+          "text": "ROUGE : commencer RCP immédiate, le purpura n'est pas une contre-indication",
           "correct": false
         },
         {
           "id": "CAT-03-Q04-C3",
-          "text": "JAUNE — son état est grave mais stable, il peut attendre l'arrivée du SMUR",
+          "text": "JAUNE : son état est grave mais stable, il peut attendre l'arrivée du SMUR",
           "correct": false
         }
       ],
@@ -273,7 +273,7 @@
         },
         {
           "id": "CAT-03-Q05-C2",
-          "text": "Compression appuyée avec 4 compresses pendant le transport — le garrot risque de nécroser le membre",
+          "text": "Compression appuyée avec 4 compresses pendant le transport : le garrot risque de nécroser le membre",
           "correct": false
         },
         {
@@ -325,12 +325,12 @@
         },
         {
           "id": "CAT-03-Q06-C2",
-          "text": "Simple contusion cervicale — position allongée standard, surveillance habituelle",
+          "text": "Simple contusion cervicale : position allongée standard, surveillance habituelle",
           "correct": false
         },
         {
           "id": "CAT-03-Q06-C3",
-          "text": "Fracture de la trachée — position latérale de sécurité, ne pas mobiliser le cou",
+          "text": "Fracture de la trachée : position latérale de sécurité, ne pas mobiliser le cou",
           "correct": false
         }
       ],
@@ -421,18 +421,18 @@
         },
         {
           "id": "CAT-03-Q07-C2",
-          "text": "ROUGE — no-flow = 0 signifie que la RCP a démarré immédiatement, le pronostic est favorable. Continuer la RCP.",
+          "text": "ROUGE : no-flow = 0 signifie que la RCP a démarré immédiatement, le pronostic est favorable. Continuer la RCP.",
           "correct": false
         },
         {
           "id": "CAT-03-Q07-C3",
-          "text": "JAUNE — le laisser avec les témoins qui font la RCP, s'occuper des autres. La RCP se poursuit seule.",
+          "text": "JAUNE : le laisser avec les témoins qui font la RCP, s'occuper des autres. La RCP se poursuit seule.",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "En IMV, poursuivre la RCP mobilise 2 secouristes qualifiés inutilement. Si des renforts médicaux arrivent, la décision peut être réévaluée par le médecin SMUR responsable.\n\n✅ Low-flow 10 minutes = 10 minutes de RCP par des témoins non professionnels, qualité variable. Même avec no-flow = 0 (RCP démarrée immédiatement), 10 min de RCP pré-hospitalière ont un taux de survie très faible en arrêt traumatique/asphyxique. En IMV : NOIR temporaire, réévaluation médicale si renforts. La décision appartient au médecin SMUR.",
-        "incorrect": "❌ ROUGE sur un ACR en IMV immobilise 2 secouristes formés pendant 20+ minutes. No-flow = 0 améliore le pronostic sur ACR cardiaque, mais cet ACR est traumatique/asphyxique — pronostic différent. Laisser des témoins seuls faire la RCP sans supervision n'est pas une catégorie de triage.",
+        "incorrect": "❌ ROUGE sur un ACR en IMV immobilise 2 secouristes formés pendant 20+ minutes. No-flow = 0 améliore le pronostic sur ACR cardiaque, mais cet ACR est traumatique/asphyxique : pronostic différent. Laisser des témoins seuls faire la RCP sans supervision n'est pas une catégorie de triage.",
         "naca": null
       },
       "domains": [
@@ -449,7 +449,7 @@
     },
     {
       "id": "CAT-03-Q08",
-      "text": "Au PMA : Léa, 5 ans — enceinte de sa mère perdue dans la foule. Pétéchies cervico-faciales, œdème facial, épistaxis, SpO₂ 83%, TA 75/40. Elle est consciente et agitée. Triage PMA et spécificités pédiatriques ?",
+      "text": "Au PMA : Léa, 5 ans, enceinte de sa mère perdue dans la foule. Pétéchies cervico-faciales, œdème facial, épistaxis, SpO₂ 83%, TA 75/40. Elle est consciente et agitée. Triage PMA et spécificités pédiatriques ?",
       "phase": "pma",
       "multiSelect": false,
       "vitals": {
@@ -472,12 +472,12 @@
         },
         {
           "id": "CAT-03-Q08-C2",
-          "text": "P2 — consciente et agitée, donc pas en urgence immédiate. Les pétéchies sont cosmétiques.",
+          "text": "P2 : consciente et agitée, donc pas en urgence immédiate. Les pétéchies sont cosmétiques.",
           "correct": false
         },
         {
           "id": "CAT-03-Q08-C3",
-          "text": "Mêmes critères que l'adulte — les seuils de choc sont identiques chez l'enfant de 5 ans",
+          "text": "Mêmes critères que l'adulte : les seuils de choc sont identiques chez l'enfant de 5 ans",
           "correct": false
         }
       ],
@@ -527,12 +527,12 @@
         },
         {
           "id": "CAT-03-Q09-C2",
-          "text": "Il est conscient et stable — le brancard classique suffit, la colonne peut attendre l'hôpital",
+          "text": "Il est conscient et stable : le brancard classique suffit, la colonne peut attendre l'hôpital",
           "correct": false
         },
         {
           "id": "CAT-03-Q09-C3",
-          "text": "Position latérale de sécurité sur le côté droit — la paraplégie ne change pas la prise en charge standard",
+          "text": "Position latérale de sécurité sur le côté droit : la paraplégie ne change pas la prise en charge standard",
           "correct": false
         }
       ],
@@ -580,12 +580,12 @@
         },
         {
           "id": "CAT-03-Q10-C2",
-          "text": "Priorité à la mère uniquement — le fœtus à 24 SA n'est pas viable, pas de prise en charge spécifique",
+          "text": "Priorité à la mère uniquement : le fœtus à 24 SA n'est pas viable, pas de prise en charge spécifique",
           "correct": false
         },
         {
           "id": "CAT-03-Q10-C3",
-          "text": "Position allongée sur le dos standard — la grossesse ne modifie pas le positionnement d'urgence",
+          "text": "Position allongée sur le dos standard : la grossesse ne modifie pas le positionnement d'urgence",
           "correct": false
         }
       ],
@@ -626,7 +626,7 @@
         },
         {
           "id": "CAT-03-Q11-C3",
-          "text": "Sur le parking principal — surface dure et accessible, même si en zone froide à 300m du site",
+          "text": "Sur le parking principal : surface dure et accessible, même si en zone froide à 300m du site",
           "correct": false
         }
       ],
@@ -673,18 +673,18 @@
         },
         {
           "id": "CAT-03-Q12-C2",
-          "text": "O₂ 2L/min lunettes nasales — l'O₂ élevé est dangereux sur une personne non-BPCO",
+          "text": "O₂ 2L/min lunettes nasales : l'O₂ élevé est dangereux sur une personne non-BPCO",
           "correct": false
         },
         {
           "id": "CAT-03-Q12-C3",
-          "text": "Pas d'O₂ au PMA — elle doit être transportée rapidement à l'hôpital pour le traitement de fond",
+          "text": "Pas d'O₂ au PMA : elle doit être transportée rapidement à l'hôpital pour le traitement de fond",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "Position demi-assise si toléré et pas de suspicion rachidienne. Si SpO₂ ne remonte pas sous O₂ HC → VNI ou intubation par médecin SMUR. Monitoring continu SpO₂ + scope.\n\n✅ SpO₂ 82% = hypoxémie sévère nécessitant O₂ haut débit immédiat. La règle O₂ prudent pour les BPCO ne s'applique PAS ici (pas d'antécédent, contexte traumatique). Masque HC 15L/min. Position demi-assise améliore la mécanique ventilatoire. Si non-réponse → discussion VNI ou intubation SMUR. Monitoring continu obligatoire.",
-        "incorrect": "❌ 2L/min lunettes nasales est insuffisant sur une SpO₂ 82% — c'est une dose de confort pour un patient stable, pas une dose de réanimation. Transporter sans O₂ avec SpO₂ 82% = lésions cérébrales anoxiques en quelques minutes.",
+        "incorrect": "❌ 2L/min lunettes nasales est insuffisant sur une SpO₂ 82% : c'est une dose de confort pour un patient stable, pas une dose de réanimation. Transporter sans O₂ avec SpO₂ 82% = lésions cérébrales anoxiques en quelques minutes.",
         "naca": null
       },
       "domains": [
@@ -778,7 +778,7 @@
         },
         {
           "id": "CAT-03-Q13-C5",
-          "text": "Numéro de téléphone de la famille — indispensable pour la gestion des proches",
+          "text": "Numéro de téléphone de la famille : indispensable pour la gestion des proches",
           "correct": false
         }
       ],
@@ -812,12 +812,12 @@
         },
         {
           "id": "CAT-03-Q14-C2",
-          "text": "CHUV uniquement pour tous les ROUGE — l'hôpital universitaire prend toutes les urgences vitales",
+          "text": "CHUV uniquement pour tous les ROUGE : l'hôpital universitaire prend toutes les urgences vitales",
           "correct": false
         },
         {
           "id": "CAT-03-Q14-C3",
-          "text": "L'hôpital le plus proche pour tous — le temps de transport est le seul critère en IMV",
+          "text": "L'hôpital le plus proche pour tous : le temps de transport est le seul critère en IMV",
           "correct": false
         }
       ],
@@ -850,12 +850,12 @@
         },
         {
           "id": "CAT-03-Q15-C2",
-          "text": "Les VERT psychologiques peuvent rentrer chez eux — ils ne sont pas blessés physiquement",
+          "text": "Les VERT psychologiques peuvent rentrer chez eux : ils ne sont pas blessés physiquement",
           "correct": false
         },
         {
           "id": "CAT-03-Q15-C3",
-          "text": "Sédation systématique au midazolam pour calmer la crise et libérer les équipes — efficace et rapide",
+          "text": "Sédation systématique au midazolam pour calmer la crise et libérer les équipes : efficace et rapide",
           "correct": false
         }
       ],

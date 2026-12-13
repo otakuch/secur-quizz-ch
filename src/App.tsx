@@ -1,4 +1,13 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  DIFFICULTY_HINT,
+  DIFFICULTY_LABEL,
+  isDifficulty,
+  showsOptionalMonitor,
+  timeLimitSec,
+  type Difficulty,
+} from './engine/difficulty';
+import { DifficultyPicker } from './ui/DifficultyPicker';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Case, Level, Mode, Question } from './content/schema';
 import { domainLabel, loadCase, publishedCases } from './content/loader';
 import { codeToSeed, randomSeed, seedToCode } from './engine/rng';
@@ -211,7 +220,10 @@ function LevelPicker({ current, onPick }: { current: Level | null; onPick: (leve
 const shortDate = (t: number) =>
   new Date(t).toLocaleDateString('fr-CH', { day: 'numeric', month: 'short' }) +
   ' · ' +
-  new Date(t).toLocaleTimeString('fr-CH', { hour: '2-digit', minute: '2-digit' });
+  new Date(t).toLocaleTimeString('fr-CH', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 
 /**
  * Sessions conservées sur l'appareil : plusieurs peuvent être en cours, les
@@ -331,6 +343,8 @@ function SessionsPanel({
 function Home({
   level,
   records,
+  difficulty,
+  onDifficulty,
   onStart,
   onOpen,
   onDelete,
@@ -348,10 +362,15 @@ function Home({
   onRevise: () => void;
   onPractice: (exercise?: ExerciseId) => void;
   onTraining: () => void;
+  difficulty: Difficulty;
+  onDifficulty: (d: Difficulty) => void;
 }) {
   const online = useOnline();
   const counts = useMemo(
-    () => ({ ias3: publishedCases('ias3'), catastrophe: publishedCases('catastrophe') }),
+    () => ({
+      ias3: publishedCases('ias3'),
+      catastrophe: publishedCases('catastrophe'),
+    }),
     []
   );
   // Par niveau : une variante secouriste et son original « santé » ne
@@ -394,6 +413,7 @@ function Home({
               Modules d'entraînement
             </h2>
           </header>
+          <DifficultyPicker name="home-difficulty" value={difficulty} onChange={onDifficulty} />
           <div className="sq-module-list">
             <ModuleCard
               icon="intervention"
@@ -498,7 +518,15 @@ function Home({
 /* ═══════════════════════════════════════════════════════════════
    ENTRAÎNEMENT — choix du mode et rejeu déterministe
 ═══════════════════════════════════════════════════════════════ */
-function Training({ onStart }: { onStart: (mode: Mode, seed?: number) => void }) {
+function Training({
+  onStart,
+  difficulty,
+  onDifficulty,
+}: {
+  onStart: (mode: Mode, seed?: number) => void;
+  difficulty: Difficulty;
+  onDifficulty: (d: Difficulty) => void;
+}) {
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   // Une graine saisie s'applique au mode choisi ensuite : le code identifie
@@ -506,7 +534,10 @@ function Training({ onStart }: { onStart: (mode: Mode, seed?: number) => void })
   const [pendingSeed, setPendingSeed] = useState<number | null>(null);
 
   const counts = useMemo(
-    () => ({ ias3: publishedCases('ias3'), catastrophe: publishedCases('catastrophe') }),
+    () => ({
+      ias3: publishedCases('ias3'),
+      catastrophe: publishedCases('catastrophe'),
+    }),
     []
   );
 
@@ -532,6 +563,10 @@ function Training({ onStart }: { onStart: (mode: Mode, seed?: number) => void })
           protocoles romands.
         </p>
       </header>
+
+      <div className="sq-difficulty-bar">
+        <DifficultyPicker name="training-difficulty" value={difficulty} onChange={onDifficulty} />
+      </div>
 
       <div className="sq-scenario-grid">
         <article className="sq-scenario">
@@ -578,7 +613,7 @@ function Training({ onStart }: { onStart: (mode: Mode, seed?: number) => void })
           Rejouer une session
         </h2>
         <p className="sq-replay__text">
-          Un code rejoue le même tirage — mêmes scénarios, même ordre des propositions. Appliquez-le,
+          Un code rejoue le même tirage : mêmes scénarios, même ordre des propositions. Appliquez-le,
           puis choisissez le mode. Ce code ne donne accès à aucune donnée personnelle.
         </p>
         <div className="sq-replay__row">
@@ -604,7 +639,7 @@ function Training({ onStart }: { onStart: (mode: Mode, seed?: number) => void })
         </div>
         {pendingSeed !== null && (
           <p role="status" className="sq-note sq-note--info">
-            Code appliqué — choisissez le mode à rejouer ci-dessus.
+            Code appliqué : choisissez le mode à rejouer ci-dessus.
           </p>
         )}
         {error && (
@@ -622,9 +657,12 @@ function Training({ onStart }: { onStart: (mode: Mode, seed?: number) => void })
 ═══════════════════════════════════════════════════════════════ */
 /** Illustration de repli par module : la même que sur l'écran Entraînement. */
 const MODULE_PHOTO = { ias3: 'intervention', catastrophe: 'pma' } as const;
-const MODULE_LABEL = { ias3: 'Urgence individuelle', catastrophe: 'Afflux de victimes' } as const;
+const MODULE_LABEL = {
+  ias3: 'Urgence individuelle',
+  catastrophe: 'Afflux de victimes',
+} as const;
 
-function Briefing({ kase, onGo }: { kase: Case; onGo: () => void }) {
+function Briefing({ kase, onGo, difficulty }: { kase: Case; onGo: () => void; difficulty: Difficulty }) {
   const b = kase.briefing;
   const image = caseIllustration(kase.id, 'briefing');
   return (
@@ -682,12 +720,40 @@ function Briefing({ kase, onGo }: { kase: Case; onGo: () => void }) {
           ni ce que rapportaient les témoins. */}
       <p className="briefing__desc">{b.description}</p>
 
+      <p className="briefing__difficulty">
+        <strong>Difficulté {DIFFICULTY_LABEL[difficulty]}.</strong> {DIFFICULTY_HINT[difficulty]}
+        {difficulty !== 'decouverte' && ' Temps écoulé : la question compte comme non réussie.'}
+      </p>
+
       <div className="actions">
         <button className="sq-btn sq-btn--primary" onClick={onGo} autoFocus>
           Engager
         </button>
       </div>
     </main>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHRONOMÈTRE PAR QUESTION
+═══════════════════════════════════════════════════════════════ */
+function QuestionTimer({ remainingMs, totalMs }: { remainingMs: number; totalMs: number }) {
+  const sec = Math.ceil(remainingMs / 1000);
+  const urgent = sec <= 10;
+  const label = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  return (
+    <div className="qtimer" data-urgent={urgent}>
+      <span className="qtimer__track" aria-hidden="true">
+        <span className="qtimer__fill" style={{ width: `${(remainingMs / totalMs) * 100}%` }} />
+      </span>
+      <span className="qtimer__value" role="timer" aria-label={`Temps restant : ${sec} secondes`}>
+        {label}
+      </span>
+      {/* Annonce unique pour les lecteurs d'écran, pas un décompte bavard. */}
+      <span className="sr-only" aria-live="polite">
+        {sec <= 10 && sec > 0 ? 'Moins de 10 secondes' : ''}
+      </span>
+    </div>
   );
 }
 
@@ -705,11 +771,12 @@ function Quiz({
   kase: Case;
   state: SessionState;
   presented: PresentedQuestion;
-  onAnswer: (ids: string[]) => void;
+  onAnswer: (ids: string[], opts?: { timedOut?: boolean; elapsedMs?: number }) => void;
   onNext: () => void;
   results: boolean[];
 }) {
   const q: Question = presented.question;
+  const difficulty: Difficulty = state.difficulty ?? 'decouverte';
 
   /**
    * Réponse déjà enregistrée pour la question courante ? C'est le cas
@@ -721,6 +788,7 @@ function Quiz({
 
   const [selected, setSelected] = useState<string[]>(() => recorded?.selectedChoiceIds ?? []);
   const [locked, setLocked] = useState(() => recorded !== null);
+  const [timedOut, setTimedOut] = useState(() => Boolean(recorded?.timedOut));
   const [attached, setAttached] = useState(false);
 
   // Au PMA, le patient est inconnu : l'évaluer fait partie de la décision.
@@ -730,10 +798,45 @@ function Quiz({
 
   const persists = scopePersists(kase);
 
+  // Moniteur d'aide facultatif : masqué en Expert. Au PMA, l'évaluation
+  // exigée n'est pas une aide et reste en place.
+  const showMonitor = mustAssess || showsOptionalMonitor(difficulty);
+
+  /* ── Chronomètre ──
+     Échéance absolue (horodatage) plutôt qu'un décompte : un onglet en
+     arrière-plan ralentit les minuteries, pas l'horloge. */
+  const limitSec = recorded ? null : timeLimitSec(q, difficulty, { mustAssess });
+  const shownAt = useRef(Date.now());
+  const [deadline, setDeadline] = useState<number | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    shownAt.current = Date.now();
+    setNow(Date.now());
+    setDeadline(limitSec === null ? null : Date.now() + limitSec * 1000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.id]);
+  const running = deadline !== null && !locked;
+  useEffect(() => {
+    if (!running) return;
+    const t = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(t);
+  }, [running]);
+  const remainingMs = deadline === null ? null : Math.max(0, deadline - now);
+  useEffect(() => {
+    if (running && remainingMs === 0) {
+      setLocked(true);
+      setTimedOut(true);
+      setSelected([]);
+      onAnswer([], { timedOut: true, elapsedMs: Date.now() - shownAt.current });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running, remainingMs]);
+
   useEffect(() => {
     const already = state.answers.length > state.questionIndex ? state.answers[state.questionIndex] : null;
     setSelected(already?.selectedChoiceIds ?? []);
     setLocked(already !== null);
+    setTimedOut(Boolean(already?.timedOut));
     // En intervention individuelle le monitorage reste branché sur le même
     // patient ; en catastrophe chaque question amène un nouveau patient.
     if (!persists) setAttached(false);
@@ -757,13 +860,13 @@ function Quiz({
     } else {
       setSelected([id]);
       setLocked(true);
-      onAnswer([id]);
+      onAnswer([id], { elapsedMs: Date.now() - shownAt.current });
     }
   }
 
   function validate() {
     setLocked(true);
-    onAnswer(selected);
+    onAnswer(selected, { elapsedMs: Date.now() - shownAt.current });
   }
 
   function verdictFor(choiceId: string): string | undefined {
@@ -811,6 +914,10 @@ function Quiz({
           )}
 
           <h1 className="question">{q.text}</h1>
+
+          {deadline !== null && limitSec !== null && remainingMs !== null && (
+            <QuestionTimer remainingMs={remainingMs} totalMs={limitSec * 1000} />
+          )}
 
           {locked_by_scope && (
             <p className="assess-notice" role="status">
@@ -861,7 +968,7 @@ function Quiz({
             <div className="verdict" data-ok={verdict} role="status">
               <p className="verdict__head">
                 <Icon name={verdict ? 'check' : 'help'} size={18} />
-                {verdict ? 'Conduite adaptée' : 'Conduite à revoir'}
+                {verdict ? 'Conduite adaptée' : timedOut ? 'Temps écoulé' : 'Conduite à revoir'}
               </p>
               <p>{verdict ? q.feedback.correct : q.feedback.incorrect}</p>
               {/* Après une erreur, on ne montrait que ce qui n'allait pas :
@@ -887,15 +994,21 @@ function Quiz({
         </div>
 
         <div className="quiz__instrument">
-          <Scope
-            vitals={q.vitals}
-            attached={attached}
-            onAttach={() => setAttached(true)}
-            required={mustAssess}
-            patientRef={q.patientRef}
-            previous={previous}
-            onDetach={() => setAttached(false)}
-          />
+          {!showMonitor && q.vitals ? (
+            <p className="monitor-off">
+              Difficulté Expert : pas de moniteur d'aide. Décidez à partir de l'énoncé.
+            </p>
+          ) : (
+            <Scope
+              vitals={q.vitals}
+              attached={attached}
+              onAttach={() => setAttached(true)}
+              required={mustAssess}
+              patientRef={q.patientRef}
+              previous={previous}
+              onDetach={() => setAttached(false)}
+            />
+          )}
         </div>
       </main>
     </>
@@ -993,6 +1106,28 @@ function Results({
           ? 'Révision ciblée nécessaire.'
           : 'Reprise des protocoles recommandée avant intervention.';
 
+  const measured = summary.domains.filter((d) => d.attempted >= 2);
+  const once = summary.domains.filter((d) => d.attempted < 2);
+  const missed = state.answers
+    .filter((a) => !a.correct)
+    .map((a) => ({
+      question: kase.questions.find((x) => x.id === a.questionId),
+      timedOut: Boolean(a.timedOut),
+    }))
+    .filter((m): m is { question: Question; timedOut: boolean } => Boolean(m.question));
+
+  // Le titre dit ce que la session permet réellement de conclure. Avant :
+  // « Aucune fragilité marquée » s'affichait même quand aucun thème n'avait
+  // été vu deux fois, au-dessus d'une liste de « Données insuffisantes ».
+  const lede =
+    summary.weakDomains.length > 0
+      ? 'À reprendre en priorité'
+      : missed.length === 0
+        ? 'Toutes les réponses sont justes.'
+        : measured.length === 0
+          ? 'Session trop courte pour un bilan par thème : reprenez les questions manquées.'
+          : 'Pas de thème fragile sur cette session : reprenez les questions manquées.';
+
   const barColor = (m: number) =>
     m >= 0.8 ? 'var(--sq-success)' : m >= 0.5 ? 'var(--triage-yellow)' : 'var(--sq-danger)';
 
@@ -1004,53 +1139,87 @@ function Results({
 
       {/* L'ordre est délibéré : un score en tête de page devient la seule
           chose que l'on retient. Les fragilités passent avant le chiffre. */}
-      {summary.weakDomains.length > 0 ? (
+      <h1 className="results__lede">{lede}</h1>
+
+      {summary.weakDomains.length > 0 && (
+        <ul className="weak-list">
+          {summary.weakDomains.map((d) => (
+            <li className="weak" key={d.domain}>
+              <div>
+                <p className="weak__name">{domainLabel(d.domain)}</p>
+                <p className="weak__score">
+                  {d.correct} sur {d.attempted} : maîtrise insuffisante
+                </p>
+              </div>
+              <button
+                className="sq-btn sq-btn--secondary sq-btn--sm"
+                onClick={() => onRevise(d.domain)}
+              >
+                Réviser ce domaine
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* Une session de 5 à 20 questions touche souvent chaque thème une
+          seule fois : le détail des questions manquées est alors le seul
+          retour utile. */}
+      {missed.length > 0 && (
         <>
-          <h1 className="results__lede">À reprendre en priorité</h1>
-          <ul className="weak-list">
-            {summary.weakDomains.map((d) => (
-              <li className="weak" key={d.domain}>
-                <div>
-                  <p className="weak__name">{domainLabel(d.domain)}</p>
-                  <p className="weak__score">
-                    {d.correct} sur {d.attempted} — maîtrise insuffisante
-                  </p>
-                </div>
-                <button className="sq-btn sq-btn--secondary sq-btn--sm" onClick={() => onRevise(d.domain)}>
-                  Réviser ce domaine
-                </button>
+          <h2 className="results__section">Questions à revoir</h2>
+          <ol className="missed-list">
+            {missed.map(({ question, timedOut }) => (
+              <li className="missed" key={question.id}>
+                <p className="missed__text">{question.text}</p>
+                <p className="missed__answer">
+                  <span className="missed__label">
+                    {timedOut ? 'Temps écoulé. Attendu' : 'Attendu'}
+                  </span>{' '}
+                  {question.choices
+                    .filter((c) => c.correct)
+                    .map((c) => c.text)
+                    .join(' · ')}
+                </p>
+                <p className="missed__ref">Réf. {question.id}</p>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+
+      {measured.length > 0 && (
+        <>
+          <h2 className="results__section">Maîtrise par domaine</h2>
+          <p className="results__note">
+            Thèmes abordés au moins deux fois pendant cette session. En dessous,
+            un résultat ne permet pas de conclure.
+          </p>
+          <ul className="domain-list">
+            {measured.map((d) => (
+              <li className="domain" key={d.domain}>
+                <span>{domainLabel(d.domain)}</span>
+                <span className="domain__score">{`${d.correct}/${d.attempted}`}</span>
+                <span className="domain__bar">
+                  <span
+                    className="domain__fill"
+                    style={{
+                      width: `${d.mastery * 100}%`,
+                      background: barColor(d.mastery),
+                    }}
+                  />
+                </span>
               </li>
             ))}
           </ul>
         </>
-      ) : (
-        <h1 className="results__lede">
-          {summary.domains.length > 0 ? 'Aucune fragilité marquée sur cette session.' : 'Session terminée.'}
-        </h1>
       )}
-
-      <h2 className="results__section">Maîtrise par domaine</h2>
-      <p className="results__note">
-        Calculée sur les domaines réellement abordés pendant cette session. Un domaine vu une seule
-        fois ne permet pas de conclure.
-      </p>
-
-      <ul className="domain-list">
-        {summary.domains.map((d) => (
-          <li className="domain" key={d.domain}>
-            <span>{domainLabel(d.domain)}</span>
-            <span className="domain__score">
-              {d.attempted < 2 ? 'Données insuffisantes' : `${d.correct}/${d.attempted}`}
-            </span>
-            <span className="domain__bar">
-              <span
-                className="domain__fill"
-                style={{ width: `${d.mastery * 100}%`, background: barColor(d.mastery) }}
-              />
-            </span>
-          </li>
-        ))}
-      </ul>
+      {once.length > 0 && (
+        <p className="results__note">
+          Vus une seule fois :{' '}
+          {once.map((d) => domainLabel(d.domain)).join(', ')}.
+        </p>
+      )}
 
       {/* Le score arrive en fin de lecture : il résume, il n'introduit pas. */}
       <div className="score-block">
@@ -1070,7 +1239,7 @@ function Results({
         <ResultCode seance={seance} state={state} kase={kase} durationMs={summary.durationMs} />
       ) : (
         <div className="seed-note">
-          Code de cette session : <span className="seed-code">{seedToCode(state.seed)}</span> — le
+          Code de cette session : <span className="seed-code">{seedToCode(state.seed)}</span>. Le
           partager rejoue exactement le même tirage.
         </div>
       )}
@@ -1119,6 +1288,22 @@ export default function App() {
   const [practiceTarget, setPracticeTarget] = useState<ExerciseId | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [theme, setTheme] = useState(() => localStorage.getItem('sq_theme') ?? 'light');
+  /** Difficulté proposée pour les prochaines sessions (préférence de l'appareil). */
+  const [difficulty, setDifficulty] = useState<Difficulty>(() => {
+    try {
+      const v = localStorage.getItem('sq_difficulty');
+      return isDifficulty(v) ? v : 'decouverte';
+    } catch {
+      return 'decouverte';
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('sq_difficulty', difficulty);
+    } catch {
+      /* stockage indisponible : préférence non retenue */
+    }
+  }, [difficulty]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -1145,9 +1330,15 @@ export default function App() {
     async (
       mode: Mode,
       seed = randomSeed(),
-      opts: { hist?: string[]; level?: Level; seance?: SeanceLink } = {}
+      opts: {
+        hist?: string[];
+        level?: Level;
+        seance?: SeanceLink;
+        difficulty?: Difficulty;
+      } = {}
     ) => {
       const lvl = opts.level ?? level;
+      const diff = opts.difficulty ?? difficulty;
       if (!lvl) return;
       setError(null);
       try {
@@ -1163,7 +1354,7 @@ export default function App() {
           level: lvl,
           caseTitle: loaded.title,
           total: loaded.questions.length,
-          state: startSession(mode, loaded.id, seed, hist, now),
+          state: startSession(mode, loaded.id, seed, hist, now, diff),
           seance: opts.seance ?? null,
           updatedAt: now,
         };
@@ -1175,7 +1366,7 @@ export default function App() {
         setError(e instanceof Error ? e.message : 'Chargement du scénario impossible.');
       }
     },
-    [level, records]
+    [level, records, difficulty]
   );
 
   /** Rouvre une session de l'appareil : reprise, ou débriefing si terminée. */
@@ -1208,11 +1399,15 @@ export default function App() {
     [state, kase, screen]
   );
 
-  function handleAnswer(ids: string[]) {
+  function handleAnswer(ids: string[], opts: { timedOut?: boolean; elapsedMs?: number } = {}) {
     if (!state || !presented) return;
     // Garde-fou : une question ne s'enregistre qu'une fois.
     if (state.answers.length > state.questionIndex) return;
-    setState(answerQuestion(state, presented, ids, 0));
+    setState(
+      answerQuestion(state, presented, ids, opts.elapsedMs ?? 0, {
+        timedOut: opts.timedOut,
+      })
+    );
   }
 
   function handleNext() {
@@ -1280,10 +1475,16 @@ export default function App() {
             setScreen('practice');
           }}
           onTraining={() => setScreen('training')}
+          difficulty={difficulty}
+          onDifficulty={setDifficulty}
         />
       )}
       {screen === 'training' && level && (
-        <Training onStart={(m, s) => (s === undefined ? begin(m) : begin(m, s, { hist: [] }))} />
+        <Training
+          onStart={(m, s) => (s === undefined ? begin(m) : begin(m, s, { hist: [] }))}
+          difficulty={difficulty}
+          onDifficulty={setDifficulty}
+        />
       )}
       {screen === 'practice' && Practice && (
         <Suspense
@@ -1304,14 +1505,21 @@ export default function App() {
         <Seance
           level={level}
           onJoin={(params: SeanceParams, code: string, pseudo: string) =>
-            begin(params.mode, params.seed, { hist: [], level: params.level, seance: { code, pseudo } })
+            begin(params.mode, params.seed, {
+              hist: [],
+              level: params.level,
+              seance: { code, pseudo },
+              difficulty: params.difficulty ?? 'decouverte',
+            })
           }
         />
       )}
       {screen === 'flashcards' && level && (
         <Flashcards level={level} initialDomain={reviseDomain} onExit={() => setScreen('home')} />
       )}
-      {screen === 'briefing' && kase && <Briefing kase={kase} onGo={() => setScreen('quiz')} />}
+      {screen === 'briefing' && kase && (
+        <Briefing kase={kase} difficulty={state?.difficulty ?? 'decouverte'} onGo={() => setScreen('quiz')} />
+      )}
       {screen === 'quiz' && kase && state && presented && (
         <Quiz
           key={`${kase.id}-${state.seed}`}

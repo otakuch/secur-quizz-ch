@@ -1258,6 +1258,40 @@ h3 {
   border-radius: 3px;
   background: var(--sq-surface-alt);
 }
+.missed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.missed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--sq-border);
+  border-left: 4px solid var(--sq-danger);
+  border-radius: var(--sq-radius-md);
+  background: var(--sq-surface);
+}
+.missed__text {
+  font-weight: 600;
+  line-height: 1.4;
+}
+.missed__answer {
+  line-height: 1.45;
+}
+.missed__label {
+  font-weight: 700;
+  color: var(--sq-success);
+}
+.missed__ref {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--sq-text-secondary);
+}
 .score-block {
   border-radius: var(--sq-radius-lg);
   background: var(--sq-surface);
@@ -1598,4 +1632,58 @@ h3 {
 }
 .verdict > p {
   white-space: pre-line;
+}
+
+/* ── Difficulté et chronomètre ────────────────────────────────── */
+.sq-difficulty__hint {
+  width: 100%;
+  margin: 0;
+}
+.sq-difficulty-bar {
+  margin-bottom: var(--sq-space-5);
+}
+.qtimer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 12px;
+}
+.qtimer__track {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--sq-surface-alt);
+  overflow: hidden;
+}
+.qtimer__fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--sq-text-secondary);
+  transition: width 0.25s linear;
+}
+.qtimer[data-urgent='true'] .qtimer__fill {
+  background: var(--sq-danger);
+}
+.qtimer__value {
+  min-width: 3.2em;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.qtimer[data-urgent='true'] .qtimer__value {
+  color: var(--sq-danger);
+}
+.monitor-off {
+  padding: 16px;
+  border: 1px dashed var(--sq-border-strong);
+  border-radius: var(--sq-radius-md);
+  color: var(--sq-text-secondary);
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qtimer__fill {
+    transition: none;
+  }
 }

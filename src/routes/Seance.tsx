@@ -1,3 +1,5 @@
+import { DIFFICULTY_LABEL, type Difficulty } from '../engine/difficulty';
+import { DifficultyPicker } from '../ui/DifficultyPicker';
 import { useEffect, useMemo, useState } from 'react';
 import type { Case, Level, Mode } from '../content/schema';
 import { drawCase } from '../content/draw';
@@ -150,7 +152,8 @@ function Join({ onJoin }: { onJoin: (seance: SeanceParams, code: string, pseudo:
       )}
       {parsed && parsed !== 'invalid' && (
         <p role="status" className="sq-note sq-note--info">
-          {MODE_LABEL[parsed.mode]} · niveau imposé par la séance : {LEVEL_LABEL[parsed.level]}
+          {MODE_LABEL[parsed.mode]} · niveau imposé par la séance : {LEVEL_LABEL[parsed.level]} ·{' '}
+          {DIFFICULTY_LABEL[parsed.difficulty ?? 'decouverte']}
         </p>
       )}
 
@@ -175,11 +178,17 @@ function Host({ level }: { level: Level }) {
   const [label, setLabel] = useState('');
   const [mode, setMode] = useState<Mode>('catastrophe');
   const [seanceLevel, setSeanceLevel] = useState<Level>(level);
+  const [difficulty, setDifficulty] = useState<Difficulty>('decouverte');
 
   useEffect(() => saveSeances(seances), [seances]);
 
   function create() {
-    const code = encodeSeance({ mode, level: seanceLevel, seed: randomSeed() });
+    const code = encodeSeance({
+      mode,
+      level: seanceLevel,
+      seed: randomSeed(),
+      difficulty,
+    });
     const s: StoredSeance = {
       code,
       label: label.trim() || `Séance du ${new Date().toLocaleDateString('fr-CH')}`,
@@ -206,7 +215,7 @@ function Host({ level }: { level: Level }) {
             className="sq-input"
             value={label}
             onChange={(e) => setLabel(e.target.value)}
-            placeholder="Recyclage IAS 3 — groupe du mardi"
+            placeholder="Recyclage IAS 3 : groupe du mardi"
           />
         </div>
         <fieldset className="sq-field sq-choiceset">
@@ -232,6 +241,7 @@ function Host({ level }: { level: Level }) {
             </label>
           ))}
         </fieldset>
+        <DifficultyPicker name="seance-difficulty" value={difficulty} onChange={setDifficulty} />
         <div className="actions">
           <button className="sq-btn sq-btn--primary" onClick={create}>
             Créer la séance
@@ -353,7 +363,8 @@ function Board({
           {seance.label}
         </h2>
         <span className="sq-panel__meta">
-          {MODE_LABEL[params.mode]} · {LEVEL_LABEL[params.level]}
+          {MODE_LABEL[params.mode]} · {LEVEL_LABEL[params.level]} ·{' '}
+          {DIFFICULTY_LABEL[params.difficulty ?? 'decouverte']}
         </span>
       </header>
 
@@ -446,7 +457,7 @@ function Board({
             {hardest.map(({ rate, i }) => (
               <li key={i}>
                 <span className="sq-mono">Q{i + 1} · {Math.round(rate * 100)} % de réussite</span>
-                {kase?.questions[i] && <span> — {kase.questions[i].text}</span>}
+                {kase?.questions[i] && <span> : {kase.questions[i].text}</span>}
               </li>
             ))}
           </ol>

@@ -1,3 +1,4 @@
+import { DIFFICULTIES, type Difficulty } from './difficulty';
 import type { Level, Mode } from '../content/schema';
 import { codeToSeed, seedToCode } from './rng';
 
@@ -32,7 +33,33 @@ export interface Seance {
   mode: Mode;
   level: Level;
   seed: number;
+  /**
+   * Conditions communes à tous les participants (chronomètre compris).
+   * Absente des codes créés avant son ajout : Découverte.
+   */
+  difficulty?: Difficulty;
 }
+
+/**
+ * En-tête (premier caractère du code de séance, deuxième octet du code de
+ * résultat) : mode × 2 + niveau + 4 × difficulté, soit 0 à 11. Les codes
+ * antérieurs (0 à 3) restent valides et se lisent en Découverte.
+ */
+function header(s: Seance): number {
+  return (
+    MODES.indexOf(s.mode) * 2 +
+    LEVELS.indexOf(s.level) +
+    4 * DIFFICULTIES.indexOf(s.difficulty ?? 'decouverte')
+  );
+}
+function fromHeader(h: number): Omit<Seance, 'seed'> {
+  return {
+    mode: MODES[Math.floor((h % 4) / 2)],
+    level: LEVELS[h % 2],
+    difficulty: DIFFICULTIES[Math.floor(h / 4)],
+  };
+}
+const MAX_HEADER = 4 * DIFFICULTIES.length - 1;
 
 /* ── Code de séance : 9 caractères, ex. « 3P4-K7M-2XQ » ───────────── */
 
@@ -45,8 +72,7 @@ function checkChar(body: string): string {
 const normalize = (code: string) => code.trim().toUpperCase().replace(/[\s-]/g, '');
 
 export function encodeSeance(s: Seance): string {
-  const header = ALPHABET[MODES.indexOf(s.mode) * 2 + LEVELS.indexOf(s.level)];
-  const body = header + seedToCode(s.seed);
+  const body = ALPHABET[header(s)] + seedToCode(s.seed);
   return body + checkChar(body);
 }
 
@@ -62,13 +88,9 @@ export function decodeSeance(code: string): Seance {
     if (!ALPHABET.includes(ch)) throw new Error(`Code de séance : caractère « ${ch} » invalide`);
   }
   if (checkChar(c.slice(0, 8)) !== c[8]) throw new Error('Code de séance : faute de frappe probable');
-  const header = ALPHABET.indexOf(c[0]);
-  if (header > 3) throw new Error('Code de séance : en-tête inconnu');
-  return {
-    mode: MODES[Math.floor(header / 2)],
-    level: LEVELS[header % 2],
-    seed: codeToSeed(c.slice(1, 8)),
-  };
+  const h = ALPHABET.indexOf(c[0]);
+  if (h > MAX_HEADER) throw new Error('Code de séance : en-tête inconnu');
+  return { ...fromHeader(h), seed: codeToSeed(c.slice(1, 8)) };
 }
 
 /* ── Code de résultat ─────────────────────────────────────────────── */
@@ -141,7 +163,6 @@ export function encodeResult(r: ParticipantResult): string {
     throw new Error(`Code de résultat : 1 à ${MAX_QUESTIONS} questions`);
   }
   const pseudo = truncateUtf8(r.pseudo, MAX_PSEUDO_BYTES);
-  const header = MODES.indexOf(r.seance.mode) * 2 + LEVELS.indexOf(r.seance.level);
   const mask = new Uint8Array(Math.ceil(r.answers.length / 8));
   r.answers.forEach((ok, i) => {
     if (ok) mask[i >> 3] |= 1 << (i & 7);
@@ -149,7 +170,7 @@ export function encodeResult(r: ParticipantResult): string {
   const duration = Math.max(0, Math.min(0xffff, Math.round(r.durationSec)));
   const body = [
     VERSION,
-    header,
+    header(r.seance),
     (r.seance.seed >>> 24) & 0xff,
     (r.seance.seed >>> 16) & 0xff,
     (r.seance.seed >>> 8) & 0xff,
@@ -179,7 +200,7 @@ export function decodeResult(code: string): ParticipantResult {
   const sum = (bytes[bytes.length - 2] << 8) | bytes[bytes.length - 1];
   if ((fnv1a(body) & 0xffff) !== sum) throw new Error('Code de résultat : faute de frappe probable');
   if (body[0] !== VERSION) throw new Error(`Code de résultat : version ${body[0]} inconnue`);
-  if (body[1] > 3) throw new Error('Code de résultat : en-tête inconnu');
+  if (body[1] > MAX_HEADER) throw new Error('Code de résultat : en-tête inconnu');
 
   const seed = ((body[2] << 24) | (body[3] << 16) | (body[4] << 8) | body[5]) >>> 0;
   const count = body[8];
@@ -193,7 +214,7 @@ export function decodeResult(code: string): ParticipantResult {
   p += 1;
   if (p + len !== body.length) throw new Error('Code de résultat : longueur incohérente');
   return {
-    seance: { mode: MODES[Math.floor(body[1] / 2)], level: LEVELS[body[1] % 2], seed },
+    seance: { ...fromHeader(body[1]), seed },
     caseHash: (body[6] << 8) | body[7],
     pseudo: new TextDecoder().decode(body.slice(p, p + len)),
     answers,
@@ -243,15 +264,26 @@ export function buildBoard(seanceCode: string, expectedCaseHash: number | null, 
     try {
       r = decodeResult(code);
     } catch (e) {
-      rejected.push({ code, reason: e instanceof Error ? e.message : 'code illisible' });
+      rejected.push({
+        code,
+        reason: e instanceof Error ? e.message : 'code illisible',
+      });
       continue;
     }
-    if (r.seance.seed !== seance.seed || r.seance.mode !== seance.mode || r.seance.level !== seance.level) {
+    if (
+      r.seance.seed !== seance.seed ||
+      r.seance.mode !== seance.mode ||
+      r.seance.level !== seance.level ||
+      (r.seance.difficulty ?? 'decouverte') !== (seance.difficulty ?? 'decouverte')
+    ) {
       rejected.push({ code, reason: `${r.pseudo} : code d'une autre séance` });
       continue;
     }
     if (expectedCaseHash !== null && r.caseHash !== expectedCaseHash) {
-      rejected.push({ code, reason: `${r.pseudo} : cas différent (version de l'application ?)` });
+      rejected.push({
+        code,
+        reason: `${r.pseudo} : cas différent (version de l'application ?)`,
+      });
       continue;
     }
     const dup = kept.findIndex((k) => samePseudo(k.pseudo, r.pseudo));

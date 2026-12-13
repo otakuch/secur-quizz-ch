@@ -2,7 +2,7 @@
   "id": "CAT-11",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Incendie EMS — Les Hirondelles, Vernier",
+  "title": "Incendie EMS : Les Hirondelles, Vernier",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -27,17 +27,17 @@
         },
         {
           "id": "CAT-11-Q01-C2",
-          "text": "Évacuer les plus autonomes d'abord — ils sont plus rapides et libèrent les couloirs pour les équipes.",
+          "text": "Évacuer les plus autonomes d'abord : ils sont plus rapides et libèrent les couloirs pour les équipes.",
           "correct": false
         },
         {
           "id": "CAT-11-Q01-C3",
-          "text": "Évacuer tous les résidents vers l'extérieur immédiatement — il fera moins chaud dehors.",
+          "text": "Évacuer tous les résidents vers l'extérieur immédiatement : il fera moins chaud dehors.",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Priorité 2 : résidents fauteuil roulant, aile touchée. Priorité 3 : résidents ambulatoires. Priorité 4 : résidents fauteuil roulant, ailes non-touchées (après sécurisation). Le froid extérieur (3°C) = risque hypothermie pour tous.\n\n✅ L'évacuation EMS n'est pas 'les plus rapides d'abord' — c'est 'les plus proches du danger d'abord'. Les résidents en soins palliatifs proches du feu meurent d'intoxication aux fumées bien avant d'être emportés par les flammes. Le froid à 3°C sur des personnes âgées non habillées = hypothermie en 20-30 min : prévoir chauffage du point de rassemblement.",
+        "correct": "Priorité 2 : résidents fauteuil roulant, aile touchée. Priorité 3 : résidents ambulatoires. Priorité 4 : résidents fauteuil roulant, ailes non-touchées (après sécurisation). Le froid extérieur (3°C) = risque hypothermie pour tous.\n\n✅ L'évacuation EMS n'est pas 'les plus rapides d'abord' : c'est 'les plus proches du danger d'abord'. Les résidents en soins palliatifs proches du feu meurent d'intoxication aux fumées bien avant d'être emportés par les flammes. Le froid à 3°C sur des personnes âgées non habillées = hypothermie en 20-30 min : prévoir chauffage du point de rassemblement.",
         "incorrect": "❌ Évacuer les autonomes d'abord = abandon des non-mobiles proches du feu. 'Moins chaud dehors' minimise le risque d'hypothermie chez des personnes âgées fragiles à 3°C.",
         "naca": null
       },
@@ -76,18 +76,18 @@
         },
         {
           "id": "CAT-11-Q02-C2",
-          "text": "O₂ 2L/min standard — plus que cela est dangereux chez un sujet âgé.",
+          "text": "O₂ 2L/min standard : plus que cela est dangereux chez un sujet âgé.",
           "correct": false
         },
         {
           "id": "CAT-11-Q02-C3",
-          "text": "Intubation immédiate — lèvres rosées = ACR imminent.",
+          "text": "Intubation immédiate : lèvres rosées = ACR imminent.",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "✅ CO + Hb = carboxyhémoglobine = transport d'O₂ bloqué. Lèvres rosées = signe de l'intoxication CO (la carboxyhémoglobine est rose-rouge). O₂ 100% = compétition avec CO sur les sites d'Hb = élimination 4x plus rapide du CO. Caisson hyperbare HUG (Genève) pour intoxication grave (perte de conscience, ECG anormal).",
-        "incorrect": "❌ 2L/min est insuffisant — il faut saturer les sites d'hémoglobine avec O₂. Lèvres rosées = signe CO, pas d'ACR imminent. L'intubation est réservée aux cas ne répondant pas à l'O₂ masque.",
+        "incorrect": "❌ 2L/min est insuffisant : il faut saturer les sites d'hémoglobine avec O₂. Lèvres rosées = signe CO, pas d'ACR imminent. L'intubation est réservée aux cas ne répondant pas à l'O₂ masque.",
         "naca": null
       },
       "domains": [
@@ -166,12 +166,12 @@
         },
         {
           "id": "CAT-11-Q03-C2",
-          "text": "RCP systématique — en urgence, les directives anticipées ne s'appliquent pas.",
+          "text": "RCP systématique : en urgence, les directives anticipées ne s'appliquent pas.",
           "correct": false
         },
         {
           "id": "CAT-11-Q03-C3",
-          "text": "Appeler le médecin référent de l'EMS avant toute décision — trop complexe pour une ambulance.",
+          "text": "Appeler le médecin référent de l'EMS avant toute décision : trop complexe pour une ambulance.",
           "correct": false
         }
       ],
@@ -204,12 +204,12 @@
         },
         {
           "id": "CAT-11-Q04-C2",
-          "text": "30 min à 3°C est acceptable pour des adultes — l'hypothermie clinique prend des heures.",
+          "text": "30 min à 3°C est acceptable pour des adultes : l'hypothermie clinique prend des heures.",
           "correct": false
         },
         {
           "id": "CAT-11-Q04-C3",
-          "text": "Ramener les résidents dans les zones non-touchées de l'EMS — plus chaud qu'à l'extérieur.",
+          "text": "Ramener les résidents dans les zones non-touchées de l'EMS : plus chaud qu'à l'extérieur.",
           "correct": false
         }
       ],
@@ -251,12 +251,12 @@
         },
         {
           "id": "CAT-11-Q05-C2",
-          "text": "Le laisser partir — s'il veut rentrer c'est son droit et son autonomie.",
+          "text": "Le laisser partir : s'il veut rentrer c'est son droit et son autonomie.",
           "correct": false
         },
         {
           "id": "CAT-11-Q05-C3",
-          "text": "Sédation immédiate au midazolam — plus rapide et plus sûr pour tout le monde.",
+          "text": "Sédation immédiate au midazolam : plus rapide et plus sûr pour tout le monde.",
           "correct": false
         }
       ],
@@ -309,7 +309,7 @@
         }
       ],
       "feedback": {
-        "correct": "✅ Un résident atteint de démence ne mesure pas le danger : on le protège, mais par la douceur — accompagnement physique sans forcer, visage familier, environnement calme. L'affrontement augmente l'agitation.",
+        "correct": "✅ Un résident atteint de démence ne mesure pas le danger : on le protège, mais par la douceur, accompagnement physique sans forcer, visage familier, environnement calme. L'affrontement augmente l'agitation.",
         "incorrect": "❌ Laisser une personne désorientée retourner dans un bâtiment en feu n'est pas respecter son autonomie. La contention brutale aggrave l'agitation et blesse.",
         "naca": null
       },
@@ -342,7 +342,7 @@
       "choices": [
         {
           "id": "CAT-11-Q06-C1",
-          "text": "Inhalation de fumée : risque d'œdème des voies aériennes — ROUGE, assise, O₂ selon consignes",
+          "text": "Inhalation de fumée : risque d'œdème des voies aériennes, ROUGE, assise, O₂ selon consignes",
           "correct": true
         },
         {

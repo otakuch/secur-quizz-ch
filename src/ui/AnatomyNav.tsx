@@ -76,7 +76,7 @@ export function AnatomyNav({ onOpen }: { onOpen: (id: ExerciseId) => void }) {
                 height: `${r.box.height}%`,
               }}
               onClick={() => onOpen(r.id)}
-              aria-label={`${r.hint} — ouvrir l'exercice ${r.label}`}
+              aria-label={`${r.hint} : ouvrir l'exercice ${r.label}`}
             >
               <span className="sq-region__tag" aria-hidden="true">
                 <span className="sq-region__hint">{r.hint}</span>
