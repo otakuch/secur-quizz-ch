@@ -599,6 +599,8 @@ describe('parcours utilisateur', () => {
     expect(screen.getAllByText('À classer')).toHaveLength(3);
     await user.click(screen.getByRole('button', { name: /V-02/ }));
     expect(screen.getByText("Aucune pour l'instant.")).toBeDefined();
+    expect(screen.getByRole('navigation', { name: 'Rubriques de la fiche' })).toBeDefined();
+    expect(screen.getByRole('region', { name: 'Constantes vitales' })).toBeDefined();
     const reminder = screen.getByRole('complementary', { name: 'Rappel XABCDE' });
     expect(reminder.textContent).toContain('Hémorragies massives');
     expect(reminder.textContent).toContain('Exposition et environnement');

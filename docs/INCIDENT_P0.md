@@ -74,3 +74,7 @@ Non fait dans ce lot : navigation haute à sept entrées, plan du site, PMA, lé
 ## Mise à jour : fiche victime sans mannequin
 
 Le mannequin 3D est retiré de la fiche de pré-triage et de l'aperçu HTML. Le rappel XABCDE est visible, distinct du référentiel START ; la sélection textuelle des régions, les examens, les catégories et le débriefing restent inchangés. Le GLB de pratique et le code des ateliers désactivés restent en réserve dans le dépôt, sans précache ni chargement dans la fiche victime. Aucun changement de règle clinique.
+
+## Refonte suivant la référence graphique du 14.12.2026
+
+La fiche de production et l'aperçu adoptent la structure de la maquette : navigation pétrole, capsules, trois colonnes, cartes identité/contexte, XABCDE et examens, constantes/observations/catégorie. La 3D reste retirée. Les onglets conduisent aux panneaux existants. METHANE/PMA/ressources/évacuation non implémentés restent désactivés dans le pré-triage. Aucune constante chiffrée, donnée d'identité ou action médicale n'est inventée dans la fiche de production. L'aperçu reste fictif. La fidélité visuelle doit être vérifiée dans un navigateur.

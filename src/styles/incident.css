@@ -377,115 +377,79 @@
 }
 .observations em { font-style: normal; font-weight: 600; }
 
-/* ── Espace catastrophe sur grand écran : tout tient dans l'écran ──
-   Barre latérale pétrole sur toute la hauteur, à gauche. Les panneaux se
-   partagent la hauteur restante et défilent chacun pour soi : la page
-   elle-même ne défile plus, rien d'important ne sort du champ. */
-@media (min-width: 1180px) and (min-height: 640px) {
-  .sq-app:has(.incident--run) {
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .sq-app:has(.incident--run) .sq-content {
-    flex: 1;
-    min-height: 0;
-    padding: 0;
-    display: flex;
-  }
-  .sq-page.incident--run {
-    flex: 1;
-    min-height: 0;
-    max-width: none;
-    width: 100%;
-    margin: 0;
-    padding: 0 16px 12px 0;
-    display: grid;
-    grid-template-columns: 14.5rem minmax(0, 1fr);
-    grid-template-rows: auto auto auto minmax(0, 1fr);
-    column-gap: 16px;
-    row-gap: 8px;
-  }
-  .incident--run > * {
-    grid-column: 2;
-    margin: 0;
-  }
-  .incident--run > .incident__bar {
-    grid-column: 1;
-    grid-row: 1 / -1;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    gap: 16px;
-    padding: 22px 16px;
-    color: #fff;
-    background:
-      var(--sq-alpine-art, none) bottom center / 100% auto no-repeat,
-      linear-gradient(var(--sq-nav), var(--sq-nav-deep));
-  }
-  .incident--run > .incident__bar .sq-eyebrow {
-    color: #cfe3e6;
-  }
-  .incident--run > .incident__bar .incident__clock {
-    margin-left: 0;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-  }
-  .incident--run > .incident__bar .incident__controls {
-    flex-direction: column;
-  }
-  .incident--run > .incident__bar .incident__controls .sq-btn {
-    width: 100%;
-    background: #fff;
-    color: var(--sq-nav-deep);
-    border-color: #fff;
-  }
-  .incident--run > .incident__flag {
-    margin-top: 12px;
-    padding: 6px 10px;
-    font-size: 0.82rem;
-  }
-  .incident--run .incident__grid {
-    grid-row: 4;
-    min-height: 0;
-    margin: 0;
-    grid-template-columns: minmax(13rem, 0.75fr) minmax(0, 1.7fr) minmax(16rem, 1fr);
-    grid-template-rows: minmax(0, 1fr) 8.5rem;
-    align-items: stretch;
-  }
-  .incident--run .incident__panel {
-    min-height: 0;
-    overflow: auto;
-    padding: 12px 14px;
-    gap: 8px;
-  }
-  .incident--run .incident__grid > .incident__panel:first-child {
-    grid-row: 1 / -1;
-  }
-  .incident--run .incident__panel--journal {
-    grid-column: 2 / -1;
-  }
-  .incident--run .incident__panel--journal .journal {
-    max-height: none;
-    overflow: visible;
-  }
-  .incident--run .incident__panel--body { overflow: auto; }
-  .incident--run .victim {
-    padding: 9px 10px;
-    gap: 1px;
-  }
-  .incident--run .victim__where {
-    display: none;
-  }
-  .incident--run .victim__look {
-    font-size: 0.84rem;
-  }
-  .incident--run .category {
-    min-height: 44px;
-    padding: 5px 10px;
-  }
-  .incident--run .categories {
-    grid-template-columns: 1fr 1fr;
-  }
+
+/* Référence clinique : barre pétrole et trois colonnes. */
+.incident-workhead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
+.incident-workhead h2{font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:750;line-height:1.15}
+.incident-tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.incident-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:1px solid var(--sq-border);border-radius:999px;background:var(--sq-surface);color:var(--sq-text);font-weight:600;cursor:pointer}
+.incident-tabs button[aria-current]{background:var(--sq-primary-action);color:white;border-color:var(--sq-primary-action)}
+.incident-column{display:grid;align-content:start;gap:12px;min-width:0}
+.incident-heading{display:flex;align-items:center;gap:9px;font:inherit!important;color:var(--sq-text)!important}
+.incident--run .incident__panel{border-radius:17px;border-color:var(--sq-border);box-shadow:0 3px 12px rgba(24,43,52,.055);padding:16px;gap:12px}
+.incident--run .incident__h{font-size:1.13rem;letter-spacing:-.02em}
+.incident-identity{display:flex;align-items:center;gap:14px}
+.incident-avatar{display:grid;place-items:center;flex:0 0 64px;height:76px;border-radius:12px;background:var(--sq-secondary-soft);color:var(--sq-secondary-action)}
+.incident-identity h2{font-size:1.55rem;font-weight:750}
+.incident-identity p{font-size:.92rem;color:var(--sq-text-secondary)}
+.incident-context{border-top:1px solid var(--sq-border);padding-top:12px}
+.incident-context h3{display:flex;align-items:center;gap:8px;font-size:1.04rem;margin-bottom:8px}
+.incident-context p{font-size:.92rem;line-height:1.5}
+.incident-reminder{background:var(--sq-surface);border:1px solid var(--sq-border);padding:12px}
+.incident-reminder h3{font-size:1.04rem;letter-spacing:0;text-transform:none;color:var(--sq-text)}
+.incident-reminder dl{gap:0}
+.incident-reminder dl>div{padding:10px 4px;border-bottom:1px solid var(--sq-border)}
+.incident-reminder dl>div:last-child{border-bottom:0}
+.incident-reminder dt{border-radius:50%;min-height:32px;flex-basis:32px;background:var(--sq-secondary-soft);color:var(--sq-secondary-action)}
+.incident-reminder dl>div:first-child dt{background:var(--sq-primary-action);color:white}
+.incident-reminder dd{font-weight:650}
+.body__regions button{border-color:var(--sq-border);border-radius:12px}
+.body__regions button[aria-pressed=true]{background:var(--sq-primary-soft);border-color:var(--sq-primary-action)}
+.incident-vitals-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.incident-vital{border:1px solid var(--sq-border);border-radius:12px;padding:10px;display:grid;gap:5px;min-width:0}
+.incident-vital>span{display:flex;align-items:center;gap:6px;color:var(--sq-secondary-action);font-size:.83rem;font-weight:650}
+.incident-vital strong{font-size:1.5rem;font-variant-numeric:tabular-nums;line-height:1.15}
+.incident-vital small{font-size:.72rem;font-weight:400;color:var(--sq-text-secondary)}
+.incident-side-nav{display:flex;gap:5px;flex-wrap:wrap}
+.incident-side-nav button{display:flex;align-items:center;gap:10px;padding:9px 10px;min-height:44px;text-align:left;border-radius:9px;color:inherit;font-weight:600;font-size:.9rem}
+.incident-side-nav button[aria-current]{background:var(--sq-nav-active);color:white}
+.incident-side-nav button:disabled{opacity:.6;cursor:not-allowed}
+.incident-side-nav button b{margin-left:auto;background:#fff;color:#104b55;border-radius:999px;min-width:24px;padding:2px 6px;text-align:center;font-size:.78rem}
+.incident-side-nav small{margin-left:auto;font-size:.68rem;font-weight:400}
+.incident__code{font-size:1.5rem;font-weight:750}
+.incident__sidebar-note{font-size:.8rem;margin-top:6px}
+.incident-side-progress{display:grid;gap:4px;padding:12px;border:1px solid var(--sq-border);border-radius:12px}
+.incident-side-progress span{font-size:.8rem}
+.incident-side-progress strong{font-size:1.25rem}
+.incident-side-progress progress{width:100%;height:8px;accent-color:var(--sq-secondary-action)}
+.incident--run [tabindex="-1"]:focus-visible{outline-offset:3px}
+@media(min-width:1024px){
+ .incident--run .incident__grid{grid-template-columns:minmax(0,.84fr) minmax(0,1.15fr) minmax(0,1.24fr);align-items:start}
+ .incident--run .incident__panel--journal{grid-column:1/-1}
 }
+@media(min-width:1180px){
+ .sq-app:has(.incident--run) .sq-topbar__inner{max-width:none;padding-inline:24px}
+ .sq-app:has(.incident--run) .sq-nav__pill{border:1px solid var(--sq-border);background:var(--sq-surface)}
+ .sq-app:has(.incident--run) .sq-nav__pill[aria-current=page]{background:var(--sq-primary-action);color:#fff;border-color:var(--sq-primary-action)}
+ .sq-app:has(.incident--run) .sq-content{padding-bottom:0}
+ .sq-page.incident--run{max-width:none;display:grid;grid-template-columns:clamp(190px,14.1vw,230px) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:10px 16px;padding:0 16px 20px 0;margin:0;min-height:calc(100dvh - var(--header-h));align-items:start}
+ .incident--run>*{grid-column:2;margin:0}
+ .incident--run>.incident__bar{grid-column:1;grid-row:1/6;align-self:stretch;display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:28px 12px;color:#fff;background:linear-gradient(150deg,var(--sq-nav),var(--sq-nav-deep));min-height:calc(100dvh - var(--header-h))}
+ .incident--run>.incident__bar>div:first-child{padding:0 10px 16px;border-bottom:1px solid rgba(255,255,255,.2)}
+ .incident--run .incident__title{font-size:.92rem;font-weight:500;line-height:1.4;margin-top:5px}
+ .incident--run .incident-side-nav{display:grid}
+ .incident--run .incident-side-nav button{width:100%;min-height:48px}
+ .incident--run .incident__clock{margin:8px 0 0;background:rgba(255,255,255,.11);color:#fff;border:1px solid rgba(255,255,255,.2);font-size:1rem}
+ .incident--run .incident__controls{display:grid;grid-template-columns:1fr 1fr}
+ .incident--run .incident__controls .sq-btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4);min-width:0;padding:8px}
+ .incident--run .incident__controls .sq-btn:last-child{grid-column:1/-1}
+ .incident--run .incident-side-progress{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.2)}
+ .incident--run .incident-side-progress progress{accent-color:#fff}
+ .incident--run .incident-workhead{padding:28px 4px 8px;grid-row:1}
+ .incident--run .incident__flag{font-size:.8rem;padding:7px 10px}
+ .incident--run .incident__grid{margin-top:0;gap:12px}
+ .incident--run .incident__panel--body{min-height:430px}
+}
+@media(min-width:1180px) and (max-width:1390px){.incident--run .incident-vitals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1019px){.incident-side-nav button:disabled{display:none}.incident-side-progress{flex:1;min-width:140px}.incident-tabs{width:100%}.incident-tabs button{flex:1 1 120px}.incident--run .incident__grid{grid-template-columns:1fr}.incident-workhead{margin-top:20px}}
+@media(max-width:400px){.incident-vital{padding:8px}.incident-vital strong{font-size:1.2rem}.incident-vital>span{gap:4px}.incident-vital>span svg{width:16px}.incident--run .incident__panel{padding:12px}}

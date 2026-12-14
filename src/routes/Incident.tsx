@@ -160,6 +160,13 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
   const [region, setRegion] = useState<Region | null>(null);
   const [speed, setSpeed] = useState(1);
   const [notice, setNotice] = useState<string | null>(null);
+  const [activePanel, setActivePanel] = useState('incident-exam');
+  function openPanel(id: string) {
+    setActivePanel(id);
+    const target = document.getElementById(id);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView?.({ block: 'nearest', behavior: 'auto' });
+  }
   const commands = useRef<Command[]>([]);
   const counter = useRef(0);
   const seed = useRef((Date.now() >>> 0) || 1);
@@ -278,9 +285,19 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
     >
       <header className="incident__bar">
         <div>
-          <p className="sq-eyebrow">Pré-triage · {def.id}</p>
+          <p className="incident__code">{def.id}</p>
           <h1 className="incident__title">{def.title}</h1>
+          <p className="incident__sidebar-note">Pré-triage · Simulation</p>
         </div>
+        <nav className="incident-side-nav" aria-label="Navigation de l'incident">
+          <button onClick={() => openPanel('incident-context')}><Icon name="catastrophe" size={22} /> Situation</button>
+          <button disabled><Icon name="methane" size={22} /> METHANE <small>À venir</small></button>
+          <button aria-current={activePanel !== 'incident-journal' && activePanel !== 'incident-context' ? 'page' : undefined} onClick={() => openPanel('incident-victims')}><Icon name="groups" size={22} /> Victimes <b>{view.patients.length}</b></button>
+          <button disabled><Icon name="pma" size={22} /> PMA <small>À venir</small></button>
+          <button disabled><Icon name="intervention" size={22} /> Ressources <small>À venir</small></button>
+          <button disabled><Icon name="tracer" size={22} /> Évacuation <small>À venir</small></button>
+          <button aria-current={activePanel === 'incident-journal' ? 'page' : undefined} onClick={() => openPanel('incident-journal')}><Icon name="debrief" size={22} /> Journal</button>
+        </nav>
         <p className="incident__clock" role="timer" aria-label={`Temps simulé ${clock(view.simTimeMs)}`}>
           <span>Temps simulé</span>
           {clock(view.simTimeMs)} / {clock(view.durationMs)}
@@ -306,7 +323,26 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
             Terminer
           </button>
         </div>
+        <div className="incident-side-progress">
+          <span>Victimes classées</span><strong>{classified} / {view.patients.length}</strong>
+          <progress value={classified} max={view.patients.length || 1} aria-label="Victimes classées" />
+        </div>
       </header>
+      <div className="incident-workhead">
+        <h2>Fiche victime</h2>
+        <nav className="incident-tabs" aria-label="Rubriques de la fiche">
+          {([
+            ['incident-exam', 'Examen', 'practice'],
+            ['incident-vitals', 'Constantes', 'scope'],
+            ['incident-observations', 'Observations', 'review'],
+            ['incident-journal', 'Historique', 'debrief'],
+          ] as const).map(([id, label, icon]) => (
+            <button key={id} aria-current={activePanel === id ? 'location' : undefined} onClick={() => openPanel(id)}>
+              <Icon name={icon} size={20} /> {label}
+            </button>
+          ))}
+        </nav>
+      </div>
       {flag}
       {state.status === 'paused' && (
         <p className="sq-note" role="status">
@@ -320,7 +356,18 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
       )}
 
       <div className="incident__grid">
-        <section aria-label="Victimes" className="incident__panel">
+        <div className="incident-column">
+        <section id="incident-context" tabIndex={-1} aria-label="Identité et contexte" className="incident__panel">
+          <div className="incident-identity">
+            <div className="incident-avatar" aria-hidden="true"><Icon name="profile" size={40} /></div>
+            <div><h2>{patient ? patient.id : 'Victime'}</h2><p>{patient ? patient.label : 'Choisissez une victime'}</p></div>
+          </div>
+          <div className="incident-context">
+            <h3><Icon name="review" size={20} /> Contexte</h3>
+            <p>{patient ? patient.location + '. ' + patient.appearance : 'Sélectionnez une victime pour consulter son dossier.'}</p>
+          </div>
+        </section>
+        <section id="incident-victims" tabIndex={-1} aria-label="Victimes" className="incident__panel">
           <h2 className="incident__h">
             Victimes <span>{classified} classées sur {view.patients.length}</span>
           </h2>
@@ -347,18 +394,14 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
             ))}
           </ul>
         </section>
+        </div>
 
-        <section aria-label="Fiche victime" className="incident__panel incident__panel--body">
+        <section id="incident-exam" tabIndex={-1} aria-label="Fiche victime" className="incident__panel incident__panel--body">
           {!patient ? (
             <p className="incident__empty">Choisissez une victime pour ouvrir sa fiche.</p>
           ) : (
             <>
-              <h2 className="incident__h">
-                {patient.id} · {patient.label} <CategoryTag category={patient.category} />
-              </h2>
-              <p className="victim__look">
-                {patient.location}. {patient.appearance}
-              </p>
+              <h2 className="incident__h"><span className="incident-heading"><Icon name="practice" size={22} /> Examen clinique</span></h2>
               <aside className="incident-reminder" aria-label="Rappel XABCDE">
                 <h3 className="incident__sub">Rappel XABCDE</h3>
                 <dl>
@@ -379,16 +422,7 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
                   </button>
                 ))}
               </div>
-            </>
-          )}
-        </section>
-
-        <section aria-label="Examen et catégorie" className="incident__panel">
-          {!patient ? (
-            <p className="incident__empty">Les examens apparaissent ici.</p>
-          ) : (
-            <>
-              <h2 className="incident__h">{region ? REGION_LABEL[region] : 'Examen'}</h2>
+              <h3 className="incident__sub">{region ? 'Examen : ' + REGION_LABEL[region] : 'Examen de la région'}</h3>
               {!region ? (
                 <p className="incident__empty">Sélectionnez une région du corps, puis un examen.</p>
               ) : (
@@ -406,6 +440,32 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
                 </div>
               )}
 
+            </>
+          )}
+        </section>
+
+        <div className="incident-column">
+        <section id="incident-vitals" tabIndex={-1} aria-label="Constantes vitales" className="incident__panel">
+          <h2 className="incident__h"><span className="incident-heading"><Icon name="scope" size={22} /> Constantes vitales</span></h2>
+          <div className="incident-vitals-grid">
+            {([
+              ['FC', 'bpm', 'circulation'], ['FR', '/min', 'breathing'], ['SpO₂', '%', 'scope'],
+              ['PNI', 'mmHg', 'circulation'], ['GCS', '/15', 'disability'], ['T°', '°C', 'exposure'],
+            ] as const).map(([label, unit, icon]) => (
+              <div className="incident-vital" key={label}>
+                <span><Icon name={icon} size={20} /> {label}</span>
+                <strong>— <small>{unit}</small></strong>
+              </div>
+            ))}
+          </div>
+          <p className="incident__empty">Monitorage chiffré non simulé dans ce scénario. Les résultats d'examen acquis figurent ci-dessous.</p>
+        </section>
+        <section id="incident-observations" tabIndex={-1} aria-label="Examen et catégorie" className="incident__panel">
+          <h2 className="incident__h"><span className="incident-heading"><Icon name="review" size={22} /> Lésions et observations</span></h2>
+          {!patient ? (
+            <p className="incident__empty">Les examens apparaissent ici.</p>
+          ) : (
+            <>
               <h3 className="incident__sub">Observations acquises</h3>
               {patient.observations.length === 0 ? (
                 <p className="incident__empty">Aucune pour l'instant.</p>
@@ -439,8 +499,14 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
             </>
           )}
         </section>
+        <section className="incident__panel" aria-label="Équipements et gestes">
+          <h2 className="incident__h"><span className="incident-heading"><Icon name="intervention" size={22} /> Équipements et gestes</span></h2>
+          <p className="incident__empty">La pose d'équipements n'est pas simulée dans ce scénario de pré-triage.</p>
+          <button className="sq-btn sq-btn--primary" disabled={!patient} onClick={() => openPanel('incident-exam')}>Réévaluer</button>
+        </section>
+        </div>
 
-        <section aria-label="Journal" className="incident__panel incident__panel--journal">
+        <section id="incident-journal" tabIndex={-1} aria-label="Journal" className="incident__panel incident__panel--journal">
           <h2 className="incident__h">Journal</h2>
           <ol className="journal" aria-live="polite">
             {[...view.journal].reverse().map((e) => (
