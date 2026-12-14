@@ -454,7 +454,7 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
             ] as const).map(([label, unit, icon]) => (
               <div className="incident-vital" key={label}>
                 <span><Icon name={icon} size={20} /> {label}</span>
-                <strong>— <small>{unit}</small></strong>
+                <strong>… <small>{unit}</small></strong>
               </div>
             ))}
           </div>
