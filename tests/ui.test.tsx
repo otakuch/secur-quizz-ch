@@ -81,6 +81,7 @@ describe('sessions multiples et séance de groupe', () => {
     await startIas3(user);
     await user.click(screen.getAllByRole('button', { name: /^Accueil$/ })[0]);
     await user.click(screen.getByText('Afflux de victimes'));
+    await user.click(await screen.findByRole('button', { name: 'Lancer un scénario à questions' }));
     await waitFor(() => screen.getByText('Engager'));
     await user.click(screen.getAllByRole('button', { name: /^Accueil$/ })[0]);
     expect(screen.getAllByRole('button', { name: 'Reprendre' })).toHaveLength(2);
@@ -538,6 +539,7 @@ describe('parcours utilisateur', () => {
     render(<App />);
     await pickLevel(user);
     await user.click(screen.getByText('Afflux de victimes'));
+    await user.click(await screen.findByRole('button', { name: 'Lancer un scénario à questions' }));
     await waitFor(() => expect(screen.getByText('Engager')).toBeDefined());
     expect(screen.getByText(/Victimes estimées/i)).toBeDefined();
     expect(document.querySelector('.briefing__scene img')).not.toBeNull();
@@ -581,5 +583,39 @@ describe('parcours utilisateur', () => {
       expect(lede).not.toMatch(/Toutes les réponses sont justes/);
       expect(document.querySelector('.missed__ref')!.textContent).toMatch(/^Réf\. IAS3-/);
     }
+  });
+
+  it('hub catastrophe : pré-triage jouable, activités futures affichées comme indisponibles', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Afflux de victimes'));
+    expect(await screen.findAllByText('Pas encore disponible')).toHaveLength(3);
+    await user.click(screen.getByRole('button', { name: "Ouvrir l'exercice de démonstration" }));
+    await user.click(await screen.findByRole('button', { name: 'Commencer' }));
+    expect(screen.getAllByText(/non relus par un instructeur/).length).toBeGreaterThan(0);
+
+    // Rien n'est révélé avant l'examen ; la catégorie n'est pas préremplie.
+    expect(screen.getAllByText('À classer')).toHaveLength(3);
+    await user.click(screen.getByRole('button', { name: /V-02/ }));
+    expect(screen.getByText("Aucune pour l'instant.")).toBeDefined();
+    expect(screen.queryByText(/34 par minute/)).toBeNull();
+    // Choisir une région ne révèle rien et ne lance aucun examen.
+    expect(screen.queryByRole('button', { name: 'Observer la respiration' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Thorax' }));
+    expect(screen.queryByText(/34 par minute/)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Chercher le pouls radial' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Observer la respiration' }));
+    expect(screen.getAllByText(/34 par minute/).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole('button', { name: /^ROUGE/ }));
+    expect(screen.getAllByText('À classer')).toHaveLength(2);
+
+    await user.click(screen.getByRole('button', { name: 'Terminer' }));
+    expect(await screen.findByText('Certaines catégories sont à revoir.')).toBeDefined();
+    expect(screen.queryByText('Erreurs critiques')).toBeNull();
+    expect(document.querySelector('.incident__counts')!.textContent).toMatch(/1 sur 3/);
+    expect(screen.getByText(/Décision 4 sur 4/)).toBeDefined();
+    await user.click(screen.getByRole('button', { name: 'Pas précédent' }));
+    expect(screen.getByText(/Décision 3 sur 4/)).toBeDefined();
   });
 });

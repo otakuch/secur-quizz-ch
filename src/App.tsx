@@ -39,6 +39,7 @@ import {
 import { caseHash, decodeSeance, encodeResult, formatResult, formatSeance, type Seance as SeanceParams } from './engine/seance';
 import { drawCase } from './content/draw';
 import { Seance } from './routes/Seance';
+import { CatastropheHub, IncidentExercise } from './routes/Incident';
 import { Scope } from './components/Scope';
 import { Flashcards } from './routes/Flashcards';
 import { AppShell, useOnline, type Section } from './ui/AppShell';
@@ -69,6 +70,8 @@ type Screen =
   | 'results'
   | 'practice'
   | 'seance'
+  | 'catahub'
+  | 'incident'
   | 'flashcards';
 
 /** Rubrique de navigation active pour chaque écran. */
@@ -80,6 +83,8 @@ const SECTION_OF: Record<Screen, Section> = {
   quiz: 'training',
   results: 'training',
   practice: 'practice',
+  catahub: 'training',
+  incident: 'training',
   seance: 'seance',
   flashcards: 'flashcards',
 };
@@ -345,6 +350,7 @@ function Home({
   records,
   difficulty,
   onDifficulty,
+  onCatastrophe,
   onStart,
   onOpen,
   onDelete,
@@ -362,6 +368,7 @@ function Home({
   onRevise: () => void;
   onPractice: (exercise?: ExerciseId) => void;
   onTraining: () => void;
+  onCatastrophe: () => void;
   difficulty: Difficulty;
   onDifficulty: (d: Difficulty) => void;
 }) {
@@ -429,7 +436,7 @@ function Home({
               title="Afflux de victimes"
               description="Premier arrivé : METHANE, triage START, montée en puissance, poste médical avancé."
               meta={`${counts.catastrophe.length} scénarios · ${total('catastrophe')} décisions`}
-              onOpen={() => onStart('catastrophe')}
+              onOpen={onCatastrophe}
             />
             <ModuleCard
               icon="flashcards"
@@ -520,10 +527,12 @@ function Home({
 ═══════════════════════════════════════════════════════════════ */
 function Training({
   onStart,
+  onCatastrophe,
   difficulty,
   onDifficulty,
 }: {
   onStart: (mode: Mode, seed?: number) => void;
+  onCatastrophe: () => void;
   difficulty: Difficulty;
   onDifficulty: (d: Difficulty) => void;
 }) {
@@ -603,6 +612,9 @@ function Training({
             </p>
             <button className="sq-btn sq-btn--primary" onClick={() => launch('catastrophe')}>
               Lancer un scénario catastrophe
+            </button>
+            <button className="sq-btn sq-btn--secondary" onClick={onCatastrophe}>
+              Toutes les activités catastrophe
             </button>
           </div>
         </article>
@@ -1288,6 +1300,7 @@ export default function App() {
   const [practiceTarget, setPracticeTarget] = useState<ExerciseId | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [theme, setTheme] = useState(() => localStorage.getItem('sq_theme') ?? 'light');
+  const [incidentId, setIncidentId] = useState<string | null>(null);
   /** Difficulté proposée pour les prochaines sessions (préférence de l'appareil). */
   const [difficulty, setDifficulty] = useState<Difficulty>(() => {
     try {
@@ -1475,6 +1488,7 @@ export default function App() {
             setScreen('practice');
           }}
           onTraining={() => setScreen('training')}
+          onCatastrophe={() => setScreen('catahub')}
           difficulty={difficulty}
           onDifficulty={setDifficulty}
         />
@@ -1482,6 +1496,7 @@ export default function App() {
       {screen === 'training' && level && (
         <Training
           onStart={(m, s) => (s === undefined ? begin(m) : begin(m, s, { hist: [] }))}
+          onCatastrophe={() => setScreen('catahub')}
           difficulty={difficulty}
           onDifficulty={setDifficulty}
         />
@@ -1501,6 +1516,20 @@ export default function App() {
           />
         </Suspense>
       )}
+      {screen === 'catahub' && level && (
+        <CatastropheHub
+          onQuiz={() => begin('catastrophe')}
+          onIncident={(id) => {
+            setIncidentId(id);
+            setScreen('incident');
+          }}
+          onExit={() => setScreen('home')}
+        />
+      )}
+      {screen === 'incident' && level && incidentId && (
+        <IncidentExercise key={incidentId} incidentId={incidentId} onExit={() => setScreen('catahub')} />
+      )}
+
       {screen === 'seance' && level && (
         <Seance
           level={level}
