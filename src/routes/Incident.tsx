@@ -5,7 +5,7 @@
  * victimes reste dans le moteur. Le temps simulé avance par des commandes
  * ADVANCE_TIME envoyées par une minuterie ; la pause gèle tout.
  */
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadIncident } from '../content/incidents';
 import {
   CATEGORIES,
@@ -25,8 +25,6 @@ import {
 } from '../engine/incident';
 import { REGION_LABEL } from '../features/anatomy3d/regions';
 
-// Three.js et le modèle ne sont chargés qu'à l'ouverture d'une fiche victime.
-const BodyViewer = lazy(() => import('../features/anatomy3d/BodyViewer'));
 import { Icon } from '../ui/Icon';
 import '../styles/incident.css';
 
@@ -160,7 +158,6 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
   const [state, setState] = useState<IncidentState | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [region, setRegion] = useState<Region | null>(null);
-  const [no3d, setNo3d] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [notice, setNotice] = useState<string | null>(null);
   const commands = useRef<Command[]>([]);
@@ -362,28 +359,26 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
               <p className="victim__look">
                 {patient.location}. {patient.appearance}
               </p>
-              <div className="body">
-                <div className="body__regions" role="group" aria-label="Régions du corps">
-                  {REGIONS.map((r) => (
-                    <button key={r} type="button" aria-pressed={region === r} onClick={() => setRegion(r)}>
-                      {REGION_LABEL[r]}
-                    </button>
-                  ))}
-                </div>
-                {no3d ? (
-                  <p className="body__fallback">
-                    Mannequin 3D indisponible sur cet appareil : choisissez la région dans la liste.
-                  </p>
-                ) : (
-                  <Suspense fallback={<p className="body__fallback">Chargement du mannequin…</p>}>
-                    <BodyViewer key={patient.id} onSelect={setRegion} onUnavailable={() => setNo3d(true)} />
-                  </Suspense>
-                )}
+              <aside className="incident-reminder" aria-label="Rappel XABCDE">
+                <h3 className="incident__sub">Rappel XABCDE</h3>
+                <dl>
+                  <div><dt>X</dt><dd>Hémorragies massives</dd></div>
+                  <div><dt>A</dt><dd>Voies aériennes</dd></div>
+                  <div><dt>B</dt><dd>Respiration</dd></div>
+                  <div><dt>C</dt><dd>Circulation</dd></div>
+                  <div><dt>D</dt><dd>État neurologique</dd></div>
+                  <div><dt>E</dt><dd>Exposition et environnement</dd></div>
+                </dl>
+                <p>Repère pédagogique distinct de l'algorithme de pré-triage START de cet exercice.</p>
+              </aside>
+              <h3 className="incident__sub">Régions à examiner</h3>
+              <div className="body__regions" role="group" aria-label="Régions du corps">
+                {REGIONS.map((r) => (
+                  <button key={r} type="button" aria-pressed={region === r} onClick={() => setRegion(r)}>
+                    {REGION_LABEL[r]}
+                  </button>
+                ))}
               </div>
-              <p className="body__note">
-                Mannequin de démonstration (BodyParts3D), non calibré cliniquement. Le marqueur indique votre
-                sélection, pas une lésion.
-              </p>
             </>
           )}
         </section>

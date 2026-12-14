@@ -346,92 +346,36 @@
   color: var(--sq-text-secondary);
 }
 
-/* ── Fiche victime : mannequin et régions (référence 01) ───────── */
-.body {
-  display: grid;
-  grid-template-columns: 10.5rem minmax(0, 1fr);
-  gap: 12px;
-  align-items: start;
-}
-.body__regions {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.body__regions button {
-  min-height: 44px;
-  padding: 8px 12px;
-  text-align: left;
+/* Fiche victime : rappel XABCDE et sélection textuelle des régions. */
+.incident-reminder {
   border: 1px solid var(--sq-border-strong);
   border-radius: var(--sq-radius-md);
-  background: var(--sq-surface);
-  color: var(--sq-text);
-  font: 500 0.92rem/1.25 var(--font-body);
-  cursor: pointer;
+  padding: 12px;
+  background: var(--sq-secondary-soft);
+}
+.incident-reminder h3 { margin: 0 0 8px; }
+.incident-reminder dl { display: grid; gap: 5px; margin: 0; }
+.incident-reminder dl > div { display: flex; align-items: center; gap: 10px; }
+.incident-reminder dt {
+  display: grid; place-items: center; flex: 0 0 30px; min-height: 30px;
+  background: var(--sq-secondary-action); color: #fff;
+  border-radius: 6px; font-weight: 700;
+}
+.incident-reminder dl > div:first-child dt { background: var(--sq-primary-action); }
+.incident-reminder dd { margin: 0; color: var(--sq-text); font-weight: 500; }
+.incident-reminder p { margin: 8px 0 0; color: var(--sq-text-secondary); font-size: .88rem; }
+.body__regions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 6px; }
+.body__regions button {
+  min-height: 48px; padding: 8px 12px; text-align: left;
+  border: 1px solid var(--sq-border-strong); border-radius: var(--sq-radius-md);
+  background: var(--sq-surface); color: var(--sq-text);
+  font: 500 .92rem/1.25 var(--font-body); cursor: pointer;
 }
 .body__regions button[aria-pressed='true'] {
-  border: 2px solid var(--sq-secondary-action);
-  padding: 7px 11px;
-  background: var(--sq-secondary-soft);
-  font-weight: 700;
+  border: 2px solid var(--sq-secondary-action); padding: 7px 11px;
+  background: var(--sq-secondary-soft); font-weight: 700;
 }
-.body3d {
-  position: relative;
-  min-width: 0;
-}
-.body3d .practice3d {
-  height: clamp(20rem, 52vh, 34rem);
-  background: linear-gradient(#f6f5f1, #e9e7e2);
-  border-radius: var(--sq-radius-md);
-}
-.body3d__views {
-  position: absolute;
-  z-index: 2;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  border: 1px solid var(--sq-border-strong);
-  border-radius: var(--sq-radius-pill);
-  overflow: hidden;
-  background: var(--sq-surface);
-}
-.body3d__views button {
-  min-width: 4.5rem;
-  min-height: 40px;
-  border: 0;
-  background: none;
-  color: var(--sq-text);
-  font: 600 0.9rem var(--font-body);
-  cursor: pointer;
-}
-.body3d__views button[aria-pressed='true'] {
-  background: var(--sq-secondary-action);
-  color: #fff;
-}
-.body__fallback,
-.body__note {
-  color: var(--sq-text-secondary);
-  font-size: 0.88rem;
-  line-height: 1.4;
-}
-.observations em {
-  font-style: normal;
-  font-weight: 600;
-}
-@media (max-width: 560px) {
-  .body {
-    grid-template-columns: 1fr;
-  }
-  .body__regions {
-    flex-direction: row;
-    flex-wrap: wrap;
-    order: 2;
-  }
-  .body3d .practice3d {
-    height: 22rem;
-  }
-}
+.observations em { font-style: normal; font-weight: 600; }
 
 /* ── Espace catastrophe sur grand écran : tout tient dans l'écran ──
    Barre latérale pétrole sur toute la hauteur, à gauche. Les panneaux se
@@ -526,27 +470,7 @@
     max-height: none;
     overflow: visible;
   }
-  /* Fiche victime : le mannequin prend toute la hauteur disponible. */
-  .incident--run .incident__panel--body {
-    overflow: hidden;
-  }
-  .incident--run .incident__panel--body .body {
-    flex: 1;
-    min-height: 0;
-    align-items: stretch;
-  }
-  .incident--run .body__regions {
-    overflow: auto;
-  }
-  .incident--run .body__regions button {
-    min-height: 40px;
-    padding: 6px 10px;
-  }
-  .incident--run .body3d,
-  .incident--run .body3d .practice3d {
-    height: 100%;
-    min-height: 0;
-  }
+  .incident--run .incident__panel--body { overflow: auto; }
   .incident--run .victim {
     padding: 9px 10px;
     gap: 1px;
@@ -554,8 +478,7 @@
   .incident--run .victim__where {
     display: none;
   }
-  .incident--run .victim__look,
-  .incident--run .body__note {
+  .incident--run .victim__look {
     font-size: 0.84rem;
   }
   .incident--run .category {

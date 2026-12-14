@@ -70,3 +70,7 @@ Numérateurs et dénominateurs uniquement : victimes classées conformément à 
 - Les six GLB procéduraux du kit ne sont pas utilisés (non précachés, contrôlé) : le modèle BodyParts3D les remplace, à la demande.
 
 Non fait dans ce lot : navigation haute à sept entrées, plan du site, PMA, lésions et équipements sur le corps, constantes dans la fiche, débriefing selon la référence 03, comptes et formateur. Le découpage en régions est mesuré sur ce seul modèle et n'est pas relu.
+
+## Mise à jour : fiche victime sans mannequin
+
+Le mannequin 3D est retiré de la fiche de pré-triage et de l'aperçu HTML. Le rappel XABCDE est visible, distinct du référentiel START ; la sélection textuelle des régions, les examens, les catégories et le débriefing restent inchangés. Le GLB de pratique et le code des ateliers désactivés restent en réserve dans le dépôt, sans précache ni chargement dans la fiche victime. Aucun changement de règle clinique.

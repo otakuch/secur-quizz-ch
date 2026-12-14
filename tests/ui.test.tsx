@@ -599,6 +599,11 @@ describe('parcours utilisateur', () => {
     expect(screen.getAllByText('À classer')).toHaveLength(3);
     await user.click(screen.getByRole('button', { name: /V-02/ }));
     expect(screen.getByText("Aucune pour l'instant.")).toBeDefined();
+    const reminder = screen.getByRole('complementary', { name: 'Rappel XABCDE' });
+    expect(reminder.textContent).toContain('Hémorragies massives');
+    expect(reminder.textContent).toContain('Exposition et environnement');
+    expect(document.querySelector('.body3d')).toBeNull();
+    expect(document.querySelector('.incident__panel--body canvas')).toBeNull();
     expect(screen.queryByText(/34 par minute/)).toBeNull();
     // Choisir une région ne révèle rien et ne lance aucun examen.
     expect(screen.queryByRole('button', { name: 'Observer la respiration' })).toBeNull();

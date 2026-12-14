@@ -72,9 +72,8 @@ for (const moments of Object.values(illustrations.cases)) {
 // Le mannequin 3D suit l'interrupteur des ateliers pratiques.
 const features = JSON.parse(fs.readFileSync('src/config/features.json', 'utf8'));
 const glb = 'models/practice/mannequin.glb';
-// Requis hors ligne par la fiche victime, quel que soit l'interrupteur des ateliers.
-void features;
-REQUIRED.push(glb);
+if (features.practice) REQUIRED.push(glb);
+else if (seen.has(glb)) errors.push(`mannequin précaché alors que les ateliers 3D sont désactivés : ${glb}`);
 // Les GLB procéduraux du kit ne sont utilisés nulle part : jamais précachés.
 for (const e of entries) if (e.url.startsWith('models/secur-quiz/')) errors.push(`précaché sans usage : ${e.url}`);
 for (const r of REQUIRED) if (!seen.has(r)) errors.push(`absent du précache : ${r}`);
