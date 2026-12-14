@@ -161,6 +161,10 @@ Temps écoulé : la question est verrouillée, comptée non réussie, et la corr
 
 **Débriefing.** Il ne conclut que sur ce que la session permet : thèmes vus au moins deux fois, puis la liste des questions manquées avec la conduite attendue et leur référence.
 
+## 🚨 Médecine de catastrophe : hub et simulation (lot P0)
+
+L'entrée « Afflux de victimes » ouvre un hub de cinq activités. Deux fonctionnent : **Connaissances** (les scénarios à questions) et **Pré-triage**, une simulation où l'on examine des victimes avant de les classer, en temps simulé, avec événements, débriefing calculé et rejeu. Le scénario MCI-001 est un **brouillon de démonstration non relu**. Gestion du PMA, Commandement et Exercice collectif sont affichés comme indisponibles. Détail, matrice d'audit et limites : `docs/INCIDENT_P0.md`.
+
 ## 👥 Sessions multiples et séance de groupe
 
 **Sessions conservées.** Chaque session est enregistrée sur l'appareil : plusieurs peuvent être en cours en même temps (reprendre, abandonner), et les sessions terminées forment un historique (50 au plus) dont on peut rouvrir le débriefing. Un rechargement de page ne perd plus rien.

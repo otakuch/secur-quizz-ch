@@ -51,7 +51,10 @@ export default defineConfig({
               // ateliers pratiques sont actifs : inutile de le faire
               // télécharger à tous pour un module masqué.
               globPatterns: [
-                `**/*.{js,css,html,woff2,svg,webp,png${features.practice === true ? ',glb' : ''}}`,
+                // Le mannequin BodyParts3D sert à la fiche victime (médecine de
+                // catastrophe), même quand les ateliers pratiques sont désactivés.
+                '**/*.{js,css,html,woff2,svg,webp,png}',
+                'models/practice/mannequin.glb',
               ],
               // Seuls les fichiers émis et hachés par Vite (assets/nom-HASH.ext,
               // à plat) sont immuables. Le pack graphique vit lui aussi sous
