@@ -27,7 +27,7 @@ describe('scénarios de pré-triage simplifié', () => {
     const user = userEvent.setup();
     const open = vi.fn();
     render(<CatastropheHub onQuiz={() => {}} onIncident={open} onExit={() => {}} previousIncidentId="MCI-001" difficulty="decouverte" onDifficulty={() => {}} />);
-    expect(screen.getByRole('option', { name: "Accident lors d'un événement public", exact: true })).toBeTruthy();
+    expect(screen.getByRole('option', { name: /^Accident lors d'un événement public$/ })).toBeTruthy();
     expect(screen.queryByRole('option', { name: /victimes/ })).toBeNull();
     await user.selectOptions(screen.getByLabelText('Scénario de pré-triage'), 'MCI-006');
     await user.click(screen.getByRole('button', { name: "Ouvrir l'exercice de démonstration" }));
