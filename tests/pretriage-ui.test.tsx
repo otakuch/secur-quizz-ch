@@ -4,7 +4,8 @@ import { render, screen, cleanup } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CatastropheHub, IncidentExercise } from '../src/routes/Incident';
 import { incidentCatalog, loadIncident } from '../src/content/incidents';
-import { startTriage } from '../src/engine/incident';
+import { startTriage, IncidentDefinitionSchema, initIncident, learnerView } from '../src/engine/incident';
+import type { Difficulty } from '../src/engine/difficulty';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
@@ -25,7 +26,9 @@ describe('scénarios de pré-triage simplifié', () => {
   it('permet de choisir un scénario et tire un autre contexte que le dernier', async () => {
     const user = userEvent.setup();
     const open = vi.fn();
-    render(<CatastropheHub onQuiz={() => {}} onIncident={open} onExit={() => {}} previousIncidentId="MCI-001" />);
+    render(<CatastropheHub onQuiz={() => {}} onIncident={open} onExit={() => {}} previousIncidentId="MCI-001" difficulty="decouverte" onDifficulty={() => {}} />);
+    expect(screen.getByRole('option', { name: "Accident lors d'un événement public", exact: true })).toBeTruthy();
+    expect(screen.queryByRole('option', { name: /victimes/ })).toBeNull();
     await user.selectOptions(screen.getByLabelText('Scénario de pré-triage'), 'MCI-006');
     await user.click(screen.getByRole('button', { name: "Ouvrir l'exercice de démonstration" }));
     expect(open).toHaveBeenLastCalledWith('MCI-006');
@@ -41,7 +44,43 @@ describe('scénarios de pré-triage simplifié', () => {
     expect((screen.getByRole('checkbox', { name: /Mode chronométré/ }) as HTMLInputElement).checked).toBe(false);
     await user.click(screen.getByRole('button', { name: 'Commencer' }));
     expect(screen.getAllByText('À classer')).toHaveLength(5);
+    expect(screen.queryByRole('progressbar')).toBeNull();
+    expect(screen.queryByText(/victimes validées/i)).toBeNull();
     expect(screen.queryByRole('timer')).toBeNull();
     expect(screen.getAllByText('Non examiné')).toHaveLength(6);
+  });
+  it('adapte les effectifs par difficulté et conserve une simulation reproductible', async () => {
+    const limits = { decouverte: [3, 5], confirme: [6, 8], expert: [9, 12] } as const;
+    for (const row of incidentCatalog) {
+      const base = await loadIncident(row.id);
+      for (const difficulty of Object.keys(limits) as Difficulty[]) {
+        const counts = new Set<number>();
+        const [min, max] = limits[difficulty];
+        for (let seed = 1; seed <= 30; seed++) {
+          const def = await loadIncident(row.id, difficulty, seed);
+          counts.add(def.patients.length);
+          expect(def.patients.length).toBeGreaterThanOrEqual(min);
+          expect(def.patients.length).toBeLessThanOrEqual(max);
+          expect(new Set(def.patients.map((p) => p.id)).size).toBe(def.patients.length);
+          expect(def.patients.slice(0, base.patients.length)).toEqual(base.patients);
+          expect(def.events).toEqual(base.events);
+          expect(IncidentDefinitionSchema.safeParse(def).success).toBe(true);
+          expect(await loadIncident(row.id, difficulty, seed)).toEqual(def);
+          expect(learnerView(def, initIncident(def, seed)).patients).toHaveLength(def.patients.length);
+        }
+        if (difficulty !== 'decouverte') expect(counts.size).toBeGreaterThan(1);
+      }
+    }
+  });
+
+  it.each([['confirme', 6, 8], ['expert', 9, 12]] as const)('charge réellement le niveau %s sans compteur', async (difficulty, min, max) => {
+    const user = userEvent.setup();
+    render(<IncidentExercise incidentId="MCI-001" difficulty={difficulty} onExit={() => {}} />);
+    await user.click(await screen.findByRole('button', { name: 'Commencer' }));
+    const actual = screen.getAllByText('À classer').length;
+    expect(actual).toBeGreaterThanOrEqual(min);
+    expect(actual).toBeLessThanOrEqual(max);
+    expect(screen.queryByRole('progressbar')).toBeNull();
+    expect(screen.queryByText(/victimes validées/i)).toBeNull();
   });
 });

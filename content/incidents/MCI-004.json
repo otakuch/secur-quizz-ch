@@ -6,7 +6,7 @@
   "reviewer": null,
   "title": "Évacuation après un incendie",
   "setting": "Lieu fictif : cour extérieure, hors de la zone de danger.",
-  "briefing": "Les pompiers ont évacué un immeuble et regroupé quatre adultes en zone sûre. Votre tâche porte uniquement sur leur pré-triage simulé, sans entrée dans le bâtiment ni traitement spécialisé.",
+  "briefing": "Les pompiers ont évacué un immeuble et regroupé des adultes en zone sûre. Votre tâche porte uniquement sur leur pré-triage simulé, sans entrée dans le bâtiment ni traitement spécialisé.",
   "patients": [
     {
       "id": "V-01",

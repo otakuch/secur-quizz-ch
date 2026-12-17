@@ -585,6 +585,23 @@ describe('parcours utilisateur', () => {
     }
   });
 
+  it('le choix Expert du hub pré-triage augmente le nombre de fiches sans afficher un compteur', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Afflux de victimes'));
+    await user.selectOptions(screen.getByLabelText('Difficulté du pré-triage'), 'expert');
+    expect(localStorage.getItem('sq_difficulty')).toBe('expert');
+    await user.click(screen.getByRole('button', { name: "Ouvrir l'exercice de démonstration" }));
+    expect(await screen.findByText(/Pré-triage · MCI-001 · Expert/)).toBeDefined();
+    await user.click(screen.getByRole('button', { name: 'Commencer' }));
+    const actual = screen.getAllByText('À classer').length;
+    expect(actual).toBeGreaterThanOrEqual(9);
+    expect(actual).toBeLessThanOrEqual(12);
+    expect(screen.queryByRole('progressbar')).toBeNull();
+    expect(screen.queryByText(/victimes validées/i)).toBeNull();
+  });
+
   it('hub catastrophe : pré-triage jouable, activités futures affichées comme indisponibles', async () => {
     const user = userEvent.setup();
     render(<App />);

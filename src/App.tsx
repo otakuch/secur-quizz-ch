@@ -1519,6 +1519,8 @@ export default function App() {
       {screen === 'catahub' && level && (
         <CatastropheHub
           previousIncidentId={incidentId}
+          difficulty={difficulty}
+          onDifficulty={setDifficulty}
           onQuiz={() => begin('catastrophe')}
           onIncident={(id) => {
             setIncidentId(id);
@@ -1528,7 +1530,7 @@ export default function App() {
         />
       )}
       {screen === 'incident' && level && incidentId && (
-        <IncidentExercise key={incidentId} incidentId={incidentId} onExit={() => setScreen('catahub')} />
+        <IncidentExercise key={`${incidentId}:${difficulty}`} incidentId={incidentId} difficulty={difficulty} onExit={() => setScreen('catahub')} />
       )}
 
       {screen === 'seance' && level && (

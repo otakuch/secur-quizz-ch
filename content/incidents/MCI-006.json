@@ -6,7 +6,7 @@
   "reviewer": null,
   "title": "Accident lors d'un événement public",
   "setting": "Lieu fictif : zone de secours d'une manifestation, structure évacuée.",
-  "briefing": "Une petite tribune temporaire s'est effondrée accidentellement. Les équipes de sécurité ont isolé la structure. Cinq adultes sont regroupés hors du danger pour un pré-triage.",
+  "briefing": "Une petite tribune temporaire s'est effondrée accidentellement. Les équipes de sécurité ont isolé la structure. Des adultes sont regroupés hors du danger pour un pré-triage.",
   "patients": [
     {
       "id": "V-01",

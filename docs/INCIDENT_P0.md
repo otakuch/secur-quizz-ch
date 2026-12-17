@@ -86,3 +86,11 @@ La fiche de production et l'aperçu adoptent la structure de la maquette : navig
 - Choix d'un scénario ou tirage aléatoire sans répéter le dernier. Par défaut, la simulation ne fait pas avancer le temps ; le mode chronométré facultatif conserve les événements et la fin à échéance.
 - Une fiche, six examens accessibles directement (résultats uniquement après action), rappel XABCDE repliable, choix provisoire, validation par victime, puis validation finale si chaque catégorie est confirmée. Aucune correction avant le débriefing. Pas de nouveau geste médical, matériel ou règle de triage.
 - Les scénarios introduits sont des brouillons, à faire relire par un instructeur suisse avant tout usage évaluatif. Le moteur START du corpus est inchangé ; ses paramètres généraux ont été comparés à la description START adulte de CHEMM/HHS : https://chemm.hhs.gov/incident-primer/triage/start-triage. Cette référence américaine n'est pas une validation du référentiel suisse. L'avalanche du kit graphique reste hors sélection (contexte nécessitant des règles spécifiques).
+
+### Difficulté et effectifs
+
+Le nombre de victimes n'est plus indiqué dans le sélecteur, le briefing ou la simulation : seules les fiches et leur statut restent visibles. Les résultats chiffrés restent réservés au débriefing. Le même réglage de difficulté que dans l'accueil est disponible dans le hub.
+
+- Découverte : 3 à 5 victimes initiales selon le scénario.
+- Confirmé : 6 à 8 victimes ; Expert : 9 à 12, tirées à partir de la graine de session.
+- Les profils adultes supplémentaires sont fictifs, stables et non relus cliniquement. Les victimes de base, leurs événements, le référentiel START et les durées optionnelles sont inchangés. Le débriefing et le rejeu sont calculés sur l'effectif réellement simulé.

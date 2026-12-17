@@ -7,6 +7,8 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { incidentCatalog, loadIncident } from '../content/incidents';
+import { DIFFICULTIES, DIFFICULTY_LABEL, type Difficulty } from '../engine/difficulty';
+import { randomSeed } from '../engine/rng';
 import {
   CATEGORIES,
   EXAMS,
@@ -98,11 +100,15 @@ export function CatastropheHub({
   onIncident,
   onExit,
   previousIncidentId = null,
+  difficulty,
+  onDifficulty,
 }: {
   onQuiz: () => void;
   onIncident: (id: string) => void;
   onExit: () => void;
   previousIncidentId?: string | null;
+  difficulty: Difficulty;
+  onDifficulty: (d: Difficulty) => void;
 }) {
   const [scenarioId, setScenarioId] = useState(incidentCatalog[0]?.id ?? '');
   const chooseRandom = () => {
@@ -137,10 +143,14 @@ export function CatastropheHub({
             )}
             {a.id === 'pretriage' && (
               <div className="pretriage-picker">
+                <label htmlFor="pretriage-difficulty">Difficulté du pré-triage</label>
+                <select id="pretriage-difficulty" value={difficulty} onChange={(e) => onDifficulty(e.target.value as Difficulty)}>
+                  {DIFFICULTIES.map((d) => <option key={d} value={d}>{DIFFICULTY_LABEL[d]}</option>)}
+                </select>
                 <label htmlFor="pretriage-scenario">Scénario de pré-triage</label>
                 <select id="pretriage-scenario" value={scenarioId} onChange={(e) => setScenarioId(e.target.value)}>
                   {incidentCatalog.map((c) => (
-                    <option key={c.id} value={c.id}>{c.title} · {c.patientCount} victimes</option>
+                    <option key={c.id} value={c.id}>{c.title}</option>
                   ))}
                 </select>
                 <button className="sq-btn sq-btn--primary" disabled={!scenarioId} onClick={() => onIncident(scenarioId)}>
@@ -168,7 +178,7 @@ export function CatastropheHub({
 /* ═══════════════════════════════════════════════════════════════
    EXERCICE DE PRÉ-TRIAGE
 ═══════════════════════════════════════════════════════════════ */
-export function IncidentExercise({ incidentId, onExit }: { incidentId: string; onExit: () => void }) {
+export function IncidentExercise({ incidentId, difficulty = 'decouverte', onExit }: { incidentId: string; difficulty?: Difficulty; onExit: () => void }) {
   const [def, setDef] = useState<IncidentDefinition | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [state, setState] = useState<IncidentState | null>(null);
@@ -178,13 +188,14 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
   const [notice, setNotice] = useState<string | null>(null);
   const [abandon, setAbandon] = useState(false);
   const stateRef = useRef<IncidentState | null>(null);
+  const victimList = useRef<HTMLUListElement>(null);
   const commands = useRef<Command[]>([]);
   const counter = useRef(0);
-  const seed = useRef((Date.now() >>> 0) || 1);
+  const seed = useRef(randomSeed());
 
   useEffect(() => {
     let alive = true;
-    loadIncident(incidentId).then(
+    loadIncident(incidentId, difficulty, seed.current).then(
       (d) => {
         if (!alive) return;
         const initial = initIncident(d, seed.current);
@@ -196,7 +207,7 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
       (e: unknown) => { if (alive) setError(e instanceof Error ? e.message : 'Chargement impossible.'); }
     );
     return () => { alive = false; };
-  }, [incidentId]);
+  }, [incidentId, difficulty]);
 
   /** Journaliser une commande une seule fois, même en React StrictMode. */
   function send(partial: Record<string, unknown> & { type: Command['type'] }): boolean {
@@ -231,6 +242,20 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
 
   const view = useMemo(() => (def && state ? learnerView(def, state) : null), [def, state]);
 
+  // Les grands effectifs ne doivent pas allonger la page ni faire perdre
+  // la prochaine victime : déplacer uniquement la liste, jamais la page.
+  useEffect(() => {
+    const list = victimList.current;
+    const active = list?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (!list || !active) return;
+    const box = list.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    if (item.top < box.top) list.scrollTop -= box.top - item.top;
+    else if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom;
+    if (item.left < box.left) list.scrollLeft -= box.left - item.left;
+    else if (item.right > box.right) list.scrollLeft += item.right - box.right;
+  }, [selected, running]);
+
   if (error) {
     return (
       <main className="sq-page">
@@ -251,7 +276,7 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
     const image = def.id.toLowerCase();
     return (
       <main className="sq-page incident pretriage-brief">
-        <p className="sq-eyebrow">Pré-triage · {def.id} · {def.patients.length} victimes adultes</p>
+        <p className="sq-eyebrow">Pré-triage · {def.id} · {DIFFICULTY_LABEL[difficulty]}</p>
         <h1 className="sq-pagehead__title">{def.title}</h1>
         <figure className="pretriage-image">
           <img src={asset(`incident/cases/${image}-800.webp`)} srcSet={`${asset(`incident/cases/${image}-400.webp`)} 400w, ${asset(`incident/cases/${image}-800.webp`)} 800w`} sizes="(max-width: 700px) 100vw, 680px" alt={`Illustration fictive : ${def.title}`} />
@@ -277,10 +302,9 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
   }
 
   const patient = view.patients.find((p) => p.id === selected) ?? view.patients[0];
-  const classified = view.patients.filter((p) => p.category).length;
   const draft = drafts[patient.id];
   const pendingCount = Object.keys(drafts).length;
-  const complete = classified === view.patients.length && pendingCount === 0;
+  const complete = view.patients.every((p) => p.category !== null) && pendingCount === 0;
   const buttonCategory = draft ?? patient.category;
   const messages = view.journal.filter((e) => e.type === 'MESSAGE');
   const currentMessage = messages.at(-1);
@@ -302,12 +326,8 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
     <main className="sq-page sq-page--wide incident pretriage">
       <header className="pretriage-header">
         <div>
-          <p className="sq-eyebrow">Pré-triage · {def.id}</p>
+          <p className="sq-eyebrow">Pré-triage · {def.id} · {DIFFICULTY_LABEL[difficulty]}</p>
           <h1 className="sq-pagehead__title">{def.title}</h1>
-        </div>
-        <div className="pretriage-progress" role="status">
-          <strong>{classified} / {view.patients.length} victimes validées</strong>
-          <progress value={classified} max={view.patients.length} aria-label="Victimes validées" />
         </div>
         {timed && <div className="pretriage-clock">
           <p className="incident__clock" role="timer"><span>Temps simulé</span>{clock(view.simTimeMs)} / {clock(view.durationMs)}</p>
@@ -322,7 +342,7 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
       <div className="pretriage-grid">
         <section className="incident__panel pretriage-victims" aria-label="Victimes">
           <h2 className="incident__h">Victimes</h2>
-          <ul className="victims">
+          <ul className="victims" ref={victimList}>
             {view.patients.map((p) => (
               <li key={p.id}>
                 <button className="victim" aria-pressed={patient.id === p.id} onClick={() => setSelected(p.id)}>

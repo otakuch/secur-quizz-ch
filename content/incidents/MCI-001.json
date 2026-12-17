@@ -6,7 +6,7 @@
   "reviewer": null,
   "title": "Collision sur une route cantonale",
   "setting": "Lieu fictif : route cantonale entre deux villages imaginaires, de jour, chaussée sèche.",
-  "briefing": "Vous arrivez en premier sur une collision entre une voiture et un vélo. La circulation est arrêtée par des témoins. Trois personnes sont impliquées. Les secours professionnels sont alertés. Votre tâche : un pré-triage START de chaque victime, puis la surveillance jusqu'à l'arrivée des renforts.",
+  "briefing": "Vous arrivez en premier sur une collision impliquant plusieurs usagers, dont une voiture et un vélo. La circulation est arrêtée par des témoins. Les secours professionnels sont alertés. Votre tâche : un pré-triage START de chaque victime, puis la surveillance jusqu'à l'arrivée des renforts.",
   "doctrineRef": { "id": "START", "version": "corpus-v4", "reviewed": false },
   "durationMs": 480000,
   "roles": ["secouriste"],

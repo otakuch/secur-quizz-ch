@@ -6,7 +6,7 @@
   "reviewer": null,
   "title": "Accident industriel",
   "setting": "Lieu fictif : atelier à l'arrêt, zone sécurisée par le personnel.",
-  "briefing": "Une chute de matériel a blessé quatre adultes. La machine est consignée et la zone est sécurisée. Réalisez le pré-triage des victimes. En mode chronométré, surveillez toute évolution signalée.",
+  "briefing": "Une chute de matériel a blessé plusieurs adultes. La machine est consignée et la zone est sécurisée. Réalisez le pré-triage des victimes. En mode chronométré, surveillez toute évolution signalée.",
   "patients": [
     {
       "id": "V-01",
