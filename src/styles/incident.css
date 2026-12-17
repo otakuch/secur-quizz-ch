@@ -515,3 +515,15 @@
   .pretriage-finish { align-items: stretch; flex-direction: column; }
   .pretriage-finish button { width: 100%; }
 }
+
+/* Sur ordinateur, les examens tiennent sur deux ou trois colonnes pour
+   que le choix de catégorie et le bouton de confirmation restent proches. */
+@media (min-width: 761px) {
+  .pretriage-exams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pretriage-exam { grid-template-columns: 1fr; align-content: start; gap: 3px; }
+  .pretriage-exam button { width: 100%; }
+  .pretriage-exam p { min-height: 2.3em; }
+}
+@media (min-width: 1100px) {
+  .pretriage-exams { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
