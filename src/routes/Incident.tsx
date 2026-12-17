@@ -2,14 +2,14 @@
  * MÉDECINE DE CATASTROPHE : hub des activités et exercice de pré-triage.
  *
  * L'écran ne connaît que la vue apprenant (learnerView) : l'état réel des
- * victimes reste dans le moteur. Le temps simulé avance par des commandes
- * ADVANCE_TIME envoyées par une minuterie ; la pause gèle tout.
+ * victimes reste dans le moteur. Le temps n'avance que dans le mode
+ * chronométré facultatif ; la pause gèle tout.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { loadIncident } from '../content/incidents';
+import { incidentCatalog, loadIncident } from '../content/incidents';
 import {
   CATEGORIES,
-  REGIONS,
+  EXAMS,
   debrief,
   dispatch,
   initIncident,
@@ -20,12 +20,9 @@ import {
   type Exam,
   type IncidentDefinition,
   type IncidentState,
-  type Region,
-  examsFor,
 } from '../engine/incident';
-import { REGION_LABEL } from '../features/anatomy3d/regions';
-
 import { Icon } from '../ui/Icon';
+import { asset } from '../ui/assets';
 import '../styles/incident.css';
 
 const EXAM_LABEL: Record<Exam, string> = {
@@ -73,7 +70,7 @@ const ACTIVITIES = [
   {
     id: 'pretriage',
     title: 'Pré-triage',
-    desc: 'Des victimes à examiner puis à classer, en temps simulé. Leur état peut changer.',
+    desc: 'Examinez chaque victime, choisissez sa catégorie et validez votre pré-triage.',
     state: 'demo',
   },
   {
@@ -100,11 +97,19 @@ export function CatastropheHub({
   onQuiz,
   onIncident,
   onExit,
+  previousIncidentId = null,
 }: {
   onQuiz: () => void;
   onIncident: (id: string) => void;
   onExit: () => void;
+  previousIncidentId?: string | null;
 }) {
+  const [scenarioId, setScenarioId] = useState(incidentCatalog[0]?.id ?? '');
+  const chooseRandom = () => {
+    const alternatives = incidentCatalog.filter((c) => c.id !== previousIncidentId);
+    const pool = alternatives.length ? alternatives : incidentCatalog;
+    if (pool.length) onIncident(pool[Math.floor(Math.random() * pool.length)].id);
+  };
   return (
     <main className="sq-page">
       <p className="sq-eyebrow">
@@ -131,9 +136,20 @@ export function CatastropheHub({
               </button>
             )}
             {a.id === 'pretriage' && (
-              <button className="sq-btn sq-btn--primary" onClick={() => onIncident('MCI-001')}>
-                Ouvrir l'exercice de démonstration
-              </button>
+              <div className="pretriage-picker">
+                <label htmlFor="pretriage-scenario">Scénario de pré-triage</label>
+                <select id="pretriage-scenario" value={scenarioId} onChange={(e) => setScenarioId(e.target.value)}>
+                  {incidentCatalog.map((c) => (
+                    <option key={c.id} value={c.id}>{c.title} · {c.patientCount} victimes</option>
+                  ))}
+                </select>
+                <button className="sq-btn sq-btn--primary" disabled={!scenarioId} onClick={() => onIncident(scenarioId)}>
+                  Ouvrir l'exercice de démonstration
+                </button>
+                <button className="sq-btn sq-btn--secondary" disabled={!scenarioId} onClick={chooseRandom}>
+                  Scénario aléatoire
+                </button>
+              </div>
             )}
             {a.state === 'later' && <p className="hub__soon">Pas encore disponible</p>}
           </li>
@@ -157,16 +173,11 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
   const [error, setError] = useState<string | null>(null);
   const [state, setState] = useState<IncidentState | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [region, setRegion] = useState<Region | null>(null);
-  const [speed, setSpeed] = useState(1);
+  const [drafts, setDrafts] = useState<Partial<Record<string, Category>>>({});
+  const [timed, setTimed] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const [activePanel, setActivePanel] = useState('incident-exam');
-  function openPanel(id: string) {
-    setActivePanel(id);
-    const target = document.getElementById(id);
-    target?.focus({ preventScroll: true });
-    target?.scrollIntoView?.({ block: 'nearest', behavior: 'auto' });
-  }
+  const [abandon, setAbandon] = useState(false);
+  const stateRef = useRef<IncidentState | null>(null);
   const commands = useRef<Command[]>([]);
   const counter = useRef(0);
   const seed = useRef((Date.now() >>> 0) || 1);
@@ -176,346 +187,213 @@ export function IncidentExercise({ incidentId, onExit }: { incidentId: string; o
     loadIncident(incidentId).then(
       (d) => {
         if (!alive) return;
+        const initial = initIncident(d, seed.current);
+        stateRef.current = initial;
         setDef(d);
-        setState(initIncident(d, seed.current));
+        setState(initial);
+        setSelected(initial.order[0] ?? null);
       },
-      (e: unknown) => alive && setError(e instanceof Error ? e.message : 'Chargement impossible.')
+      (e: unknown) => { if (alive) setError(e instanceof Error ? e.message : 'Chargement impossible.'); }
     );
-    return () => {
-      alive = false;
-    };
+    return () => { alive = false; };
   }, [incidentId]);
 
-  /** Envoie une commande au moteur ; un rejet s'affiche, l'état ne bouge pas. */
-  function send(partial: Record<string, unknown> & { type: Command['type'] }) {
-    if (!def) return;
-    setState((current) => {
-      if (!current) return current;
-      const cmd = { id: `c${counter.current++}`, actorId: 'local', role: 'secouriste', ...partial } as Command;
-      const r = dispatch(def, current, cmd);
-      if (!r.ok) {
-        setNotice(r.reason);
-        return current;
+  /** Journaliser une commande une seule fois, même en React StrictMode. */
+  function send(partial: Record<string, unknown> & { type: Command['type'] }): boolean {
+    const current = stateRef.current;
+    if (!def || !current) return false;
+    const cmd = { id: `c${counter.current++}`, actorId: 'local', role: 'secouriste', ...partial } as Command;
+    const r = dispatch(def, current, cmd);
+    if (!r.ok) {
+      // Confirmer une catégorie inchangée est accepté par l'interface,
+      // sans ajouter une classification redondante au journal.
+      if (cmd.type === 'CLASSIFY' && r.reason === 'Victime déjà classée dans cette catégorie.') {
+        setNotice(null);
+        return true;
       }
-      commands.current.push(cmd);
-      if (cmd.type !== 'ADVANCE_TIME') setNotice(null);
-      return r.state;
-    });
+      setNotice(r.reason);
+      return false;
+    }
+    stateRef.current = r.state;
+    commands.current.push(cmd);
+    setState(r.state);
+    if (cmd.type !== 'ADVANCE_TIME') setNotice(null);
+    return true;
   }
 
   const running = state?.status === 'running';
   useEffect(() => {
-    if (!running) return;
-    const t = setInterval(() => send({ type: 'ADVANCE_TIME', deltaMs: 1000 * speed }), 1000);
+    if (!running || !timed) return;
+    const t = setInterval(() => send({ type: 'ADVANCE_TIME', deltaMs: 1000 }), 1000);
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [running, speed, def]);
+  }, [running, timed, def]);
 
   const view = useMemo(() => (def && state ? learnerView(def, state) : null), [def, state]);
 
   if (error) {
     return (
       <main className="sq-page">
-        <p role="alert" className="sq-note sq-note--error">
-          L'exercice n'a pas pu être chargé. {error}
-        </p>
-        <div className="actions">
-          <button className="sq-btn sq-btn--ghost" onClick={onExit}>
-            Retour
-          </button>
-        </div>
+        <p role="alert" className="sq-note sq-note--error">L'exercice n'a pas pu être chargé. {error}</p>
+        <button className="sq-btn sq-btn--ghost" onClick={onExit}>Retour</button>
       </main>
     );
   }
-  if (!def || !state || !view) return <main className="sq-page sq-loading">Chargement de l'exercice…</main>;
+  if (!def || !state || !view) return <main className="sq-page sq-loading" role="status">Chargement de l'exercice…</main>;
 
   const flag = !def.reviewed && (
     <p className="incident__flag">
-      Démonstration : scénario et référentiel START non relus par un instructeur. Outil d'entraînement, qui ne
-      remplace ni une formation ni le jugement clinique.
+      Démonstration : scénario et référentiel START non relus par un instructeur. Outil d'entraînement, sans valeur de certification.
     </p>
   );
 
-  /* ── Briefing ── */
   if (state.status === 'ready') {
+    const image = def.id.toLowerCase();
     return (
-      <main className="sq-page incident">
-        <p className="sq-eyebrow">
-          Pré-triage · {def.id} · version {def.version}
-        </p>
+      <main className="sq-page incident pretriage-brief">
+        <p className="sq-eyebrow">Pré-triage · {def.id} · {def.patients.length} victimes adultes</p>
         <h1 className="sq-pagehead__title">{def.title}</h1>
-        {flag}
-        <p className="incident__setting">{def.setting}</p>
+        <figure className="pretriage-image">
+          <img src={asset(`incident/cases/${image}-800.webp`)} srcSet={`${asset(`incident/cases/${image}-400.webp`)} 400w, ${asset(`incident/cases/${image}-800.webp`)} 800w`} sizes="(max-width: 700px) 100vw, 680px" alt={`Illustration fictive : ${def.title}`} />
+          <figcaption>Illustration fictive</figcaption>
+        </figure>
         <p className="incident__briefing">{def.briefing}</p>
-        <h2 className="results__section">Objectifs</h2>
-        <ul className="incident__objectives">
-          {def.objectives.map((o) => (
-            <li key={o.id}>{o.text}</li>
-          ))}
-        </ul>
-        <p className="results__note">
-          Durée simulée : {clock(def.durationMs)}. Référentiel : {def.doctrineRef.id} ({def.doctrineRef.version}).
-          Fonctionne hors connexion.
-        </p>
+        <p className="pretriage-steps"><strong>1.</strong> Examiner <span>→</span> <strong>2.</strong> Choisir <span>→</span> <strong>3.</strong> Valider</p>
+        <label className="pretriage-timed">
+          <input type="checkbox" checked={timed} onChange={(e) => setTimed(e.target.checked)} />
+          <span><strong>Mode chronométré</strong><small>Facultatif : {clock(def.durationMs)}, événements simulés et fin automatique. Sans cette option, avancez à votre rythme, avec un état stable.</small></span>
+        </label>
+        {flag}
         <div className="actions">
-          <button className="sq-btn sq-btn--primary" onClick={() => send({ type: 'START' })} autoFocus>
-            Commencer
-          </button>
-          <button className="sq-btn sq-btn--ghost" onClick={onExit}>
-            Retour
-          </button>
+          <button className="sq-btn sq-btn--primary" onClick={() => send({ type: 'START' })}>Commencer</button>
+          <button className="sq-btn sq-btn--ghost" onClick={onExit}>Retour</button>
         </div>
       </main>
     );
   }
 
-  /* ── Débriefing ── */
   if (state.status === 'ended') {
     return <IncidentDebrief def={def} state={state} commands={commands.current} seed={seed.current} onExit={onExit} />;
   }
 
-  /* ── Exercice ── */
-  const patient = view.patients.find((p) => p.id === selected) ?? null;
+  const patient = view.patients.find((p) => p.id === selected) ?? view.patients[0];
   const classified = view.patients.filter((p) => p.category).length;
+  const draft = drafts[patient.id];
+  const pendingCount = Object.keys(drafts).length;
+  const complete = classified === view.patients.length && pendingCount === 0;
+  const buttonCategory = draft ?? patient.category;
+  const messages = view.journal.filter((e) => e.type === 'MESSAGE');
+  const currentMessage = messages.at(-1);
+
+  function validateCategory() {
+    if (!draft || !send({ type: 'CLASSIFY', patientId: patient.id, category: draft })) return;
+    setDrafts((old) => {
+      const next = { ...old };
+      delete next[patient.id];
+      return next;
+    });
+    // Tous les dossiers restent modifiables ; ouvrir ensuite le prochain
+    // dossier non classé rend la progression explicite.
+    const next = view!.patients.find((p) => p.id !== patient.id && !p.category);
+    if (next) setSelected(next.id);
+  }
 
   return (
-    <main
-      className="sq-page incident incident--run"
-      style={{ '--sq-alpine-art': `url(${import.meta.env.BASE_URL}assets/secur-quiz/ui/alpine-sidebar.svg)` } as React.CSSProperties}
-    >
-      <header className="incident__bar">
+    <main className="sq-page sq-page--wide incident pretriage">
+      <header className="pretriage-header">
         <div>
-          <p className="incident__code">{def.id}</p>
-          <h1 className="incident__title">{def.title}</h1>
-          <p className="incident__sidebar-note">Pré-triage · Simulation</p>
+          <p className="sq-eyebrow">Pré-triage · {def.id}</p>
+          <h1 className="sq-pagehead__title">{def.title}</h1>
         </div>
-        <nav className="incident-side-nav" aria-label="Navigation de l'incident">
-          <button onClick={() => openPanel('incident-context')}><Icon name="catastrophe" size={22} /> Situation</button>
-          <button disabled><Icon name="methane" size={22} /> METHANE <small>À venir</small></button>
-          <button aria-current={activePanel !== 'incident-journal' && activePanel !== 'incident-context' ? 'page' : undefined} onClick={() => openPanel('incident-victims')}><Icon name="groups" size={22} /> Victimes <b>{view.patients.length}</b></button>
-          <button disabled><Icon name="pma" size={22} /> PMA <small>À venir</small></button>
-          <button disabled><Icon name="intervention" size={22} /> Ressources <small>À venir</small></button>
-          <button disabled><Icon name="tracer" size={22} /> Évacuation <small>À venir</small></button>
-          <button aria-current={activePanel === 'incident-journal' ? 'page' : undefined} onClick={() => openPanel('incident-journal')}><Icon name="debrief" size={22} /> Journal</button>
-        </nav>
-        <p className="incident__clock" role="timer" aria-label={`Temps simulé ${clock(view.simTimeMs)}`}>
-          <span>Temps simulé</span>
-          {clock(view.simTimeMs)} / {clock(view.durationMs)}
-        </p>
-        <div className="incident__controls">
-          {state.status === 'running' ? (
-            <button className="sq-btn sq-btn--secondary sq-btn--sm" onClick={() => send({ type: 'PAUSE' })}>
-              Pause
-            </button>
-          ) : (
-            <button className="sq-btn sq-btn--primary sq-btn--sm" onClick={() => send({ type: 'RESUME' })}>
-              Reprendre
-            </button>
-          )}
-          <button
-            className="sq-btn sq-btn--secondary sq-btn--sm"
-            aria-pressed={speed === 4}
-            onClick={() => setSpeed((s) => (s === 1 ? 4 : 1))}
-          >
-            Vitesse ×{speed}
-          </button>
-          <button className="sq-btn sq-btn--ghost sq-btn--sm" onClick={() => send({ type: 'END' })}>
-            Terminer
-          </button>
+        <div className="pretriage-progress" role="status">
+          <strong>{classified} / {view.patients.length} victimes validées</strong>
+          <progress value={classified} max={view.patients.length} aria-label="Victimes validées" />
         </div>
-        <div className="incident-side-progress">
-          <span>Victimes classées</span><strong>{classified} / {view.patients.length}</strong>
-          <progress value={classified} max={view.patients.length || 1} aria-label="Victimes classées" />
-        </div>
+        {timed && <div className="pretriage-clock">
+          <p className="incident__clock" role="timer"><span>Temps simulé</span>{clock(view.simTimeMs)} / {clock(view.durationMs)}</p>
+          <button className="sq-btn sq-btn--secondary sq-btn--sm" onClick={() => send({ type: running ? 'PAUSE' : 'RESUME' })}>{running ? 'Pause' : 'Reprendre'}</button>
+        </div>}
       </header>
-      <div className="incident-workhead">
-        <h2>Fiche victime</h2>
-        <nav className="incident-tabs" aria-label="Rubriques de la fiche">
-          {([
-            ['incident-exam', 'Examen', 'practice'],
-            ['incident-vitals', 'Constantes', 'scope'],
-            ['incident-observations', 'Observations', 'review'],
-            ['incident-journal', 'Historique', 'debrief'],
-          ] as const).map(([id, label, icon]) => (
-            <button key={id} aria-current={activePanel === id ? 'location' : undefined} onClick={() => openPanel(id)}>
-              <Icon name={icon} size={20} /> {label}
-            </button>
-          ))}
-        </nav>
-      </div>
       {flag}
-      {state.status === 'paused' && (
-        <p className="sq-note" role="status">
-          Exercice en pause : le temps et les événements sont figés.
-        </p>
-      )}
-      {notice && (
-        <p className="sq-note sq-note--error" role="alert">
-          {notice}
-        </p>
-      )}
+      {currentMessage?.type === 'MESSAGE' && <p className="sq-note" role="status"><strong>{currentMessage.from} :</strong> {currentMessage.text}</p>}
+      {state.status === 'paused' && <p className="sq-note" role="status">Exercice en pause.</p>}
+      {notice && <p className="sq-note sq-note--error" role="alert">{notice}</p>}
 
-      <div className="incident__grid">
-        <div className="incident-column">
-        <section id="incident-context" tabIndex={-1} aria-label="Identité et contexte" className="incident__panel">
-          <div className="incident-identity">
-            <div className="incident-avatar" aria-hidden="true"><Icon name="profile" size={40} /></div>
-            <div><h2>{patient ? patient.id : 'Victime'}</h2><p>{patient ? patient.label : 'Choisissez une victime'}</p></div>
-          </div>
-          <div className="incident-context">
-            <h3><Icon name="review" size={20} /> Contexte</h3>
-            <p>{patient ? patient.location + '. ' + patient.appearance : 'Sélectionnez une victime pour consulter son dossier.'}</p>
-          </div>
-        </section>
-        <section id="incident-victims" tabIndex={-1} aria-label="Victimes" className="incident__panel">
-          <h2 className="incident__h">
-            Victimes <span>{classified} classées sur {view.patients.length}</span>
-          </h2>
+      <div className="pretriage-grid">
+        <section className="incident__panel pretriage-victims" aria-label="Victimes">
+          <h2 className="incident__h">Victimes</h2>
           <ul className="victims">
             {view.patients.map((p) => (
               <li key={p.id}>
-                <button
-                  className="victim"
-                  aria-pressed={selected === p.id}
-                  onClick={() => {
-                    // Nouvelle victime : la sélection anatomique repart de zéro,
-                    // son historique reste dans le moteur.
-                    setSelected(p.id);
-                    setRegion(null);
-                  }}
-                >
+                <button className="victim" aria-pressed={patient.id === p.id} onClick={() => setSelected(p.id)}>
                   <span className="victim__id">{p.id}</span>
                   <span className="victim__label">{p.label}</span>
                   <span className="victim__where">{p.location}</span>
-                  <span className="victim__look">{p.appearance}</span>
                   <CategoryTag category={p.category} />
+                  {drafts[p.id] && <small className="pretriage-pending">Choix non validé</small>}
                 </button>
               </li>
             ))}
           </ul>
         </section>
-        </div>
 
-        <section id="incident-exam" tabIndex={-1} aria-label="Fiche victime" className="incident__panel incident__panel--body">
-          {!patient ? (
-            <p className="incident__empty">Choisissez une victime pour ouvrir sa fiche.</p>
-          ) : (
-            <>
-              <h2 className="incident__h"><span className="incident-heading"><Icon name="practice" size={22} /> Examen clinique</span></h2>
-              <aside className="incident-reminder" aria-label="Rappel XABCDE">
-                <h3 className="incident__sub">Rappel XABCDE</h3>
-                <dl>
-                  <div><dt>X</dt><dd>Hémorragies massives</dd></div>
-                  <div><dt>A</dt><dd>Voies aériennes</dd></div>
-                  <div><dt>B</dt><dd>Respiration</dd></div>
-                  <div><dt>C</dt><dd>Circulation</dd></div>
-                  <div><dt>D</dt><dd>État neurologique</dd></div>
-                  <div><dt>E</dt><dd>Exposition et environnement</dd></div>
-                </dl>
-                <p>Repère pédagogique distinct de l'algorithme de pré-triage START de cet exercice.</p>
-              </aside>
-              <h3 className="incident__sub">Régions à examiner</h3>
-              <div className="body__regions" role="group" aria-label="Régions du corps">
-                {REGIONS.map((r) => (
-                  <button key={r} type="button" aria-pressed={region === r} onClick={() => setRegion(r)}>
-                    {REGION_LABEL[r]}
+        <section className="incident__panel pretriage-card" aria-label="Fiche victime">
+          <div className="pretriage-patient">
+            <div className="incident-avatar" aria-hidden="true"><Icon name="profile" size={32} /></div>
+            <div><p className="sq-eyebrow">{patient.id}</p><h2>{patient.label}</h2><p>{patient.location}</p></div>
+          </div>
+          <p className="pretriage-observed">{patient.appearance}</p>
+          <h3 className="pretriage-section-title">1. Examiner</h3>
+          <p className="incident__empty">Cliquez sur un examen pour obtenir son résultat. Renouvelez-le si nécessaire.</p>
+          <div className="pretriage-exams">
+            {EXAMS.map((exam) => {
+              const last = patient.observations.filter((o) => o.exam === exam).at(-1);
+              return (
+                <div className="pretriage-exam" key={exam}>
+                  <button className="sq-btn sq-btn--secondary" disabled={!running} onClick={() => send({ type: 'EXAMINE', patientId: patient.id, exam })}>
+                    {EXAM_LABEL[exam]} {last && <Icon name="check" size={16} />}
                   </button>
-                ))}
-              </div>
-              <h3 className="incident__sub">{region ? 'Examen : ' + REGION_LABEL[region] : 'Examen de la région'}</h3>
-              {!region ? (
-                <p className="incident__empty">Sélectionnez une région du corps, puis un examen.</p>
-              ) : (
-                <div className="exams">
-                  {examsFor(region).map((e) => (
-                    <button
-                      key={e}
-                      className="sq-btn sq-btn--secondary sq-btn--sm"
-                      disabled={state.status !== 'running'}
-                      onClick={() => send({ type: 'EXAMINE', patientId: patient.id, exam: e, region })}
-                    >
-                      {EXAM_LABEL[e]}
-                    </button>
-                  ))}
+                  <p aria-live="polite" className={last ? 'pretriage-result' : 'incident__empty'}>
+                    {last ? <>{last.result} {timed && <small>({clock(last.simTimeMs)})</small>}</> : 'Non examiné'}
+                  </p>
                 </div>
-              )}
-
-            </>
-          )}
-        </section>
-
-        <div className="incident-column">
-        <section id="incident-vitals" tabIndex={-1} aria-label="Constantes vitales" className="incident__panel">
-          <h2 className="incident__h"><span className="incident-heading"><Icon name="scope" size={22} /> Constantes vitales</span></h2>
-          <div className="incident-vitals-grid">
-            {([
-              ['FC', 'bpm', 'circulation'], ['FR', '/min', 'breathing'], ['SpO₂', '%', 'scope'],
-              ['PNI', 'mmHg', 'circulation'], ['GCS', '/15', 'disability'], ['T°', '°C', 'exposure'],
-            ] as const).map(([label, unit, icon]) => (
-              <div className="incident-vital" key={label}>
-                <span><Icon name={icon} size={20} /> {label}</span>
-                <strong>… <small>{unit}</small></strong>
-              </div>
+              );
+            })}
+          </div>
+          <details className="incident-reminder">
+            <summary>Rappel XABCDE (optionnel)</summary>
+            <aside aria-label="Rappel XABCDE">
+              <dl><div><dt>X</dt><dd>Hémorragies massives</dd></div><div><dt>A</dt><dd>Voies aériennes</dd></div><div><dt>B</dt><dd>Respiration</dd></div><div><dt>C</dt><dd>Circulation</dd></div><div><dt>D</dt><dd>État neurologique</dd></div><div><dt>E</dt><dd>Exposition et environnement</dd></div></dl>
+              <p>Repère distinct du pré-triage START de cet exercice.</p>
+            </aside>
+          </details>
+          <h3 className="pretriage-section-title">2. Choisir la catégorie</h3>
+          <div className="categories pretriage-categories" role="group" aria-label={`Catégorie de ${patient.id}`}>
+            {CATEGORIES.map((c) => (
+              <button key={c} className="category" data-category={c} aria-pressed={buttonCategory === c} disabled={!running}
+                onClick={() => setDrafts((old) => ({ ...old, [patient.id]: c }))}>
+                <strong>{CATEGORY_LABEL[c]}</strong><span>{CATEGORY_HINT[c]}</span>
+              </button>
             ))}
           </div>
-          <p className="incident__empty">Monitorage chiffré non simulé dans ce scénario. Les résultats d'examen acquis figurent ci-dessous.</p>
+          <p className="pretriage-choice" aria-live="polite">{draft ? `Choix en attente : ${CATEGORY_LABEL[draft]}` : patient.category ? `Catégorie validée : ${CATEGORY_LABEL[patient.category]}` : 'Choisissez une catégorie.'}</p>
+          <button className="sq-btn sq-btn--primary pretriage-validate" disabled={!draft || !running} onClick={validateCategory}>
+            3. Valider la catégorie
+          </button>
         </section>
-        <section id="incident-observations" tabIndex={-1} aria-label="Examen et catégorie" className="incident__panel">
-          <h2 className="incident__h"><span className="incident-heading"><Icon name="review" size={22} /> Lésions et observations</span></h2>
-          {!patient ? (
-            <p className="incident__empty">Les examens apparaissent ici.</p>
-          ) : (
-            <>
-              <h3 className="incident__sub">Observations acquises</h3>
-              {patient.observations.length === 0 ? (
-                <p className="incident__empty">Aucune pour l'instant.</p>
-              ) : (
-                <ol className="observations">
-                  {patient.observations.map((o, i) => (
-                    <li key={i}>
-                      <time>{clock(o.simTimeMs)}</time> {o.region && <em>{REGION_LABEL[o.region]} : </em>}
-                      {o.result}
-                    </li>
-                  ))}
-                </ol>
-              )}
-
-              <h3 className="incident__sub">Catégorie</h3>
-              <div className="categories" role="group" aria-label={`Catégorie de ${patient.id}`}>
-                {CATEGORIES.map((c) => (
-                  <button
-                    key={c}
-                    className="category"
-                    data-category={c}
-                    aria-pressed={patient.category === c}
-                    disabled={state.status !== 'running'}
-                    onClick={() => send({ type: 'CLASSIFY', patientId: patient.id, category: c })}
-                  >
-                    <strong>{CATEGORY_LABEL[c]}</strong>
-                    <span>{CATEGORY_HINT[c]}</span>
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
-        </section>
-        <section className="incident__panel" aria-label="Équipements et gestes">
-          <h2 className="incident__h"><span className="incident-heading"><Icon name="intervention" size={22} /> Équipements et gestes</span></h2>
-          <p className="incident__empty">La pose d'équipements n'est pas simulée dans ce scénario de pré-triage.</p>
-          <button className="sq-btn sq-btn--primary" disabled={!patient} onClick={() => openPanel('incident-exam')}>Réévaluer</button>
-        </section>
-        </div>
-
-        <section id="incident-journal" tabIndex={-1} aria-label="Journal" className="incident__panel incident__panel--journal">
-          <h2 className="incident__h">Journal</h2>
-          <ol className="journal" aria-live="polite">
-            {[...view.journal].reverse().map((e) => (
-              <li key={e.id} data-type={e.type}>
-                <time>{clock(e.simTimeMs)}</time> <JournalLine event={e} />
-              </li>
-            ))}
-          </ol>
-        </section>
+      </div>
+      <section className="incident__panel pretriage-finish" aria-label="Validation finale">
+        <div><h2 className="incident__h">Terminer le pré-triage</h2>
+          <p>{complete ? 'Toutes les catégories sont validées. Vous pouvez encore les modifier.' : pendingCount > 0 ? 'Confirmez les choix en attente avant de terminer.' : 'Validez une catégorie pour chaque victime.'}</p></div>
+        <button className="sq-btn sq-btn--primary" disabled={!complete || !running} onClick={() => send({ type: 'END' })}>Valider mes choix</button>
+      </section>
+      <details className="incident__panel pretriage-journal">
+        <summary>Journal des examens et décisions</summary>
+        <ol className="journal">{[...view.journal].reverse().map((e) => <li key={e.id} data-type={e.type}><time>{clock(e.simTimeMs)}</time> <JournalLine event={e} /></li>)}</ol>
+      </details>
+      <div className="actions">
+        {abandon ? <><p>Quitter cet exercice sans enregistrer le résultat ?</p><button className="sq-btn sq-btn--ghost" onClick={onExit}>Confirmer l'abandon</button><button className="sq-btn sq-btn--secondary" onClick={() => setAbandon(false)}>Continuer l'exercice</button></> :
+          <button className="sq-btn sq-btn--ghost" onClick={() => setAbandon(true)}>Abandonner</button>}
       </div>
     </main>
   );
@@ -712,7 +590,7 @@ function IncidentDebrief({
 
       <div className="actions">
         <button className="sq-btn sq-btn--primary" onClick={onExit}>
-          Retour aux activités
+          Choisir un autre scénario
         </button>
       </div>
     </main>

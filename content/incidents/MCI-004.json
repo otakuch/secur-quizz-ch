@@ -1,0 +1,140 @@
+{
+  "id": "MCI-004",
+  "version": "0.1.0",
+  "status": "draft",
+  "reviewed": false,
+  "reviewer": null,
+  "title": "Évacuation après un incendie",
+  "setting": "Lieu fictif : cour extérieure, hors de la zone de danger.",
+  "briefing": "Les pompiers ont évacué un immeuble et regroupé quatre adultes en zone sûre. Votre tâche porte uniquement sur leur pré-triage simulé, sans entrée dans le bâtiment ni traitement spécialisé.",
+  "patients": [
+    {
+      "id": "V-01",
+      "label": "Homme, 33 ans, résident",
+      "location": "Debout dans la cour",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Il est conscient et se tient l'avant-bras.",
+          "facts": {
+            "walks": true,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 20,
+            "radialPulse": true,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Il marche sans aide.",
+            "respiration": "Il respire, 20 par minute.",
+            "voies": "Il parle normalement.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Il répond aux ordres simples.",
+            "saignement": "Pas de saignement visible."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-02",
+      "label": "Femme, 47 ans, résidente",
+      "location": "Assise près du mur",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Elle se plaint d'une douleur au genou après une chute.",
+          "facts": {
+            "walks": false,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 22,
+            "radialPulse": true,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Elle ne peut pas marcher du fait de sa douleur.",
+            "respiration": "Elle respire, 22 par minute.",
+            "voies": "Voies aériennes libres, elle parle.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Elle exécute un ordre simple.",
+            "saignement": "Écorchure au genou."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-03",
+      "label": "Homme, 56 ans, résident",
+      "location": "Assis au sol avec un témoin",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Il respire vite et répond par phrases courtes.",
+          "facts": {
+            "walks": false,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 36,
+            "radialPulse": true,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Il ne parvient pas à se déplacer.",
+            "respiration": "Il respire, 36 par minute.",
+            "voies": "Voies aériennes libres, voix audible.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Il exécute un ordre simple.",
+            "saignement": "Pas de saignement visible."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-04",
+      "label": "Femme, 38 ans, résidente",
+      "location": "Allongée dans la cour sécurisée",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Elle ne répond pas à la voix.",
+          "facts": {
+            "walks": false,
+            "breathes": false,
+            "breathesAfterAirway": true,
+            "respiratoryRate": 0,
+            "radialPulse": true,
+            "obeysCommands": false
+          },
+          "findings": {
+            "marche": "Elle ne marche pas.",
+            "respiration": "Aucune respiration spontanée au début de l'examen.",
+            "voies": "La respiration reprend après la libération simulée des voies aériennes.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Aucune réponse aux ordres simples.",
+            "saignement": "Pas de saignement visible."
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "doctrineRef": {
+    "id": "START",
+    "version": "corpus-v4",
+    "reviewed": false
+  },
+  "durationMs": 480000,
+  "roles": [
+    "secouriste"
+  ],
+  "objectives": [
+    {
+      "id": "triage",
+      "text": "Classer chaque victime adulte à partir des examens acquis."
+    },
+    {
+      "id": "methode",
+      "text": "Examiner avant de valider la catégorie."
+    }
+  ]
+}

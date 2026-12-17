@@ -1,0 +1,177 @@
+{
+  "id": "MCI-005",
+  "version": "0.1.0",
+  "status": "draft",
+  "reviewed": false,
+  "reviewer": null,
+  "title": "Accident industriel",
+  "setting": "Lieu fictif : atelier à l'arrêt, zone sécurisée par le personnel.",
+  "briefing": "Une chute de matériel a blessé quatre adultes. La machine est consignée et la zone est sécurisée. Réalisez le pré-triage des victimes. En mode chronométré, surveillez toute évolution signalée.",
+  "patients": [
+    {
+      "id": "V-01",
+      "label": "Homme, 24 ans, technicien",
+      "location": "Près du point de rassemblement",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Il est debout avec une ecchymose au bras.",
+          "facts": {
+            "walks": true,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 18,
+            "radialPulse": true,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Il marche seul.",
+            "respiration": "Il respire, 18 par minute.",
+            "voies": "Il parle normalement.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Il exécute un ordre simple.",
+            "saignement": "Pas de saignement abondant."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-02",
+      "label": "Femme, 40 ans, opératrice",
+      "location": "Assise au sol",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Elle se plaint d'une douleur à la jambe.",
+          "facts": {
+            "walks": false,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 23,
+            "radialPulse": true,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Elle ne peut pas marcher.",
+            "respiration": "Elle respire, 23 par minute.",
+            "voies": "Voies aériennes libres.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Elle exécute un ordre simple.",
+            "saignement": "Pas de saignement visible."
+          }
+        },
+        {
+          "fromMs": 180000,
+          "appearance": "Elle paraît plus pâle, son regard reste fixé.",
+          "facts": {
+            "walks": false,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 27,
+            "radialPulse": false,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Elle ne peut toujours pas marcher.",
+            "respiration": "Elle respire, 27 par minute.",
+            "voies": "Voies aériennes libres.",
+            "pouls": "Pouls radial maintenant absent.",
+            "ordres": "Elle exécute un ordre simple.",
+            "saignement": "Pas de saignement visible."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-03",
+      "label": "Homme, 51 ans, manutentionnaire",
+      "location": "Allongé à côté d'un collègue",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Il est pâle et semble très faible.",
+          "facts": {
+            "walks": false,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 27,
+            "radialPulse": false,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Il ne parvient pas à se lever.",
+            "respiration": "Il respire, 27 par minute.",
+            "voies": "Voies aériennes libres.",
+            "pouls": "Pouls radial non perçu.",
+            "ordres": "Il exécute un ordre simple.",
+            "saignement": "Pas de saignement extérieur abondant."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-04",
+      "label": "Femme, 36 ans, technicienne",
+      "location": "Assise près de l'issue sécurisée",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Elle se tient le pied et grimace.",
+          "facts": {
+            "walks": false,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 20,
+            "radialPulse": true,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Elle ne peut pas marcher à cause de son pied.",
+            "respiration": "Elle respire, 20 par minute.",
+            "voies": "Elle parle normalement.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Elle exécute un ordre simple.",
+            "saignement": "Pas de saignement visible."
+          }
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "E-01",
+      "type": "patient_stage",
+      "atMs": 180000,
+      "patientId": "V-02",
+      "stage": 1,
+      "cue": {
+        "from": "Collègue",
+        "text": "La victime V-02 semble beaucoup plus pâle qu'au début."
+      },
+      "objective": "Inviter à une nouvelle observation et à une éventuelle reclassification."
+    }
+  ],
+  "doctrineRef": {
+    "id": "START",
+    "version": "corpus-v4",
+    "reviewed": false
+  },
+  "durationMs": 480000,
+  "roles": [
+    "secouriste"
+  ],
+  "objectives": [
+    {
+      "id": "triage",
+      "text": "Classer chaque victime adulte à partir des examens acquis."
+    },
+    {
+      "id": "methode",
+      "text": "Examiner avant de valider la catégorie."
+    },
+    {
+      "id": "reevaluation",
+      "text": "Réexaminer et reclasser si une évolution se manifeste."
+    }
+  ]
+}

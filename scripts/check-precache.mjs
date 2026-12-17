@@ -69,6 +69,11 @@ for (const moments of Object.values(illustrations.cases)) {
     for (const w of [400, 800]) REQUIRED.push(`assets/secur-quiz/cases/${id}-${w}.webp`);
   }
 }
+// Les briefings des incidents du pré-triage utilisent les illustrations locales.
+for (const name of fs.readdirSync('content/incidents').filter((n) => /^MCI-\d{3}\.json$/.test(n))) {
+  const id = name.replace(/\.json$/, '').toLowerCase();
+  for (const w of [400, 800]) REQUIRED.push(`assets/secur-quiz/incident/cases/${id}-${w}.webp`);
+}
 // Le mannequin 3D suit l'interrupteur des ateliers pratiques.
 const features = JSON.parse(fs.readFileSync('src/config/features.json', 'utf8'));
 const glb = 'models/practice/mannequin.glb';

@@ -595,34 +595,50 @@ describe('parcours utilisateur', () => {
     await user.click(await screen.findByRole('button', { name: 'Commencer' }));
     expect(screen.getAllByText(/non relus par un instructeur/).length).toBeGreaterThan(0);
 
-    // Rien n'est révélé avant l'examen ; la catégorie n'est pas préremplie.
+    // Aucun classement n'est inscrit avant le bouton de confirmation.
     expect(screen.getAllByText('À classer')).toHaveLength(3);
+    const final = screen.getByRole('button', { name: 'Valider mes choix' }) as HTMLButtonElement;
+    expect(final.disabled).toBe(true);
     await user.click(screen.getByRole('button', { name: /V-02/ }));
-    expect(screen.getByText("Aucune pour l'instant.")).toBeDefined();
-    expect(screen.getByRole('navigation', { name: 'Rubriques de la fiche' })).toBeDefined();
-    expect(screen.getByRole('region', { name: 'Constantes vitales' })).toBeDefined();
+    expect(screen.getAllByText('Non examiné')).toHaveLength(6);
+    await user.click(screen.getByText('Rappel XABCDE (optionnel)'));
     const reminder = screen.getByRole('complementary', { name: 'Rappel XABCDE' });
     expect(reminder.textContent).toContain('Hémorragies massives');
     expect(reminder.textContent).toContain('Exposition et environnement');
     expect(document.querySelector('.body3d')).toBeNull();
-    expect(document.querySelector('.incident__panel--body canvas')).toBeNull();
     expect(screen.queryByText(/34 par minute/)).toBeNull();
-    // Choisir une région ne révèle rien et ne lance aucun examen.
-    expect(screen.queryByRole('button', { name: 'Observer la respiration' })).toBeNull();
-    await user.click(screen.getByRole('button', { name: 'Thorax' }));
-    expect(screen.queryByText(/34 par minute/)).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Chercher le pouls radial' })).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Observer la respiration' }));
     expect(screen.getAllByText(/34 par minute/).length).toBeGreaterThan(0);
     await user.click(screen.getByRole('button', { name: /^ROUGE/ }));
+    expect(screen.getAllByText('À classer')).toHaveLength(3);
+    expect(screen.getByText('Choix en attente : ROUGE')).toBeDefined();
+    await user.click(screen.getByRole('button', { name: '3. Valider la catégorie' }));
     expect(screen.getAllByText('À classer')).toHaveLength(2);
+    expect(final.disabled).toBe(true);
 
-    await user.click(screen.getByRole('button', { name: 'Terminer' }));
-    expect(await screen.findByText('Certaines catégories sont à revoir.')).toBeDefined();
+    await user.click(screen.getByRole('button', { name: /V-01/ }));
+    await user.click(screen.getByRole('button', { name: 'Chercher le pouls radial' }));
+    await user.click(screen.getByRole('button', { name: /^JAUNE/ }));
+    await user.click(screen.getByRole('button', { name: '3. Valider la catégorie' }));
+    await user.click(screen.getByRole('button', { name: /V-03/ }));
+    await user.click(screen.getByRole('button', { name: 'Demander de marcher' }));
+    await user.click(screen.getByRole('button', { name: /^VERT/ }));
+    await user.click(screen.getByRole('button', { name: '3. Valider la catégorie' }));
+    expect(final.disabled).toBe(false);
+    // Modifier une catégorie rouvre une décision en attente, sans modifier
+    // le classement enregistré jusqu'à la confirmation.
+    await user.click(screen.getByRole('button', { name: /V-02/ }));
+    await user.click(screen.getByRole('button', { name: /^JAUNE/ }));
+    expect(final.disabled).toBe(true);
+    await user.click(screen.getByRole('button', { name: /^ROUGE/ }));
+    await user.click(screen.getByRole('button', { name: '3. Valider la catégorie' }));
+    expect(final.disabled).toBe(false);
+    await user.click(final);
+    expect(await screen.findByText('Toutes les victimes sont classées conformément au référentiel.')).toBeDefined();
     expect(screen.queryByText('Erreurs critiques')).toBeNull();
-    expect(document.querySelector('.incident__counts')!.textContent).toMatch(/1 sur 3/);
-    expect(screen.getByText(/Décision 4 sur 4/)).toBeDefined();
+    expect(document.querySelector('.incident__counts')!.textContent).toMatch(/3 sur 3/);
+    expect(screen.getByText(/Décision 8 sur 8/)).toBeDefined();
     await user.click(screen.getByRole('button', { name: 'Pas précédent' }));
-    expect(screen.getByText(/Décision 3 sur 4/)).toBeDefined();
+    expect(screen.getByText(/Décision 7 sur 8/)).toBeDefined();
   });
 });

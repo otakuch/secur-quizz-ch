@@ -78,3 +78,11 @@ Le mannequin 3D est retiré de la fiche de pré-triage et de l'aperçu HTML. Le 
 ## Refonte suivant la référence graphique du 14.12.2026
 
 La fiche de production et l'aperçu adoptent la structure de la maquette : navigation pétrole, capsules, trois colonnes, cartes identité/contexte, XABCDE et examens, constantes/observations/catégorie. La 3D reste retirée. Les onglets conduisent aux panneaux existants. METHANE/PMA/ressources/évacuation non implémentés restent désactivés dans le pré-triage. Aucune constante chiffrée, donnée d'identité ou action médicale n'est inventée dans la fiche de production. L'aperçu reste fictif. La fidélité visuelle doit être vérifiée dans un navigateur.
+
+
+## Pré-triage simplifié (mise à jour du 17.12.2026)
+
+- Cinq exercices fictifs pour victimes adultes : MCI-001, 002, 004, 005 et 006, soit 20 victimes initiales. L'illustration locale est un repère de contexte, non un support clinique.
+- Choix d'un scénario ou tirage aléatoire sans répéter le dernier. Par défaut, la simulation ne fait pas avancer le temps ; le mode chronométré facultatif conserve les événements et la fin à échéance.
+- Une fiche, six examens accessibles directement (résultats uniquement après action), rappel XABCDE repliable, choix provisoire, validation par victime, puis validation finale si chaque catégorie est confirmée. Aucune correction avant le débriefing. Pas de nouveau geste médical, matériel ou règle de triage.
+- Les scénarios introduits sont des brouillons, à faire relire par un instructeur suisse avant tout usage évaluatif. Le moteur START du corpus est inchangé ; ses paramètres généraux ont été comparés à la description START adulte de CHEMM/HHS : https://chemm.hhs.gov/incident-primer/triage/start-triage. Cette référence américaine n'est pas une validation du référentiel suisse. L'avalanche du kit graphique reste hors sélection (contexte nécessitant des règles spécifiques).

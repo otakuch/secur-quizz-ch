@@ -1518,6 +1518,7 @@ export default function App() {
       )}
       {screen === 'catahub' && level && (
         <CatastropheHub
+          previousIncidentId={incidentId}
           onQuiz={() => begin('catastrophe')}
           onIncident={(id) => {
             setIncidentId(id);
