@@ -2,66 +2,48 @@ import rawIndex from '../../content/index.json';
 import { CaseSchema, type Case, type CaseIndexEntry, type Mode } from './schema';
 
 /**
- * L'index (14 Ko) est le seul contenu embarqué au démarrage. Les cas sont
- * chargés à la demande : la v3 imposait 575 Ko avant le premier écran.
+ * Le corpus est embarqué dans le même bundle que l'application. La révision
+ * traverse tous les cas publiés : les charger via des imports dynamiques
+ * pouvait laisser une ancienne page attendre des fichiers retirés du serveur.
+ * Aucun accès réseau supplémentaire n'est requis après l'ouverture de l'app.
  */
 export const caseIndex = rawIndex as CaseIndexEntry[];
 
-const modules = import.meta.glob<{ default: unknown }>('../../content/*/*.json');
+const modules = import.meta.glob<unknown>(
+  ['../../content/ias3/*.json', '../../content/catastrophe/*.json'],
+  { eager: true, import: 'default' }
+);
 
 const cache = new Map<string, Case>();
 
-/** Un scénario n'a pas pu être téléchargé (réseau coupé, version périmée). */
+/** Contenu absent ou invalide dans cette version du corpus. */
 export class ContentLoadError extends Error {
   constructor(
     readonly caseId: string,
     readonly cause?: unknown
   ) {
-    super(
-      "Le contenu n'a pas pu être chargé. Vérifiez la connexion, puis rechargez la page."
-    );
+    super(`Le scénario ${caseId} n'a pas pu être chargé. Rechargez la page pour vérifier la version.`);
     this.name = 'ContentLoadError';
   }
 }
 
-const RELOAD_KEY = 'sq_reload_at';
-
-/** Recharge la page, au plus une fois par minute. Renvoie true si le rechargement est lancé. */
-function reloadOnce(): boolean {
-  if (typeof window === 'undefined' || !navigator.onLine) return false;
-  try {
-    const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? 0);
-    if (Date.now() - last < 60_000) return false;
-    sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
-  } catch {
-    return false;
-  }
-  window.location.reload();
-  return true;
-}
-
 export async function loadCase(mode: Mode, id: string): Promise<Case> {
-  const cached = cache.get(id);
+  const key = `${mode}/${id}`;
+  const cached = cache.get(key);
   if (cached) return cached;
 
   const path = `../../content/${mode}/${id}.json`;
-  const loader = modules[path];
-  if (!loader) throw new Error(`Scénario introuvable : ${id}`);
+  const raw = modules[path];
+  if (raw === undefined) throw new ContentLoadError(id);
 
-  let raw: unknown;
   try {
-    raw = (await loader()).default;
+    const parsed = CaseSchema.parse(raw);
+    if (parsed.id !== id || parsed.mode !== mode) throw new Error('Identité du scénario incohérente.');
+    cache.set(key, parsed);
+    return parsed;
   } catch (cause) {
-    // Le fichier du scénario n'a pas pu être récupéré. Cause la plus
-    // fréquente : une page ouverte avant une mise en ligne, qui demande des
-    // fichiers que le serveur ne publie plus. Un rechargement suffit ; il
-    // n'est tenté qu'une fois par minute, pour ne jamais boucler hors ligne.
-    if (reloadOnce()) await new Promise(() => {});
     throw new ContentLoadError(id, cause);
   }
-  const parsed = CaseSchema.parse(raw);
-  cache.set(id, parsed);
-  return parsed;
 }
 
 export function publishedCases(mode: Mode) {

@@ -78,26 +78,37 @@ export function Flashcards({
     setTurns((t) => t + 1);
   };
 
-  // Tout le corpus est nécessaire pour composer un paquet : contrairement au
-  // quiz, on ne travaille pas sur un scénario mais sur un thème transversal.
+  // Le corpus est local. Le délai protège aussi l'interface d'une
+  // régression qui réintroduirait un chargement sans réponse.
   useEffect(() => {
-    let cancelled = false;
+    let settled = false;
+    const timeout = window.setTimeout(() => {
+      settled = true;
+      setLoadError('Le chargement prend trop de temps. Rechargez la page ou revenez à l’accueil.');
+    }, 10_000);
+
     Promise.all(
       caseIndex
         .filter((c) => c.status === 'published')
         .map((c) => loadCase(c.mode, c.id))
     ).then(
       (loaded) => {
-        if (!cancelled) setCases(loaded);
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        if (loaded.length === 0) setLoadError('Aucun scénario publié dans le corpus.');
+        else setCases(loaded);
       },
-      // Un seul scénario manquant suffisait à bloquer l'écran sur
-      // « Chargement du corpus… », sans message ni issue.
       (e: unknown) => {
-        if (!cancelled) setLoadError(e instanceof Error ? e.message : 'Chargement impossible.');
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        setLoadError(e instanceof Error ? e.message : 'Chargement impossible.');
       }
     );
     return () => {
-      cancelled = true;
+      settled = true;
+      window.clearTimeout(timeout);
     };
   }, []);
 
@@ -174,7 +185,8 @@ export function Flashcards({
   if (!cases) {
     return (
       <main className="sq-page">
-        <p className="eyebrow">Chargement du corpus…</p>
+        <p className="sq-eyebrow" role="status">Chargement du corpus…</p>
+        <button className="sq-btn sq-btn--ghost" onClick={onExit}>Retour</button>
       </main>
     );
   }

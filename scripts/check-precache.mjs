@@ -77,6 +77,13 @@ else if (seen.has(glb)) errors.push(`mannequin précaché alors que les ateliers
 // Les GLB procéduraux du kit ne sont utilisés nulle part : jamais précachés.
 for (const e of entries) if (e.url.startsWith('models/secur-quiz/')) errors.push(`précaché sans usage : ${e.url}`);
 for (const r of REQUIRED) if (!seen.has(r)) errors.push(`absent du précache : ${r}`);
+// Le corpus est désormais inclus dans le bundle de l'application. Un bundle
+// JS trop volumineux peut être ignoré par Workbox : ne jamais publier dans ce cas.
+for (const name of fs.readdirSync(path.join(DIST, 'assets'))) {
+  if (/\.(js|css)$/.test(name) && !seen.has(`assets/${name}`)) {
+    errors.push(`bundle absent du précache : assets/${name}`);
+  }
+}
 if (!entries.some((e) => /\.woff2$/.test(e.url))) errors.push('aucune police dans le précache');
 
 const pack = entries.filter((e) => e.url.startsWith('assets/secur-quiz/')).length;

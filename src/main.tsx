@@ -27,9 +27,8 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
  * d'abord la version en cache. Le nouveau s'installe en arrière-plan ; dès
  * qu'il prend la main, la page se recharge sur la nouvelle version (les
  * sessions en cours sont enregistrées sur l'appareil, rien n'est perdu).
- * Sans ce rechargement, l'ancienne page demandait des fichiers que le
- * serveur ne publie plus, et le mode révision restait bloqué sur
- * « Chargement du corpus… ».
+ * Le corpus de révision est maintenant inclus dans le bundle, pour rester
+ * disponible même si une nouvelle version est publiée pendant la session.
  *
  * Une application laissée ouverte (PWA installée, tablette de salle)
  * vérifie aussi les mises à jour toutes les heures.

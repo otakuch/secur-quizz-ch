@@ -7,7 +7,7 @@
  * « Chargement du corpus… », sans message ni issue.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, act } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 
 vi.mock('../src/content/loader', async (orig) => {
@@ -20,6 +20,7 @@ vi.mock('../src/content/loader', async (orig) => {
   };
 });
 
+import { loadCase } from '../src/content/loader';
 import { Flashcards } from '../src/routes/Flashcards';
 
 afterEach(cleanup);
@@ -31,6 +32,25 @@ describe('échec de chargement du contenu', () => {
     expect(screen.getByRole('button', { name: 'Recharger la page' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Retour' })).toBeTruthy();
     expect(screen.queryByText(/Chargement du corpus/)).toBeNull();
+  });
+
+  it('un chargement sans réponse expire au lieu de bloquer la révision', async () => {
+    vi.useFakeTimers();
+    const mockedLoad = vi.mocked(loadCase);
+    const original = mockedLoad.getMockImplementation()!;
+    mockedLoad.mockImplementation(() => new Promise(() => {}));
+    try {
+      render(<Flashcards level="secouriste" onExit={() => {}} />);
+      expect(screen.getByRole('status').textContent).toMatch(/Chargement du corpus/);
+      expect(screen.getByRole('button', { name: 'Retour' })).toBeTruthy();
+      await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
+      expect(screen.getByRole('alert').textContent).toMatch(/trop de temps/);
+      expect(screen.queryByRole('status')).toBeNull();
+      expect(screen.getByRole('button', { name: 'Recharger la page' })).toBeTruthy();
+    } finally {
+      mockedLoad.mockImplementation(original);
+      vi.useRealTimers();
+    }
   });
 
   it("le service worker est enregistré par l'application, qui se recharge après une mise à jour", () => {
