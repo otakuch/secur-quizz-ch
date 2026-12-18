@@ -36,7 +36,7 @@ describe('ateliers pratiques (module en réserve)', () => {
     const onOpen = vi.fn();
     render(<AnatomyNav onOpen={onOpen} />);
     expect(screen.getAllByRole('button', { name: /ouvrir l'exercice/ })).toHaveLength(2);
-    await user.click(screen.getByRole('button', { name: /Cuisse — ouvrir l'exercice Garrot/ }));
+    await user.click(screen.getByRole('button', { name: /Cuisse : ouvrir l'exercice Garrot/ }));
     expect(onOpen).toHaveBeenCalledWith('tourniquet');
   });
 });

@@ -26,8 +26,10 @@
   --sq-surface: #fcfcfa;
   --sq-surface-alt: #e5e3df;
 
-  --sq-text: #292c30;
-  --sq-text-secondary: #62676b;
+  --sq-text: #182b34; /* encre graphite bleutée (refonte Swiss Medical Design) */
+  --sq-text-secondary: #556269;
+  --sq-nav: #104b55; /* navigation latérale pétrole */
+  --sq-nav-deep: #0b3c45;
   --sq-border: #d8d6d1; /* séparateurs décoratifs uniquement — 1,4:1 */
   /* Contour des champs et contrôles. La bordure du pack (1,4:1) ne
      délimite pas un champ de saisie au sens WCAG 1.4.11 (3:1). */

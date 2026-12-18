@@ -5,12 +5,13 @@ import { Icon } from './Icon';
 import { FEATURES } from '../config/features';
 
 /** Rubriques de navigation. N'existent ici que les écrans réellement livrés. */
-export type Section = 'home' | 'training' | 'flashcards' | 'practice' | 'level';
+export type Section = 'home' | 'training' | 'flashcards' | 'seance' | 'practice' | 'level';
 
 const NAV: { id: Section; label: string; short: string; icon: IconName }[] = [
   { id: 'home', label: 'Accueil', short: 'Accueil', icon: 'home' },
   { id: 'training', label: 'Entraînement', short: 'Scénarios', icon: 'intervention' },
   { id: 'flashcards', label: 'Révision', short: 'Révision', icon: 'flashcards' },
+  { id: 'seance', label: 'Séance', short: 'Séance', icon: 'groups' },
   { id: 'practice', label: 'Exercices', short: 'Exercices', icon: 'practice' },
 ].filter((item) => item.id !== 'practice' || FEATURES.practice) as {
   id: Section;

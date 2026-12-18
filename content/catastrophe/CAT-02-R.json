@@ -2,7 +2,7 @@
   "id": "CAT-02-R",
   "mode": "catastrophe",
   "status": "draft",
-  "title": "Explosion de gaz — Immeuble 4 étages, Berne",
+  "title": "Explosion de gaz : Immeuble 4 étages, Berne",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -22,7 +22,7 @@
       "choices": [
         {
           "id": "CAT-02-R-Q01-C1",
-          "text": "Ne pas entrer dans le bâtiment — risque d'explosion par étincelle ou allumage accidentel",
+          "text": "Ne pas entrer dans le bâtiment : risque d'explosion par étincelle ou allumage accidentel",
           "correct": true
         },
         {
@@ -37,17 +37,17 @@
         },
         {
           "id": "CAT-02-R-Q01-C4",
-          "text": "Utiliser la radio dans la zone pour alerter la centrale — l'urgence prime sur tout",
+          "text": "Utiliser la radio dans la zone pour alerter la centrale : l'urgence prime sur tout",
           "correct": false
         },
         {
           "id": "CAT-02-R-Q01-C5",
-          "text": "Entrer rapidement pour extraire les victimes — l'odeur de gaz se disperse vite à l'air libre",
+          "text": "Entrer rapidement pour extraire les victimes : l'odeur de gaz se disperse vite à l'air libre",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Exact. Ne pas entrer, couper le courant depuis l'extérieur et éloigner à >100m sont les 3 réflexes obligatoires. La radio dans une zone de gaz peut déclencher l'explosion par étincelle électronique — utiliser le téléphone depuis l'extérieur.",
+        "correct": "Exact. Ne pas entrer, couper le courant depuis l'extérieur et éloigner à >100m sont les 3 réflexes obligatoires. La radio dans une zone de gaz peut déclencher l'explosion par étincelle électronique : utiliser le téléphone depuis l'extérieur.",
         "incorrect": "Incorrect ou insuffisant. La radio dans la zone de gaz est une cause fréquente d'explosion. Entrer sans équipement spécialisé est interdit. Attendre les pompiers HAZCHEM avant toute pénétration.",
         "naca": null
       },
@@ -75,17 +75,17 @@
       "choices": [
         {
           "id": "CAT-02-R-Q02-C1",
-          "text": "NOIR — brûlures >70%, apnée sans réponse = non survivable en contexte IMV. Pas de RCP.",
+          "text": "NOIR : brûlures >70%, apnée sans réponse = non survivable en contexte IMV. Pas de RCP.",
           "correct": true
         },
         {
           "id": "CAT-02-R-Q02-C2",
-          "text": "ROUGE — commencer RCP, brûlures ne contre-indiquent pas la réanimation",
+          "text": "ROUGE : commencer RCP, brûlures ne contre-indiquent pas la réanimation",
           "correct": false
         },
         {
           "id": "CAT-02-R-Q02-C3",
-          "text": "JAUNE — attendre SMUR pour décision médicale",
+          "text": "JAUNE : attendre SMUR pour décision médicale",
           "correct": false
         }
       ],
@@ -126,23 +126,23 @@
       "choices": [
         {
           "id": "CAT-02-R-Q03-C1",
-          "text": "JAUNE — trauma mécanisme hauteur >4m, suspicion rachis thoracolombaire, stabilisation cervicale, transport médicalisé. FR/FC/TA/GCS normaux.",
+          "text": "JAUNE : trauma mécanisme hauteur >4m, suspicion rachis thoracolombaire, stabilisation cervicale, transport médicalisé. FR/FC/TA/GCS normaux.",
           "correct": true
         },
         {
           "id": "CAT-02-R-Q03-C2",
-          "text": "VERT — elle marche, trauma mineur",
+          "text": "VERT : elle marche, trauma mineur",
           "correct": false
         },
         {
           "id": "CAT-02-R-Q03-C3",
-          "text": "ROUGE — tout trauma de hauteur = rouge par défaut",
+          "text": "ROUGE : tout trauma de hauteur = rouge par défaut",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "✅ Chute >4m = mécanisme à énergie significative. Douleur dorsale = suspicion fracture rachidienne jusqu'à preuve du contraire. JAUNE : stable mais nécessite transport médicalisé et immobilisation. Pas VERT malgré déambulation (fractures de Peterson non évoluées).",
-        "incorrect": "❌ Marcher après une chute de 5m ne garantit pas l'absence de fracture rachidienne instable. ROUGE requiert une instabilité vitale — ici absente. JAUNE est le triage adapté.",
+        "incorrect": "❌ Marcher après une chute de 5m ne garantit pas l'absence de fracture rachidienne instable. ROUGE requiert une instabilité vitale : ici absente. JAUNE est le triage adapté.",
         "naca": null
       },
       "domains": [
@@ -169,12 +169,12 @@
         },
         {
           "id": "CAT-02-R-Q04-C2",
-          "text": "Attendre que les pompiers aient sorti tout le monde avant de transmettre — pas d'info partielle",
+          "text": "Attendre que les pompiers aient sorti tout le monde avant de transmettre : pas d'info partielle",
           "correct": false
         },
         {
           "id": "CAT-02-R-Q04-C3",
-          "text": "Leur crier de sauter — la grande échelle prendra trop de temps",
+          "text": "Leur crier de sauter : la grande échelle prendra trop de temps",
           "correct": false
         }
       ],
@@ -214,7 +214,7 @@
       "choices": [
         {
           "id": "CAT-02-R-Q05-C1",
-          "text": "O₂ 100% masque HC 15L/min en continu — même si SpO₂ affiche 88% (le CO fausse l'oxymétrie)",
+          "text": "O₂ 100% masque HC 15L/min en continu : même si SpO₂ affiche 88% (le CO fausse l'oxymétrie)",
           "correct": true
         },
         {
@@ -229,7 +229,7 @@
         },
         {
           "id": "CAT-02-R-Q05-C4",
-          "text": "O₂ lunettes nasales 2L/min — suffisant pour une intoxication légère à modérée",
+          "text": "O₂ lunettes nasales 2L/min : suffisant pour une intoxication légère à modérée",
           "correct": false
         },
         {
@@ -239,8 +239,8 @@
         }
       ],
       "feedback": {
-        "correct": "Correct. Sur intoxication CO : O₂ 100% HC est le traitement de base même si le SpO₂ paraît normal — le capteur ne distingue pas HbO₂ et HbCO. Le scope détecte les arythmies. Le caisson hyperbare est indiqué si COHb >25%.",
-        "incorrect": "Incomplet ou incorrect. L'oxymètre de pouls ne distingue pas HbCO — le SpO₂ affiché est faux sur intoxication CO. O₂ HC 15L/min est le traitement de choix. Le BAVU n'est pas indiqué si le patient ventile spontanément.",
+        "correct": "Correct. Sur intoxication CO : O₂ 100% HC est le traitement de base même si le SpO₂ paraît normal, le capteur ne distingue pas HbO₂ et HbCO. Le scope détecte les arythmies. Le caisson hyperbare est indiqué si COHb >25%.",
+        "incorrect": "Incomplet ou incorrect. L'oxymètre de pouls ne distingue pas HbCO : le SpO₂ affiché est faux sur intoxication CO. O₂ HC 15L/min est le traitement de choix. Le BAVU n'est pas indiqué si le patient ventile spontanément.",
         "naca": null
       },
       "domains": [
@@ -267,7 +267,7 @@
         },
         {
           "id": "CAT-02-R-Q06-C2",
-          "text": "Les laisser filmer — liberté de la presse, et ils peuvent documenter les secours",
+          "text": "Les laisser filmer : liberté de la presse, et ils peuvent documenter les secours",
           "correct": false
         },
         {
@@ -362,12 +362,12 @@
       "choices": [
         {
           "id": "CAT-02-R-Q08-C1",
-          "text": "Pneumothorax sous tension — urgence vitale absolue.",
+          "text": "Pneumothorax sous tension : urgence vitale absolue.",
           "correct": true
         },
         {
           "id": "CAT-02-R-Q08-C2",
-          "text": "Commencer vous-même l'exsufflation à l'aiguille — urgence vitale justifie l'acte",
+          "text": "Commencer vous-même l'exsufflation à l'aiguille : urgence vitale justifie l'acte",
           "correct": false
         },
         {
@@ -378,7 +378,7 @@
       ],
       "feedback": {
         "correct": "Transmission SMUR immédiate pour exsufflation à l'aiguille (2ème EIC, ligne médioclaviculaire gauche). Hors compétence IAS 3.\n\n✅ PTx sous tension : trachée déviée + silence auscultatoire + choc = diagnostic clinique, pas radiologique. Délai d'exsufflation = mort. L'IAS 3 reconnaît, signale, prépare matériel. L'acte est médical. Transmission SMUR en urgence absolue.",
-        "incorrect": "❌ L'exsufflation à l'aiguille sans formation spécifique et délégation = acte illégal et risque iatrogène. La radio est inutile — le diagnostic est clinique et l'urgence ne permet pas d'attendre.",
+        "incorrect": "❌ L'exsufflation à l'aiguille sans formation spécifique et délégation = acte illégal et risque iatrogène. La radio est inutile : le diagnostic est clinique et l'urgence ne permet pas d'attendre.",
         "naca": null
       },
       "domains": [
@@ -465,7 +465,7 @@
         },
         {
           "id": "CAT-02-R-Q10-C2",
-          "text": "Lui dire qu'elle n'est pas dans la liste des blessés — pour le rassurer",
+          "text": "Lui dire qu'elle n'est pas dans la liste des blessés : pour le rassurer",
           "correct": false
         },
         {
@@ -475,7 +475,7 @@
         }
       ],
       "feedback": {
-        "correct": "✅ L'IAS 3 ne gère pas l'identification des victimes — c'est la police et la cellule de crise. Mentir 'pour rassurer' peut causer un choc ultérieur. L'orientation vers le bon interlocuteur est professionnelle et honnête.",
+        "correct": "✅ L'IAS 3 ne gère pas l'identification des victimes : c'est la police et la cellule de crise. Mentir 'pour rassurer' peut causer un choc ultérieur. L'orientation vers le bon interlocuteur est professionnelle et honnête.",
         "incorrect": "❌ Inventer une information (la femme n'est pas blessée) est un mensonge avec des conséquences émotionnelles sévères si faux. Ignorer la question d'un patient anxieux nuit à la relation thérapeutique.",
         "naca": null
       },
@@ -554,8 +554,8 @@
         }
       ],
       "feedback": {
-        "correct": "NOIR restent sur zone sous surveillance.\n\n✅ Ordre d'évacuation IMV : ROUGE > JAUNE > VERT. Un ROUGE peut partager une ambulance avec un ROUGE stable. Les NOIR restent au PMA — ils ne sont pas abandonnés mais ne sont pas prioritarisés pour évacuation.",
-        "incorrect": "❌ Charger sans tri = désorganisation et risque de délaisser les plus graves. Évacuer les VERT d'abord = erreur stratégique — les hôpitaux sont alertés pour les ROUGE, pas les VERT.",
+        "correct": "NOIR restent sur zone sous surveillance.\n\n✅ Ordre d'évacuation IMV : ROUGE > JAUNE > VERT. Un ROUGE peut partager une ambulance avec un ROUGE stable. Les NOIR restent au PMA : ils ne sont pas abandonnés mais ne sont pas prioritarisés pour évacuation.",
+        "incorrect": "❌ Charger sans tri = désorganisation et risque de délaisser les plus graves. Évacuer les VERT d'abord = erreur stratégique : les hôpitaux sont alertés pour les ROUGE, pas les VERT.",
         "naca": null
       },
       "domains": [
@@ -593,12 +593,12 @@
         },
         {
           "id": "CAT-02-R-Q13-C4",
-          "text": "Uniquement le nombre total — les détails s'évaluent à l'arrivée du patient",
+          "text": "Uniquement le nombre total : les détails s'évaluent à l'arrivée du patient",
           "correct": false
         },
         {
           "id": "CAT-02-R-Q13-C5",
-          "text": "Ne rien transmettre — la transmission hôpital est exclusivement du ressort du médecin SMUR",
+          "text": "Ne rien transmettre : la transmission hôpital est exclusivement du ressort du médecin SMUR",
           "correct": false
         }
       ],
@@ -672,7 +672,7 @@
         },
         {
           "id": "CAT-02-R-Q15-C2",
-          "text": "Ne pas documenter la décision NOIR — risque légal pour l'équipe",
+          "text": "Ne pas documenter la décision NOIR : risque légal pour l'équipe",
           "correct": false
         },
         {

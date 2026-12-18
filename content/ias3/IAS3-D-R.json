@@ -2,7 +2,7 @@
   "id": "IAS3-D-R",
   "mode": "ias3",
   "status": "published",
-  "title": "Randonnée en montagne — Bilan de fin de journée difficile",
+  "title": "Randonnée en montagne : trois urgences en fin de journée",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -29,17 +29,17 @@
       "choices": [
         {
           "id": "IAS3-D-R-Q01-C1",
-          "text": "Le jeune inconscient dans la rivière est votre priorité absolue — l'inconscience et le froid peuvent tuer en quelques minutes.",
+          "text": "Le jeune inconscient dans la rivière est votre priorité absolue : l'inconscience et le froid peuvent tuer en quelques minutes.",
           "correct": true
         },
         {
           "id": "IAS3-D-R-Q01-C2",
-          "text": "Vous commencez par l'homme brûlé — les brûlures sont les blessures les plus douloureuses et douloureuse = urgente",
+          "text": "Vous commencez par l'homme brûlé : les brûlures sont les blessures les plus douloureuses et douloureuse = urgente",
           "correct": false
         },
         {
           "id": "IAS3-D-R-Q01-C3",
-          "text": "La femme âgée en premier — elle est plus vulnérable à son âge",
+          "text": "La femme âgée en premier : elle est plus vulnérable à son âge",
           "correct": false
         }
       ],
@@ -73,22 +73,22 @@
         "rr": 6,
         "gcs": 5,
         "ecg": "sinusal_brady",
-        "state": "inconscient — hypothermie"
+        "state": "inconscient : hypothermie"
       },
       "choices": [
         {
           "id": "IAS3-D-R-Q02-C1",
-          "text": "Vous commencez la réanimation immédiatement — 6 respirations par minute c'est un arrêt",
+          "text": "Vous commencez la réanimation immédiatement : 6 respirations par minute c'est un arrêt",
           "correct": false
         },
         {
           "id": "IAS3-D-R-Q02-C2",
-          "text": "Vous vérifiez le pouls pendant au moins 60 secondes — sur un patient très froid, le pouls est parfois très lent et difficile à sentir.",
+          "text": "Vous vérifiez le pouls pendant au moins 60 secondes : sur un patient très froid, le pouls est parfois très lent et difficile à sentir.",
           "correct": true
         },
         {
           "id": "IAS3-D-R-Q02-C3",
-          "text": "Vous attendez qu'il se réchauffe un peu avant de décider — la réanimation sur un patient froid ne fonctionne pas",
+          "text": "Vous attendez qu'il se réchauffe un peu avant de décider : la réanimation sur un patient froid ne fonctionne pas",
           "correct": false
         }
       ],
@@ -119,12 +119,12 @@
         "rr": 8,
         "gcs": 5,
         "ecg": "sinusal_brady",
-        "state": "inconscient — hypothermie"
+        "state": "inconscient : hypothermie"
       },
       "choices": [
         {
           "id": "IAS3-D-R-Q03-C1",
-          "text": "Vous le plongez dans un bain d'eau chaude — c'est le moyen le plus rapide de réchauffer",
+          "text": "Vous le plongez dans un bain d'eau chaude : c'est le moyen le plus rapide de réchauffer",
           "correct": false
         },
         {
@@ -139,7 +139,7 @@
         }
       ],
       "feedback": {
-        "correct": "Réchauffement passif progressif : vêtements mouillés retirés, isolation du sol (le sol absorbe la chaleur), couverture de survie réflective, couverture chaude. Déplacement minimal — les mouvements brusques peuvent provoquer un arrêt cardiaque sur cœur froid.",
+        "correct": "Réchauffement passif progressif : vêtements mouillés retirés, isolation du sol (le sol absorbe la chaleur), couverture de survie réflective, couverture chaude. Déplacement minimal : les mouvements brusques peuvent provoquer un arrêt cardiaque sur cœur froid.",
         "incorrect": "Le bain chaud réchauffe trop vite et peut provoquer un arrêt cardiaque. Frictionner peut mobiliser le sang froid des extrémités vers le cœur et provoquer un arrêt cardiaque.",
         "naca": "NACA VI"
       },
@@ -165,7 +165,7 @@
         "rr": 22,
         "gcs": 15,
         "ecg": "sinusal_tachy",
-        "state": "conscient — brûlures"
+        "state": "conscient : brûlures"
       },
       "choices": [
         {
@@ -175,17 +175,17 @@
         },
         {
           "id": "IAS3-D-R-Q04-C2",
-          "text": "Vous appliquez du beurre ou de l'huile — ça protège la peau brûlée et soulage la douleur",
+          "text": "Vous appliquez du beurre ou de l'huile : ça protège la peau brûlée et soulage la douleur",
           "correct": false
         },
         {
           "id": "IAS3-D-R-Q04-C3",
-          "text": "Eau froide de la rivière à environ 8°C — c'est ce qui est disponible et c'est froid",
+          "text": "Eau froide de la rivière à environ 8°C : c'est ce qui est disponible et c'est froid",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "15°C pendant 20 minutes max. Eau trop froide (rivière à 8°C) = resserrement des vaisseaux qui aggrave les brûlures et risque de refroidir le corps. Jamais de corps gras (beurre, huile) — ils retiennent la chaleur et infectent.",
+        "correct": "15°C pendant 20 minutes max. Eau trop froide (rivière à 8°C) = resserrement des vaisseaux qui aggrave les brûlures et risque de refroidir le corps. Jamais de corps gras (beurre, huile) : ils retiennent la chaleur et infectent.",
         "incorrect": "Le beurre et l'huile sont contre-indiqués absolument. L'eau de rivière trop froide aggrave les brûlures et risque de refroidir dangereusement une personne déjà stressée.",
         "naca": "NACA IV"
       },
@@ -213,28 +213,28 @@
         "rr": 20,
         "gcs": 15,
         "ecg": "sinusal_tachy",
-        "state": "conscient — brûlures"
+        "state": "conscient : brûlures"
       },
       "choices": [
         {
           "id": "IAS3-D-R-Q05-C1",
-          "text": "Oui — les cloques contiennent un liquide qui retient la chaleur et aggrave la brûlure",
+          "text": "Oui : les cloques contiennent un liquide qui retient la chaleur et aggrave la brûlure",
           "correct": false
         },
         {
           "id": "IAS3-D-R-Q05-C2",
-          "text": "Non — les cloques protègent la peau dessous. Ne jamais les percer. Couvrez sans appuyer.",
+          "text": "Non : les cloques protègent la peau dessous. Ne jamais les percer. Couvrez sans appuyer.",
           "correct": true
         },
         {
           "id": "IAS3-D-R-Q05-C3",
-          "text": "Seulement les petites cloques — les grandes restent intactes",
+          "text": "Seulement les petites cloques : les grandes restent intactes",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "Les cloques sont une protection naturelle de la peau brûlée dessous. Les percer expose à l'infection et supprime cette protection. On couvre avec des compresses humides sans appuyer et on attend les soins médicaux.",
-        "incorrect": "Les cloques ne retiennent pas la chaleur — elles protègent. Les percer augmente le risque d'infection et de complication. Aucune cloque ne se perce en premiers secours.",
+        "incorrect": "Les cloques ne retiennent pas la chaleur : elles protègent. Les percer augmente le risque d'infection et de complication. Aucune cloque ne se perce en premiers secours.",
         "naca": "NACA III"
       },
       "domains": [
@@ -261,22 +261,22 @@
         "rr": 22,
         "gcs": 14,
         "ecg": "sinusal_tachy",
-        "state": "consciente — coup de chaleur"
+        "state": "consciente : coup de chaleur"
       },
       "choices": [
         {
           "id": "IAS3-D-R-Q06-C1",
-          "text": "Une déshydratation simple — vous lui donnez à boire beaucoup d'eau et la faites asseoir à l'ombre",
+          "text": "Une déshydratation simple : vous lui donnez à boire beaucoup d'eau et la faites asseoir à l'ombre",
           "correct": false
         },
         {
           "id": "IAS3-D-R-Q06-C2",
-          "text": "Une tension trop haute — vous lui déconseillée de se lever et attendez que ça passe",
+          "text": "Une tension trop haute : vous lui déconseillée de se lever et attendez que ça passe",
           "correct": false
         },
         {
           "id": "IAS3-D-R-Q06-C3",
-          "text": "Un coup de chaleur — urgence grave.",
+          "text": "Un coup de chaleur : urgence grave.",
           "correct": true
         }
       ],
@@ -319,7 +319,7 @@
         },
         {
           "id": "IAS3-D-R-Q07-C2",
-          "text": "Aucune information supplémentaire — le ventre c'est probablement la déshydratation et ça va passer avec le refroidissement",
+          "text": "Aucune information supplémentaire : le ventre c'est probablement la déshydratation et ça va passer avec le refroidissement",
           "correct": false
         },
         {
@@ -362,7 +362,7 @@
       "choices": [
         {
           "id": "IAS3-D-R-Q08-C1",
-          "text": "Les médicaments d'une personne âgée ne sont pas urgents à connaître — les médecins verront ça à l'hôpital",
+          "text": "Les médicaments d'une personne âgée ne sont pas urgents à connaître : les médecins verront ça à l'hôpital",
           "correct": false
         },
         {
@@ -372,7 +372,7 @@
         },
         {
           "id": "IAS3-D-R-Q08-C3",
-          "text": "Sans les boîtes sous les yeux, vous ne pouvez pas noter des informations médicamenteuses — trop risqué de mal orthographier",
+          "text": "Sans les boîtes sous les yeux, vous ne pouvez pas noter des informations médicamenteuses : trop risqué de mal orthographier",
           "correct": false
         }
       ],
@@ -423,7 +423,7 @@
         }
       ],
       "feedback": {
-        "correct": "Intoxication suspectée : appel au 145 (numéro national du toxicocentre suisse), description précise des baies, heure d'ingestion, état actuel. Ne jamais provoquer les vomissements sans avis médical — certains poisons brûlent encore plus en remontant.",
+        "correct": "Intoxication suspectée : appel au 145 (numéro national du toxicocentre suisse), description précise des baies, heure d'ingestion, état actuel. Ne jamais provoquer les vomissements sans avis médical : certains poisons brûlent encore plus en remontant.",
         "incorrect": "Provoquer les vomissements sans avis médical peut aggraver certaines intoxications (brûlures, risque d'inhalation). Diluer avec de l'eau peut aussi accélérer l'absorption selon le toxique.",
         "naca": "NACA III-IV"
       },
@@ -459,7 +459,7 @@
         },
         {
           "id": "IAS3-D-R-Q10-C2",
-          "text": "Vous lui faites pencher la tête en arrière et pincez l'arête du nez — le sang ne s'écoulera pas dans la gorge",
+          "text": "Vous lui faites pencher la tête en arrière et pincez l'arête du nez : le sang ne s'écoulera pas dans la gorge",
           "correct": false
         },
         {
@@ -502,7 +502,7 @@
       "choices": [
         {
           "id": "IAS3-D-R-Q11-C1",
-          "text": "Il peut marcher donc rien n'est cassé — vous lui bandez le genou et l'encouragez à descendre seul",
+          "text": "Il peut marcher donc rien n'est cassé : vous lui bandez le genou et l'encouragez à descendre seul",
           "correct": false
         },
         {
@@ -560,12 +560,12 @@
         },
         {
           "id": "IAS3-D-R-Q12-C3",
-          "text": "Trois patients : 1) jeune 22 ans hypothermie grave, inconscient, pouls lent, couverturé — priorité 1.",
+          "text": "Trois patients : 1) jeune 22 ans hypothermie grave, inconscient, pouls lent, couverturé, priorité 1.",
           "correct": true
         }
       ],
       "feedback": {
-        "correct": "2) Femme 67 ans coup de chaleur, confuse, refroidie — priorité 2. 3) Homme 55 ans brûlures mains/avant-bras, conscient, refroidi — priorité 3.\n\nBilan d'alerte hélicoptère : nombre de victimes, niveau d'urgence, état synthétique, gestes effectués. Court et structuré pour que le médecin à bord prépare son intervention pendant le vol.",
+        "correct": "2) Femme 67 ans coup de chaleur, confuse, refroidie : priorité 2. 3) Homme 55 ans brûlures mains/avant-bras, conscient, refroidi : priorité 3.\n\nBilan d'alerte hélicoptère : nombre de victimes, niveau d'urgence, état synthétique, gestes effectués. Court et structuré pour que le médecin à bord prépare son intervention pendant le vol.",
         "incorrect": "Lire un rapport long ou donner toutes les constantes détaillées n'est pas adapté à une transmission d'alerte. Le bilan d'alerte est bref et structuré par priorité.",
         "naca": "NACA III"
       },
@@ -603,22 +603,22 @@
         },
         {
           "id": "IAS3-D-R-Q13-C2",
-          "text": "Vous lui expliquez en termes généraux (accident, blessures) sans entrer dans les détails médicaux — le public a le droit à l'information",
+          "text": "Vous lui expliquez en termes généraux (accident, blessures) sans entrer dans les détails médicaux : le public a le droit à l'information",
           "correct": false
         },
         {
           "id": "IAS3-D-R-Q13-C3",
-          "text": "Vous lui donnez les informations car l'intervention est terminée et les blessés sont partis — il n'y a plus de risque",
+          "text": "Vous lui donnez les informations car l'intervention est terminée et les blessés sont partis : il n'y a plus de risque",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Le secret médical est permanent — il ne s'arrête pas à la fin de l'intervention. Aucune information médicale sur les patients ne peut être communiquée à des tiers sans l'accord du patient. Référer aux autorités compétentes.",
+        "correct": "Le secret médical est permanent : il ne s'arrête pas à la fin de l'intervention. Aucune information médicale sur les patients ne peut être communiquée à des tiers sans l'accord du patient. Référer aux autorités compétentes.",
         "incorrect": "Communiquer même des informations générales sur l'état médical des patients sans leur accord viole le secret médical. La fin de l'intervention n'enlève pas cette obligation.",
         "naca": "NACA I"
       },
       "domains": [
-        "tracer-et-suivi-des-victimes-au-pma"
+        "ethique-medicale-et-consentement"
       ],
       "levels": [
         "secouriste",
@@ -646,7 +646,7 @@
       "choices": [
         {
           "id": "IAS3-D-R-Q14-C1",
-          "text": "Vous gérez seul — un secouriste ne doit pas montrer de faiblesse",
+          "text": "Vous gérez seul : un secouriste ne doit pas montrer de faiblesse",
           "correct": false
         },
         {
@@ -656,7 +656,7 @@
         },
         {
           "id": "IAS3-D-R-Q14-C3",
-          "text": "Vous attendez que ça passe — les réactions de stress disparaissent toujours dans les heures suivantes",
+          "text": "Vous attendez que ça passe : les réactions de stress disparaissent toujours dans les heures suivantes",
           "correct": false
         }
       ],
@@ -694,7 +694,7 @@
       "choices": [
         {
           "id": "IAS3-D-R-Q15-C1",
-          "text": "Aucune démarche — l'attestation se renouvelle automatiquement si vous avez fait des interventions",
+          "text": "Aucune démarche : l'attestation se renouvelle automatiquement si vous avez fait des interventions",
           "correct": false
         },
         {
@@ -710,7 +710,7 @@
       ],
       "feedback": {
         "correct": "Le renouvellement de l'attestation IAS3 requiert 14 heures de formation continue dans une institution reconnue, dans les 2 ans suivant l'émission. Sans cette formation, la formation complète doit être repassée.",
-        "incorrect": "L'attestation ne se renouvelle pas automatiquement par les interventions pratiques. Un simple test écrit ne suffit pas — 14 heures de formation continue sont obligatoires.",
+        "incorrect": "L'attestation ne se renouvelle pas automatiquement par les interventions pratiques. Un simple test écrit ne suffit pas : 14 heures de formation continue sont obligatoires.",
         "naca": "NACA I"
       },
       "domains": [],

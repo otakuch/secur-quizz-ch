@@ -1,0 +1,120 @@
+{
+  "id": "MCI-001",
+  "version": "0.1.0",
+  "status": "draft",
+  "reviewed": false,
+  "reviewer": null,
+  "title": "Collision sur une route cantonale",
+  "setting": "Lieu fictif : route cantonale entre deux villages imaginaires, de jour, chaussée sèche.",
+  "briefing": "Vous arrivez en premier sur une collision impliquant plusieurs usagers, dont une voiture et un vélo. La circulation est arrêtée par des témoins. Les secours professionnels sont alertés. Votre tâche : un pré-triage START de chaque victime, puis la surveillance jusqu'à l'arrivée des renforts.",
+  "doctrineRef": { "id": "START", "version": "corpus-v4", "reviewed": false },
+  "durationMs": 480000,
+  "roles": ["secouriste"],
+  "objectives": [
+    { "id": "triage", "text": "Classer chaque victime selon START à partir d'observations acquises." },
+    { "id": "reevaluation", "text": "Réévaluer une victime dont l'état change, et corriger sa catégorie." },
+    { "id": "methode", "text": "Examiner avant de classer : aucune catégorie posée à vue." }
+  ],
+  "patients": [
+    {
+      "id": "V-01",
+      "label": "Homme, environ 45 ans, conducteur",
+      "location": "Assis au volant, portière ouverte",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Il vous regarde arriver et se tient la jambe droite.",
+          "facts": { "walks": false, "breathes": true, "breathesAfterAirway": false, "respiratoryRate": 22, "radialPulse": true, "obeysCommands": true },
+          "findings": {
+            "marche": "Il dit que sa jambe lui fait trop mal pour se lever.",
+            "respiration": "Il respire. Fréquence : 22 par minute.",
+            "voies": "Voies aériennes libres, il parle.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Il serre votre main à la demande.",
+            "saignement": "Pas de saignement visible."
+          }
+        },
+        {
+          "fromMs": 300000,
+          "appearance": "Il est affaissé contre l'appuie-tête, le regard dans le vague.",
+          "facts": { "walks": false, "breathes": true, "breathesAfterAirway": false, "respiratoryRate": 26, "radialPulse": true, "obeysCommands": false },
+          "findings": {
+            "marche": "Il ne réagit pas à la demande de se lever.",
+            "respiration": "Il respire. Fréquence : 26 par minute.",
+            "voies": "Voies aériennes libres.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Il ouvre les yeux à la voix, mais ne serre pas votre main.",
+            "saignement": "Pas de saignement visible."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-02",
+      "label": "Femme, environ 30 ans, passagère",
+      "location": "Allongée sur le bas-côté, à 3 mètres de la voiture",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Elle est allongée sur le dos et respire vite.",
+          "facts": { "walks": false, "breathes": true, "breathesAfterAirway": false, "respiratoryRate": 34, "radialPulse": true, "obeysCommands": true },
+          "findings": {
+            "marche": "Elle n'arrive pas à se redresser.",
+            "respiration": "Elle respire. Fréquence : 34 par minute.",
+            "voies": "Voies aériennes libres, elle répond par mots courts.",
+            "pouls": "Pouls radial présent, rapide.",
+            "ordres": "Elle serre votre main à la demande.",
+            "saignement": "Écorchures aux mains, pas de saignement abondant."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-03",
+      "label": "Homme, environ 20 ans, cycliste",
+      "location": "Debout près de son vélo",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Il est debout et tient son avant-bras gauche.",
+          "facts": { "walks": true, "breathes": true, "breathesAfterAirway": false, "respiratoryRate": 18, "radialPulse": true, "obeysCommands": true },
+          "findings": {
+            "marche": "Il marche jusqu'à vous sans aide.",
+            "respiration": "Il respire. Fréquence : 18 par minute.",
+            "voies": "Voies aériennes libres, il parle normalement.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Il exécute les ordres simples.",
+            "saignement": "Plaie superficielle de l'avant-bras, saignement faible."
+          }
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "E-01",
+      "type": "message",
+      "atMs": 90000,
+      "from": "Centrale 144",
+      "text": "Une ambulance est engagée. Arrivée estimée dans 8 minutes.",
+      "objective": "Faire comprendre que le pré-triage se fait sans renfort immédiat."
+    },
+    {
+      "id": "E-02",
+      "type": "message",
+      "atMs": 210000,
+      "from": "Police",
+      "text": "La circulation est coupée dans les deux sens.",
+      "objective": "Information de sécurité, sans effet sur le triage."
+    },
+    {
+      "id": "E-03",
+      "type": "patient_stage",
+      "atMs": 300000,
+      "patientId": "V-01",
+      "stage": 1,
+      "cue": { "from": "Témoin", "text": "Le conducteur ne me répond plus comme tout à l'heure." },
+      "objective": "Déclencher une réévaluation : la catégorie posée n'est pas définitive."
+    }
+  ]
+}

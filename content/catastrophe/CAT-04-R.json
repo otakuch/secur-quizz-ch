@@ -2,14 +2,14 @@
   "id": "CAT-04-R",
   "mode": "catastrophe",
   "status": "draft",
-  "title": "Évacuation hospitalière — HUG Genève (REA/USC/MCO/Néonat)",
+  "title": "Évacuation hospitalière : HUG Genève (REA/USC/MCO/Néonat)",
   "difficulty": "expert",
   "location": "Hôpitaux Universitaires de Genève (HUG), Canton de Genève (GE)",
   "briefing": {
     "kind": "incident",
     "time": "Non précisé",
     "weather": "Non précisé",
-    "incident": "Évacuation hospitalière — HUG Genève (REA/USC/MCO/Néonat)",
+    "incident": "Évacuation hospitalière : HUG Genève (REA/USC/MCO/Néonat)",
     "estimatedVictims": "Non précisé",
     "description": "Lundi matin, 06h45. Un incendie se déclare dans le local technique du sous-sol du bâtiment A des HUG (Hôpitaux Universitaires de Genève). La fumée envahit les circuits de ventilation. Le plan PEGASE (Plan d'Évacuation Générale et de Sécurité des HUG) est déclenché par le Directeur Médical de Piquet. 100 patients sont identifiés comme prioritaires à évacuer : REA adulte (P1 intubés sous amines), USC/USIC (P2 semi-critiques), Néonatologie (P1-P2 prématurés en incubateur), et MCO (P3-P4). Les SIS Genève (118) sont sur place. La Centrale 144 coordonne la répartition vers CHUV Lausanne, Hôpital Riviera-Chablais, Hôpital de la Tour et HFR Fribourg."
   },
@@ -38,7 +38,7 @@
       ],
       "feedback": {
         "correct": "✅ Le plan PEGASE des HUG désigne clairement un commandement médical unifié. La coordination médicale-sécurité incendie (SIS) est assurée par une cellule de crise conjointe. Sans coordination centrale, les ressources de transport (ambulances, SMUR) sont mal allouées et les patients P1 peuvent être évacués après des P3.",
-        "incorrect": "❌ Le commandement incendie (SIS) gère la sécurité du bâtiment, pas les priorités médicales. La gestion autonome par service crée des conflits de ressources — plusieurs services peuvent réclamer simultanément les mêmes ambulances médicalisées.",
+        "incorrect": "❌ Le commandement incendie (SIS) gère la sécurité du bâtiment, pas les priorités médicales. La gestion autonome par service crée des conflits de ressources : plusieurs services peuvent réclamer simultanément les mêmes ambulances médicalisées.",
         "naca": null
       },
       "domains": [
@@ -64,18 +64,18 @@
         },
         {
           "id": "CAT-04-R-Q02-C2",
-          "text": "Ambulance de base avec infirmier — le patient est stable sous traitement",
+          "text": "Ambulance de base avec infirmier : le patient est stable sous traitement",
           "correct": false
         },
         {
           "id": "CAT-04-R-Q02-C3",
-          "text": "Reporter l'évacuation — ce patient est trop instable pour être transporté",
+          "text": "Reporter l'évacuation : ce patient est trop instable pour être transporté",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "✅ Un patient sous double amine + VM invasive = transport médicalisé SMUR obligatoire. La CVVH est interrompue pour le transport (rinçage anticoagulant du circuit). Le ventilateur de transport doit reproduire les mêmes paramètres. La destination doit avoir une REA de niveau équivalent avec place disponible confirmée.",
-        "incorrect": "❌ Ce patient est instable — toute interruption des amines ou de la ventilation peut être fatale en minutes. L'ambulance non médicalisée n'a pas les équipements nécessaires. Reporter l'évacuation n'est pas une option face à la fumée.",
+        "incorrect": "❌ Ce patient est instable : toute interruption des amines ou de la ventilation peut être fatale en minutes. L'ambulance non médicalisée n'a pas les équipements nécessaires. Reporter l'évacuation n'est pas une option face à la fumée.",
         "naca": null
       },
       "domains": [
@@ -102,7 +102,7 @@
         },
         {
           "id": "CAT-04-R-Q03-C2",
-          "text": "Évacuer immédiatement sans attendre l'équipe néonatale spécialisée — la fumée est prioritaire",
+          "text": "Évacuer immédiatement sans attendre l'équipe néonatale spécialisée : la fumée est prioritaire",
           "correct": false
         },
         {
@@ -113,7 +113,7 @@
       ],
       "feedback": {
         "correct": "(néonatologiste + infirmier néonatal expérimenté) : incubateur de transport chauffant, VHFO portable ou switch vers ventilation conventionnelle si VHFO portable indisponible, NO portable si disponible sinon FiO2 compensatoire temporaire, transport vers NICU de niveau III (CHUV Lausanne ou HU Bern en accord intercantonal). Briefing équipe recevante au préalable.)\n\n✅ Le transport d'un prématuré extrême sous VHFO+NO est une des situations les plus critiques en néonatologie d'urgence. L'équipe doit être spécialisée, le matériel de transport adapté. Si le NO portable est indisponible, une oxygénothérapie à haute FiO2 est une mesure temporaire de quelques minutes. Le CHUV est le centre de référence NICU de niveau III en Suisse romande.",
-        "incorrect": "❌ Évacuer sans équipe spécialisée un prématuré instable sous VHFO risque une décompensation rapide. Maintenir sur place n'est possible que si la zone est réellement sécurisée — avec de la fumée dans les circuits de ventilation, aucune zone n'est sûre.",
+        "incorrect": "❌ Évacuer sans équipe spécialisée un prématuré instable sous VHFO risque une décompensation rapide. Maintenir sur place n'est possible que si la zone est réellement sécurisée : avec de la fumée dans les circuits de ventilation, aucune zone n'est sûre.",
         "naca": null
       },
       "domains": [
@@ -141,7 +141,7 @@
         },
         {
           "id": "CAT-04-R-Q04-C2",
-          "text": "Transport en véhicule sanitaire léger (VSL) — patient conscient et marchant",
+          "text": "Transport en véhicule sanitaire léger (VSL) : patient conscient et marchant",
           "correct": false
         },
         {
@@ -152,7 +152,7 @@
       ],
       "feedback": {
         "correct": "Destination : service cardiologie d'un hôpital receveur confirmé par la Centrale 144 (Hôpital de la Tour, Hôpital Riviera-Chablais, ou HFR Fribourg selon disponibilité).\n\n✅ Patient P2 sous amine = transport paramédical minimum avec monitoring et pousse-seringue portable. Le VSL est insuffisant. La garde en USC n'est acceptable que si la zone est réellement hors danger, ce qui n'est pas le cas avec fumée dans les circuits de ventilation.",
-        "incorrect": "❌ Un patient sous dobutamine ne peut pas être transporté en VSL sans monitoring ni continuité des amines. La conscience du patient ne détermine pas le niveau de transport — c'est la dépendance aux traitements qui compte.",
+        "incorrect": "❌ Un patient sous dobutamine ne peut pas être transporté en VSL sans monitoring ni continuité des amines. La conscience du patient ne détermine pas le niveau de transport : c'est la dépendance aux traitements qui compte.",
         "naca": null
       },
       "domains": [
@@ -179,7 +179,7 @@
         },
         {
           "id": "CAT-04-R-Q05-C2",
-          "text": "Commencer par les P3-P4 — ils sont les plus nombreux et libèrent rapidement les lits",
+          "text": "Commencer par les P3-P4 : ils sont les plus nombreux et libèrent rapidement les lits",
           "correct": false
         },
         {
@@ -211,17 +211,17 @@
       "choices": [
         {
           "id": "CAT-04-R-Q06-C1",
-          "text": "Non — ambulance IAS3/infirmier IARI suffisante.",
+          "text": "Non : ambulance IAS3/infirmier IARI suffisante.",
           "correct": true
         },
         {
           "id": "CAT-04-R-Q06-C2",
-          "text": "Oui — SMUR médecin obligatoire pour tout patient neurologique grave",
+          "text": "Oui : SMUR médecin obligatoire pour tout patient neurologique grave",
           "correct": false
         },
         {
           "id": "CAT-04-R-Q06-C3",
-          "text": "Ce patient peut être transporté en VSL — il est conscient",
+          "text": "Ce patient peut être transporté en VSL : il est conscient",
           "correct": false
         }
       ],
@@ -254,7 +254,7 @@
         },
         {
           "id": "CAT-04-R-Q07-C2",
-          "text": "Transport VSL en position assise — grossesse non compliquée à terme",
+          "text": "Transport VSL en position assise : grossesse non compliquée à terme",
           "correct": false
         },
         {
@@ -294,18 +294,18 @@
         },
         {
           "id": "CAT-04-R-Q08-C2",
-          "text": "Le dossier médical électronique complet imprimé — toutes les informations en cas de besoin",
+          "text": "Le dossier médical électronique complet imprimé : toutes les informations en cas de besoin",
           "correct": false
         },
         {
           "id": "CAT-04-R-Q08-C3",
-          "text": "Aucun document n'est nécessaire en urgence — les soignants transmettent oralement",
+          "text": "Aucun document n'est nécessaire en urgence : les soignants transmettent oralement",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "(P1/P2/P3/P4), traitements en cours (dose + heure dernière administration), paramètres vitaux de départ, vecteur de transport, hôpital destination, contact médecin référent HUG)\n\n✅ La fiche de transfert d'urgence standardisée (format ISBAR adapté) est le minimum légal et clinique. Le dossier complet imprimé prend trop de temps en urgence. La transmission orale seule crée des erreurs médicamenteuses. En Suisse, la continuité des soins est une obligation légale même en urgence.",
-        "incorrect": "❌ Imprimer un dossier complet en situation d'évacuation d'urgence est impossible et prend trop de temps. La transmission orale seule est insuffisante — les équipes recevantes reçoivent 20-30 patients en peu de temps et ne peuvent pas mémoriser tous les traitements.",
+        "incorrect": "❌ Imprimer un dossier complet en situation d'évacuation d'urgence est impossible et prend trop de temps. La transmission orale seule est insuffisante : les équipes recevantes reçoivent 20-30 patients en peu de temps et ne peuvent pas mémoriser tous les traitements.",
         "naca": null
       },
       "domains": [
@@ -332,7 +332,7 @@
         },
         {
           "id": "CAT-04-R-Q09-C2",
-          "text": "Envoyer tous les patients P1 au CHUV — c'est le centre de référence cantonal",
+          "text": "Envoyer tous les patients P1 au CHUV : c'est le centre de référence cantonal",
           "correct": false
         },
         {
@@ -342,7 +342,7 @@
         }
       ],
       "feedback": {
-        "correct": "HFR Fribourg : 2 patients REA adulte P1 + 3 prématurés P1 NICU. Hôpital de la Tour : 6 patients P2 cardiologie/médecine. Reste MCO P3-P4 : Hôpital Riviera-Chablais + structures ambulatoires proches. Coordination via Centrale 144.\n\n✅ La répartition multi-sites selon les spécialités disponibles est le principe fondamental de la régulation en IMV hospitalier. La Centrale 144 centralise les disponibilités en temps réel. Le CHUV ne peut pas absorber tous les P1 — la répartition géographique protège les capacités de chaque hôpital receveur.",
+        "correct": "HFR Fribourg : 2 patients REA adulte P1 + 3 prématurés P1 NICU. Hôpital de la Tour : 6 patients P2 cardiologie/médecine. Reste MCO P3-P4 : Hôpital Riviera-Chablais + structures ambulatoires proches. Coordination via Centrale 144.\n\n✅ La répartition multi-sites selon les spécialités disponibles est le principe fondamental de la régulation en IMV hospitalier. La Centrale 144 centralise les disponibilités en temps réel. Le CHUV ne peut pas absorber tous les P1 : la répartition géographique protège les capacités de chaque hôpital receveur.",
         "incorrect": "❌ Saturer le CHUV avec tous les P1 dégrade la qualité des soins pour tous. L'HFR Fribourg dispose de NICU de niveau III, idéal pour les prématurés. Attendre des places libres expose les P1 à la fumée.",
         "naca": null
       },
@@ -365,7 +365,7 @@
       "choices": [
         {
           "id": "CAT-04-R-Q10-C1",
-          "text": "Intégrer les parents au transport — leur présence réduit le stress de l'enfant et facilite la coopération.",
+          "text": "Intégrer les parents au transport : leur présence réduit le stress de l'enfant et facilite la coopération.",
           "correct": true
         },
         {
@@ -405,12 +405,12 @@
       "choices": [
         {
           "id": "CAT-04-R-Q11-C1",
-          "text": "P1 — transport SMUR médecin obligatoire.",
+          "text": "P1 : transport SMUR médecin obligatoire.",
           "correct": true
         },
         {
           "id": "CAT-04-R-Q11-C2",
-          "text": "P2 — actuellement stable, ambulance IAS3 suffisante",
+          "text": "P2 : actuellement stable, ambulance IAS3 suffisante",
           "correct": false
         },
         {
@@ -420,7 +420,7 @@
         }
       ],
       "feedback": {
-        "correct": "Les épisodes hypotensifs récents signifient une instabilité potentielle. En cas d'hypotension pendant le transport, le médecin SMUR doit être présent pour initier les amines. La préparation d'un bolus de cristalloïdes et d'éphédrine est impérative.\n\n✅ Un patient avec épisodes hypotensifs récents est à risque imminent de décompensation — la stabilité actuelle est fragile. Le transport en SMUR permet d'initier des amines si nécessaire. La règle : en cas de doute sur la stabilité, classer P1. La fumée ne permet pas d'attendre la stabilisation.",
+        "correct": "Les épisodes hypotensifs récents signifient une instabilité potentielle. En cas d'hypotension pendant le transport, le médecin SMUR doit être présent pour initier les amines. La préparation d'un bolus de cristalloïdes et d'éphédrine est impérative.\n\n✅ Un patient avec épisodes hypotensifs récents est à risque imminent de décompensation : la stabilité actuelle est fragile. Le transport en SMUR permet d'initier des amines si nécessaire. La règle : en cas de doute sur la stabilité, classer P1. La fumée ne permet pas d'attendre la stabilisation.",
         "incorrect": "❌ 'Actuellement stable' ne signifie pas 'stable pour le transport'. Un état de mal épileptique réfractaire avec hypotensions récentes peut décompenser en 2 minutes pendant le transport sans médecin. L'ambulance IAS3 sans médecin ne peut pas initier les amines.",
         "naca": null
       },
@@ -447,12 +447,12 @@
         },
         {
           "id": "CAT-04-R-Q12-C2",
-          "text": "Évacuer comme tout autre patient — pas de prise en compte du projet de soins palliatifs en urgence",
+          "text": "Évacuer comme tout autre patient : pas de prise en compte du projet de soins palliatifs en urgence",
           "correct": false
         },
         {
           "id": "CAT-04-R-Q12-C3",
-          "text": "Ne pas évacuer et ne pas intervenir — directives anticipées signifient pas de soins actifs",
+          "text": "Ne pas évacuer et ne pas intervenir : directives anticipées signifient pas de soins actifs",
           "correct": false
         }
       ],
@@ -490,13 +490,13 @@
         },
         {
           "id": "CAT-04-R-Q13-C3",
-          "text": "Ne faire aucune communication — éviter d'amplifier la panique",
+          "text": "Ne faire aucune communication : éviter d'amplifier la panique",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Message : confirmation de l'activation du plan d'urgence, absence de victime à ce stade, évacuation préventive en cours, numéro d'information famille activé. Strict respect du secret médical — aucun nom de patient, aucun diagnostic.\n\n✅ La communication de crise institutionnelle est le rôle de la direction, pas des équipes médicales opérationnelles. En Suisse, la Loi sur la santé (LsanS GE) impose le secret médical absolu. Un numéro d'information famille réduit les appels désorganisés sur les lignes de secours. Le silence total amplifie les rumeurs.",
-        "incorrect": "❌ Le médecin chef opérationnel ne doit pas être distrait par les médias pendant l'intervention. L'absence totale de communication crée un vide que les réseaux sociaux remplissent avec des informations fausses — parfois plus dangereuses que la réalité.",
+        "correct": "Message : confirmation de l'activation du plan d'urgence, absence de victime à ce stade, évacuation préventive en cours, numéro d'information famille activé. Strict respect du secret médical : aucun nom de patient, aucun diagnostic.\n\n✅ La communication de crise institutionnelle est le rôle de la direction, pas des équipes médicales opérationnelles. En Suisse, la Loi sur la santé (LsanS GE) impose le secret médical absolu. Un numéro d'information famille réduit les appels désorganisés sur les lignes de secours. Le silence total amplifie les rumeurs.",
+        "incorrect": "❌ Le médecin chef opérationnel ne doit pas être distrait par les médias pendant l'intervention. L'absence totale de communication crée un vide que les réseaux sociaux remplissent avec des informations fausses : parfois plus dangereuses que la réalité.",
         "naca": null
       },
       "domains": [
@@ -523,7 +523,7 @@
         },
         {
           "id": "CAT-04-R-Q14-C2",
-          "text": "Réintégration immédiate de tous les patients dès l'autorisation SIS — l'hôpital est opérationnel",
+          "text": "Réintégration immédiate de tous les patients dès l'autorisation SIS : l'hôpital est opérationnel",
           "correct": false
         },
         {
@@ -560,7 +560,7 @@
         },
         {
           "id": "CAT-04-R-Q15-C2",
-          "text": "L'improvisation est suffisante si le personnel est expérimenté — les plans sont trop rigides",
+          "text": "L'improvisation est suffisante si le personnel est expérimenté : les plans sont trop rigides",
           "correct": false
         },
         {

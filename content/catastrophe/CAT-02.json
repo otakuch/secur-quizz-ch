@@ -2,7 +2,7 @@
   "id": "CAT-02",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Explosion de gaz — Immeuble 4 étages, Berne",
+  "title": "Explosion de gaz : Immeuble 4 étages, Berne",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -22,7 +22,7 @@
       "choices": [
         {
           "id": "CAT-02-Q01-C1",
-          "text": "Ne pas entrer dans le bâtiment — risque d'explosion par étincelle ou allumage accidentel",
+          "text": "Ne pas entrer dans le bâtiment : risque d'explosion par étincelle ou allumage accidentel",
           "correct": true
         },
         {
@@ -37,17 +37,17 @@
         },
         {
           "id": "CAT-02-Q01-C4",
-          "text": "Utiliser la radio dans la zone pour alerter la centrale — l'urgence prime sur tout",
+          "text": "Utiliser la radio dans la zone pour alerter la centrale : l'urgence prime sur tout",
           "correct": false
         },
         {
           "id": "CAT-02-Q01-C5",
-          "text": "Entrer rapidement pour extraire les victimes — l'odeur de gaz se disperse vite à l'air libre",
+          "text": "Entrer rapidement pour extraire les victimes : l'odeur de gaz se disperse vite à l'air libre",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Exact. Ne pas entrer, couper le courant depuis l'extérieur et éloigner à >100m sont les 3 réflexes obligatoires. La radio dans une zone de gaz peut déclencher l'explosion par étincelle électronique — utiliser le téléphone depuis l'extérieur.",
+        "correct": "Exact. Ne pas entrer, couper le courant depuis l'extérieur et éloigner à >100m sont les 3 réflexes obligatoires. La radio dans une zone de gaz peut déclencher l'explosion par étincelle électronique : utiliser le téléphone depuis l'extérieur.",
         "incorrect": "Incorrect ou insuffisant. La radio dans la zone de gaz est une cause fréquente d'explosion. Entrer sans équipement spécialisé est interdit. Attendre les pompiers HAZCHEM avant toute pénétration.",
         "naca": null
       },
@@ -75,17 +75,17 @@
       "choices": [
         {
           "id": "CAT-02-Q02-C1",
-          "text": "NOIR — brûlures >70%, apnée sans réponse = non survivable en contexte IMV. Pas de RCP.",
+          "text": "NOIR : brûlures >70%, apnée sans réponse = non survivable en contexte IMV. Pas de RCP.",
           "correct": true
         },
         {
           "id": "CAT-02-Q02-C2",
-          "text": "ROUGE — commencer RCP, brûlures ne contre-indiquent pas la réanimation",
+          "text": "ROUGE : commencer RCP, brûlures ne contre-indiquent pas la réanimation",
           "correct": false
         },
         {
           "id": "CAT-02-Q02-C3",
-          "text": "JAUNE — attendre SMUR pour décision médicale",
+          "text": "JAUNE : attendre SMUR pour décision médicale",
           "correct": false
         }
       ],
@@ -126,23 +126,23 @@
       "choices": [
         {
           "id": "CAT-02-Q03-C1",
-          "text": "JAUNE — trauma mécanisme hauteur >4m, suspicion rachis thoracolombaire, stabilisation cervicale, transport médicalisé. FR/FC/TA/GCS normaux.",
+          "text": "JAUNE : trauma mécanisme hauteur >4m, suspicion rachis thoracolombaire, stabilisation cervicale, transport médicalisé. FR/FC/TA/GCS normaux.",
           "correct": true
         },
         {
           "id": "CAT-02-Q03-C2",
-          "text": "VERT — elle marche, trauma mineur",
+          "text": "VERT : elle marche, trauma mineur",
           "correct": false
         },
         {
           "id": "CAT-02-Q03-C3",
-          "text": "ROUGE — tout trauma de hauteur = rouge par défaut",
+          "text": "ROUGE : tout trauma de hauteur = rouge par défaut",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "✅ Chute >4m = mécanisme à énergie significative. Douleur dorsale = suspicion fracture rachidienne jusqu'à preuve du contraire. JAUNE : stable mais nécessite transport médicalisé et immobilisation. Pas VERT malgré déambulation (fractures de Peterson non évoluées).",
-        "incorrect": "❌ Marcher après une chute de 5m ne garantit pas l'absence de fracture rachidienne instable. ROUGE requiert une instabilité vitale — ici absente. JAUNE est le triage adapté.",
+        "incorrect": "❌ Marcher après une chute de 5m ne garantit pas l'absence de fracture rachidienne instable. ROUGE requiert une instabilité vitale : ici absente. JAUNE est le triage adapté.",
         "naca": null
       },
       "domains": [
@@ -169,12 +169,12 @@
         },
         {
           "id": "CAT-02-Q04-C2",
-          "text": "Attendre que les pompiers aient sorti tout le monde avant de transmettre — pas d'info partielle",
+          "text": "Attendre que les pompiers aient sorti tout le monde avant de transmettre : pas d'info partielle",
           "correct": false
         },
         {
           "id": "CAT-02-Q04-C3",
-          "text": "Leur crier de sauter — la grande échelle prendra trop de temps",
+          "text": "Leur crier de sauter : la grande échelle prendra trop de temps",
           "correct": false
         }
       ],
@@ -214,7 +214,7 @@
       "choices": [
         {
           "id": "CAT-02-Q05-C1",
-          "text": "O₂ 100% masque HC 15L/min en continu — même si SpO₂ affiche 88% (le CO fausse l'oxymétrie)",
+          "text": "O₂ 100% masque HC 15L/min en continu : même si SpO₂ affiche 88% (le CO fausse l'oxymétrie)",
           "correct": true
         },
         {
@@ -229,7 +229,7 @@
         },
         {
           "id": "CAT-02-Q05-C4",
-          "text": "O₂ lunettes nasales 2L/min — suffisant pour une intoxication légère à modérée",
+          "text": "O₂ lunettes nasales 2L/min : suffisant pour une intoxication légère à modérée",
           "correct": false
         },
         {
@@ -239,8 +239,8 @@
         }
       ],
       "feedback": {
-        "correct": "Correct. Sur intoxication CO : O₂ 100% HC est le traitement de base même si le SpO₂ paraît normal — le capteur ne distingue pas HbO₂ et HbCO. Le scope détecte les arythmies. Le caisson hyperbare est indiqué si COHb >25%.",
-        "incorrect": "Incomplet ou incorrect. L'oxymètre de pouls ne distingue pas HbCO — le SpO₂ affiché est faux sur intoxication CO. O₂ HC 15L/min est le traitement de choix. Le BAVU n'est pas indiqué si le patient ventile spontanément.",
+        "correct": "Correct. Sur intoxication CO : O₂ 100% HC est le traitement de base même si le SpO₂ paraît normal, le capteur ne distingue pas HbO₂ et HbCO. Le scope détecte les arythmies. Le caisson hyperbare est indiqué si COHb >25%.",
+        "incorrect": "Incomplet ou incorrect. L'oxymètre de pouls ne distingue pas HbCO : le SpO₂ affiché est faux sur intoxication CO. O₂ HC 15L/min est le traitement de choix. Le BAVU n'est pas indiqué si le patient ventile spontanément.",
         "naca": null
       },
       "domains": [
@@ -252,6 +252,66 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-02-Q05-S",
+      "text": "Victime extraite : homme 58 ans, intoxication au CO confirmée, maux de tête sévères. Lesquelles de ces actions sont correctes ?",
+      "phase": "ambulance",
+      "multiSelect": true,
+      "vitals": {
+        "hr": 108,
+        "spo2": 88,
+        "bp": {
+          "systolic": 138,
+          "diastolic": 88
+        },
+        "rr": 20,
+        "gcs": 14,
+        "ecg": "sinusal_tachy",
+        "state": "céphalée sévère"
+      },
+      "choices": [
+        {
+          "id": "CAT-02-Q05-S-C1",
+          "text": "O₂ à haute concentration selon les consignes, même si l'oxymètre affiche 88 %",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q05-S-C2",
+          "text": "Signaler au médecin : maux de tête et troubles neurologiques orientent vers un traitement spécialisé",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q05-S-C3",
+          "text": "Repos strict, surveillance continue de la conscience et de la respiration",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q05-S-C4",
+          "text": "O₂ à faible débit (2 L/min) : suffisant pour une intoxication légère à modérée",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q05-S-C5",
+          "text": "Le laisser rentrer chez lui dès que ses maux de tête commencent à diminuer",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le CO se combat par l'oxygène à haute concentration, sans se fier à l'oxymètre. Les signes neurologiques et la sévérité orientent vers un traitement hospitalier spécialisé : c'est au médecin d'en décider, sur vos observations.",
+        "incorrect": "❌ Un faible débit d'oxygène élimine trop lentement le CO. Des maux de tête qui diminuent ne signifient pas la fin de l'intoxication.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "inhalation-de-fumee-et-co",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -267,7 +327,7 @@
         },
         {
           "id": "CAT-02-Q06-C2",
-          "text": "Les laisser filmer — liberté de la presse, et ils peuvent documenter les secours",
+          "text": "Les laisser filmer : liberté de la presse, et ils peuvent documenter les secours",
           "correct": false
         },
         {
@@ -413,12 +473,12 @@
       "choices": [
         {
           "id": "CAT-02-Q08-C1",
-          "text": "Pneumothorax sous tension — urgence vitale absolue.",
+          "text": "Pneumothorax sous tension : urgence vitale absolue.",
           "correct": true
         },
         {
           "id": "CAT-02-Q08-C2",
-          "text": "Commencer vous-même l'exsufflation à l'aiguille — urgence vitale justifie l'acte",
+          "text": "Commencer vous-même l'exsufflation à l'aiguille : urgence vitale justifie l'acte",
           "correct": false
         },
         {
@@ -429,7 +489,7 @@
       ],
       "feedback": {
         "correct": "Transmission SMUR immédiate pour exsufflation à l'aiguille (2ème EIC, ligne médioclaviculaire gauche). Hors compétence IAS 3.\n\n✅ PTx sous tension : trachée déviée + silence auscultatoire + choc = diagnostic clinique, pas radiologique. Délai d'exsufflation = mort. L'IAS 3 reconnaît, signale, prépare matériel. L'acte est médical. Transmission SMUR en urgence absolue.",
-        "incorrect": "❌ L'exsufflation à l'aiguille sans formation spécifique et délégation = acte illégal et risque iatrogène. La radio est inutile — le diagnostic est clinique et l'urgence ne permet pas d'attendre.",
+        "incorrect": "❌ L'exsufflation à l'aiguille sans formation spécifique et délégation = acte illégal et risque iatrogène. La radio est inutile : le diagnostic est clinique et l'urgence ne permet pas d'attendre.",
         "naca": null
       },
       "domains": [
@@ -440,6 +500,55 @@
         "sante"
       ],
       "patientRef": "B",
+      "reviewed": false
+    },
+    {
+      "id": "CAT-02-Q08-S",
+      "text": "Patient B : détresse respiratoire croissante après un choc au thorax, trachée déviée sur le côté, tension qui chute. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 56,
+        "spo2": 84,
+        "bp": {
+          "systolic": 86,
+          "diastolic": 60
+        },
+        "rr": 10,
+        "gcs": 12,
+        "ecg": "sinusal_brady",
+        "state": "obnubilé"
+      },
+      "choices": [
+        {
+          "id": "CAT-02-Q08-S-C1",
+          "text": "Urgence vitale : médecin du PMA alerté immédiatement, demi-assis, O₂ selon consignes",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q08-S-C2",
+          "text": "Ponctionner vous-même le thorax à l'aiguille, puisque l'urgence vitale justifie l'acte",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q08-S-C3",
+          "text": "Attendre la radio du thorax à l'hôpital pour confirmer le diagnostic, avant d'alerter quiconque",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Détresse respiratoire croissante après un choc au thorax, trachée déviée, tension qui chute : un pneumothorax sous tension est probable, mortel en minutes. Le geste qui sauve est médical : votre rôle est d'alerter immédiatement et de soutenir la respiration.",
+        "incorrect": "❌ La ponction thoracique est un acte médical, même en urgence vitale. Attendre une radio peut coûter la vie : le diagnostic est clinique.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": "B",
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -516,7 +625,7 @@
         },
         {
           "id": "CAT-02-Q10-C2",
-          "text": "Lui dire qu'elle n'est pas dans la liste des blessés — pour le rassurer",
+          "text": "Lui dire qu'elle n'est pas dans la liste des blessés : pour le rassurer",
           "correct": false
         },
         {
@@ -526,7 +635,7 @@
         }
       ],
       "feedback": {
-        "correct": "✅ L'IAS 3 ne gère pas l'identification des victimes — c'est la police et la cellule de crise. Mentir 'pour rassurer' peut causer un choc ultérieur. L'orientation vers le bon interlocuteur est professionnelle et honnête.",
+        "correct": "✅ L'IAS 3 ne gère pas l'identification des victimes : c'est la police et la cellule de crise. Mentir 'pour rassurer' peut causer un choc ultérieur. L'orientation vers le bon interlocuteur est professionnelle et honnête.",
         "incorrect": "❌ Inventer une information (la femme n'est pas blessée) est un mensonge avec des conséquences émotionnelles sévères si faux. Ignorer la question d'un patient anxieux nuit à la relation thérapeutique.",
         "naca": null
       },
@@ -605,8 +714,8 @@
         }
       ],
       "feedback": {
-        "correct": "NOIR restent sur zone sous surveillance.\n\n✅ Ordre d'évacuation IMV : ROUGE > JAUNE > VERT. Un ROUGE peut partager une ambulance avec un ROUGE stable. Les NOIR restent au PMA — ils ne sont pas abandonnés mais ne sont pas prioritarisés pour évacuation.",
-        "incorrect": "❌ Charger sans tri = désorganisation et risque de délaisser les plus graves. Évacuer les VERT d'abord = erreur stratégique — les hôpitaux sont alertés pour les ROUGE, pas les VERT.",
+        "correct": "NOIR restent sur zone sous surveillance.\n\n✅ Ordre d'évacuation IMV : ROUGE > JAUNE > VERT. Un ROUGE peut partager une ambulance avec un ROUGE stable. Les NOIR restent au PMA : ils ne sont pas abandonnés mais ne sont pas prioritarisés pour évacuation.",
+        "incorrect": "❌ Charger sans tri = désorganisation et risque de délaisser les plus graves. Évacuer les VERT d'abord = erreur stratégique : les hôpitaux sont alertés pour les ROUGE, pas les VERT.",
         "naca": null
       },
       "domains": [
@@ -644,12 +753,12 @@
         },
         {
           "id": "CAT-02-Q13-C4",
-          "text": "Uniquement le nombre total — les détails s'évaluent à l'arrivée du patient",
+          "text": "Uniquement le nombre total : les détails s'évaluent à l'arrivée du patient",
           "correct": false
         },
         {
           "id": "CAT-02-Q13-C5",
-          "text": "Ne rien transmettre — la transmission hôpital est exclusivement du ressort du médecin SMUR",
+          "text": "Ne rien transmettre : la transmission hôpital est exclusivement du ressort du médecin SMUR",
           "correct": false
         }
       ],
@@ -711,6 +820,221 @@
       "reviewed": false
     },
     {
+      "id": "CAT-02-Q16",
+      "text": "Réévaluation du patient D (CO léger) : sa céphalée s'aggrave, il vomit et devient confus. L'oxymètre affiche 99 %. Que retenez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 99,
+        "rr": 20,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 138,
+          "diastolic": 84
+        },
+        "state": "confus, vomit"
+      },
+      "choices": [
+        {
+          "id": "CAT-02-Q16-C1",
+          "text": "L'oxymètre est trompeur au CO : il s'aggrave, il redevient prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q16-C2",
+          "text": "Avec 99 % de saturation, l'oxygène suffit et ces signes relèvent d'une simple réaction de stress",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q16-C3",
+          "text": "Il faut arrêter l'oxygène, car une saturation à 99 % indique qu'il en reçoit désormais beaucoup trop",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'oxymètre ne distingue pas l'oxyhémoglobine de la carboxyhémoglobine : chez un intoxiqué au CO, il affiche un chiffre normal alors que le sang transporte mal l'oxygène. Confusion et vomissements signent une intoxication qui s'aggrave : reclasser, prévenir le médecin, qui décidera d'un éventuel caisson hyperbare.",
+        "incorrect": "❌ Au CO, une saturation normale ne rassure jamais : c'est précisément le piège. Arrêter l'oxygène serait la pire décision, puisqu'il accélère l'élimination du CO. Les signes neurologiques priment sur le chiffre.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": "D",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-02-Q17",
+      "text": "Patiente C (chute de 5 m, dos) : elle signale de nouveaux fourmillements dans les deux jambes. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 97,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "state": "consciente, fourmillements"
+      },
+      "choices": [
+        {
+          "id": "CAT-02-Q17-C1",
+          "text": "Maintenir l'immobilisation, alerter le médecin et la rendre prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q17-C2",
+          "text": "Lui demander de bouger les jambes et de se lever un instant pour vérifier si les fourmillements passent",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q17-C3",
+          "text": "La masser pour relancer la circulation, car les fourmillements viennent d'une position trop longue",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un signe neurologique qui apparaît après une chute de hauteur évoque une atteinte de la moelle : l'immobilisation devient d'autant plus importante, et la patiente change de priorité. Le médecin doit le savoir tout de suite, et l'hôpital receveur aussi.",
+        "incorrect": "❌ La faire bouger ou se lever peut transformer une lésion incomplète en paralysie définitive. Les fourmillements des deux jambes après un traumatisme du dos ne s'expliquent pas par la position : c'est un signe d'alerte.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "C",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-02-Q18",
+      "text": "Un sapeur-pompier sort de l'immeuble et s'assoit lourdement : brûlures aux deux mains, il tousse, voix rauque. Il veut repartir. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-02-Q18-C1",
+          "text": "Le prendre en charge comme victime, trier, fiche TRACER, prévenir son chef",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q18-C2",
+          "text": "Le laisser repartir après un pansement rapide : il connaît ses limites et les étages ont besoin de lui",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q18-C3",
+          "text": "Le confier à ses collègues pompiers, puisque les sapeurs-pompiers ont leur propre filière de soins",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un intervenant blessé est une victime comme les autres, avec une fiche et une place dans le suivi. La voix rauque après un séjour dans la fumée fait craindre une brûlure des voies aériennes, qui peut gonfler dans l'heure. Son chef d'engagement doit savoir qu'il est retiré.",
+        "incorrect": "❌ L'engagement d'un pompier blessé met en danger lui-même et son binôme. Il n'existe pas de filière parallèle : tout blessé passe par le PMA et par le suivi, sinon il disparaît des comptes.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "inhalation-de-fumee-et-co",
+        "protocole-brulures-bsc-geneve"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-02-Q19",
+      "text": "Le patient A (brûlures 25 %) doit rejoindre un centre des grands brûlés. Lesquels existent en Suisse ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-02-Q19-C1",
+          "text": "Le CHUV à Lausanne et l'Hôpital universitaire de Zurich",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q19-C2",
+          "text": "L'Inselspital à Berne, les HUG à Genève et l'Hôpital cantonal de Saint-Gall",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q19-C3",
+          "text": "Tous les hôpitaux universitaires suisses, qui ont chacun une unité spécialisée",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La Suisse compte deux centres des grands brûlés : le CHUV à Lausanne et l'Hôpital universitaire de Zurich. Un brûlé grave est souvent stabilisé dans un premier hôpital, puis transféré. Le choix de la destination revient à la régulation.",
+        "incorrect": "❌ Les autres hôpitaux universitaires prennent en charge des brûlés, mais seuls deux centres sont spécialisés pour les brûlures étendues. Envoyer un grand brûlé au plus proche peut imposer un second transfert.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-brulures-bsc-geneve",
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-02-Q20",
+      "text": "Le PMA est démonté. Que deviennent les fiches TRACER et le matériel utilisé ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-02-Q20-C1",
+          "text": "Fiches remises au responsable pour le rapport ; matériel trié et éliminé ou réassorti",
+          "correct": true
+        },
+        {
+          "id": "CAT-02-Q20-C2",
+          "text": "Les fiches sont jetées avec le matériel souillé, puisque les patients ont tous quitté le site",
+          "correct": false
+        },
+        {
+          "id": "CAT-02-Q20-C3",
+          "text": "Chaque secouriste garde les fiches des patients qu'il a soignés, pour les retrouver plus tard",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les fiches sont des documents médicaux : elles servent au rapport, au suivi des patients et à toute enquête. Elles sont remises à la conduite, jamais jetées ni conservées à titre personnel. Le matériel souillé suit la filière des déchets, et le matériel réutilisable est contrôlé et réassorti avant remise en service.",
+        "incorrect": "❌ Jeter les fiches détruit la traçabilité ; les garder chez soi viole le secret médical. Les deux exposent l'équipe et les patients.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-02-Q15",
       "text": "Rapport d'intervention : vous devez documenter une décision de triage NOIR sur une victime qui avait encore un pouls faible lors du triage. Comment formulez-vous cela ?",
       "phase": "pma",
@@ -723,7 +1047,7 @@
         },
         {
           "id": "CAT-02-Q15-C2",
-          "text": "Ne pas documenter la décision NOIR — risque légal pour l'équipe",
+          "text": "Ne pas documenter la décision NOIR : risque légal pour l'équipe",
           "correct": false
         },
         {

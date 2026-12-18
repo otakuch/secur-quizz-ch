@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { describe, it, expect, beforeAll, afterEach } from 'vitest';
-import { render, screen, waitFor, cleanup } from '@testing-library/react';
+import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
+import { render, screen, waitFor, cleanup, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../src/App';
 
@@ -41,6 +41,85 @@ async function openTraining(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: /^Entraînement$/ }));
   await waitFor(() => screen.getByLabelText('Code de session'));
 }
+
+/** Répond à toutes les questions de la session ouverte, jusqu'au débriefing. */
+async function answerAll(user: ReturnType<typeof userEvent.setup>) {
+  for (let i = 0; i < 40; i++) {
+    const choices = screen
+      .getAllByRole('button')
+      .filter((b) => b.className.includes('choice') && !(b as HTMLButtonElement).disabled);
+    if (choices.length === 0) break;
+    await user.click(choices[0]);
+    const validate = screen.queryByRole('button', { name: /^Valider/ });
+    if (validate) await user.click(validate);
+    const next = screen.queryByRole('button', { name: /Question suivante|Voir le débriefing/ });
+    if (!next) break;
+    await user.click(next);
+  }
+  await waitFor(() => screen.getByText(/Débriefing ·/));
+}
+
+describe('sessions multiples et séance de groupe', () => {
+  it('conserve une session en cours après un rechargement', async () => {
+    const user = userEvent.setup();
+    const first = render(<App />);
+    await pickLevel(user);
+    await startIas3(user);
+    const choices = screen.getAllByRole('button').filter((b) => b.className.includes('choice'));
+    await user.click(choices[0]);
+    first.unmount();
+
+    render(<App />);
+    expect(screen.getByRole('button', { name: 'Reprendre' })).toBeDefined();
+    expect(screen.getByText(/1 réponse\(s\) sur/)).toBeDefined();
+  });
+
+  it('mène deux sessions de front sans que l’une écrase l’autre', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await startIas3(user);
+    await user.click(screen.getAllByRole('button', { name: /^Accueil$/ })[0]);
+    await user.click(screen.getByText('Afflux de victimes'));
+    await user.click(await screen.findByRole('button', { name: 'Lancer un scénario à questions' }));
+    await waitFor(() => screen.getByText('Engager'));
+    await user.click(screen.getAllByRole('button', { name: /^Accueil$/ })[0]);
+    expect(screen.getAllByRole('button', { name: 'Reprendre' })).toHaveLength(2);
+  });
+
+  it('séance : le formateur crée, le participant joue, le tableau classe', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+
+    // Formateur
+    await user.click(screen.getAllByRole('button', { name: /^Séance$/ })[0]);
+    await user.click(screen.getByRole('tab', { name: 'Animer' }));
+    await user.click(screen.getByRole('radio', { name: 'Urgence individuelle' }));
+    await user.click(screen.getByRole('button', { name: 'Créer la séance' }));
+    const seanceCode = document.querySelector('.sq-board__seance')!.textContent!;
+    expect(seanceCode).toMatch(/^[2-9A-Z]{3}-[2-9A-Z]{3}-[2-9A-Z]{3}$/);
+
+    // Participant (même appareil pour le test)
+    await user.click(screen.getByRole('tab', { name: 'Rejoindre' }));
+    await user.type(screen.getByLabelText('Code de séance'), seanceCode);
+    await user.type(screen.getByLabelText('Pseudo'), 'Léa');
+    await user.click(screen.getByRole('button', { name: 'Rejoindre la séance' }));
+    await waitFor(() => screen.getByText('Engager'));
+    await user.click(screen.getByText('Engager'));
+    await answerAll(user);
+    const resultCode = screen.getByTestId('result-code').textContent!;
+    expect(resultCode.length).toBeGreaterThan(20);
+
+    // Retour au tableau du formateur
+    await user.click(screen.getAllByRole('button', { name: /^Séance$/ })[0]);
+    await user.click(screen.getByRole('tab', { name: 'Animer' }));
+    await user.type(screen.getByLabelText('Codes de résultat reçus'), resultCode);
+    await user.click(screen.getByRole('button', { name: 'Ajouter au tableau' }));
+    await waitFor(() => expect(screen.getByRole('rowheader', { name: 'Léa' })).toBeDefined());
+    expect(screen.queryByText(/code\(s\) écarté/)).toBeNull();
+  });
+});
 
 describe('parcours utilisateur', () => {
   it('demande le niveau de pratique avant toute chose', () => {
@@ -188,6 +267,7 @@ describe('parcours utilisateur', () => {
     await user.click(screen.getByText('Cartes'));
     await waitFor(() => expect(screen.getByText(/Restituer, pas reconnaître/)).toBeDefined());
 
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
     await user.click(screen.getByRole('button', { name: /Commencer/ }));
     await waitFor(() => expect(screen.getByText('Retourner la carte')).toBeDefined());
 
@@ -211,12 +291,36 @@ describe('parcours utilisateur', () => {
     expect(screen.getByRole('button', { name: /Acquis/ })).toBeDefined();
   });
 
+  it('révision : un thème est à choisir, et chaque carte rappelle la situation du scénario', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Cartes'));
+    const startBtn = await screen.findByRole('button', { name: /Commencer/ });
+    // Sans thème choisi, pas de paquet : c'était le mélange par défaut qui
+    // déroutait les premiers testeurs.
+    expect((startBtn as HTMLButtonElement).disabled).toBe(true);
+    const theme = screen
+      .getAllByRole('button')
+      .find((b) => b.classList.contains('fc-theme') && !b.classList.contains('fc-theme--all'))!;
+    await user.click(theme);
+    expect(theme.getAttribute('aria-pressed')).toBe('true');
+    expect((startBtn as HTMLButtonElement).disabled).toBe(false);
+    await user.click(startBtn);
+    await waitFor(() => screen.getByText('Retourner la carte'));
+    const situation = document.querySelector('.card-flip__face--front .card__situation');
+    expect(situation?.querySelector('.card__face-title')?.textContent).toBe('Situation');
+    expect(situation?.querySelector('.card__situation-text')?.textContent?.length).toBeGreaterThan(0);
+    expect(document.querySelector('.card-flip__face--back .card__ref-id')?.textContent).toMatch(/^Réf\. (IAS3|CAT)-/);
+  });
+
   it('relance l’animation à chaque retournement', async () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
     await user.click(screen.getByText('Cartes'));
     await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
     await user.click(screen.getByRole('button', { name: /Commencer/ }));
     await waitFor(() => screen.getByText('Retourner la carte'));
 
@@ -244,6 +348,7 @@ describe('parcours utilisateur', () => {
     await pickLevel(user);
     await user.click(screen.getByText('Cartes'));
     await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
     await user.click(screen.getByRole('button', { name: /Commencer/ }));
     await waitFor(() => screen.getByText('Retourner la carte'));
 
@@ -273,8 +378,14 @@ describe('parcours utilisateur', () => {
     expect(screen.getByText(/Prise en charge ·/)).toBeDefined();
     expect(document.querySelector('.briefing__desc')!.textContent!.length).toBeGreaterThan(40);
     expect(screen.queryByRole('progressbar')).toBeNull();
+    // Jamais de briefing sans image : celle du cas, sinon celle du module,
+    // annoncée comme telle.
     const img = document.querySelector('.briefing__scene img');
-    if (img) expect(img.getAttribute('alt')).toBeTruthy();
+    expect(img).not.toBeNull();
+    expect(img!.getAttribute('alt')).toBeTruthy();
+    const note = document.querySelector('.briefing__scene .sq-photo-note')!.textContent;
+    if (document.querySelector('.briefing__scene--module')) expect(note).toMatch(/Illustration · Urgence individuelle/);
+    else expect(note).toBe('Illustration');
   });
 
   it('affiche la famille et le niveau cognitif sur la carte', async () => {
@@ -283,6 +394,7 @@ describe('parcours utilisateur', () => {
     await pickLevel(user);
     await user.click(screen.getByText('Cartes'));
     await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
     await user.click(screen.getByRole('button', { name: /Commencer/ }));
     await waitFor(() => screen.getByText('Retourner la carte'));
 
@@ -333,6 +445,7 @@ describe('parcours utilisateur', () => {
     await pickLevel(user);
     await user.click(screen.getByText('Cartes'));
     await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
     await user.click(screen.getByRole('button', { name: /Commencer/ }));
     await waitFor(() => screen.getByText('Retourner la carte'));
 
@@ -350,6 +463,7 @@ describe('parcours utilisateur', () => {
     await pickLevel(user);
     await user.click(screen.getByText('Cartes'));
     await waitFor(() => screen.getByRole('button', { name: /Commencer/ }));
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
     await user.click(screen.getByRole('button', { name: /Commencer/ }));
     await waitFor(() => screen.getByText('Retourner la carte'));
 
@@ -386,7 +500,7 @@ describe('parcours utilisateur', () => {
 
     // On quitte la question APRÈS avoir répondu, AVANT « Question suivante ».
     await user.click(screen.getAllByRole('button', { name: /^Accueil$/ })[0]);
-    await user.click(screen.getByRole('button', { name: 'Reprendre la session' }));
+    await user.click(screen.getByRole('button', { name: 'Reprendre' }));
 
     // La question s'ouvre verrouillée sur la réponse déjà donnée…
     await waitFor(() => screen.getByText(/Conduite (adaptée|à revoir)/));
@@ -405,16 +519,16 @@ describe('parcours utilisateur', () => {
     const first = render(<App />);
     await pickLevel(user, 'Secouriste');
     await user.click(screen.getByText('Cartes'));
-    await waitFor(() => screen.getByText(/carte.* pour ce filtre/));
-    const secouriste = screen.getByText(/carte.* pour ce filtre/).textContent!;
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
+    const secouriste = (await screen.findByText(/cartes? · /)).textContent!;
     first.unmount();
     localStorage.clear();
 
     render(<App />);
     await pickLevel(user, 'Professionnel');
     await user.click(screen.getByText('Cartes'));
-    await waitFor(() => screen.getByText(/carte.* pour ce filtre/));
-    const sante = screen.getByText(/carte.* pour ce filtre/).textContent!;
+    await user.click(await screen.findByRole('button', { name: /Tous les thèmes/ }));
+    const sante = (await screen.findByText(/cartes? · /)).textContent!;
 
     const n = (s: string) => parseInt(s.match(/\d+/)![0], 10);
     expect(n(sante)).toBeGreaterThan(n(secouriste));
@@ -425,7 +539,123 @@ describe('parcours utilisateur', () => {
     render(<App />);
     await pickLevel(user);
     await user.click(screen.getByText('Afflux de victimes'));
+    await user.click(await screen.findByRole('button', { name: 'Lancer un scénario à questions' }));
     await waitFor(() => expect(screen.getByText('Engager')).toBeDefined());
     expect(screen.getByText(/Victimes estimées/i)).toBeDefined();
+    expect(document.querySelector('.briefing__scene img')).not.toBeNull();
+  });
+
+  it('difficulté Expert : chronomètre, pas de moniteur d’aide, et temps écoulé compté faux', async () => {
+    localStorage.setItem('sq_difficulty', 'expert');
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      render(<App />);
+      await pickLevel(user);
+      await user.click(screen.getByText('Urgence individuelle'));
+      await waitFor(() => screen.getByText('Engager'));
+      expect(screen.getByText(/Difficulté Expert\./)).toBeDefined();
+      await user.click(screen.getByText('Engager'));
+      await waitFor(() => screen.getByRole('timer'));
+      expect(screen.queryByText('Aide facultative')).toBeNull();
+
+      await act(async () => {
+        vi.advanceTimersByTime(61_000);
+      });
+      await waitFor(() => screen.getByText('Temps écoulé'));
+      const choices = screen.getAllByRole('button').filter((b) => b.className.includes('choice'));
+      expect(choices.every((b) => (b as HTMLButtonElement).disabled)).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('débriefing d’une session courte : pas de « aucune fragilité » ni de « données insuffisantes »', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await startIas3(user);
+    await answerAll(user);
+    expect(screen.queryByText(/Aucune fragilité marquée/)).toBeNull();
+    expect(screen.queryByText(/Données insuffisantes/)).toBeNull();
+    const lede = document.querySelector('.results__lede')!.textContent!;
+    if (document.querySelector('.missed')) {
+      expect(lede).not.toMatch(/Toutes les réponses sont justes/);
+      expect(document.querySelector('.missed__ref')!.textContent).toMatch(/^Réf\. IAS3-/);
+    }
+  });
+
+  it('le choix Expert du hub pré-triage augmente le nombre de fiches sans afficher un compteur', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Afflux de victimes'));
+    await user.selectOptions(screen.getByLabelText('Difficulté du pré-triage'), 'expert');
+    expect(localStorage.getItem('sq_difficulty')).toBe('expert');
+    await user.click(screen.getByRole('button', { name: "Ouvrir l'exercice de démonstration" }));
+    expect(await screen.findByText(/Pré-triage · MCI-001 · Expert/)).toBeDefined();
+    await user.click(screen.getByRole('button', { name: 'Commencer' }));
+    const actual = screen.getAllByText('À classer').length;
+    expect(actual).toBeGreaterThanOrEqual(9);
+    expect(actual).toBeLessThanOrEqual(12);
+    expect(screen.queryByRole('progressbar')).toBeNull();
+    expect(screen.queryByText(/victimes validées/i)).toBeNull();
+  });
+
+  it('hub catastrophe : pré-triage jouable, activités futures affichées comme indisponibles', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByText('Afflux de victimes'));
+    expect(await screen.findAllByText('Pas encore disponible')).toHaveLength(3);
+    await user.click(screen.getByRole('button', { name: "Ouvrir l'exercice de démonstration" }));
+    await user.click(await screen.findByRole('button', { name: 'Commencer' }));
+    expect(screen.getAllByText(/non relus par un instructeur/).length).toBeGreaterThan(0);
+
+    // Aucun classement n'est inscrit avant le bouton de confirmation.
+    expect(screen.getAllByText('À classer')).toHaveLength(3);
+    const final = screen.getByRole('button', { name: 'Valider mes choix' }) as HTMLButtonElement;
+    expect(final.disabled).toBe(true);
+    await user.click(screen.getByRole('button', { name: /V-02/ }));
+    expect(screen.getAllByText('Non examiné')).toHaveLength(6);
+    await user.click(screen.getByText('Rappel XABCDE (optionnel)'));
+    const reminder = screen.getByRole('complementary', { name: 'Rappel XABCDE' });
+    expect(reminder.textContent).toContain('Hémorragies massives');
+    expect(reminder.textContent).toContain('Exposition et environnement');
+    expect(document.querySelector('.body3d')).toBeNull();
+    expect(screen.queryByText(/34 par minute/)).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Observer la respiration' }));
+    expect(screen.getAllByText(/34 par minute/).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole('button', { name: /^ROUGE/ }));
+    expect(screen.getAllByText('À classer')).toHaveLength(3);
+    expect(screen.getByText('Choix en attente : ROUGE')).toBeDefined();
+    await user.click(screen.getByRole('button', { name: '3. Valider la catégorie' }));
+    expect(screen.getAllByText('À classer')).toHaveLength(2);
+    expect(final.disabled).toBe(true);
+
+    await user.click(screen.getByRole('button', { name: /V-01/ }));
+    await user.click(screen.getByRole('button', { name: 'Chercher le pouls radial' }));
+    await user.click(screen.getByRole('button', { name: /^JAUNE/ }));
+    await user.click(screen.getByRole('button', { name: '3. Valider la catégorie' }));
+    await user.click(screen.getByRole('button', { name: /V-03/ }));
+    await user.click(screen.getByRole('button', { name: 'Demander de marcher' }));
+    await user.click(screen.getByRole('button', { name: /^VERT/ }));
+    await user.click(screen.getByRole('button', { name: '3. Valider la catégorie' }));
+    expect(final.disabled).toBe(false);
+    // Modifier une catégorie rouvre une décision en attente, sans modifier
+    // le classement enregistré jusqu'à la confirmation.
+    await user.click(screen.getByRole('button', { name: /V-02/ }));
+    await user.click(screen.getByRole('button', { name: /^JAUNE/ }));
+    expect(final.disabled).toBe(true);
+    await user.click(screen.getByRole('button', { name: /^ROUGE/ }));
+    await user.click(screen.getByRole('button', { name: '3. Valider la catégorie' }));
+    expect(final.disabled).toBe(false);
+    await user.click(final);
+    expect(await screen.findByText('Toutes les victimes sont classées conformément au référentiel.')).toBeDefined();
+    expect(screen.queryByText('Erreurs critiques')).toBeNull();
+    expect(document.querySelector('.incident__counts')!.textContent).toMatch(/3 sur 3/);
+    expect(screen.getByText(/Décision 8 sur 8/)).toBeDefined();
+    await user.click(screen.getByRole('button', { name: 'Pas précédent' }));
+    expect(screen.getByText(/Décision 7 sur 8/)).toBeDefined();
   });
 });

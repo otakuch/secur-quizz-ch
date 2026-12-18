@@ -1,4 +1,5 @@
 import type { Case, Level, Mode, Question } from '../content/schema';
+import { shuffle, type Rng } from './rng';
 
 /**
  * MODE RÉVISION — cartes
@@ -17,6 +18,15 @@ export interface Flashcard {
   id: string;
   caseId: string;
   caseTitle: string;
+  /**
+   * La situation du scénario, rappelée au recto.
+   *
+   * Sortie de son scénario, une question perdait tout son sens (« Face à ces
+   * trois situations, dans quel ordre intervenez-vous ? » sans les trois
+   * situations) : premier retour des testeurs. Pour un afflux de victimes,
+   * c'est l'événement lui-même, plus court que la description complète.
+   */
+  situation: string | null;
   mode: Mode;
   prompt: string;
   /** Conduite attendue : les propositions correctes, restituées telles quelles. */
@@ -55,6 +65,7 @@ export function buildDeck(cases: readonly Case[], filters: DeckFilters): Flashca
         id: q.id,
         caseId: kase.id,
         caseTitle: kase.title,
+        situation: situationOf(kase),
         mode: kase.mode,
         prompt: q.text,
         answer: correct.map((c) => c.text),
@@ -67,6 +78,27 @@ export function buildDeck(cases: readonly Case[], filters: DeckFilters): Flashca
   }
 
   return cards;
+}
+
+export function situationOf(kase: Case): string | null {
+  const b = kase.briefing;
+  const text = b.kind === 'incident' ? b.incident || b.description : b.description;
+  return text.trim() || null;
+}
+
+/**
+ * Ordre du paquet : les scénarios sont mélangés, mais les questions d'un même
+ * scénario restent dans leur ordre. Deux cartes qui se suivent partagent
+ * ainsi le plus souvent la même situation, comme dans le déroulé réel.
+ */
+export function deckOrder(cards: readonly Flashcard[], rng: Rng): string[] {
+  const groups = new Map<string, string[]>();
+  for (const c of cards) {
+    const g = groups.get(c.caseId);
+    if (g) g.push(c.id);
+    else groups.set(c.caseId, [c.id]);
+  }
+  return shuffle([...groups.keys()], rng).flatMap((k) => groups.get(k)!);
 }
 
 /* ── Progression ──────────────────────────────────────────────────── */
