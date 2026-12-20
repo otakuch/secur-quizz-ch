@@ -5,12 +5,13 @@ import { Icon } from './Icon';
 import { FEATURES } from '../config/features';
 
 /** Rubriques de navigation. N'existent ici que les écrans réellement livrés. */
-export type Section = 'account' | 'presentation' | 'home' | 'training' | 'flashcards' | 'seance' | 'practice' | 'level';
+export type Section = 'account' | 'presentation' | 'home' | 'training' | 'flashcards' | 'referentiels' | 'seance' | 'practice' | 'level';
 
 const NAV: { id: Section; label: string; short: string; icon: IconName }[] = [
   { id: 'home', label: 'Accueil', short: 'Accueil', icon: 'home' },
   { id: 'training', label: 'Entraînement', short: 'Scénarios', icon: 'intervention' },
   { id: 'flashcards', label: 'Révision', short: 'Révision', icon: 'flashcards' },
+  { id: 'referentiels', label: 'Référentiels', short: 'Référentiels', icon: 'debrief' },
   { id: 'seance', label: 'Séance', short: 'Séance', icon: 'groups' },
   { id: 'practice', label: 'Exercices', short: 'Exercices', icon: 'practice' },
 ].filter((item) => item.id !== 'practice' || FEATURES.practice) as {
@@ -124,6 +125,7 @@ export function AppShell({
                 onClick={() => onNavigate('level')}
                 aria-current={current === 'level' ? 'page' : undefined}
                 title="Changer de cadre d'intervention"
+                aria-label="Changer de cadre d'intervention"
               >
                 <Icon name="profile" size={18} />
                 <span className="sq-level-chip__text">{LEVEL_SHORT[level]}</span>
@@ -172,7 +174,7 @@ export function AppShell({
 
       {navigable && (
         <nav className="sq-mobilenav" aria-label="Navigation principale (mobile)">
-          {[...NAV, { id: 'level' as Section, label: 'Cadre', short: 'Cadre', icon: 'profile' as IconName }].map(
+          {NAV.map(
             (item) => (
               <button
                 key={item.id}

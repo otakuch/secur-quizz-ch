@@ -43,6 +43,7 @@ import { CatastropheHub, IncidentExercise } from './routes/Incident';
 import { Scope } from './components/Scope';
 import { Flashcards } from './routes/Flashcards';
 import { Presentation } from './routes/Presentation';
+import { Referentiels } from './routes/Referentiels';
 import { AccountPage } from './routes/Account';
 import { accountStorage, useAccount } from './engine/account';
 import { markDeleted, useAccountSync } from './engine/accountSync';
@@ -78,7 +79,8 @@ type Screen =
   | 'seance'
   | 'catahub'
   | 'incident'
-  | 'flashcards';
+  | 'flashcards'
+  | 'referentiels';
 
 /** Rubrique de navigation active pour chaque écran. */
 const SECTION_OF: Record<Screen, Section> = {
@@ -95,6 +97,7 @@ const SECTION_OF: Record<Screen, Section> = {
   incident: 'training',
   seance: 'seance',
   flashcards: 'flashcards',
+  referentiels: 'referentiels',
 };
 
 const LEVEL_LABEL: Record<Level, string> = {
@@ -366,6 +369,7 @@ function Home({
   onChangeLevel,
   onPresentation,
   onRevise,
+  onReferences,
   onPractice,
   onTraining,
 }: {
@@ -377,6 +381,7 @@ function Home({
   onChangeLevel: () => void;
   onPresentation: () => void;
   onRevise: () => void;
+  onReferences: () => void;
   onPractice: (exercise?: ExerciseId) => void;
   onTraining: () => void;
   onCatastrophe: () => void;
@@ -496,6 +501,12 @@ function Home({
               <button className="sq-quick__item" onClick={onRevise}>
                 <Icon name="review" size={20} />
                 Réviser les cartes
+              </button>
+            </li>
+            <li>
+              <button className="sq-quick__item" onClick={onReferences}>
+                <Icon name="debrief" size={20} />
+                Consulter les référentiels
               </button>
             </li>
             {FEATURES.practice && (
@@ -1527,6 +1538,7 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
             setReviseDomain(null);
             setScreen('flashcards');
           }}
+          onReferences={() => setScreen('referentiels')}
           onPractice={(id) => {
             setPracticeTarget(id ?? null);
             setScreen('practice');
@@ -1593,6 +1605,9 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
       )}
       {screen === 'flashcards' && level && (
         <Flashcards level={level} initialDomain={reviseDomain} onExit={() => setScreen('home')} />
+      )}
+      {screen === 'referentiels' && level && (
+        <Referentiels onRevise={(domain) => { setReviseDomain(domain); setScreen('flashcards'); }} />
       )}
       {screen === 'briefing' && kase && (
         <Briefing kase={kase} difficulty={state?.difficulty ?? 'decouverte'} onGo={() => setScreen('quiz')} />

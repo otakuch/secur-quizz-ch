@@ -217,7 +217,8 @@ h3 {
   inset: auto 0 0 0;
   z-index: 40;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
   background: var(--sq-surface);
   border-top: 1px solid var(--sq-border);
@@ -231,7 +232,8 @@ h3 {
   gap: 2px;
   min-height: 56px;
   border-radius: var(--sq-radius-md);
-  font-size: 0.72rem;
+  min-width: 0;
+  font-size: clamp(0.65rem, 2.2vw, 0.72rem);
   font-weight: 550;
   color: var(--sq-text-secondary);
 }
@@ -252,7 +254,7 @@ h3 {
     display: none;
   }
 }
-@media (max-width: 899px) {
+@media (max-width: 1199px) {
   .sq-level-chip__text {
     display: none;
   }
@@ -261,10 +263,9 @@ h3 {
     padding: 0;
   }
 }
-/* Capsules en barre supérieure dès 900 px. En dessous — tablette portrait
-   comprise — la barre inférieure garde des cibles tactiles larges : les
-   quatre capsules et les outils ne tiennent pas à 768 px sans déborder. */
-@media (min-width: 900px) {
+/* Cinq rubriques et les outils tiennent sur desktop. La tablette garde
+   une barre tactile à cinq cibles ; le cadre reste accessible en haut. */
+@media (min-width: 1200px) {
   .sq-nav {
     display: flex;
   }
@@ -275,7 +276,7 @@ h3 {
     padding-bottom: 32px;
   }
 }
-@media (min-width: 900px) and (max-width: 1099px) {
+@media (min-width: 1200px) and (max-width: 1399px) {
   .sq-level-chip__text,
   .sq-brand__tag {
     display: none;
@@ -285,8 +286,10 @@ h3 {
     padding: 0;
   }
   .sq-nav__pill {
-    padding: 0 12px;
+    padding: 0 10px;
+    gap: 6px;
   }
+  .sq-status--offline { padding: 6px; font-size: 0; }
 }
 
 /* ── Pages ─────────────────────────────────────────────────────── */

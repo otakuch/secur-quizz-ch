@@ -692,3 +692,39 @@ describe('parcours utilisateur', () => {
     expect(screen.getByText(/Décision 7 sur 8/)).toBeDefined();
   });
 });
+
+describe('bibliothèque de référentiels', () => {
+  it('ouvre le nouvel onglet depuis la navigation et filtre sans tenir compte des accents', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getAllByRole('button', { name: /^Référentiels$/ })[0]);
+    expect(screen.getByRole('heading', { name: 'Référentiels' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'XABCDE · Bilan primaire' })).toBeDefined();
+    await user.click(screen.getByRole('button', { name: 'Catastrophe', exact: true }));
+    expect(screen.queryByRole('heading', { name: 'XABCDE · Bilan primaire' })).toBeNull();
+    await user.type(screen.getByLabelText('Rechercher un référentiel'), 'brulures');
+    expect(screen.getByRole('heading', { name: 'Brûlures · Protocole local' })).toBeDefined();
+    expect(screen.getAllByText('Protocole local à compléter')).toHaveLength(1);
+    expect(screen.queryByRole('link', { name: /Ouvrir la source/ })).toBeNull();
+    await user.clear(screen.getByLabelText('Rechercher un référentiel'));
+    await user.type(screen.getByLabelText('Rechercher un référentiel'), 'introuvable');
+    expect(screen.getByRole('heading', { name: 'Aucun référentiel trouvé' })).toBeDefined();
+    await user.click(screen.getByRole('button', { name: 'Effacer les filtres' }));
+    expect(screen.getByRole('heading', { name: 'XABCDE · Bilan primaire' })).toBeDefined();
+    expect(screen.getByRole('link', { name: /Ouvrir la source : Règlement First Aid IAS niveau 3/ }).getAttribute('href')).toContain('https://www.144.ch/');
+  });
+
+  it('la navigation vers les référentiels ne détruit pas la session en cours', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await startIas3(user);
+    await user.click(screen.getAllByRole('button', { name: /^Référentiels$/ })[0]);
+    expect(screen.getByRole('heading', { name: 'Référentiels' })).toBeDefined();
+    await user.click(screen.getAllByRole('button', { name: /^Accueil$/ })[0]);
+    expect(screen.getByRole('button', { name: 'Reprendre' })).toBeDefined();
+    await user.click(screen.getByRole('button', { name: 'Reprendre' }));
+    await waitFor(() => screen.getByText('Engager'));
+  });
+});

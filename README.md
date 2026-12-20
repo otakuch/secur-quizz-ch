@@ -12,6 +12,7 @@ Simulateur d'entraînement pour secouristes **IAS 3** et intervenants en **méde
 - **Mode Catastrophe** — gestion de scène (METHANE), triage (START), poste médical avancé (PMA), TRACER.
 - **Scope multiparamétrique** — relevé simulé des constantes (FC, SpO₂, TA, FR, GCS, tracé ECG).
 - **Débriefing par domaine** — analyse de la maîtrise par protocole, pas par mots-clés.
+- **Référentiels** — bibliothèque recherchable par thème (IAS 3, SRC, XABCDE, 144, KATAMED, METHANE, START, PMA et TRACER), liens vers les publications officielles et accès à la révision. Fiches embarquées, documents externes accessibles en ligne. Les projets et protocoles locaux non fournis sont identifiés comme tels.
 - **Sessions reproductibles** — un code à 7 caractères rejoue exactement le même tirage, pour un débriefing collectif.
 - **Hors-ligne** — installable en PWA, fonctionne sans réseau (tunnels, montagne, sous-sols).
 
