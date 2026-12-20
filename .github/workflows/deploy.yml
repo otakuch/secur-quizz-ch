@@ -57,7 +57,7 @@ jobs:
           for attempt in {1..12}; do
             if curl -fsSL --max-time 12 "${base}?release=${GITHUB_SHA}" -o /tmp/secur-quiz-live.html; then
               bundle="$(grep -oE 'src="(\./)?assets/[^"]+\.js"' /tmp/secur-quiz-live.html | head -n 1 | cut -d '"' -f 2 || true)"
-              if [[ -n "$bundle" ]] && curl -fsSL --max-time 15 "${base}${bundle#./}" -o /tmp/secur-quiz-live.js && grep -q 'S’entraîner avant' /tmp/secur-quiz-live.js; then
+              if [[ -n "$bundle" ]] && curl -fsSL --max-time 15 "${base}${bundle#./}" -o /tmp/secur-quiz-live.js && grep -q 'sq-intro-hero__copy' /tmp/secur-quiz-live.js; then
                 echo "Page de présentation et bundle compilé accessibles : ${base}"
                 exit 0
               fi
