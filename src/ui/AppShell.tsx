@@ -5,7 +5,7 @@ import { Icon } from './Icon';
 import { FEATURES } from '../config/features';
 
 /** Rubriques de navigation. N'existent ici que les écrans réellement livrés. */
-export type Section = 'presentation' | 'home' | 'training' | 'flashcards' | 'seance' | 'practice' | 'level';
+export type Section = 'account' | 'presentation' | 'home' | 'training' | 'flashcards' | 'seance' | 'practice' | 'level';
 
 const NAV: { id: Section; label: string; short: string; icon: IconName }[] = [
   { id: 'home', label: 'Accueil', short: 'Accueil', icon: 'home' },
@@ -69,6 +69,7 @@ export function AppShell({
   current,
   level,
   theme,
+  signedIn = false,
   onNavigate,
   onTheme,
   children,
@@ -76,6 +77,7 @@ export function AppShell({
   current: Section | null;
   level: Level | null;
   theme: string;
+  signedIn?: boolean;
   onNavigate: (section: Section) => void;
   onTheme: () => void;
   children: ReactNode;
@@ -127,6 +129,17 @@ export function AppShell({
                 <span className="sq-level-chip__text">{LEVEL_SHORT[level]}</span>
               </button>
             )}
+            <button
+              className="sq-level-chip sq-account-btn"
+              aria-label={signedIn ? 'Mon compte' : 'Connexion'}
+              aria-current={current === 'account' ? 'page' : undefined}
+              data-signed-in={signedIn}
+              onClick={() => onNavigate('account')}
+              title={signedIn ? 'Mon compte' : 'Connexion'}
+            >
+              <Icon name="lock" size={18} />
+              <span className="sq-account-btn__label">{signedIn ? 'Mon compte' : 'Connexion'}</span>
+            </button>
             <button
               className="sq-icon-btn"
               onClick={onTheme}

@@ -27,17 +27,20 @@
   {
     "path": "assets/secur-quiz/brand/logo-dark.svg",
     "bytes": 656,
-    "sha256": "c234c4ab40b46605f28153143a938575559f8cd23bce1ff142b61de3fff5e71e"
+    "sha256": "d8a7797bbc8324aa627f64284c68b60b3caa263c7871331190c962032d71b5c5",
+    "modified": "Palette clinique bleue, logo et icônes de l'application recolorés."
   },
   {
     "path": "assets/secur-quiz/brand/logo-light.svg",
     "bytes": 656,
-    "sha256": "34dcdef8c9ac79fc2ff429bf09ed15e4761f98c8eeeddffe6f65b7d76b540861"
+    "sha256": "42d6a989b1e55c44912008d102481fd04e7ba52b97e384044d5e04ef9b59e8cd",
+    "modified": "Palette clinique bleue, logo et icônes de l'application recolorés."
   },
   {
     "path": "assets/secur-quiz/brand/mark.svg",
     "bytes": 348,
-    "sha256": "da4dfac39604c3313e4136dca661336edeee94a67587b24222f523a32db2617e"
+    "sha256": "2f85ea7ffa43c278c480ee05e0aeed7c92dabee3ef3aee77c43bf2876147a770",
+    "modified": "Palette clinique bleue, logo et icônes de l'application recolorés."
   },
   {
     "path": "assets/secur-quiz/flashcards/frame-back.svg",
@@ -266,27 +269,32 @@
   {
     "path": "assets/secur-quiz/pwa/favicon.svg",
     "bytes": 348,
-    "sha256": "da4dfac39604c3313e4136dca661336edeee94a67587b24222f523a32db2617e"
+    "sha256": "2f85ea7ffa43c278c480ee05e0aeed7c92dabee3ef3aee77c43bf2876147a770",
+    "modified": "Palette clinique bleue, logo et icônes de l'application recolorés."
   },
   {
     "path": "assets/secur-quiz/pwa/icon-192-maskable.png",
-    "bytes": 1906,
-    "sha256": "28d495eead8bfdf7fe537063053099b4c847f16d0351aa1dfcd68689cebd5121"
+    "bytes": 3871,
+    "sha256": "1381897eeddea519193e534b926648e31f07e66084d9569cd53c8f2a64e9d938",
+    "modified": "Palette clinique bleue, logo et icônes de l'application recolorés."
   },
   {
     "path": "assets/secur-quiz/pwa/icon-192.png",
-    "bytes": 2261,
-    "sha256": "04fa973a275305a2c2b2d5196749c870eec4214b544451e034e9d0d442a2647b"
+    "bytes": 7973,
+    "sha256": "853edbfc0eef1919d11dbfc76497513f18d22300f408ca39c8a74edf5bfca28c",
+    "modified": "Palette clinique bleue, logo et icônes de l'application recolorés."
   },
   {
     "path": "assets/secur-quiz/pwa/icon-512-maskable.png",
-    "bytes": 5024,
-    "sha256": "2b3262626a2286db42de7e716a1d112240f8cbd371ced72549eb859db3c5984b"
+    "bytes": 10054,
+    "sha256": "8ee6203618e11c15044f4ee1a103cf3f42e274ec2b35018bfacb64fd6f64bc3a",
+    "modified": "Palette clinique bleue, logo et icônes de l'application recolorés."
   },
   {
     "path": "assets/secur-quiz/pwa/icon-512.png",
-    "bytes": 6319,
-    "sha256": "9e52d3daa6f38a94abc428b04ebd02f9b8f756c375fe6b0cb9a475ab7de907e9"
+    "bytes": 21335,
+    "sha256": "9ec1b0407cf95717192a90c2ba21d91d888f390a44be9ec33a909b2cf80cef36",
+    "modified": "Palette clinique bleue, logo et icônes de l'application recolorés."
   },
   {
     "path": "assets/secur-quiz/ui/topography.svg",

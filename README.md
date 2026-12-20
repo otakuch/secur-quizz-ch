@@ -15,6 +15,12 @@ Simulateur d'entraînement pour secouristes **IAS 3** et intervenants en **méde
 - **Sessions reproductibles** — un code à 7 caractères rejoue exactement le même tirage, pour un débriefing collectif.
 - **Hors-ligne** — installable en PWA, fonctionne sans réseau (tunnels, montagne, sous-sols).
 
+## Comptes et synchronisation
+
+Le mode invité conserve les sessions locales existantes. La connexion à un compte Supabase ouvre un espace séparé : les sessions individuelles sont synchronisées entre appareils, tandis que le cadre de pratique, la difficulté et le tableau du formateur restent locaux et isolés par compte. Aucun compte n'est simulé si Supabase n'est pas configuré.
+
+Voir [configuration et sécurité des comptes](docs/ACCOUNTS.md).
+
 ## 🎚 Niveaux de pratique
 
 Au premier lancement, une page de présentation explique les modules et permet de choisir son cadre d'intervention. Les visites suivantes ouvrent le tableau de bord ; le bouton « Présentation » permet de revenir à l'introduction. Le cadre d'intervention n'est pas un réglage de difficulté :

@@ -124,6 +124,16 @@ describe('sessions multiples et séance de groupe', () => {
 });
 
 describe('parcours utilisateur', () => {
+  it('présente un accès compte sans simuler une connexion lorsque le serveur est absent', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Connexion' }));
+    expect(screen.getByRole('heading', { name: 'Votre compte SECUR-QUIZ' })).toBeDefined();
+    expect(screen.getByText(/service de connexion n'est pas encore configuré/)).toBeDefined();
+    expect(screen.queryByLabelText('Mot de passe')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Continuer en invité' }));
+    expect(screen.getByRole('heading', { name: /S’entraîner avant.*d’intervenir/ })).toBeDefined();
+  });
   it('présente les modules puis demande le cadre de pratique au premier lancement', async () => {
     const user = userEvent.setup();
     render(<App />);

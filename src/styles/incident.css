@@ -378,7 +378,7 @@
 .observations em { font-style: normal; font-weight: 600; }
 
 
-/* Référence clinique : barre pétrole et trois colonnes. */
+/* Référence clinique : barre bleue et trois colonnes. */
 .incident-workhead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
 .incident-workhead h2{font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:750;line-height:1.15}
 .incident-tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -414,7 +414,7 @@
 .incident-side-nav button{display:flex;align-items:center;gap:10px;padding:9px 10px;min-height:44px;text-align:left;border-radius:9px;color:inherit;font-weight:600;font-size:.9rem}
 .incident-side-nav button[aria-current]{background:var(--sq-nav-active);color:white}
 .incident-side-nav button:disabled{opacity:.6;cursor:not-allowed}
-.incident-side-nav button b{margin-left:auto;background:#fff;color:#104b55;border-radius:999px;min-width:24px;padding:2px 6px;text-align:center;font-size:.78rem}
+.incident-side-nav button b{margin-left:auto;background:#fff;color:var(--sq-nav);border-radius:999px;min-width:24px;padding:2px 6px;text-align:center;font-size:.78rem}
 .incident-side-nav small{margin-left:auto;font-size:.68rem;font-weight:400}
 .incident__code{font-size:1.5rem;font-weight:750}
 .incident__sidebar-note{font-size:.8rem;margin-top:6px}

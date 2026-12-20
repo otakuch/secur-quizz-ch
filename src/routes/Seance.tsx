@@ -14,6 +14,7 @@ import {
   type Seance as SeanceParams,
 } from '../engine/seance';
 import { Icon } from '../ui/Icon';
+import { accountStorage, type AccountStorage } from '../engine/account';
 
 /**
  * SÉANCE DE GROUPE
@@ -38,9 +39,9 @@ interface StoredSeance {
 
 const SEANCES_KEY = 'sq_seances_v1';
 
-function loadSeances(): StoredSeance[] {
+function loadSeances(storage: AccountStorage): StoredSeance[] {
   try {
-    const raw = localStorage.getItem(SEANCES_KEY);
+    const raw = storage.getItem(SEANCES_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed)
       ? parsed.filter((s): s is StoredSeance => !!s && typeof s.code === 'string' && Array.isArray(s.results))
@@ -50,9 +51,9 @@ function loadSeances(): StoredSeance[] {
   }
 }
 
-function saveSeances(seances: StoredSeance[]) {
+function saveSeances(seances: StoredSeance[], storage: AccountStorage) {
   try {
-    localStorage.setItem(SEANCES_KEY, JSON.stringify(seances));
+    storage.setItem(SEANCES_KEY, JSON.stringify(seances));
   } catch {
     /* stockage indisponible : la séance vit en mémoire */
   }
@@ -63,8 +64,10 @@ const minutes = (sec: number) => `${Math.floor(sec / 60)} min ${String(sec % 60)
 export function Seance({
   level,
   onJoin,
+  storage = accountStorage(),
 }: {
   level: Level;
+  storage?: AccountStorage;
   onJoin: (seance: SeanceParams, code: string, pseudo: string) => void;
 }) {
   const [tab, setTab] = useState<'join' | 'host'>('join');
@@ -77,7 +80,7 @@ export function Seance({
         <h1 className="sq-pagehead__title">Même tirage, résultats comparés</h1>
         <p className="sq-pagehead__lede">
           Tous les participants jouent exactement le même scénario. Chacun obtient un code de
-          résultat que le formateur rassemble dans un tableau. Rien ne passe par un serveur.
+          résultat que le formateur rassemble dans un tableau local. Le tableau du formateur ne passe pas par un serveur.
         </p>
       </header>
 
@@ -90,7 +93,7 @@ export function Seance({
         </button>
       </div>
 
-      {tab === 'join' ? <Join onJoin={onJoin} /> : <Host level={level} />}
+      {tab === 'join' ? <Join onJoin={onJoin} /> : <Host level={level} storage={storage} />}
     </main>
   );
 }
@@ -172,15 +175,15 @@ function Join({ onJoin }: { onJoin: (seance: SeanceParams, code: string, pseudo:
 
 /* ── Formateur ───────────────────────────────────────────────────── */
 
-function Host({ level }: { level: Level }) {
-  const [seances, setSeances] = useState<StoredSeance[]>(() => loadSeances());
-  const [current, setCurrent] = useState<string | null>(() => loadSeances()[0]?.code ?? null);
+function Host({ level, storage }: { level: Level; storage: AccountStorage }) {
+  const [seances, setSeances] = useState<StoredSeance[]>(() => loadSeances(storage));
+  const [current, setCurrent] = useState<string | null>(() => loadSeances(storage)[0]?.code ?? null);
   const [label, setLabel] = useState('');
   const [mode, setMode] = useState<Mode>('catastrophe');
   const [seanceLevel, setSeanceLevel] = useState<Level>(level);
   const [difficulty, setDifficulty] = useState<Difficulty>('decouverte');
 
-  useEffect(() => saveSeances(seances), [seances]);
+  useEffect(() => saveSeances(seances, storage), [seances, storage]);
 
   function create() {
     const code = encodeSeance({

@@ -170,11 +170,11 @@
   border-radius: 10px;
   /* L'accent de famille colore le fond ; l'icône reste graphite :
      elle ne dépend pas d'un contraste avec chaque couleur de famille. */
-  background: color-mix(in srgb, var(--family, #62676b) 16%, #fcfcfa);
+  background: color-mix(in srgb, var(--family, #62676b) 16%, #ffffff);
   color: var(--card-ink);
 }
 .card[data-face='back'] .card__family-icon {
-  background: color-mix(in srgb, #287a58 16%, #fcfcfa);
+  background: color-mix(in srgb, #287a58 16%, #ffffff);
 }
 .card__family-text {
   display: flex;
@@ -209,7 +209,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   padding: 2px 8px;
-  border: 1px solid #85837f;
+  border: 1px solid #788b9f;
   border-radius: var(--sq-radius-pill);
   color: var(--card-ink);
 }
@@ -257,13 +257,13 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
-  background: #d8d6d1;
-  border: 1px solid #d8d6d1;
+  background: #dce5ef;
+  border: 1px solid #dce5ef;
   border-radius: 10px;
   overflow: hidden;
 }
 .card__vitals > div {
-  background: #fcfcfa;
+  background: #ffffff;
   padding: 6px 8px;
 }
 .card__vitals dt {
@@ -300,7 +300,7 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   padding: 3px 8px;
-  border: 1px dashed #85837f;
+  border: 1px dashed #788b9f;
   border-radius: 6px;
   color: var(--card-ink-soft);
 }
@@ -330,20 +330,20 @@
 }
 .card__cta,
 .card__grade--known {
-  background: #b9402d; /* blanc sur corail foncé : 5,5:1 */
+  background: var(--sq-primary-action); /* action principale */
   color: #fff;
 }
 .card__cta:hover:not(:disabled),
 .card__grade--known:hover:not(:disabled) {
-  background: #a3361f;
+  background: #1f469f;
 }
 .card__grade--again {
   background: transparent;
   color: var(--card-ink);
-  border: 1px solid #85837f;
+  border: 1px solid #788b9f;
 }
 .card__grade--again:hover:not(:disabled) {
-  background: #efeeeb;
+  background: #eef3f8;
 }
 .card__cta:focus-visible,
 .card__grade:focus-visible {
@@ -548,7 +548,7 @@
 }
 .fc-howto li::marker {
   font-family: var(--font-mono);
-  color: var(--sq-primary-action);
+  color: var(--sq-primary-text);
 }
 .fc-themes {
   margin-top: var(--sq-space-5);

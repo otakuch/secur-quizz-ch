@@ -8,7 +8,7 @@ import features from './src/config/features.json';
 const singleFile = process.env.SINGLEFILE === '1';
 
 /** Version du cache hors ligne : à incrémenter à chaque changement d'assets. */
-const CACHE_VERSION = 'secur-quiz-v4.3';
+const CACHE_VERSION = 'secur-quiz-v4.4';
 
 export default defineConfig({
   // Base relative : le même build fonctionne à la racine d'un domaine et
@@ -78,8 +78,8 @@ export default defineConfig({
               start_url: './',
               scope: './',
               display: 'standalone',
-              background_color: '#EFEEEB',
-              theme_color: '#B9402D',
+              background_color: '#EEF3F8',
+              theme_color: '#285CCC',
               icons: [
                 {
                   src: 'assets/secur-quiz/pwa/icon-192.png',

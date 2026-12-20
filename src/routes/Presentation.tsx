@@ -39,7 +39,7 @@ export function Presentation({ hasLevel, onEnter }: { hasLevel: boolean; onEnter
               {hasLevel ? 'Accéder au tableau de bord' : "Commencer l'entraînement"}
               <span aria-hidden="true">→</span>
             </button>
-            <p className="sq-intro-hero__note">À votre rythme, sans création de compte.</p>
+            <p className="sq-intro-hero__note">À votre rythme, en invité ou avec un compte.</p>
           </div>
         </div>
         <Photo name="alpin" sizes="(min-width: 860px) 48vw, 100vw" eager
@@ -69,7 +69,7 @@ export function Presentation({ hasLevel, onEnter }: { hasLevel: boolean; onEnter
         <ul className="sq-intro-benefits">
           <li><Icon name="groups" size={22} /><span><strong>Séances de groupe</strong><br />Un code commun pour s'entraîner ensemble.</span></li>
           <li><Icon name="offline" size={22} /><span><strong>Disponible hors ligne</strong><br />Après une installation complète sur l'appareil.</span></li>
-          <li><Icon name="lock" size={22} /><span><strong>Sessions locales</strong><br />Votre historique reste sur votre appareil.</span></li>
+          <li><Icon name="lock" size={22} /><span><strong>Historique personnel</strong><br />Local en invité, synchronisable avec un compte.</span></li>
         </ul>
       </section>
 

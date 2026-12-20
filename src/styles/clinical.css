@@ -3,13 +3,13 @@
    ───────────────────────────────────────────────────────────────
    Chargée après app.css : elle habille les écrans existants dans la
    direction du pack graphique (fond minéral, panneaux blancs arrondis,
-   capsules, corail d'action, graphite) et définit les nouveaux
+   capsules, bleu d'action, graphite) et définit les nouveaux
    composants (coquille, tableau de bord, atelier, entraînement).
 
    Règles de couleur, mesurées (tests/contrast.test.ts) :
      · texte blanc uniquement sur --sq-primary-action (5,5:1) ;
-     · le corail clair --sq-primary porte du texte graphite (4,7:1) ;
-     · le bleu clair --sq-secondary est décoratif, le texte bleu est
+     · le bleu clair --sq-primary porte du texte graphite ;
+     · le turquoise --sq-secondary est décoratif, le texte bleu est
        --sq-secondary-action (6,0:1) ;
      · contours de champs en --sq-border-strong (≥ 3:1).
 ═══════════════════════════════════════════════════════════════ */
@@ -147,7 +147,7 @@ h3 {
 .sq-nav__pill:hover {
   background: var(--sq-surface-alt);
 }
-/* Onglet actif : corail, texte graphite (4,7:1). Le blanc tomberait à 3,0:1. */
+/* Onglet actif : bleu doux, texte contrasté. */
 .sq-nav__pill[aria-current='page'] {
   background: var(--sq-primary);
   color: #292c30;
@@ -240,7 +240,7 @@ h3 {
   background: var(--sq-primary-soft);
 }
 .sq-mobilenav__item[aria-current='page'] .sq-icon {
-  color: var(--sq-primary-action);
+  color: var(--sq-primary-text);
 }
 
 .sq-app[data-nav='off'] .sq-content {
@@ -550,7 +550,7 @@ h3 {
   height: 44px;
   border-radius: var(--sq-radius-md);
   background: var(--sq-primary-soft);
-  color: var(--sq-primary-action);
+  color: var(--sq-primary-text);
 }
 .sq-module__body {
   display: flex;
@@ -588,7 +588,7 @@ h3 {
 }
 .sq-module:hover .sq-module__go {
   transform: translateX(3px);
-  color: var(--sq-primary-action);
+  color: var(--sq-primary-text);
 }
 
 /* ── Tableau de bord ──────────────────────────────────────────── */
@@ -1055,7 +1055,7 @@ h3 {
 }
 .tag--phase {
   border-color: var(--sq-primary-action);
-  color: var(--sq-primary-action);
+  color: var(--sq-primary-text);
 }
 /* Le jaune ne porte pas de texte (2,1:1) : aplat jaune, texte graphite. */
 .tag--pma {
@@ -1128,7 +1128,7 @@ h3 {
 .assess-notice {
   border-radius: var(--sq-radius-md);
   border: 1px dashed var(--sq-primary-action);
-  color: var(--sq-primary-action);
+  color: var(--sq-primary-text);
   background: var(--sq-primary-soft);
 }
 
@@ -1687,3 +1687,9 @@ h3 {
     transition: none;
   }
 }
+
+/* Le bleu d'action reste foncé pour porter du blanc ; les libellés de liens en thème sombre utilisent une teinte claire. */
+[data-theme='dark'] .sq-mobilenav__item[aria-current='page'],
+[data-theme='dark'] .sq-link,
+[data-theme='dark'] .sq-module__go { color: #b9d1ff; }
+[data-theme='dark'] .sq-nav__pill[aria-current='page'] { color: var(--sq-text); }

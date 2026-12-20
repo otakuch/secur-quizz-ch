@@ -43,6 +43,9 @@ import { CatastropheHub, IncidentExercise } from './routes/Incident';
 import { Scope } from './components/Scope';
 import { Flashcards } from './routes/Flashcards';
 import { Presentation } from './routes/Presentation';
+import { AccountPage } from './routes/Account';
+import { accountStorage, useAccount } from './engine/account';
+import { markDeleted, useAccountSync } from './engine/accountSync';
 import { AppShell, useOnline, type Section } from './ui/AppShell';
 import { AnatomyNav, type ExerciseId } from './ui/AnatomyNav';
 import { CaseFigure, Icon, Photo } from './ui/Icon';
@@ -63,6 +66,7 @@ import './styles/clinical.css';
 import './styles/flashcards.css';
 
 type Screen =
+  | 'account'
   | 'presentation'
   | 'level'
   | 'home'
@@ -78,6 +82,7 @@ type Screen =
 
 /** Rubrique de navigation active pour chaque écran. */
 const SECTION_OF: Record<Screen, Section> = {
+  account: 'account',
   presentation: 'presentation',
   level: 'level',
   home: 'home',
@@ -1279,22 +1284,38 @@ function Results({
    APPLICATION
 ═══════════════════════════════════════════════════════════════ */
 export default function App() {
-  const [level, setLevel] = useState<Level | null>(
-    () => (localStorage.getItem('sq_level') as Level | null) ?? null
-  );
+  const account = useAccount();
+  if (account.loading) return <main className="sq-page" role="status">Vérification de la session…</main>;
+  return <TrainingApp key={account.session?.user.id ?? 'guest'} account={account} />;
+}
+
+function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
+  const userId = account.session?.user.id;
+  const storage = useMemo(() => accountStorage(userId), [userId]);
+  const [level, setLevel] = useState<Level | null>(() => {
+    const stored = storage.getItem('sq_level');
+    return stored === 'secouriste' || stored === 'sante' ? stored : null;
+  });
   const [screen, setScreen] = useState<Screen>(() =>
-    localStorage.getItem('sq_level') ? 'home' : 'presentation'
+    account.recovering ? 'account' : level ? 'home' : 'presentation'
   );
+  useEffect(() => { if (account.recovering) setScreen('account'); }, [account.recovering]);
   const [kase, setCase] = useState<Case | null>(null);
   /** Toutes les sessions de l'appareil : en cours et terminées. */
-  const [records, setRecords] = useState<SessionRecord[]>(() => loadRecords());
+  const [records, setRecords] = useState<SessionRecord[]>(() => loadRecords(storage));
+  const sync = useAccountSync(userId, storage, records, setRecords);
   const [activeId, setActiveId] = useState<string | null>(null);
   const active = records.find((r) => r.id === activeId) ?? null;
   const state = active?.state ?? null;
 
   useEffect(() => {
-    saveRecords(records);
-  }, [records]);
+    saveRecords(records, storage);
+  }, [records, storage]);
+
+  // Une suppression synchronisée depuis un autre appareil peut fermer une session active.
+  useEffect(() => {
+    if (activeId && !active && (screen === 'briefing' || screen === 'quiz' || screen === 'results')) setScreen('home');
+  }, [activeId, active, screen]);
 
   const setState = (next: SessionState) =>
     setRecords((rs) => {
@@ -1311,7 +1332,7 @@ export default function App() {
   /** Difficulté proposée pour les prochaines sessions (préférence de l'appareil). */
   const [difficulty, setDifficulty] = useState<Difficulty>(() => {
     try {
-      const v = localStorage.getItem('sq_difficulty');
+      const v = storage.getItem('sq_difficulty');
       return isDifficulty(v) ? v : 'decouverte';
     } catch {
       return 'decouverte';
@@ -1319,11 +1340,11 @@ export default function App() {
   });
   useEffect(() => {
     try {
-      localStorage.setItem('sq_difficulty', difficulty);
+      storage.setItem('sq_difficulty', difficulty);
     } catch {
       /* stockage indisponible : préférence non retenue */
     }
-  }, [difficulty]);
+  }, [difficulty, storage]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -1407,6 +1428,10 @@ export default function App() {
   }
 
   function deleteRecord(id: string) {
+    if (userId) {
+      try { markDeleted(storage, id, Math.max(Date.now(), (records.find(r => r.id === id)?.updatedAt ?? 0) + 1)); }
+      catch { setError('Suppression impossible : le stockage local est indisponible.'); return; }
+    }
     setRecords((rs) => removeRecord(rs, id));
     if (id === activeId) {
       setActiveId(null);
@@ -1459,6 +1484,7 @@ export default function App() {
       current={SECTION_OF[screen]}
       level={level}
       theme={theme}
+      signedIn={!!userId}
       onNavigate={navigate}
       onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
     >
@@ -1468,6 +1494,12 @@ export default function App() {
         </div>
       )}
 
+      {screen === 'account' && (
+        <AccountPage session={account.session} recovering={account.recovering}
+          onRecoveryComplete={account.finishRecovery}
+          sync={sync.status} onSync={sync.retry}
+          onExit={() => setScreen(level ? 'home' : 'presentation')} />
+      )}
       {screen === 'presentation' && (
         <Presentation hasLevel={level !== null} onEnter={() => setScreen(level ? 'home' : 'level')} />
       )}
@@ -1477,7 +1509,7 @@ export default function App() {
           onPresentation={() => setScreen('presentation')}
           onPick={(l) => {
             setLevel(l);
-            localStorage.setItem('sq_level', l);
+            try { storage.setItem('sq_level', l); } catch { /* préférence en mémoire */ }
             setScreen('home');
           }}
         />
@@ -1547,6 +1579,7 @@ export default function App() {
 
       {screen === 'seance' && level && (
         <Seance
+          storage={storage}
           level={level}
           onJoin={(params: SeanceParams, code: string, pseudo: string) =>
             begin(params.mode, params.seed, {

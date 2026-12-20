@@ -78,7 +78,7 @@ export function caseHistory(records: readonly SessionRecord[], mode: SessionStat
 
 type KeyValue = Pick<Storage, 'getItem' | 'setItem'>;
 
-function isRecord(x: unknown): x is SessionRecord {
+export function isRecord(x: unknown): x is SessionRecord {
   if (!x || typeof x !== 'object') return false;
   const r = x as Partial<SessionRecord>;
   return (
