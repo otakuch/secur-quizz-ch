@@ -17,7 +17,7 @@ Simulateur d'entraînement pour secouristes **IAS 3** et intervenants en **méde
 
 ## 🎚 Niveaux de pratique
 
-Au lancement, l'utilisateur déclare son cadre d'intervention. Ce n'est pas un réglage de difficulté :
+Au premier lancement, une page de présentation explique les modules et permet de choisir son cadre d'intervention. Les visites suivantes ouvrent le tableau de bord ; le bouton « Présentation » permet de revenir à l'introduction. Le cadre d'intervention n'est pas un réglage de difficulté :
 
 - **Secouriste (IAS 3)** — questions ramenées au champ de compétence défini par le [règlement IAS niveau 3](https://www.144.ch/wp-content/uploads/2023/04/First-Aid-IVR-Doc.-30-Kursreglement-IVR-Stufe-3-f.pdf) : évaluation X-ABCDE, surveillance au tensiomètre, thermomètre et oxymètre, glycémie capillaire, oxygène **sur délégation médicale**, BLS-AED SRC, garrot, immobilisation des extrémités, assistance aux professionnels. Aucun médicament de son propre chef, ni voie veineuse, ni ballon de ventilation, ni lecture d'ECG.
 - **Professionnel de la santé** — corpus complet, gestes délégués et thérapeutiques compris.

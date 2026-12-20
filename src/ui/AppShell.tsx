@@ -5,7 +5,7 @@ import { Icon } from './Icon';
 import { FEATURES } from '../config/features';
 
 /** Rubriques de navigation. N'existent ici que les écrans réellement livrés. */
-export type Section = 'home' | 'training' | 'flashcards' | 'seance' | 'practice' | 'level';
+export type Section = 'presentation' | 'home' | 'training' | 'flashcards' | 'seance' | 'practice' | 'level';
 
 const NAV: { id: Section; label: string; short: string; icon: IconName }[] = [
   { id: 'home', label: 'Accueil', short: 'Accueil', icon: 'home' },
@@ -91,7 +91,7 @@ export function AppShell({
 
       <header className="sq-topbar">
         <div className="sq-topbar__inner">
-          <Brand onHome={() => onNavigate(navigable ? 'home' : 'level')} />
+          <Brand onHome={() => onNavigate(navigable ? 'home' : 'presentation')} />
 
           {navigable && (
             <nav className="sq-nav" aria-label="Navigation principale">

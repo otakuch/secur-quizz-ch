@@ -42,6 +42,7 @@ import { Seance } from './routes/Seance';
 import { CatastropheHub, IncidentExercise } from './routes/Incident';
 import { Scope } from './components/Scope';
 import { Flashcards } from './routes/Flashcards';
+import { Presentation } from './routes/Presentation';
 import { AppShell, useOnline, type Section } from './ui/AppShell';
 import { AnatomyNav, type ExerciseId } from './ui/AnatomyNav';
 import { CaseFigure, Icon, Photo } from './ui/Icon';
@@ -62,6 +63,7 @@ import './styles/clinical.css';
 import './styles/flashcards.css';
 
 type Screen =
+  | 'presentation'
   | 'level'
   | 'home'
   | 'training'
@@ -76,6 +78,7 @@ type Screen =
 
 /** Rubrique de navigation active pour chaque écran. */
 const SECTION_OF: Record<Screen, Section> = {
+  presentation: 'presentation',
   level: 'level',
   home: 'home',
   training: 'training',
@@ -168,7 +171,7 @@ function ModuleCard({
    NIVEAU DE PRATIQUE
    Le choix n'est pas une difficulté : c'est un cadre de compétence.
 ═══════════════════════════════════════════════════════════════ */
-function LevelPicker({ current, onPick }: { current: Level | null; onPick: (level: Level) => void }) {
+function LevelPicker({ current, onPick, onPresentation }: { current: Level | null; onPick: (level: Level) => void; onPresentation: () => void }) {
   return (
     <main className="sq-page sq-page--narrow">
       <Photo name="alpin" sizes="(min-width: 900px) 760px, 100vw" eager className="sq-hero-photo" />
@@ -212,6 +215,7 @@ function LevelPicker({ current, onPick }: { current: Level | null; onPick: (leve
       </div>
 
       <p className="sq-disclaimer">{DISCLAIMER}</p>
+      <button className="sq-btn sq-btn--ghost" onClick={onPresentation}>Retour à la présentation</button>
     </main>
   );
 }
@@ -355,6 +359,7 @@ function Home({
   onOpen,
   onDelete,
   onChangeLevel,
+  onPresentation,
   onRevise,
   onPractice,
   onTraining,
@@ -365,6 +370,7 @@ function Home({
   onOpen: (id: string) => void;
   onDelete: (id: string) => void;
   onChangeLevel: () => void;
+  onPresentation: () => void;
   onRevise: () => void;
   onPractice: (exercise?: ExerciseId) => void;
   onTraining: () => void;
@@ -396,6 +402,7 @@ function Home({
           <h1 className="sq-pagehead__title">Décider vite, décider juste</h1>
         </div>
         <p className="sq-levelline">
+          <button className="sq-btn sq-btn--ghost sq-btn--sm" onClick={onPresentation}><Icon name="help" size={18} /> Présentation</button>
           <span className="sq-tag">{LEVEL_LABEL[level]}</span>
           <button className="sq-link" onClick={onChangeLevel}>
             Changer de niveau
@@ -1276,7 +1283,7 @@ export default function App() {
     () => (localStorage.getItem('sq_level') as Level | null) ?? null
   );
   const [screen, setScreen] = useState<Screen>(() =>
-    localStorage.getItem('sq_level') ? 'home' : 'level'
+    localStorage.getItem('sq_level') ? 'home' : 'presentation'
   );
   const [kase, setCase] = useState<Case | null>(null);
   /** Toutes les sessions de l'appareil : en cours et terminées. */
@@ -1461,9 +1468,13 @@ export default function App() {
         </div>
       )}
 
+      {screen === 'presentation' && (
+        <Presentation hasLevel={level !== null} onEnter={() => setScreen(level ? 'home' : 'level')} />
+      )}
       {screen === 'level' && (
         <LevelPicker
           current={level}
+          onPresentation={() => setScreen('presentation')}
           onPick={(l) => {
             setLevel(l);
             localStorage.setItem('sq_level', l);
@@ -1479,6 +1490,7 @@ export default function App() {
           onOpen={openRecord}
           onDelete={deleteRecord}
           onChangeLevel={() => setScreen('level')}
+          onPresentation={() => setScreen('presentation')}
           onRevise={() => {
             setReviseDomain(null);
             setScreen('flashcards');

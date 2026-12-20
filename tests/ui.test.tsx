@@ -24,6 +24,8 @@ afterEach(() => {
 
 /** Franchit l'écran de niveau, préalable à tout parcours. */
 async function pickLevel(user: ReturnType<typeof userEvent.setup>, label = 'Secouriste') {
+  const intro = screen.queryByRole('button', { name: "Commencer l'entraînement" });
+  if (intro) await user.click(intro);
   await user.click(screen.getByRole('button', { name: new RegExp(label) }));
 }
 
@@ -122,11 +124,32 @@ describe('sessions multiples et séance de groupe', () => {
 });
 
 describe('parcours utilisateur', () => {
-  it('demande le niveau de pratique avant toute chose', () => {
+  it('présente les modules puis demande le cadre de pratique au premier lancement', async () => {
+    const user = userEvent.setup();
     render(<App />);
-    expect(screen.getByText(/cadre d'intervention/i)).toBeDefined();
+    expect(screen.getByRole('heading', { name: /S’entraîner avant.*d’intervenir/ })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'Urgence individuelle' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'Médecine de catastrophe' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'Révision active' })).toBeDefined();
+    expect(localStorage.getItem('sq_level')).toBeNull();
+    await user.click(screen.getByRole('button', { name: "Commencer l'entraînement" }));
+    expect(screen.getByRole('heading', { name: "Votre cadre d'intervention" })).toBeDefined();
     expect(screen.getByText('Secouriste')).toBeDefined();
     expect(screen.getByText('Professionnel de la santé')).toBeDefined();
+    await user.click(screen.getByRole('button', { name: 'Retour à la présentation' }));
+    expect(screen.getByRole('heading', { name: /S’entraîner avant.*d’intervenir/ })).toBeDefined();
+  });
+
+  it('permet de consulter la présentation sans perdre son cadre enregistré', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem('sq_level', 'secouriste');
+    render(<App />);
+    expect(screen.getByText(/Décider vite/i)).toBeDefined();
+    await user.click(screen.getByRole('button', { name: 'Présentation' }));
+    expect(screen.getByRole('heading', { name: /S’entraîner avant.*d’intervenir/ })).toBeDefined();
+    await user.click(screen.getByRole('button', { name: 'Accéder au tableau de bord' }));
+    expect(screen.getByText(/Décider vite/i)).toBeDefined();
+    expect(localStorage.getItem('sq_level')).toBe('secouriste');
   });
 
   it('mémorise le niveau et n’en redemande pas au lancement suivant', async () => {
