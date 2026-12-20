@@ -701,7 +701,7 @@ describe('bibliothèque de référentiels', () => {
     await user.click(screen.getAllByRole('button', { name: /^Référentiels$/ })[0]);
     expect(screen.getByRole('heading', { name: 'Référentiels' })).toBeDefined();
     expect(screen.getByRole('heading', { name: 'XABCDE · Bilan primaire' })).toBeDefined();
-    await user.click(screen.getByRole('button', { name: 'Catastrophe', exact: true }));
+    await user.click(screen.getByRole('button', { name: /^Catastrophe$/ }));
     expect(screen.queryByRole('heading', { name: 'XABCDE · Bilan primaire' })).toBeNull();
     await user.type(screen.getByLabelText('Rechercher un référentiel'), 'brulures');
     expect(screen.getByRole('heading', { name: 'Brûlures · Protocole local' })).toBeDefined();
