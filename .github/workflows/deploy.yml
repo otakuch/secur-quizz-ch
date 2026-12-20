@@ -44,3 +44,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      # Un déploiement marqué réussi ne garantit pas que le HTML public
+      # référence le bundle compilé. Vérification du site, avec délai CDN.
+      - name: Vérifier la page publiée
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${PAGE_URL%/}/"
+          for attempt in {1..12}; do
+            if curl -fsSL --max-time 12 "${base}?release=${GITHUB_SHA}" -o /tmp/secur-quiz-live.html; then
+              bundle="$(grep -oE 'src="(\./)?assets/[^"]+\.js"' /tmp/secur-quiz-live.html | head -n 1 | cut -d '"' -f 2 || true)"
+              if [[ -n "$bundle" ]] && curl -fsSL --max-time 15 "${base}${bundle#./}" -o /tmp/secur-quiz-live.js && grep -q 'S’entraîner avant' /tmp/secur-quiz-live.js; then
+                echo "Page de présentation et bundle compilé accessibles : ${base}"
+                exit 0
+              fi
+            fi
+            echo "Attente de la version publiée ($attempt/12)"
+            sleep 5
+          done
+          echo "::error::La page publique ne sert pas encore le bundle de présentation."
+          exit 1
