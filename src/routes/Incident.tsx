@@ -269,7 +269,7 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
         <p className="sq-eyebrow">Pré-triage · {def.id} · {DIFFICULTY_LABEL[difficulty]}</p>
         <h1 className="sq-pagehead__title">{def.title}</h1>
         <figure className="pretriage-image">
-          <img src={asset(incidentImage(def.id, 800))} srcSet={`${asset(incidentImage(def.id, 400))} 400w, ${asset(`incident/cases/${image}-800.webp`)} 800w`} sizes="(max-width: 700px) 100vw, 680px" alt={generic ? 'Illustration générique de formation au PMA' : `Illustration fictive : ${def.title}`} />
+          <img src={asset(incidentImage(def.id, 800))} srcSet={`${asset(incidentImage(def.id, 400))} 400w, ${asset(incidentImage(def.id, 800))} 800w`} sizes="(max-width: 700px) 100vw, 680px" alt={generic ? 'Illustration générique de formation au PMA' : `Illustration fictive : ${def.title}`} />
           <figcaption>{generic ? 'Illustration générique de formation' : 'Illustration fictive'}</figcaption>
         </figure>
         <p className="incident__briefing">{def.briefing}</p>
