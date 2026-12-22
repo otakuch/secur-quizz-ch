@@ -5,11 +5,12 @@ import { Icon } from './Icon';
 import { FEATURES } from '../config/features';
 
 /** Rubriques de navigation. N'existent ici que les écrans réellement livrés. */
-export type Section = 'account' | 'presentation' | 'home' | 'training' | 'flashcards' | 'referentiels' | 'seance' | 'practice' | 'level';
+export type Section = 'account' | 'presentation' | 'home' | 'training' | 'simulation' | 'flashcards' | 'referentiels' | 'seance' | 'practice' | 'level';
 
 const NAV: { id: Section; label: string; short: string; icon: IconName }[] = [
   { id: 'home', label: 'Accueil', short: 'Accueil', icon: 'home' },
-  { id: 'training', label: 'Entraînement', short: 'Scénarios', icon: 'intervention' },
+  { id: 'training', label: 'Quiz', short: 'Quiz', icon: 'intervention' },
+  { id: 'simulation', label: 'Simulation', short: 'Simul.', icon: 'catastrophe' },
   { id: 'flashcards', label: 'Révision', short: 'Révision', icon: 'flashcards' },
   { id: 'referentiels', label: 'Référentiels', short: 'Référentiels', icon: 'debrief' },
   { id: 'seance', label: 'Séance', short: 'Séance', icon: 'groups' },
@@ -52,7 +53,7 @@ function Brand({ onHome }: { onHome: () => void }) {
       <img className="sq-brand__mark" src={asset('brand/mark.svg')} alt="" width={36} height={36} />
       <span className="sq-brand__text">
         <span className="sq-brand__name">
-          SECUR-QUIZ <span className="sq-brand__version">v4</span>
+          SECUR-QUIZ <span className="sq-brand__version">v4.1</span>
         </span>
         <span className="sq-brand__tag">Training Suite CH</span>
       </span>
@@ -87,7 +88,7 @@ export function AppShell({
   const navigable = level !== null;
 
   return (
-    <div className="sq-app" data-nav={navigable ? 'on' : 'off'}>
+    <div className="sq-app" data-nav={navigable ? 'on' : 'off'} data-space={current === 'simulation' ? 'simulation' : current === 'training' || current === 'flashcards' ? 'quiz' : 'common'}>
       <a className="sq-skip" href="#contenu">
         Aller au contenu
       </a>
@@ -179,6 +180,7 @@ export function AppShell({
               <button
                 key={item.id}
                 className="sq-mobilenav__item"
+                aria-label={item.label}
                 aria-current={current === item.id ? 'page' : undefined}
                 onClick={() => onNavigate(item.id)}
               >

@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { CatastropheHub, IncidentExercise } from '../src/routes/Incident';
+import { SimulationHub, IncidentExercise } from '../src/routes/Incident';
 import { incidentCatalog, loadIncident } from '../src/content/incidents';
 import { startTriage, IncidentDefinitionSchema, initIncident, learnerView } from '../src/engine/incident';
 import type { Difficulty } from '../src/engine/difficulty';
@@ -26,7 +26,7 @@ describe('scénarios de pré-triage simplifié', () => {
   it('permet de choisir un scénario et tire un autre contexte que le dernier', async () => {
     const user = userEvent.setup();
     const open = vi.fn();
-    render(<CatastropheHub onQuiz={() => {}} onIncident={open} onExit={() => {}} previousIncidentId="MCI-001" difficulty="decouverte" onDifficulty={() => {}} />);
+    render(<SimulationHub onIncident={open} onExit={() => {}} previousIncidentId="MCI-001" difficulty="decouverte" onDifficulty={() => {}} />);
     expect(screen.getByRole('option', { name: /^Accident lors d'un événement public$/ })).toBeTruthy();
     expect(screen.queryByRole('option', { name: /victimes/ })).toBeNull();
     await user.selectOptions(screen.getByLabelText('Scénario de pré-triage'), 'MCI-006');

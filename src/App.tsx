@@ -39,7 +39,7 @@ import {
 import { caseHash, decodeSeance, encodeResult, formatResult, formatSeance, type Seance as SeanceParams } from './engine/seance';
 import { drawCase } from './content/draw';
 import { Seance } from './routes/Seance';
-import { CatastropheHub, IncidentExercise } from './routes/Incident';
+import { SimulationHub, IncidentExercise } from './routes/Incident';
 import { Scope } from './components/Scope';
 import { Flashcards } from './routes/Flashcards';
 import { Presentation } from './routes/Presentation';
@@ -48,11 +48,10 @@ import { AccountPage } from './routes/Account';
 import { accountStorage, useAccount } from './engine/account';
 import { markDeleted, useAccountSync } from './engine/accountSync';
 import { AppShell, useOnline, type Section } from './ui/AppShell';
-import { AnatomyNav, type ExerciseId } from './ui/AnatomyNav';
+import { type ExerciseId } from './ui/AnatomyNav';
 import { CaseFigure, Icon, Photo } from './ui/Icon';
 import { FEATURES } from './config/features';
 import { caseIllustration } from './content/illustrations';
-import type { IconName } from './ui/assets';
 
 /**
  * Three.js et le modèle 3D ne sont téléchargés qu'à l'ouverture d'un
@@ -65,6 +64,7 @@ const Practice = FEATURES.practice
 import './styles/app.css';
 import './styles/clinical.css';
 import './styles/flashcards.css';
+import './styles/spaces.css';
 
 type Screen =
   | 'account'
@@ -77,7 +77,7 @@ type Screen =
   | 'results'
   | 'practice'
   | 'seance'
-  | 'catahub'
+  | 'simulation'
   | 'incident'
   | 'flashcards'
   | 'referentiels';
@@ -93,8 +93,8 @@ const SECTION_OF: Record<Screen, Section> = {
   quiz: 'training',
   results: 'training',
   practice: 'practice',
-  catahub: 'training',
-  incident: 'training',
+  simulation: 'simulation',
+  incident: 'simulation',
   seance: 'seance',
   flashcards: 'flashcards',
   referentiels: 'referentiels',
@@ -134,44 +134,6 @@ function TriageBand({ total, results, current }: { total: number; results: boole
         />
       ))}
     </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   CARTE DE MODULE — brique commune accueil / entraînement
-═══════════════════════════════════════════════════════════════ */
-function ModuleCard({
-  icon,
-  eyebrow,
-  title,
-  description,
-  meta,
-  onOpen,
-  tone = 'default',
-}: {
-  icon: IconName;
-  eyebrow: string;
-  title: string;
-  description: string;
-  meta?: string;
-  onOpen: () => void;
-  tone?: 'default' | 'primary';
-}) {
-  return (
-    <button className="sq-module" data-tone={tone} onClick={onOpen}>
-      <span className="sq-module__icon">
-        <Icon name={icon} />
-      </span>
-      <span className="sq-module__body">
-        <span className="sq-module__eyebrow">{eyebrow}</span>
-        <span className="sq-module__title">{title}</span>
-        <span className="sq-module__desc">{description}</span>
-        {meta && <span className="sq-module__meta">{meta}</span>}
-      </span>
-      <span className="sq-module__go" aria-hidden="true">
-        →
-      </span>
-    </button>
   );
 }
 
@@ -358,188 +320,75 @@ function SessionsPanel({
 }
 
 function Home({
-  level,
-  records,
-  difficulty,
-  onDifficulty,
-  onCatastrophe,
-  onStart,
-  onOpen,
-  onDelete,
-  onChangeLevel,
-  onPresentation,
-  onRevise,
-  onReferences,
-  onPractice,
-  onTraining,
+  level, records, incidentOpen, onOpen, onDelete, onChangeLevel,
+  onPresentation, onRevise, onReferences, onTraining, onSimulation, onSeance,
 }: {
   level: Level;
   records: SessionRecord[];
-  onStart: (mode: Mode) => void;
+  incidentOpen: boolean;
   onOpen: (id: string) => void;
   onDelete: (id: string) => void;
   onChangeLevel: () => void;
   onPresentation: () => void;
   onRevise: () => void;
   onReferences: () => void;
-  onPractice: (exercise?: ExerciseId) => void;
   onTraining: () => void;
-  onCatastrophe: () => void;
-  difficulty: Difficulty;
-  onDifficulty: (d: Difficulty) => void;
+  onSimulation: () => void;
+  onSeance: () => void;
 }) {
   const online = useOnline();
-  const counts = useMemo(
-    () => ({
-      ias3: publishedCases('ias3'),
-      catastrophe: publishedCases('catastrophe'),
-    }),
-    []
-  );
-  // Par niveau : une variante secouriste et son original « santé » ne
-  // doivent pas être comptés deux fois.
-  const total = (mode: Mode) =>
-    counts[mode].reduce((n, c) => n + (c.levelCounts?.[level] ?? c.questionCount), 0);
-
-  const offlineReady =
-    typeof navigator !== 'undefined' && 'serviceWorker' in navigator && !!navigator.serviceWorker.controller;
-
   return (
-    <main className="sq-page sq-page--wide">
+    <main className="sq-page sq-page--wide sq-spaces-home">
       <header className="sq-pagehead sq-pagehead--inline">
         <div>
-          <p className="sq-eyebrow">Tableau de bord</p>
+          <p className="sq-eyebrow">Training Suite CH</p>
           <h1 className="sq-pagehead__title">Décider vite, décider juste</h1>
+          <p className="sq-pagehead__lede">Deux espaces pour apprendre, puis mettre en pratique.</p>
         </div>
         <p className="sq-levelline">
           <button className="sq-btn sq-btn--ghost sq-btn--sm" onClick={onPresentation}><Icon name="help" size={18} /> Présentation</button>
           <span className="sq-tag">{LEVEL_LABEL[level]}</span>
-          <button className="sq-link" onClick={onChangeLevel}>
-            Changer de niveau
-          </button>
+          <button className="sq-link" onClick={onChangeLevel}>Changer de niveau</button>
         </p>
       </header>
-
-      <div className="sq-dashboard" data-practice={FEATURES.practice ? 'on' : 'off'}>
-        {/* ── Sessions : en cours et historique ── */}
-        <SessionsPanel
-          records={records}
-          level={level}
-          onOpen={onOpen}
-          onDelete={onDelete}
-          onTraining={onTraining}
-        />
-
-        {/* ── Modules ── */}
-        <section className="sq-panel sq-dash-modules" aria-labelledby="modules-title">
-          <header className="sq-panel__head">
-            <h2 id="modules-title" className="sq-panel__title">
-              Modules d'entraînement
-            </h2>
-          </header>
-          <DifficultyPicker name="home-difficulty" value={difficulty} onChange={onDifficulty} />
-          <div className="sq-module-list">
-            <ModuleCard
-              icon="intervention"
-              eyebrow="Intervention IAS 3"
-              title="Urgence individuelle"
-              description="Un patient, une approche <C>ABCDE : bilan, gestes prioritaires, surveillance, transmission au 144."
-              meta={`${counts.ias3.length} scénarios · ${total('ias3')} décisions`}
-              onOpen={() => onStart('ias3')}
-            />
-            <ModuleCard
-              icon="catastrophe"
-              eyebrow="Médecine de catastrophe"
-              title="Afflux de victimes"
-              description="Premier arrivé : METHANE, triage START, montée en puissance, poste médical avancé."
-              meta={`${counts.catastrophe.length} scénarios · ${total('catastrophe')} décisions`}
-              onOpen={onCatastrophe}
-            />
-            <ModuleCard
-              icon="flashcards"
-              eyebrow="Révision"
-              title="Cartes"
-              description="Restituer la conduite de mémoire, sans propositions. Les cartes ratées reviennent."
-              meta="Tout le corpus de votre niveau"
-              onOpen={onRevise}
-            />
-            {FEATURES.practice && (
-              <ModuleCard
-                icon="practice"
-                eyebrow="Gestes pratiques"
-                title="Exercices de placement"
-                description="Scope 3 brins et garrot sur modèle anatomique, correction géométrique."
-                meta="2 gestes"
-                onOpen={() => onPractice()}
-              />
-            )}
+      <section className="sq-space-grid" aria-label="Espaces d'entraînement">
+        <article className="sq-space-card sq-space-card--quiz">
+          <Photo name="intervention" sizes="(min-width: 760px) 50vw, 100vw" className="sq-space-card__photo" eager />
+          <div className="sq-space-card__body">
+            <span className="sq-space-card__icon"><Icon name="intervention" size={28} /></span>
+            <p className="sq-eyebrow">Apprendre et réviser</p><h2>SECUR-QUIZ</h2>
+            <p>Urgence individuelle et médecine de catastrophe. Cas cliniques, QCM, corrections et cartes.</p>
+            <ul className="sq-space-card__tags"><li>IAS 3</li><li>QCM catastrophe</li><li>Flashcards</li></ul>
+            <button className="sq-btn sq-btn--primary sq-btn--block" onClick={onTraining}>Ouvrir Quiz <span aria-hidden="true">→</span></button>
           </div>
-        </section>
-
-        {/* ── Atelier anatomique ── */}
-        {FEATURES.practice && (
-          <div className="sq-dash-anatomy">
-            <AnatomyNav onOpen={(id) => onPractice(id)} />
+        </article>
+        <article className="sq-space-card sq-space-card--sim">
+          <Photo name="pma" sizes="(min-width: 760px) 50vw, 100vw" className="sq-space-card__photo" eager />
+          <div className="sq-space-card__body">
+            <span className="sq-space-card__icon"><Icon name="catastrophe" size={28} /></span>
+            <p className="sq-eyebrow">Mettre en pratique</p><h2>SECUR-SIM</h2>
+            <p>Examiner les victimes, prendre des décisions et analyser le déroulement de l'incident.</p>
+            <ul className="sq-space-card__tags"><li>Pré-triage interactif</li><li>Réévaluation</li><li>Débriefing</li></ul>
+            <button className="sq-btn sq-btn--block sq-space-card__cta" onClick={onSimulation}>
+              {incidentOpen ? 'Reprendre la simulation' : 'Ouvrir Simulation'} <span aria-hidden="true">→</span>
+            </button>
           </div>
-        )}
-
-        {/* ── Accès rapides et disponibilité ── */}
-        <section className="sq-panel sq-dash-quick" aria-labelledby="quick-title">
-          <header className="sq-panel__head">
-            <h2 id="quick-title" className="sq-panel__title">
-              Accès rapides
-            </h2>
-          </header>
-          <ul className="sq-quick">
-            <li>
-              <button className="sq-quick__item" onClick={() => onStart('ias3')}>
-                <Icon name="start" size={20} />
-                Nouvelle session IAS 3
-              </button>
-            </li>
-            <li>
-              <button className="sq-quick__item" onClick={onRevise}>
-                <Icon name="review" size={20} />
-                Réviser les cartes
-              </button>
-            </li>
-            <li>
-              <button className="sq-quick__item" onClick={onReferences}>
-                <Icon name="debrief" size={20} />
-                Consulter les référentiels
-              </button>
-            </li>
-            {FEATURES.practice && (
-              <>
-                <li>
-                  <button className="sq-quick__item" onClick={() => onPractice('scope')}>
-                    <Icon name="scope" size={20} />
-                    Exercice scope 3 brins
-                  </button>
-                </li>
-                <li>
-                  <button className="sq-quick__item" onClick={() => onPractice('tourniquet')}>
-                    <Icon name="circulation" size={20} />
-                    Exercice garrot
-                  </button>
-                </li>
-              </>
-            )}
+        </article>
+      </section>
+      <div className="sq-spaces-support">
+        <SessionsPanel records={records} level={level} onOpen={onOpen} onDelete={onDelete} onTraining={onTraining} />
+        <section className="sq-panel" aria-label="Outils communs">
+          <h2 className="sq-panel__title">Outils communs</h2>
+          <ul className="sq-quick sq-spaces-quick">
+            <li><button className="sq-quick__item" onClick={onRevise}><Icon name="flashcards" size={20} /> Cartes</button></li>
+            <li><button className="sq-quick__item" onClick={onReferences}><Icon name="debrief" size={20} /> Consulter les référentiels</button></li>
+            <li><button className="sq-quick__item" onClick={onSeance}><Icon name="formateur" size={20} /> Séances de groupe</button></li>
           </ul>
-
-          <div className="sq-availability" role="status">
-            <Icon name={online ? 'sync' : 'offline'} size={18} />
-            <span>
-              {online ? 'En ligne' : 'Hors ligne'}
-              {' · '}
-              {offlineReady
-                ? 'contenu installé sur cet appareil'
-                : 'installation hors ligne au premier chargement complet'}
-            </span>
+          <div className="sq-availability" role="status"><Icon name={online ? 'sync' : 'offline'} size={18} />
+            <span>{online ? 'En ligne' : 'Hors ligne'} · Solo accessible après installation complète</span>
           </div>
         </section>
       </div>
-
       <p className="sq-disclaimer">{DISCLAIMER}</p>
     </main>
   );
@@ -549,13 +398,15 @@ function Home({
    ENTRAÎNEMENT — choix du mode et rejeu déterministe
 ═══════════════════════════════════════════════════════════════ */
 function Training({
-  onStart,
-  onCatastrophe,
-  difficulty,
-  onDifficulty,
+  onStart, onRevise, onReferences, onSeance, onResume,
+  difficulty, onDifficulty, hasActive,
 }: {
   onStart: (mode: Mode, seed?: number) => void;
-  onCatastrophe: () => void;
+  onRevise: () => void;
+  onReferences: () => void;
+  onSeance: () => void;
+  onResume: () => void;
+  hasActive: boolean;
   difficulty: Difficulty;
   onDifficulty: (d: Difficulty) => void;
 }) {
@@ -588,14 +439,19 @@ function Training({
   return (
     <main className="sq-page">
       <header className="sq-pagehead">
-        <p className="sq-eyebrow">Entraînement</p>
-        <h1 className="sq-pagehead__title">Scénarios de terrain</h1>
+        <p className="sq-eyebrow">Apprendre et réviser</p>
+        <h1 className="sq-pagehead__title">SECUR-QUIZ</h1>
         <p className="sq-pagehead__lede">
-          Chaque décision est corrigée immédiatement selon les recommandations SRC, IAS et les
-          protocoles romands.
+          Cas cliniques et questionnaires. Chaque réponse donne lieu à une correction pédagogique.
         </p>
       </header>
 
+      <nav className="sq-space-actions" aria-label="Outils de l'espace Quiz">
+        <button className="sq-btn sq-btn--secondary" onClick={onRevise}><Icon name="flashcards" size={18} /> Cartes de révision</button>
+        <button className="sq-btn sq-btn--secondary" onClick={onReferences}><Icon name="debrief" size={18} /> Bibliothèque des référentiels</button>
+        <button className="sq-btn sq-btn--secondary" onClick={onSeance}><Icon name="groups" size={18} /> Séances de groupe</button>
+        {hasActive && <button className="sq-btn sq-btn--primary" onClick={onResume}>Reprendre le quiz en cours</button>}
+      </nav>
       <div className="sq-difficulty-bar">
         <DifficultyPicker name="training-difficulty" value={difficulty} onChange={onDifficulty} />
       </div>
@@ -636,9 +492,7 @@ function Training({
             <button className="sq-btn sq-btn--primary" onClick={() => launch('catastrophe')}>
               Lancer un scénario catastrophe
             </button>
-            <button className="sq-btn sq-btn--secondary" onClick={onCatastrophe}>
-              Toutes les activités catastrophe
-            </button>
+
           </div>
         </article>
       </div>
@@ -1300,6 +1154,11 @@ export default function App() {
   return <TrainingApp key={account.session?.user.id ?? 'guest'} account={account} />;
 }
 
+function initialSpace(): 'home' | 'training' | 'simulation' {
+  const space = new URLSearchParams(window.location.search).get('espace');
+  return space === 'quiz' ? 'training' : space === 'simulation' ? 'simulation' : 'home';
+}
+
 function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
   const userId = account.session?.user.id;
   const storage = useMemo(() => accountStorage(userId), [userId]);
@@ -1308,7 +1167,7 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
     return stored === 'secouriste' || stored === 'sante' ? stored : null;
   });
   const [screen, setScreen] = useState<Screen>(() =>
-    account.recovering ? 'account' : level ? 'home' : 'presentation'
+    account.recovering ? 'account' : level ? initialSpace() : 'presentation'
   );
   useEffect(() => { if (account.recovering) setScreen('account'); }, [account.recovering]);
   const [kase, setCase] = useState<Case | null>(null);
@@ -1340,6 +1199,13 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
   const [error, setError] = useState<string | null>(null);
   const [theme, setTheme] = useState(() => localStorage.getItem('sq_theme') ?? 'light');
   const [incidentId, setIncidentId] = useState<string | null>(null);
+  const [incidentOpen, setIncidentOpen] = useState(false);
+  const entrySpace = useRef(level ? 'home' : initialSpace());
+  const enter = () => {
+    const target = entrySpace.current;
+    entrySpace.current = 'home';
+    setScreen(target);
+  };
   /** Difficulté proposée pour les prochaines sessions (préférence de l'appareil). */
   const [difficulty, setDifficulty] = useState<Difficulty>(() => {
     try {
@@ -1356,6 +1222,17 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
       /* stockage indisponible : préférence non retenue */
     }
   }, [difficulty, storage]);
+
+  // Les difficultés Quiz et Simulation sont indépendantes.
+  const [simDifficulty, setSimDifficulty] = useState<Difficulty>(() => {
+    try {
+      const value = storage.getItem('sq_sim_difficulty');
+      return isDifficulty(value) ? value : difficulty;
+    } catch { return difficulty; }
+  });
+  useEffect(() => {
+    try { storage.setItem('sq_sim_difficulty', simDifficulty); } catch { /* mémoire */ }
+  }, [simDifficulty, storage]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -1480,9 +1357,9 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
       if (!FEATURES.practice) return;
       setPracticeTarget(null);
     }
-    // « Entraînement » ramène à la session active si elle est en cours.
-    if (section === 'training' && state && kase && state.finishedAt === null) {
-      setScreen(state.answers.length === 0 ? 'briefing' : 'quiz');
+    // Une simulation montée reste disponible lors d'une consultation du Quiz.
+    if (section === 'simulation' && incidentOpen) {
+      setScreen('incident');
       return;
     }
     setScreen(section);
@@ -1512,7 +1389,7 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
           onExit={() => setScreen(level ? 'home' : 'presentation')} />
       )}
       {screen === 'presentation' && (
-        <Presentation hasLevel={level !== null} onEnter={() => setScreen(level ? 'home' : 'level')} />
+        <Presentation hasLevel={level !== null} onEnter={() => level ? enter() : setScreen('level')} />
       )}
       {screen === 'level' && (
         <LevelPicker
@@ -1521,38 +1398,27 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
           onPick={(l) => {
             setLevel(l);
             try { storage.setItem('sq_level', l); } catch { /* préférence en mémoire */ }
-            setScreen('home');
+            enter();
           }}
         />
       )}
       {screen === 'home' && level && (
-        <Home
-          level={level}
-          records={records}
-          onStart={(m) => begin(m)}
-          onOpen={openRecord}
-          onDelete={deleteRecord}
-          onChangeLevel={() => setScreen('level')}
-          onPresentation={() => setScreen('presentation')}
-          onRevise={() => {
-            setReviseDomain(null);
-            setScreen('flashcards');
-          }}
-          onReferences={() => setScreen('referentiels')}
-          onPractice={(id) => {
-            setPracticeTarget(id ?? null);
-            setScreen('practice');
-          }}
-          onTraining={() => setScreen('training')}
-          onCatastrophe={() => setScreen('catahub')}
-          difficulty={difficulty}
-          onDifficulty={setDifficulty}
+        <Home level={level} records={records} incidentOpen={incidentOpen}
+          onOpen={openRecord} onDelete={deleteRecord}
+          onChangeLevel={() => setScreen('level')} onPresentation={() => setScreen('presentation')}
+          onRevise={() => { setReviseDomain(null); setScreen('flashcards'); }}
+          onReferences={() => setScreen('referentiels')} onTraining={() => setScreen('training')}
+          onSimulation={() => navigate('simulation')} onSeance={() => setScreen('seance')}
         />
       )}
       {screen === 'training' && level && (
         <Training
           onStart={(m, s) => (s === undefined ? begin(m) : begin(m, s, { hist: [] }))}
-          onCatastrophe={() => setScreen('catahub')}
+          onRevise={() => { setReviseDomain(null); setScreen('flashcards'); }}
+          onReferences={() => setScreen('referentiels')}
+          onSeance={() => setScreen('seance')}
+          hasActive={!!state && !!kase && state.finishedAt === null}
+          onResume={() => setScreen(state?.answers.length === 0 ? 'briefing' : 'quiz')}
           difficulty={difficulty}
           onDifficulty={setDifficulty}
         />
@@ -1572,21 +1438,24 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
           />
         </Suspense>
       )}
-      {screen === 'catahub' && level && (
-        <CatastropheHub
+      {screen === 'simulation' && level && (
+        <SimulationHub
           previousIncidentId={incidentId}
-          difficulty={difficulty}
-          onDifficulty={setDifficulty}
-          onQuiz={() => begin('catastrophe')}
+          difficulty={simDifficulty}
+          onDifficulty={setSimDifficulty}
           onIncident={(id) => {
             setIncidentId(id);
+            setIncidentOpen(true);
             setScreen('incident');
           }}
           onExit={() => setScreen('home')}
         />
       )}
-      {screen === 'incident' && level && incidentId && (
-        <IncidentExercise key={`${incidentId}:${difficulty}`} incidentId={incidentId} difficulty={difficulty} onExit={() => setScreen('catahub')} />
+      {incidentOpen && level && incidentId && (
+        <div hidden={screen !== 'incident'} className="sq-incident-slot">
+          <IncidentExercise key={`${incidentId}:${simDifficulty}`} incidentId={incidentId} difficulty={simDifficulty}
+            active={screen === 'incident'} onExit={() => { setIncidentOpen(false); setScreen('simulation'); }} />
+        </div>
       )}
 
       {screen === 'seance' && level && (
@@ -1604,7 +1473,7 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
         />
       )}
       {screen === 'flashcards' && level && (
-        <Flashcards level={level} initialDomain={reviseDomain} onExit={() => setScreen('home')} />
+        <Flashcards level={level} initialDomain={reviseDomain} onExit={() => setScreen('training')} />
       )}
       {screen === 'referentiels' && level && (
         <Referentiels onRevise={(domain) => { setReviseDomain(domain); setScreen('flashcards'); }} />
