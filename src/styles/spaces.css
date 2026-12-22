@@ -100,3 +100,24 @@
   .sq-brand__tag, .sq-level-chip__text, .sq-account-btn__label { display:none; }
   .sq-level-chip { width:40px; padding:0; }
 }
+
+/* Petit écran : les outils ne doivent jamais repousser le viewport.
+   Placé après clinical.css et account.css pour conserver la priorité. */
+@media (max-width: 1199px) {
+  .sq-topbar__tools { flex: none; margin-left: auto; }
+  .sq-nav ~ .sq-topbar__tools { margin-left: auto; }
+  .sq-topbar__tools .sq-level-chip,
+  .sq-topbar__tools .sq-icon-btn { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .sq-topbar__inner { gap: 4px; padding-inline: 8px; }
+  .sq-topbar__tools { gap: 4px; }
+  .sq-brand { flex: 1 1 auto; min-width: 0; gap: 4px; }
+  .sq-brand__mark { width: 30px; height: 30px; flex: none; }
+  .sq-brand__text { min-width: 0; }
+  .sq-brand__name { font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sq-status--offline { padding: 4px; font-size: 0; gap: 0; }
+}
+@media (max-width: 360px) {
+  .sq-brand__version { display: none; }
+}

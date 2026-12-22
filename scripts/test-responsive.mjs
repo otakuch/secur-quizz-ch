@@ -12,7 +12,7 @@ const report = [];
 const assert = (ok, detail) => {if (!ok) throw new Error(detail);};
 async function run([width,height]) {
   const size = width+'x'+height;
-  const mobile = width <= 844 && height !== 1024;
+  const mobile = width <= 844;
   const context = await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});
   await context.addInitScript(() => localStorage.setItem('sq_level','secouriste'));
   const page = await context.newPage();
@@ -27,15 +27,17 @@ async function run([width,height]) {
       const root = document.documentElement;
       const isVisible = el => !!el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
       const visibleNav = [...document.querySelectorAll('.sq-nav,.sq-mobilenav')].filter(isVisible);
+      const smallTools = [...document.querySelectorAll('.sq-topbar__tools button')].filter(isVisible).map(el=>({label:el.getAttribute('aria-label'),width:Math.round(el.getBoundingClientRect().width),height:Math.round(el.getBoundingClientRect().height)})).filter(x=>x.width<44||x.height<44);
       const tinyNav = visibleNav.flatMap(el => [...el.querySelectorAll('button')]).filter(isVisible).map(el=>({label:el.getAttribute('aria-label')||el.textContent.trim(),width:Math.round(el.getBoundingClientRect().width),height:Math.round(el.getBoundingClientRect().height)})).filter(x=>x.width<44||x.height<44);
       const offenders = [...document.querySelectorAll('body *')].filter(el=>isVisible(el) && !el.closest('.victims,.sq-skip,.card-flip') && el.getBoundingClientRect().right>root.clientWidth+3).map(el=>({el:el.tagName,cls:typeof el.className==='string'?el.className:'',right:Math.round(el.getBoundingClientRect().right)})).slice(0,8);
       const brokenImages = [...document.images].filter(el=>isVisible(el)&&el.complete&&el.naturalWidth===0).map(el=>el.currentSrc||el.src);
-      return {viewport:innerWidth,clientWidth:root.clientWidth,scrollWidth:root.scrollWidth,nav:visibleNav.map(el=>el.className),tinyNav,offenders,brokenImages};
+      return {viewport:innerWidth,clientWidth:root.clientWidth,scrollWidth:root.scrollWidth,nav:visibleNav.map(el=>el.className),tinyNav,smallTools,offenders,brokenImages};
     });
     stages.push({stage,...metrics});
     if (metrics.clientWidth!==width || metrics.scrollWidth>width+2) failures.push(stage+': débordement '+JSON.stringify(metrics));
     if (metrics.nav.length!==1) failures.push(stage+': navigation visible '+JSON.stringify(metrics.nav));
     if (metrics.nav.some(n=>n.includes('mobilenav'))&&metrics.tinyNav.length) failures.push(stage+': cibles navigation <44 px '+JSON.stringify(metrics.tinyNav));
+    if (metrics.nav.some(n=>n.includes('mobilenav'))&&metrics.smallTools.length) failures.push(stage+': outils tactiles <44 px '+JSON.stringify(metrics.smallTools));
     if (metrics.brokenImages.length) failures.push(stage+': images cassées '+JSON.stringify(metrics.brokenImages));
     if ([320,390,768,1440].includes(width)) await page.screenshot({path:output+'/'+size+'-'+stage+'.png',animations:'disabled'});
   };
@@ -102,9 +104,10 @@ async function run([width,height]) {
     await btn('Séance').click();
     await page.getByRole('heading',{name:'Même tirage, résultats comparés'}).waitFor();
     await check('15-seance');
-    await btn('Animer').click();
+    await page.getByRole('tab',{name:'Animer',exact:true}).click();
     await check('16-formateur');
     await btn('Connexion').click();
+    await page.locator('.sq-account').waitFor();
     await check('17-compte');
   } catch(e) {
     failures.push(String(e.message));
