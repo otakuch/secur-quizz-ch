@@ -32,7 +32,8 @@ async function pickLevel(user: ReturnType<typeof userEvent.setup>, label = 'Seco
 
 /** Lance un scénario IAS 3 et franchit son briefing clinique. */
 async function startIas3(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(screen.getByText('Urgence individuelle'));
+  await user.click(screen.getAllByRole('button', { name: /^Quiz$/ })[0]);
+    await user.click(screen.getByRole('button', { name: 'Lancer un scénario IAS 3' }));
   await waitFor(() => screen.getByText('Engager'));
   await user.click(screen.getByText('Engager'));
   await waitFor(() => screen.getByRole('progressbar'));
@@ -40,7 +41,7 @@ async function startIas3(user: ReturnType<typeof userEvent.setup>) {
 
 /** Ouvre l'écran Entraînement, où vit le rejeu par code de session. */
 async function openTraining(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(screen.getByRole('button', { name: /^Entraînement$/ }));
+  await user.click(screen.getAllByRole('button', { name: /^Quiz$/ })[0]);
   await waitFor(() => screen.getByLabelText('Code de session'));
 }
 
@@ -82,8 +83,8 @@ describe('sessions multiples et séance de groupe', () => {
     await pickLevel(user);
     await startIas3(user);
     await user.click(screen.getAllByRole('button', { name: /^Accueil$/ })[0]);
-    await user.click(screen.getByText('Afflux de victimes'));
-    await user.click(await screen.findByRole('button', { name: 'Lancer un scénario à questions' }));
+    await user.click(screen.getAllByRole('button', { name: /^Quiz$/ })[0]);
+    await user.click(screen.getByRole('button', { name: 'Lancer un scénario catastrophe' }));
     await waitFor(() => screen.getByText('Engager'));
     await user.click(screen.getAllByRole('button', { name: /^Accueil$/ })[0]);
     expect(screen.getAllByRole('button', { name: 'Reprendre' })).toHaveLength(2);
@@ -177,8 +178,8 @@ describe('parcours utilisateur', () => {
     render(<App />);
     await pickLevel(user);
     expect(screen.getByText(/Décider vite/i)).toBeDefined();
-    expect(screen.getByText('Urgence individuelle')).toBeDefined();
-    expect(screen.getByText('Afflux de victimes')).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'SECUR-QUIZ' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'SECUR-SIM' })).toBeDefined();
   });
 
   it('lance un scénario IAS 3 et affiche une question avec ses propositions', async () => {
@@ -405,7 +406,8 @@ describe('parcours utilisateur', () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
-    await user.click(screen.getByText('Urgence individuelle'));
+    await user.click(screen.getAllByRole('button', { name: /^Quiz$/ })[0]);
+    await user.click(screen.getByRole('button', { name: 'Lancer un scénario IAS 3' }));
     await waitFor(() => screen.getByText('Engager'));
     // Le contexte (lieu, heure, témoins) précède la première question.
     expect(screen.getByText(/Prise en charge ·/)).toBeDefined();
@@ -571,8 +573,8 @@ describe('parcours utilisateur', () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
-    await user.click(screen.getByText('Afflux de victimes'));
-    await user.click(await screen.findByRole('button', { name: 'Lancer un scénario à questions' }));
+    await user.click(screen.getAllByRole('button', { name: /^Quiz$/ })[0]);
+    await user.click(screen.getByRole('button', { name: 'Lancer un scénario catastrophe' }));
     await waitFor(() => expect(screen.getByText('Engager')).toBeDefined());
     expect(screen.getByText(/Victimes estimées/i)).toBeDefined();
     expect(document.querySelector('.briefing__scene img')).not.toBeNull();
@@ -585,7 +587,8 @@ describe('parcours utilisateur', () => {
       const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
       render(<App />);
       await pickLevel(user);
-      await user.click(screen.getByText('Urgence individuelle'));
+      await user.click(screen.getAllByRole('button', { name: /^Quiz$/ })[0]);
+    await user.click(screen.getByRole('button', { name: 'Lancer un scénario IAS 3' }));
       await waitFor(() => screen.getByText('Engager'));
       expect(screen.getByText(/Difficulté Expert\./)).toBeDefined();
       await user.click(screen.getByText('Engager'));
@@ -622,9 +625,10 @@ describe('parcours utilisateur', () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
-    await user.click(screen.getByText('Afflux de victimes'));
+    await user.click(screen.getAllByRole('button', { name: /^Simulation$/ })[0]);
     await user.selectOptions(screen.getByLabelText('Difficulté du pré-triage'), 'expert');
-    expect(localStorage.getItem('sq_difficulty')).toBe('expert');
+    expect(localStorage.getItem('sq_sim_difficulty')).toBe('expert');
+    expect(localStorage.getItem('sq_difficulty')).toBe('decouverte');
     await user.click(screen.getByRole('button', { name: "Ouvrir l'exercice de démonstration" }));
     expect(await screen.findByText(/Pré-triage · MCI-001 · Expert/)).toBeDefined();
     await user.click(screen.getByRole('button', { name: 'Commencer' }));
@@ -639,7 +643,7 @@ describe('parcours utilisateur', () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
-    await user.click(screen.getByText('Afflux de victimes'));
+    await user.click(screen.getAllByRole('button', { name: /^Simulation$/ })[0]);
     expect(await screen.findAllByText('Pas encore disponible')).toHaveLength(3);
     await user.click(screen.getByRole('button', { name: "Ouvrir l'exercice de démonstration" }));
     await user.click(await screen.findByRole('button', { name: 'Commencer' }));
@@ -726,5 +730,31 @@ describe('bibliothèque de référentiels', () => {
     expect(screen.getByRole('button', { name: 'Reprendre' })).toBeDefined();
     await user.click(screen.getByRole('button', { name: 'Reprendre' }));
     await waitFor(() => screen.getByText('Engager'));
+  });
+});
+
+describe('espaces Quiz et Simulation', () => {
+  it('sépare les parcours et conserve la simulation pendant la consultation du Quiz', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickLevel(user);
+    await user.click(screen.getByRole('button', { name: /Ouvrir Simulation/ }));
+    expect(screen.getByRole('heading', { name: 'SECUR-SIM' })).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'Lancer un scénario catastrophe' })).toBeNull();
+    expect(document.querySelector('.sq-app')?.getAttribute('data-space')).toBe('simulation');
+    await user.click(screen.getByRole('button', { name: "Ouvrir l'exercice de démonstration" }));
+    await user.click(await screen.findByRole('button', { name: 'Commencer' }));
+    await user.click(screen.getByRole('button', { name: /^V-02/ }));
+    await user.click(screen.getByRole('button', { name: 'Observer la respiration' }));
+    await user.click(screen.getByRole('button', { name: /^ROUGE/ }));
+    await user.click(screen.getAllByRole('button', { name: /^Quiz$/ })[0]);
+    expect(screen.getByRole('heading', { name: 'SECUR-QUIZ' })).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'Valider mes choix' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Lancer un scénario catastrophe' })).toBeDefined();
+    expect(document.querySelector('.sq-app')?.getAttribute('data-space')).toBe('quiz');
+    await user.click(screen.getAllByRole('button', { name: /^Simulation$/ })[0]);
+    expect(screen.getByRole('button', { name: '3. Valider la catégorie' })).toBeDefined();
+    expect(screen.getByText('Choix en attente : ROUGE')).toBeDefined();
+    expect(screen.getByRole('button', { name: /^V-02/ }).getAttribute('aria-pressed')).toBe('true');
   });
 });

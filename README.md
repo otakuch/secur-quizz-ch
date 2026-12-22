@@ -1,8 +1,18 @@
-# 🚑 SECUR-QUIZ v4 — Training Suite (CH)
+# 🚑 SECUR-QUIZ v4.1 — Training Suite (CH)
 
 Simulateur d'entraînement pour secouristes **IAS 3** et intervenants en **médecine de catastrophe** en Suisse.
 
 > **Note sur la v3 :** l'ancien README annonçait une génération de scénarios par l'API Google Gemini. Cette fonctionnalité n'existait pas dans le code livré — aucun appel réseau n'était présent. La v4 assume ce qu'elle est : **une base de scénarios validés, 100 % hors-ligne**, sans clé API ni dépendance à un service tiers. C'est un choix délibéré : du contenu médical relu par des pairs vaut mieux que du contenu généré non vérifié.
+
+
+## Deux espaces (v4.1)
+
+- **Quiz / SECUR-QUIZ** : QCM IAS 3 et catastrophe, révision, codes de session et séances de groupe.
+- **Simulation / SECUR-SIM** : pré-triage interactif existant, catalogue de scénarios fictifs, journal, débriefing et plan indicatif 2D. Le PMA dynamique, le commandement et la session collective restent à développer; leurs QCM restent accessibles dans Quiz.
+- Les comptes, référentiels, historiques de quiz, thèmes et cadre de pratique restent communs. Les difficultés sont indépendantes (migration de la préférence précédente au premier démarrage).
+- Passer d'un espace à l'autre conserve la simulation en mémoire et suspend son horloge tant qu'elle est masquée. La simulation ne survit pas encore à un rechargement; les sessions de quiz conservent leur sauvegarde existante. Les exercices 3D restent désactivés.
+- Accès direct : `?espace=quiz` ou `?espace=simulation` après choix du cadre. Pas de nouvelle dépendance ni service réseau.
+- Les pré-triages restent des démonstrations non relues, et le plan ne révèle aucune classification.
 
 ---
 

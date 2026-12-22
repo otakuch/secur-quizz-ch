@@ -64,12 +64,6 @@ const clock = (ms: number) => {
 ═══════════════════════════════════════════════════════════════ */
 const ACTIVITIES = [
   {
-    id: 'connaissances',
-    title: 'Connaissances',
-    desc: 'Les scénarios à questions : METHANE, START, PMA, TRACER.',
-    state: 'ready',
-  },
-  {
     id: 'pretriage',
     title: 'Pré-triage',
     desc: 'Examinez chaque victime, choisissez sa catégorie et validez votre pré-triage.',
@@ -95,15 +89,13 @@ const ACTIVITIES = [
   },
 ] as const;
 
-export function CatastropheHub({
-  onQuiz,
+export function SimulationHub({
   onIncident,
   onExit,
   previousIncidentId = null,
   difficulty,
   onDifficulty,
 }: {
-  onQuiz: () => void;
   onIncident: (id: string) => void;
   onExit: () => void;
   previousIncidentId?: string | null;
@@ -118,15 +110,13 @@ export function CatastropheHub({
   };
   return (
     <main className="sq-page">
-      <p className="sq-eyebrow">
-        <Icon name="catastrophe" size={16} /> Médecine de catastrophe
-      </p>
-      <h1 className="sq-pagehead__title">Cinq façons de s'entraîner</h1>
-      <p className="sq-pagehead__lede">
-        Du questionnaire à la simulation : ici, vous examinez, vous décidez, puis vous réévaluez.
-      </p>
+      <header className="sq-pagehead">
+        <p className="sq-eyebrow"><Icon name="catastrophe" size={16} /> Simulation · Médecine de catastrophe</p>
+        <h1 className="sq-pagehead__title">SECUR-SIM</h1>
+        <p className="sq-pagehead__lede">Examinez, décidez, réévaluez. Les décisions sont consignées pour le débriefing.</p>
+      </header>
 
-      <ul className="hub">
+      <ul className="hub sq-sim-hub">
         {ACTIVITIES.map((a) => (
           <li className="hub__item" key={a.id} data-state={a.state}>
             <div>
@@ -136,11 +126,6 @@ export function CatastropheHub({
                 <p className="hub__flag">Démonstration : scénario et référentiel non relus par un instructeur.</p>
               )}
             </div>
-            {a.id === 'connaissances' && (
-              <button className="sq-btn sq-btn--primary" onClick={onQuiz}>
-                Lancer un scénario à questions
-              </button>
-            )}
             {a.id === 'pretriage' && (
               <div className="pretriage-picker">
                 <label htmlFor="pretriage-difficulty">Difficulté du pré-triage</label>
@@ -153,6 +138,10 @@ export function CatastropheHub({
                     <option key={c.id} value={c.id}>{c.title}</option>
                   ))}
                 </select>
+                {scenarioId && <figure className="sq-sim-preview">
+                  <img src={asset(`incident/cases/${scenarioId.toLowerCase()}-800.webp`)} alt="Illustration fictive du scénario sélectionné" />
+                  <figcaption>Illustration du scénario · exercice fictif</figcaption>
+                </figure>}
                 <button className="sq-btn sq-btn--primary" disabled={!scenarioId} onClick={() => onIncident(scenarioId)}>
                   Ouvrir l'exercice de démonstration
                 </button>
@@ -178,7 +167,7 @@ export function CatastropheHub({
 /* ═══════════════════════════════════════════════════════════════
    EXERCICE DE PRÉ-TRIAGE
 ═══════════════════════════════════════════════════════════════ */
-export function IncidentExercise({ incidentId, difficulty = 'decouverte', onExit }: { incidentId: string; difficulty?: Difficulty; onExit: () => void }) {
+export function IncidentExercise({ incidentId, difficulty = 'decouverte', active = true, onExit }: { incidentId: string; difficulty?: Difficulty; active?: boolean; onExit: () => void }) {
   const [def, setDef] = useState<IncidentDefinition | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [state, setState] = useState<IncidentState | null>(null);
@@ -234,17 +223,18 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', onExit
 
   const running = state?.status === 'running';
   useEffect(() => {
-    if (!running || !timed) return;
+    if (!active || !running || !timed) return;
     const t = setInterval(() => send({ type: 'ADVANCE_TIME', deltaMs: 1000 }), 1000);
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [running, timed, def]);
+  }, [active, running, timed, def]);
 
   const view = useMemo(() => (def && state ? learnerView(def, state) : null), [def, state]);
 
   // Les grands effectifs ne doivent pas allonger la page ni faire perdre
   // la prochaine victime : déplacer uniquement la liste, jamais la page.
   useEffect(() => {
+    if (!active) return;
     const list = victimList.current;
     const active = list?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
     if (!list || !active) return;
@@ -254,7 +244,7 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', onExit
     else if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom;
     if (item.left < box.left) list.scrollLeft -= box.left - item.left;
     else if (item.right > box.right) list.scrollLeft += item.right - box.right;
-  }, [selected, running]);
+  }, [active, selected, running]);
 
   if (error) {
     return (
@@ -407,6 +397,11 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', onExit
           <p>{complete ? 'Toutes les catégories sont validées. Vous pouvez encore les modifier.' : pendingCount > 0 ? 'Confirmez les choix en attente avant de terminer.' : 'Validez une catégorie pour chaque victime.'}</p></div>
         <button className="sq-btn sq-btn--primary" disabled={!complete || !running} onClick={() => send({ type: 'END' })}>Valider mes choix</button>
       </section>
+      <details className="incident__panel pretriage-journal">
+        <summary>Plan indicatif de la scène (2D)</summary>
+        <figure className="sq-sim-map"><img src={asset(`incident/maps/${def.id.toLowerCase()}.svg`)} alt="Plan schématique fictif, sans position ni gravité des victimes" />
+          <figcaption>Repère visuel uniquement, non utilisable pour une intervention réelle.</figcaption></figure>
+      </details>
       <details className="incident__panel pretriage-journal">
         <summary>Journal des examens et décisions</summary>
         <ol className="journal">{[...view.journal].reverse().map((e) => <li key={e.id} data-type={e.type}><time>{clock(e.simTimeMs)}</time> <JournalLine event={e} /></li>)}</ol>

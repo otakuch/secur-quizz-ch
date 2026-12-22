@@ -31,8 +31,7 @@ export function Presentation({ hasLevel, onEnter }: { hasLevel: boolean; onEnter
           <p className="sq-eyebrow">SECUR-QUIZ · Training Suite CH</p>
           <h1 id="presentation-title">S’entraîner avant<br className="sq-intro-break" /> d’intervenir.</h1>
           <p className="sq-intro-hero__lede">
-            Un simulateur d'entraînement pour les secouristes IAS 3 et les professionnels de santé,
-            orienté vers les situations d'urgence et la médecine de catastrophe en Suisse.
+            Deux espaces complémentaires : SECUR-QUIZ pour maîtriser les connaissances, SECUR-SIM pour les mettre en pratique. Pour les secouristes IAS 3 et professionnels de santé en Suisse.
           </p>
           <div className="sq-intro-hero__actions">
             <button type="button" className="sq-btn sq-btn--primary" onClick={onEnter}>
@@ -47,7 +46,7 @@ export function Presentation({ hasLevel, onEnter }: { hasLevel: boolean; onEnter
       </section>
 
       <section className="sq-intro-modules" aria-labelledby="presentation-modules">
-        <h2 id="presentation-modules">Trois façons de s'entraîner</h2>
+        <h2 id="presentation-modules">Quiz, révision et simulation</h2>
         <div className="sq-intro-grid">
           {modules.map((module) => (
             <article key={module.icon} className="sq-intro-card">
