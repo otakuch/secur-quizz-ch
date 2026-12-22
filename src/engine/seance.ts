@@ -1,6 +1,6 @@
 import { DIFFICULTIES, type Difficulty } from './difficulty';
 import type { Level, Mode } from '../content/schema';
-import { codeToSeed, seedToCode } from './rng';
+import { codeToSeed, seedToCode, isBankSeed, QUIZ_BANK_V1 } from './rng';
 
 /**
  * SÉANCE DE GROUPE — sans serveur
@@ -49,17 +49,19 @@ function header(s: Seance): number {
   return (
     MODES.indexOf(s.mode) * 2 +
     LEVELS.indexOf(s.level) +
-    4 * DIFFICULTIES.indexOf(s.difficulty ?? 'decouverte')
+    4 * DIFFICULTIES.indexOf(s.difficulty ?? 'decouverte') +
+    (isBankSeed(s.seed) ? 4 * DIFFICULTIES.length : 0)
   );
 }
 function fromHeader(h: number): Omit<Seance, 'seed'> {
   return {
     mode: MODES[Math.floor((h % 4) / 2)],
     level: LEVELS[h % 2],
-    difficulty: DIFFICULTIES[Math.floor(h / 4)],
+    difficulty: DIFFICULTIES[Math.floor((h % (4 * DIFFICULTIES.length)) / 4)],
   };
 }
-const MAX_HEADER = 4 * DIFFICULTIES.length - 1;
+const BANK_HEADER = 4 * DIFFICULTIES.length;
+const MAX_HEADER = 2 * BANK_HEADER - 1;
 
 /* ── Code de séance : 9 caractères, ex. « 3P4-K7M-2XQ » ───────────── */
 
@@ -90,7 +92,9 @@ export function decodeSeance(code: string): Seance {
   if (checkChar(c.slice(0, 8)) !== c[8]) throw new Error('Code de séance : faute de frappe probable');
   const h = ALPHABET.indexOf(c[0]);
   if (h > MAX_HEADER) throw new Error('Code de séance : en-tête inconnu');
-  return { ...fromHeader(h), seed: codeToSeed(c.slice(1, 8)) };
+  const seed = codeToSeed(c.slice(1, 8));
+  if (isBankSeed(seed) !== (h >= BANK_HEADER)) throw new Error('Code de séance : catalogue incohérent');
+  return { ...fromHeader(h), seed };
 }
 
 /* ── Code de résultat ─────────────────────────────────────────────── */
@@ -202,7 +206,7 @@ export function decodeResult(code: string): ParticipantResult {
   if (body[0] !== VERSION) throw new Error(`Code de résultat : version ${body[0]} inconnue`);
   if (body[1] > MAX_HEADER) throw new Error('Code de résultat : en-tête inconnu');
 
-  const seed = ((body[2] << 24) | (body[3] << 16) | (body[4] << 8) | body[5]) >>> 0;
+  const seed = (((body[2] << 24) | (body[3] << 16) | (body[4] << 8) | body[5]) >>> 0) + (body[1] >= BANK_HEADER ? QUIZ_BANK_V1 : 0);
   const count = body[8];
   const maskLen = Math.ceil(count / 8);
   let p = 9;

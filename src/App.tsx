@@ -9,8 +9,8 @@ import {
 import { DifficultyPicker } from './ui/DifficultyPicker';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Case, Level, Mode, Question } from './content/schema';
-import { domainLabel, loadCase, publishedCases } from './content/loader';
-import { codeToSeed, randomSeed, seedToCode } from './engine/rng';
+import { domainLabel, loadCase, publishedQuizCases } from './content/loader';
+import { codeToSeed, seedToCode } from './engine/rng';
 import {
   advance,
   answerQuestion,
@@ -37,7 +37,8 @@ import {
   type SessionRecord,
 } from './engine/store';
 import { caseHash, decodeSeance, encodeResult, formatResult, formatSeance, type Seance as SeanceParams } from './engine/seance';
-import { drawCase } from './content/draw';
+import { quizVariant } from './content/quizBank';
+import { drawCase, freshQuizSeed } from './content/draw';
 import { Seance } from './routes/Seance';
 import { SimulationHub, IncidentExercise } from './routes/Incident';
 import { Scope } from './components/Scope';
@@ -418,8 +419,8 @@ function Training({
 
   const counts = useMemo(
     () => ({
-      ias3: publishedCases('ias3'),
-      catastrophe: publishedCases('catastrophe'),
+      ias3: publishedQuizCases('ias3'),
+      catastrophe: publishedQuizCases('catastrophe'),
     }),
     []
   );
@@ -442,7 +443,7 @@ function Training({
         <p className="sq-eyebrow">Apprendre et réviser</p>
         <h1 className="sq-pagehead__title">SECUR-QUIZ</h1>
         <p className="sq-pagehead__lede">
-          Cas cliniques et questionnaires. Chaque réponse donne lieu à une correction pédagogique.
+          Cas cliniques et questionnaires, avec variantes d'énoncés et de contexte. Chaque réponse donne lieu à une correction pédagogique.
         </p>
       </header>
 
@@ -568,6 +569,7 @@ function Briefing({ kase, onGo, difficulty }: { kase: Case; onGo: () => void; di
         )}
       </p>
       <h1 className="sq-pagehead__title">{kase.title}</h1>
+      {quizVariant(kase.id) && <p className="sq-note sq-note--info">Variante pédagogique de démonstration : formulation et contexte non relus par un instructeur. Les réponses et constantes proviennent du cas source.</p>}
 
       {/* Illustration propre au cas si elle existe ; sinon celle du module,
           annoncée comme telle pour qu'on n'y lise pas la scène du cas. */}
@@ -1129,7 +1131,7 @@ function Results({
       ) : (
         <div className="seed-note">
           Code de cette session : <span className="seed-code">{seedToCode(state.seed)}</span>. Le
-          partager rejoue exactement le même tirage.
+          partager rejoue exactement le même tirage, au même niveau et dans le même mode pour les nouveaux codes.
         </div>
       )}
 
@@ -1258,7 +1260,7 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
   const begin = useCallback(
     async (
       mode: Mode,
-      seed = randomSeed(),
+      seed?: number,
       opts: {
         hist?: string[];
         level?: Level;
@@ -1272,7 +1274,8 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
       setError(null);
       try {
         const hist = opts.hist ?? caseHistory(records, mode);
-        const loaded = await drawCase(mode, seed, hist, lvl);
+        const sessionSeed = seed ?? freshQuizSeed(mode, hist, lvl);
+        const loaded = await drawCase(mode, sessionSeed, hist, lvl);
         if (!loaded) {
           setError("Aucun scénario disponible pour ce niveau. Essayez l'autre mode.");
           return;
@@ -1283,7 +1286,7 @@ function TrainingApp({ account }: { account: ReturnType<typeof useAccount> }) {
           level: lvl,
           caseTitle: loaded.title,
           total: loaded.questions.length,
-          state: startSession(mode, loaded.id, seed, hist, now, diff),
+          state: startSession(mode, loaded.id, sessionSeed, hist, now, diff),
           seance: opts.seance ?? null,
           updatedAt: now,
         };

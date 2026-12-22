@@ -1,4 +1,5 @@
 import rawIndex from '../../content/index.json';
+import { expandedQuizIndex, materializeQuizVariant, quizVariant } from './quizBank';
 import { CaseSchema, type Case, type CaseIndexEntry, type Mode } from './schema';
 
 /**
@@ -8,6 +9,8 @@ import { CaseSchema, type Case, type CaseIndexEntry, type Mode } from './schema'
  * Aucun accès réseau supplémentaire n'est requis après l'ouverture de l'app.
  */
 export const caseIndex = rawIndex as CaseIndexEntry[];
+/** La révision garde le corpus source, sans cartes artificiellement doublées. */
+export const quizCaseIndex = expandedQuizIndex(caseIndex);
 
 const modules = import.meta.glob<unknown>(
   ['../../content/ias3/*.json', '../../content/catastrophe/*.json'],
@@ -32,6 +35,19 @@ export async function loadCase(mode: Mode, id: string): Promise<Case> {
   const cached = cache.get(key);
   if (cached) return cached;
 
+  const variant = quizVariant(id);
+  if (variant) {
+    try {
+      if (variant.mode !== mode) throw new Error('Mode incompatible.');
+      const original = await loadCase(mode, variant.sourceId);
+      const parsed = CaseSchema.parse(materializeQuizVariant(original, id));
+      cache.set(key, parsed);
+      return parsed;
+    } catch (cause) {
+      throw new ContentLoadError(id, cause);
+    }
+  }
+
   const path = `../../content/${mode}/${id}.json`;
   const raw = modules[path];
   if (raw === undefined) throw new ContentLoadError(id);
@@ -44,6 +60,10 @@ export async function loadCase(mode: Mode, id: string): Promise<Case> {
   } catch (cause) {
     throw new ContentLoadError(id, cause);
   }
+}
+
+export function publishedQuizCases(mode: Mode) {
+  return quizCaseIndex.filter(c => c.mode === mode && c.status === 'published');
 }
 
 export function publishedCases(mode: Mode) {

@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "slots": {
+    "ias3": [
+      "IAS3-01",
+      "IAS3-02",
+      "IAS3-03",
+      "IAS3-04",
+      "IAS3-05",
+      "IAS3-06",
+      "IAS3-07",
+      "IAS3-08",
+      "IAS3-A-R",
+      "IAS3-B-R",
+      "IAS3-C-R",
+      "IAS3-D-R",
+      "IAS3-09",
+      "IAS3-10",
+      "IAS3-11",
+      "IAS3-12",
+      "IAS3-13",
+      "IAS3-14",
+      "IAS3-15",
+      "IAS3-16"
+    ],
+    "catastrophe": [
+      "CAT-01",
+      "CAT-02",
+      "CAT-03",
+      "CAT-04",
+      "CAT-05",
+      "CAT-06",
+      "CAT-07",
+      "CAT-08",
+      "CAT-09",
+      "CAT-10",
+      "CAT-11",
+      "CAT-12",
+      "CAT-13",
+      "CAT-14",
+      "CAT-15",
+      "CAT-16",
+      "CAT-17",
+      "CAT-18",
+      "CAT-19",
+      "CAT-20"
+    ]
+  },
+  "variants": [
+    {
+      "id": "IAS3-09",
+      "sourceId": "IAS3-01",
+      "mode": "ias3",
+      "title": "Douleur thoracique : malaise à un arrêt de bus",
+      "reviewed": false,
+      "description": "Un arrêt de bus à Genève. 08h42. Passant effondré sur un banc. Douleur thoracique irradiant vers le bras gauche depuis 25 minutes, diaphorèse profuse.",
+      "prompts": {
+        "IAS3-01-Q01": "Approche initiale : l'homme est conscient, pâle, sudorifère. Quelles actions choisissez-vous lors du premier contact ?",
+        "IAS3-01-Q01-S": "Approche initiale : l'homme est conscient, pâle, sudorifère. L'alarme 144 est donnée. Quelles actions choisissez-vous lors du premier contact ?",
+        "IAS3-01-Q02-S": "Le patient vous dit qu'il prend du Plavix, « pour fluidifier le sang ». Comment intégrez-vous cette information à sa prise en charge ?",
+        "IAS3-01-Q04-S": "Le patient perd connaissance et ne respire plus normalement. Quelle conduite engagez-vous sans délai ?"
+      }
+    },
+    {
+      "id": "IAS3-10",
+      "sourceId": "IAS3-02",
+      "mode": "ias3",
+      "title": "Traumatisme crânien : chute près d'un parc",
+      "reviewed": false,
+      "description": "Chemin près d'un parc à Lausanne. 15h10. Cycliste sans casque retrouvé inconscient après chute. Témoin : « il a percuté un poteau à environ 30 km/h ».",
+      "prompts": {
+        "IAS3-02-Q01": "GCS 9 (Y2 V2 M5), triade de Cushing possible (HTA + bradycardie). Quel est le premier objectif de votre prise en charge ?",
+        "IAS3-02-Q02": "GCS descend à 8, fréquence respiratoire à 10/min irrégulière. Pupilles : gauche 5mm peu réactive, droite 3mm. Quelle hypothèse et quelle réaction retenez-vous ?",
+        "IAS3-02-Q02-S": "Le GCS descend à 8, la respiration devient irrégulière à 10/min. Une pupille est nettement plus grande que l'autre. Comment interprétez-vous cette évolution et comment réagissez-vous ?"
+      }
+    },
+    {
+      "id": "IAS3-11",
+      "sourceId": "IAS3-03",
+      "mode": "ias3",
+      "title": "Asthme aigu : intervention à domicile",
+      "reviewed": false,
+      "description": "Appartement à Carouge, 23h05. Jeune femme asthmatique connue, sibilances audibles à distance, impossibilité de parler en phrases complètes. Ventalin déjà utilisé 8 fois sans effet.",
+      "prompts": {
+        "IAS3-03-Q01": "SpO₂ 86%, FR 34/min, tirage sus-sternal, parle mot par mot. Quelle position et quelle oxygénation retenez-vous ?",
+        "IAS3-03-Q01-S": "SpO₂ 86%, FR 34/min, tirage sus-sternal, parle mot par mot. Quelle position et quelle oxygénation retenez-vous ?",
+        "IAS3-03-Q02": "Silencieux ! Les sibilances disparaissent, thorax bloqué en inspiration. SpO₂ 84%. Comment interprétez-vous la disparition des sibilances ?",
+        "IAS3-03-Q02-S": "Silencieux ! Les sibilances disparaissent, thorax bloqué en inspiration. SpO₂ 84%. Comment interprétez-vous la disparition des sibilances ?"
+      }
+    },
+    {
+      "id": "IAS3-12",
+      "sourceId": "IAS3-04",
+      "mode": "ias3",
+      "title": "Malaise diabétique : parking d'un centre commercial",
+      "reviewed": false,
+      "description": "Parking d'un centre commercial à Nyon. 12h35. Homme retrouvé dans sa voiture, agité puis prostré. Badge diabétique type 1 visible. Dernier repas inconnu.",
+      "prompts": {
+        "IAS3-04-Q01": "Patient confus, agité, sudorifère. GCS 12. Vous suspectez une hypoglycémie. Quelle mesure du bilan est prioritaire ?",
+        "IAS3-04-Q01-S": "Patient confus, agité, sudorifère. GCS 12. Vous suspectez une hypoglycémie. Quelle mesure du bilan est prioritaire ?",
+        "IAS3-04-Q02": "Glycémie : 1.8 mmol/L (32 mg/dL). Patient encore semi-conscient mais avec réflexe de déglutition présent. Quelle voie d'administration retenez-vous ?",
+        "IAS3-04-Q02-S": "Glycémie : 1.8 mmol/L (32 mg/dL). Le patient est semi-conscient, mais le réflexe de déglutition est présent. Quel choix de prise en charge faites-vous ?"
+      }
+    },
+    {
+      "id": "IAS3-13",
+      "sourceId": "IAS3-05",
+      "mode": "ias3",
+      "title": "Noyade : intervention dans un jardin",
+      "reviewed": false,
+      "description": "Piscine privée dans un jardin à Morges. 14h22. Enfant retrouvé immergé ~2 minutes, sorti par parent. Inconscient à votre arrivée, peau cyanosée.",
+      "prompts": {
+        "IAS3-05-Q01": "Enfant inconscient, apnée, pouls fémoral 40/min faiblement perçu. Quelle conduite engagez-vous en premier ?",
+        "IAS3-05-Q02": "Après 2 minutes de RCP : asystolie au scope. Le DAE détecte « pas de choc conseillé ». Quelle conduite adoptez-vous pour la réanimation ?",
+        "IAS3-05-Q02-S": "Après 2 minutes de RCP, le DAE analyse et annonce « pas de choc conseillé ». Quelle conduite adoptez-vous pour la réanimation ?"
+      }
+    },
+    {
+      "id": "IAS3-14",
+      "sourceId": "IAS3-06",
+      "mode": "ias3",
+      "title": "Traumatisme routier : motocycliste éjecté",
+      "reviewed": false,
+      "description": "Route cantonale N12, Fribourg. 19h45. Motard éjecté à ~80 km/h. Casque fragmenté, inconscient, position allongée sur chaussée. Déformation membre inférieur gauche.",
+      "prompts": {
+        "IAS3-06-Q01": "Mécanisme à haute énergie. HR 130, TA 86/50, GCS 8. Comment organisez-vous votre évaluation C-ABCDE au premier contact ?",
+        "IAS3-06-Q01-S": "Mécanisme à haute énergie. HR 130, TA 86/50, GCS 8. Comment organisez-vous votre évaluation C-ABCDE au premier contact ?",
+        "IAS3-06-Q02": "Hémothorax gauche suspecté (percussion mate, MV diminué à gauche), TA continue de baisser. Quelles actions relèvent de votre rôle ?"
+      }
+    },
+    {
+      "id": "IAS3-15",
+      "sourceId": "IAS3-07",
+      "mode": "ias3",
+      "title": "Détresse respiratoire : suspicion d'intoxication",
+      "reviewed": false,
+      "description": "Studio aux Pâquis, Genève. 02h15. Jeune homme retrouvé par son colocataire. Seringue au bras, respiration agonique, cyanose, myosis bilatéral.",
+      "prompts": {
+        "IAS3-07-Q01": "Triade opioïde (myosis + dépression respi + coma). FR 4/min. Quelle est votre première action ?",
+        "IAS3-07-Q01-S": "Triade opioïde (myosis + dépression respi + coma). FR 4/min. Quelle est votre première action ?",
+        "IAS3-07-Q02": "Après naloxone (sur ordre médical), le patient se réveille agité et arrache sa VVP. Il veut partir. Comment réagissez-vous à cette situation ?"
+      }
+    },
+    {
+      "id": "IAS3-16",
+      "sourceId": "IAS3-08",
+      "mode": "ias3",
+      "title": "Incendie d'appartement : bilan du blessé",
+      "reviewed": false,
+      "description": "Appartement à Genève. 03h30. Incendie cuisine. Homme sorti par pompiers. Brûlures face, cou, membres supérieurs. Cheveux roussis. Voix rauque.",
+      "prompts": {
+        "IAS3-08-Q01": "Voix rauque, poils nasaux roussis, suie dans bouche. Quel danger immédiat devez-vous identifier en priorité ?",
+        "IAS3-08-Q02": "Règle des 9 de Wallace : brûlures face (4.5%), cou (1%), 2 membres supérieurs (18%). Quelle estimation de la surface totale obtenez-vous ?",
+        "IAS3-08-Q03": "Protocole BSC Genève brûlés : refroidissement des brûlures. Quel principe de refroidissement retenez-vous ?"
+      }
+    },
+    {
+      "id": "CAT-15",
+      "sourceId": "CAT-01",
+      "mode": "catastrophe",
+      "title": "Car scolaire accidenté : coordination et suivi",
+      "reviewed": false,
+      "prompts": {
+        "CAT-01-Q01": "METHANE : vous êtes 1er arrivé. Quel message initial transmettez-vous à la centrale ?",
+        "CAT-01-Q02": "Zone de danger : fumée au moteur, risque incendie. Sélectionnez les actions CORRECTES de sécurisation. (plusieurs réponses possibles)",
+        "CAT-01-Q03": "Vous devez trier 38 victimes seul pendant 8 min avant renfort. Quel algorithme de tri retenez-vous ?",
+        "CAT-01-Q07": "Le PMA (Poste Médical Avancé) doit être établi. Quel emplacement choisissez-vous ?"
+      }
+    },
+    {
+      "id": "CAT-16",
+      "sourceId": "CAT-05",
+      "mode": "catastrophe",
+      "title": "Déraillement : organisation des secours en surface",
+      "reviewed": false,
+      "prompts": {
+        "CAT-05-Q01": "Accès impossible en ambulance dans le tunnel. Quelles tâches assumez-vous en surface pendant les 18 premières minutes ?",
+        "CAT-05-Q02": "Premier blessé sorti par les CFF : homme 52 ans, choc thoracique violent, SpO₂ 87%, TA 88/52, FR 34. Voix absente. Quelle catégorie et quelle action prioritaire retenez-vous ?",
+        "CAT-05-Q02-S": "Premier blessé sorti par les CFF : homme 52 ans, choc thoracique violent, FR 34, SpO₂ 87 %, TA 88/52, incapable de parler. Quelle catégorie et quelle action retenez-vous ?",
+        "CAT-05-Q03": "400 passagers évacuent par leurs propres moyens dans le tunnel. Sélectionnez les mesures prioritaires à l'entrée du tunnel. (plusieurs réponses)"
+      }
+    },
+    {
+      "id": "CAT-17",
+      "sourceId": "CAT-06",
+      "mode": "catastrophe",
+      "title": "Crue rapide : prise en charge des évacués",
+      "reviewed": false,
+      "prompts": {
+        "CAT-06-Q01": "Vous êtes en périphérie. L'eau monte encore. Où attendez-vous et quelle conduite adoptez-vous ?",
+        "CAT-06-Q02": "Victime sortie par bateau : femme 78 ans, 45 min dans l'eau à 14°C. T° centrale estimée 28°C. GCS 9, FC 42, FR 8. Quel triage et quel protocole hypothermie choisissez-vous ?",
+        "CAT-06-Q03": "Adolescent 16 ans, semi-noyade (eau inhalée/ingérée), agité, SpO₂ 92%, toux persistante, TA 88/52. Il dit se sentir « mieux que tout à l'heure ». Quel piège clinique recherchez-vous ?",
+        "CAT-06-Q04": "200 personnes évacuées sont dans un gymnase temporaire (centre d'accueil). Sélectionnez les menaces sanitaires secondaires à surveiller dans les 48 heures. (plusieurs réponses correctes)"
+      }
+    },
+    {
+      "id": "CAT-18",
+      "sourceId": "CAT-10",
+      "mode": "catastrophe",
+      "title": "Accident lacustre : accueil des naufragés",
+      "reviewed": false,
+      "prompts": {
+        "CAT-10-Q01": "Vous êtes sur le quai d'Ouchy. Eau à 11°C. Les premiers naufragés arrivent. Quel est votre premier objectif médical ?",
+        "CAT-10-Q01-S": "Vous êtes sur le quai d'Ouchy. Eau à 11°C. Les premiers naufragés arrivent. Quel est votre premier objectif médical ?",
+        "CAT-10-Q02-S": "Homme 55 ans sorti de l'eau après 35 min d'exposition, T° estimée 24 °C. Il est inconscient et ne respire pas normalement. Quelle conduite adoptez-vous ?"
+      }
+    },
+    {
+      "id": "CAT-19",
+      "sourceId": "CAT-11",
+      "mode": "catastrophe",
+      "title": "Incendie en EMS : évacuation et continuité des soins",
+      "reviewed": false,
+      "prompts": {
+        "CAT-11-Q01": "78 résidents, dont 45 ne peuvent pas se déplacer seuls. Quels critères utilisez-vous pour prioriser l'évacuation médicale avec les pompiers ?",
+        "CAT-11-Q02": "Résident 84 ans, trouvé dans sa chambre. Inconscient partiel, lèvres rosées (signe classique du CO), SpO₂ 78%, FR 28. Quelle prise en charge urgente retenez-vous ?",
+        "CAT-11-Q02-S": "Résident 84 ans, trouvé dans sa chambre. Inconscient partiel, lèvres rosées (signe classique du CO), SpO₂ 78%, FR 28. Quelle prise en charge urgente retenez-vous ?",
+        "CAT-11-Q03": "8 résidents en soins palliatifs ont des directives anticipées limitant les soins. L'un d'eux présente un arrêt cardiorespiratoire lors de l'évacuation. Quelle conduite adoptez-vous ?"
+      }
+    },
+    {
+      "id": "CAT-20",
+      "sourceId": "CAT-14",
+      "mode": "catastrophe",
+      "title": "Glissement de terrain : coordination avec les équipes de recherche",
+      "reviewed": false,
+      "prompts": {
+        "CAT-14-Q01": "Routes coupées, hélitreuillage impossible. Quel accès sûr à la zone sinistrée envisagez-vous ?",
+        "CAT-14-Q02": "Femme 42 ans dégagée après 40 min enfouie jusqu'au cou. Boue dans la bouche et les narines, SpO₂ 86%, GCS 10. Quelle est votre première action prioritaire ?",
+        "CAT-14-Q02-S": "Femme 42 ans dégagée après 40 min enfouie jusqu'au cou. Boue dans la bouche et les narines, SpO₂ 86%, GCS 10. Quelle est votre première action prioritaire ?",
+        "CAT-14-Q03": "12 personnes sont manquantes. Les SAR arrivent avec des chiens de recherche. Comment articulez-vous les soins médicaux et le travail des équipes SAR ?"
+      }
+    }
+  ]
+}

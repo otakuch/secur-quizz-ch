@@ -6,7 +6,7 @@
  * chronométré facultatif ; la pause gèle tout.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { incidentCatalog, loadIncident } from '../content/incidents';
+import { incidentCatalog, incidentImage, isBankIncident, loadIncident } from '../content/incidents';
 import { DIFFICULTIES, DIFFICULTY_LABEL, type Difficulty } from '../engine/difficulty';
 import { randomSeed } from '../engine/rng';
 import {
@@ -78,7 +78,7 @@ const ACTIVITIES = [
   {
     id: 'commandement',
     title: 'Commandement',
-    desc: 'Plan du site, moyens, rapport METHANE, évacuation et journal radio.',
+    desc: 'Moyens, rapport METHANE, évacuation et journal radio.',
     state: 'later',
   },
   {
@@ -113,7 +113,7 @@ export function SimulationHub({
       <header className="sq-pagehead">
         <p className="sq-eyebrow"><Icon name="catastrophe" size={16} /> Simulation · Médecine de catastrophe</p>
         <h1 className="sq-pagehead__title">SECUR-SIM</h1>
-        <p className="sq-pagehead__lede">Examinez, décidez, réévaluez. Les décisions sont consignées pour le débriefing.</p>
+        <p className="sq-pagehead__lede">Examinez, décidez, réévaluez. Les profils et situations varient au fil des exercices.</p>
       </header>
 
       <ul className="hub sq-sim-hub">
@@ -139,8 +139,8 @@ export function SimulationHub({
                   ))}
                 </select>
                 {scenarioId && <figure className="sq-sim-preview">
-                  <img src={asset(`incident/cases/${scenarioId.toLowerCase()}-800.webp`)} alt="Illustration fictive du scénario sélectionné" />
-                  <figcaption>Illustration du scénario · exercice fictif</figcaption>
+                  <img src={asset(incidentImage(scenarioId, 800))} alt={isBankIncident(scenarioId) ? 'Illustration générique de formation au PMA' : 'Illustration fictive du scénario sélectionné'} />
+                  <figcaption>{isBankIncident(scenarioId) ? 'Illustration générique de formation' : 'Illustration du scénario · exercice fictif'}</figcaption>
                 </figure>}
                 <button className="sq-btn sq-btn--primary" disabled={!scenarioId} onClick={() => onIncident(scenarioId)}>
                   Ouvrir l'exercice de démonstration
@@ -263,14 +263,14 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
   );
 
   if (state.status === 'ready') {
-    const image = def.id.toLowerCase();
+    const generic = isBankIncident(def.id);
     return (
       <main className="sq-page incident pretriage-brief">
         <p className="sq-eyebrow">Pré-triage · {def.id} · {DIFFICULTY_LABEL[difficulty]}</p>
         <h1 className="sq-pagehead__title">{def.title}</h1>
         <figure className="pretriage-image">
-          <img src={asset(`incident/cases/${image}-800.webp`)} srcSet={`${asset(`incident/cases/${image}-400.webp`)} 400w, ${asset(`incident/cases/${image}-800.webp`)} 800w`} sizes="(max-width: 700px) 100vw, 680px" alt={`Illustration fictive : ${def.title}`} />
-          <figcaption>Illustration fictive</figcaption>
+          <img src={asset(incidentImage(def.id, 800))} srcSet={`${asset(incidentImage(def.id, 400))} 400w, ${asset(`incident/cases/${image}-800.webp`)} 800w`} sizes="(max-width: 700px) 100vw, 680px" alt={generic ? 'Illustration générique de formation au PMA' : `Illustration fictive : ${def.title}`} />
+          <figcaption>{generic ? 'Illustration générique de formation' : 'Illustration fictive'}</figcaption>
         </figure>
         <p className="incident__briefing">{def.briefing}</p>
         <p className="pretriage-steps"><strong>1.</strong> Examiner <span>→</span> <strong>2.</strong> Choisir <span>→</span> <strong>3.</strong> Valider</p>
@@ -397,11 +397,6 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
           <p>{complete ? 'Toutes les catégories sont validées. Vous pouvez encore les modifier.' : pendingCount > 0 ? 'Confirmez les choix en attente avant de terminer.' : 'Validez une catégorie pour chaque victime.'}</p></div>
         <button className="sq-btn sq-btn--primary" disabled={!complete || !running} onClick={() => send({ type: 'END' })}>Valider mes choix</button>
       </section>
-      <details className="incident__panel pretriage-journal">
-        <summary>Plan indicatif de la scène (2D)</summary>
-        <figure className="sq-sim-map"><img src={asset(`incident/maps/${def.id.toLowerCase()}.svg`)} alt="Plan schématique fictif, sans position ni gravité des victimes" />
-          <figcaption>Repère visuel uniquement, non utilisable pour une intervention réelle.</figcaption></figure>
-      </details>
       <details className="incident__panel pretriage-journal">
         <summary>Journal des examens et décisions</summary>
         <ol className="journal">{[...view.journal].reverse().map((e) => <li key={e.id} data-type={e.type}><time>{clock(e.simTimeMs)}</time> <JournalLine event={e} /></li>)}</ol>
