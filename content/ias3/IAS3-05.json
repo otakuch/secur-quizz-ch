@@ -2,7 +2,7 @@
   "id": "IAS3-05",
   "mode": "ias3",
   "status": "published",
-  "title": "Noyade — Enfant 6 ans",
+  "title": "Noyade : enfant de 6 ans",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -44,9 +44,9 @@
         }
       ],
       "feedback": {
-        "correct": "(bouche-à-bouche ou masque pédiatrique), puis RCP 15:2 pédiatrique)\n\n✅ Algorithme noyade SRC : 5 insufflations en premier (cause hypoxique primaire). RCP pédiatrique 15:2. Pas de retournement pour 'vider' — cette manœuvre est inefficace et retarde la réanimation.",
+        "correct": "(bouche-à-bouche ou masque pédiatrique), puis RCP 15:2 pédiatrique)\n\n✅ Algorithme noyade SRC : 5 insufflations en premier (cause hypoxique primaire). RCP pédiatrique 15:2. Pas de retournement pour 'vider' : cette manœuvre est inefficace et retarde la réanimation.",
         "incorrect": "❌ La noyade est une asphyxie = cause hypoxique. 5 insufflations d'abord comme en pédiatrie. Le retournement ne vide pas les poumons et perd un temps précieux.",
-        "naca": "NACA VII – Pré-ACR"
+        "naca": "NACA VII : Pré-ACR"
       },
       "domains": [
         "reanimation-cardiopulmonaire-src-2021",
@@ -74,12 +74,12 @@
       "choices": [
         {
           "id": "IAS3-05-Q02-C1",
-          "text": "Oui — asystolie sur noyade = RCP continue sans interruption, O₂ 15L/min, SMUR en urgence absolue",
+          "text": "Oui : asystolie sur noyade = RCP continue sans interruption, O₂ 15L/min, SMUR en urgence absolue",
           "correct": true
         },
         {
           "id": "IAS3-05-Q02-C2",
-          "text": "Non — asystolie = mort confirmée, le DAE a raison d'indiquer 'pas de choc'",
+          "text": "Non : asystolie = mort confirmée, le DAE a raison d'indiquer 'pas de choc'",
           "correct": false
         },
         {
@@ -89,9 +89,9 @@
         }
       ],
       "feedback": {
-        "correct": "✅ Asystolie sur noyade pédiatrique NE SIGNIFIE PAS mort irréversible — surtout si eau froide (hypothermie protectrice). Principe : 'pas mort tant que pas chaud et mort'. RCP sans interruption jusqu'à SMUR. Le DAE ne choque pas l'asystolie (correct).",
+        "correct": "✅ Asystolie sur noyade pédiatrique NE SIGNIFIE PAS mort irréversible : surtout si eau froide (hypothermie protectrice). Principe : 'pas mort tant que pas chaud et mort'. RCP sans interruption jusqu'à SMUR. Le DAE ne choque pas l'asystolie (correct).",
         "incorrect": "❌ 'Le DAE ne choque pas' = normal sur asystolie. Ce n'est pas une indication d'arrêt. Noyade pédiatrique = toujours continuer. Des enfants ont survécu après 40 min de RCP en eau froide.",
-        "naca": "NACA VII – ACR"
+        "naca": "NACA VII : ACR"
       },
       "domains": [
         "reanimation-cardiopulmonaire-src-2021",
@@ -118,12 +118,12 @@
       "choices": [
         {
           "id": "IAS3-05-Q02-S-C1",
-          "text": "Oui — compressions et insufflations reprises sans délai, jusqu'à la relève par les secours",
+          "text": "Oui : compressions et insufflations reprises sans délai, jusqu'à la relève par les secours",
           "correct": true
         },
         {
           "id": "IAS3-05-Q02-S-C2",
-          "text": "Non — si le DAE ne conseille aucun choc, c'est que l'enfant est décédé et la RCP inutile",
+          "text": "Non : si le DAE ne conseille aucun choc, c'est que l'enfant est décédé et la RCP inutile",
           "correct": false
         },
         {
@@ -133,9 +133,9 @@
         }
       ],
       "feedback": {
-        "correct": "✅ « Pas de choc conseillé » signifie que le rythme n'est pas choquable — pas que la réanimation est vaine. On reprend immédiatement les compressions. Sur une noyade d'enfant, surtout en eau froide, la RCP se poursuit jusqu'à la relève : des enfants ont survécu après des réanimations prolongées.",
+        "correct": "✅ « Pas de choc conseillé » signifie que le rythme n'est pas choquable : pas que la réanimation est vaine. On reprend immédiatement les compressions. Sur une noyade d'enfant, surtout en eau froide, la RCP se poursuit jusqu'à la relève : des enfants ont survécu après des réanimations prolongées.",
         "incorrect": "❌ Le DAE ne choque que certains rythmes : l'absence de choc n'est jamais une raison d'arrêter. Chaque pause dans les compressions réduit les chances de survie.",
-        "naca": "NACA VII – ACR"
+        "naca": "NACA VII : ACR"
       },
       "domains": [
         "reanimation-cardiopulmonaire-src-2021",
@@ -183,7 +183,7 @@
       "feedback": {
         "correct": "(couverture de survie aluminium + couverture chaude), éviter tout frottement vigoureux, transport SMUR urgent)\n\n✅ Réchauffement PASSIF PROGRESSIF. L'hypothermie profonde peut protéger le cerveau mais nécessite réchauffement contrôlé en milieu médicalisé. Frottements vigoureux = risque de fibrillation ventriculaire 'after-drop'. Transport SMUR urgent (hypothermie en centre spécialisé).",
         "incorrect": "❌ Le réchauffement rapide (bain chaud) provoque une vasodilatation périphérique soudaine (afterdrop) qui peut re-fibriller le cœur. L'hypothermie reste une urgence même après RACS.",
-        "naca": "NACA VI – Post-ACR hypothermie"
+        "naca": "NACA VI : Post-ACR hypothermie"
       },
       "domains": [
         "reanimation-cardiopulmonaire-src-2021",
@@ -281,14 +281,14 @@
       ],
       "feedback": {
         "correct": "✅ Chaque élément oriente le traitement : durée immersion (pronostic), eau froide <15°C (hypothermie protectrice → prolonger RCP), eau douce vs salée (électrolytes différents), temps avant 1ère ventilation (dommage hypoxique).",
-        "incorrect": "❌ La noyade a des spécificités pronostiques importantes. La durée d'immersion et la température de l'eau sont les meilleurs prédicteurs de survie neurologique — informations critiques pour l'équipe médicale.",
+        "incorrect": "❌ La noyade a des spécificités pronostiques importantes. La durée d'immersion et la température de l'eau sont les meilleurs prédicteurs de survie neurologique : informations critiques pour l'équipe médicale.",
         "naca": "NACA VI"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv",
         "protocole-brulures-bsc-geneve",
         "reanimation-cardiopulmonaire-src-2021",
-        "triage-pediatrique-et-specificites-enfant"
+        "triage-pediatrique-et-specificites-enfant",
+        "alerte-et-transmission-du-bilan"
       ],
       "levels": [
         "secouriste",

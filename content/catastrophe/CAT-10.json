@@ -2,7 +2,7 @@
   "id": "CAT-10",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Naufrage CGN — Lac Léman, Lausanne–Ouchy",
+  "title": "Naufrage CGN : Lac Léman, Lausanne-Ouchy",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -27,12 +27,12 @@
         },
         {
           "id": "CAT-10-Q01-C2",
-          "text": "Attendre que tous les naufragés soient récupérés avant de commencer les soins — cohérence de prise en charge.",
+          "text": "Attendre que tous les naufragés soient récupérés avant de commencer les soins : cohérence de prise en charge.",
           "correct": false
         },
         {
           "id": "CAT-10-Q01-C3",
-          "text": "La priorité est les traumatismes physiques (chutes, chocs) — l'hypothermie se traite lentement.",
+          "text": "La priorité est les traumatismes physiques (chutes, chocs) : l'hypothermie se traite lentement.",
           "correct": false
         }
       ],
@@ -111,17 +111,17 @@
         },
         {
           "id": "CAT-10-Q02-C2",
-          "text": "3 chocs de défibrillation successifs immédiatement — le protocole ACLS standard.",
+          "text": "3 chocs de défibrillation successifs immédiatement : le protocole ACLS standard.",
           "correct": false
         },
         {
           "id": "CAT-10-Q02-C3",
-          "text": "Pas de RCP — FV + hypothermie profonde = non survivable.",
+          "text": "Pas de RCP : FV + hypothermie profonde = non survivable.",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "UNE seule tentative de défibrillation si FV. Si FV réfractaire sur hypothermie profonde < 28°C : continuer RCP sans chocs supplémentaires et évacuer vers hôpital avec CEC/ECMO pour réchauffement cardiaque. L'hypothermie est neuroprotectrice — continuer RCP jusqu'au réchauffement ('not dead until warm and dead').\n\n✅ 'Not dead until warm and dead' = règle fondamentale hypothermie profonde. La FV hypothermique est réfractaire aux chocs < 30°C. 1 tentative de défibrillation, puis RCP continue jusqu'au réchauffement actif sur CEC. Des survivants neurologiquement intacts après 90 min de RCP + hypothermie profonde sont documentés (Helsinki 2010). Évacuation d'urgence vers CHUV pour ECMO.",
+        "correct": "UNE seule tentative de défibrillation si FV. Si FV réfractaire sur hypothermie profonde < 28°C : continuer RCP sans chocs supplémentaires et évacuer vers hôpital avec CEC/ECMO pour réchauffement cardiaque. L'hypothermie est neuroprotectrice : continuer RCP jusqu'au réchauffement ('not dead until warm and dead').\n\n✅ 'Not dead until warm and dead' = règle fondamentale hypothermie profonde. La FV hypothermique est réfractaire aux chocs < 30°C. 1 tentative de défibrillation, puis RCP continue jusqu'au réchauffement actif sur CEC. Des survivants neurologiquement intacts après 90 min de RCP + hypothermie profonde sont documentés (Helsinki 2010). Évacuation d'urgence vers CHUV pour ECMO.",
         "incorrect": "❌ 3 chocs successifs sur FV < 28°C = inefficaces et peuvent causer des arythmies additionnelles. Pas de RCP = abandon d'un patient potentiellement sauvable si réchauffé.",
         "naca": null
       },
@@ -195,7 +195,7 @@
         },
         {
           "id": "CAT-10-Q03-C2",
-          "text": "Priorité aux adultes valides — ils ont plus de chances de survie dans l'eau froide.",
+          "text": "Priorité aux adultes valides : ils ont plus de chances de survie dans l'eau froide.",
           "correct": false
         },
         {
@@ -206,7 +206,7 @@
       ],
       "feedback": {
         "correct": "2) Conscients mais ne nagent plus (épuisement). 3) Conscients qui nagent activement (peuvent tenir quelques minutes). Les enfants et les personnes âgées sont physiologiquement plus vulnérables à l'hypothermie.\n\n✅ Triage aquatique : inconscient flottant face vers le bas = apnée imminente (2-3 min). Épuisé mais conscient = 5-10 min max. Nageur actif = 10-20 min (selon âge et morphologie). Enfants et personnes âgées ont une surface cutanée proportionnellement plus grande = refroidissement plus rapide.",
-        "incorrect": "❌ Les adultes valides ne survivent pas mieux que les enfants dans l'eau froide — la survie dépend de la morphologie (masse grasse isolante) et de la condition physique, pas de l'âge adulte seul.",
+        "incorrect": "❌ Les adultes valides ne survivent pas mieux que les enfants dans l'eau froide : la survie dépend de la morphologie (masse grasse isolante) et de la condition physique, pas de l'âge adulte seul.",
         "naca": null
       },
       "domains": [
@@ -246,12 +246,12 @@
         },
         {
           "id": "CAT-10-Q04-C2",
-          "text": "Dire au père 'tout va bien' pour le calmer — il ne peut pas aider et sa panique gêne les soins.",
+          "text": "Dire au père 'tout va bien' pour le calmer : il ne peut pas aider et sa panique gêne les soins.",
           "correct": false
         },
         {
           "id": "CAT-10-Q04-C3",
-          "text": "Ignorer le père maintenant — la communication se fera à l'hôpital.",
+          "text": "Ignorer le père maintenant : la communication se fera à l'hôpital.",
           "correct": false
         }
       ],
@@ -284,17 +284,17 @@
         },
         {
           "id": "CAT-10-Q05-C2",
-          "text": "Le forcer à aller à l'hôpital — son état ne lui permet pas de décider correctement.",
+          "text": "Le forcer à aller à l'hôpital : son état ne lui permet pas de décider correctement.",
           "correct": false
         },
         {
           "id": "CAT-10-Q05-C3",
-          "text": "Le laisser partir sans information — adulte capable, plein droit de refus.",
+          "text": "Le laisser partir sans information : adulte capable, plein droit de refus.",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "S'il refuse l'hospitalisation : faire signer une décharge de refus de soins (formulaire IAS3/SMUR), noter son identité, lui donner le numéro 144, recommander fortement à un proche de le surveiller 24h.\n\n✅ Le droit suisse (droit des patients, LPD, Code Civil) protège le droit au refus de soins d'un adulte capable. MAIS l'équipe a le devoir d'information complète sur les risques. Décharge signée = traçabilité médico-légale. La noyade secondaire est une urgence mortelle — l'information est un devoir éthique.",
+        "correct": "S'il refuse l'hospitalisation : faire signer une décharge de refus de soins (formulaire IAS3/SMUR), noter son identité, lui donner le numéro 144, recommander fortement à un proche de le surveiller 24h.\n\n✅ Le droit suisse (droit des patients, LPD, Code Civil) protège le droit au refus de soins d'un adulte capable. MAIS l'équipe a le devoir d'information complète sur les risques. Décharge signée = traçabilité médico-légale. La noyade secondaire est une urgence mortelle : l'information est un devoir éthique.",
         "incorrect": "❌ Forcer une hospitalisation sans consentement = violation des droits du patient sauf urgence vitale immédiate (article 379 CCS pour majeur incapable). Laisser partir sans info = faute d'omission médicale.",
         "naca": null
       },
@@ -307,6 +307,660 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q06",
+      "text": "Femme 35 ans, sortie de l'eau après 10 minutes. Consciente, grelotte fortement, T° 34,5 °C. Quelle prise en charge ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 102,
+        "spo2": 97,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "state": "consciente, frissons, T° 34,5 °C"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q06-C1",
+          "text": "Vêtements mouillés retirés, à l'abri du vent, couvertures ; boisson chaude sucrée si elle avale",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q06-C2",
+          "text": "Douche chaude immédiate dans les vestiaires du port pour la réchauffer au plus vite",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q06-C3",
+          "text": "La faire marcher vivement sur le quai, pour qu'elle se réchauffe par l'effort physique et reste éveillée",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hypothermie légère : la victime grelotte, elle est consciente. On supprime l'humidité et le vent (la bise refroidit beaucoup), on isole et on couvre. Les frissons produisent de la chaleur : c'est un bon signe, tant qu'ils persistent.",
+        "incorrect": "❌ Un réchauffement brutal ou un effort intense redistribuent le sang froid des membres vers le cœur. Le réchauffement doit rester progressif.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q07",
+      "text": "Homme 70 ans, T° 31 °C, ne grelotte plus, confus et somnolent. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 48,
+        "spo2": 91,
+        "rr": 10,
+        "gcs": 12,
+        "ecg": "sinusal_brady",
+        "bp": {
+          "systolic": 96,
+          "diastolic": 60
+        },
+        "state": "confus, ne frissonne plus, T° 31 °C"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q07-C1",
+          "text": "Manipulation très douce, à l'horizontale, isolé, rien par la bouche : ROUGE, médecin prévenu",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q07-C2",
+          "text": "Le faire asseoir et lui donner du thé chaud sucré, car il ne frissonne plus, il se réchauffe",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q07-C3",
+          "text": "Le frictionner énergiquement et masser ses jambes pour relancer la circulation du sang",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Ne plus frissonner à 31 °C, c'est une hypothermie modérée qui s'aggrave, pas une amélioration. Le cœur froid est très instable : un mouvement brusque peut déclencher une fibrillation. Position horizontale, gestes doux, isolation, et rien par la bouche chez un patient somnolent.",
+        "incorrect": "❌ L'arrêt des frissons est un signe de gravité. Masser ou asseoir le patient expose au collapsus et à l'arrêt cardiaque.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q08",
+      "text": "La SLRG va hisser à bord un naufragé conscient. Comment doit-il idéalement être sorti de l'eau ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q08-C1",
+          "text": "À l'horizontale, autant que possible, pour éviter un effondrement de la tension",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q08-C2",
+          "text": "Verticalement par les bras, le plus vite possible, pour réduire le temps passé dans l'eau froide",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q08-C3",
+          "text": "Peu importe la position : seule compte la rapidité de la sortie de l'eau à 11 °C",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Dans l'eau, la pression hydrostatique soutient la circulation. Un sauvetage vertical la supprime brutalement : le sang reflue vers les jambes et la tension peut s'effondrer (collapsus de sauvetage), parfois jusqu'à l'arrêt. On sort à l'horizontale chaque fois que c'est possible.",
+        "incorrect": "❌ Hisser verticalement une victime hypotherme expose au collapsus post-sauvetage. La rapidité compte, mais pas au prix de la position.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q09",
+      "text": "Enfant 5 ans sorti de l'eau, inconscient, ne respire pas. Quelle séquence appliquez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": null,
+        "spo2": null,
+        "rr": 0,
+        "gcs": 3,
+        "ecg": "asystolie",
+        "state": "inconscient, apnée"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q09-C1",
+          "text": "5 insufflations initiales, puis RCP 15:2 selon le SRC pédiatrique, DAE dès que possible",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q09-C2",
+          "text": "Compressions seules sans aucune insufflation, comme chez l'adulte, en attendant l'arrivée du DAE",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q09-C3",
+          "text": "Le suspendre tête en bas pour vider l'eau des poumons avant de commencer la RCP",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Chez l'enfant noyé, l'arrêt est d'origine respiratoire : l'oxygène est la priorité. Cinq insufflations initiales, puis compressions et insufflations 15:2 pour les secouristes formés. Le DAE est utilisé dès qu'il est disponible.",
+        "incorrect": "❌ Les compressions seules n'apportent pas l'oxygène qui manque. Vider l'eau des poumons est inutile et fait perdre un temps précieux.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021",
+        "triage-pediatrique-et-specificites-enfant"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q10",
+      "text": "Un naufragé conscient, qui marche, grelotte et se dit « juste gelé ». Catégorie START et conduite ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 98,
+        "spo2": 96,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 130,
+          "diastolic": 82
+        },
+        "state": "conscient, marche, grelotte"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q10-C1",
+          "text": "VERT, mais à l'abri, déshabillé, couvert, et réévalué : l'hypothermie peut s'aggraver",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q10-C2",
+          "text": "VERT, et libre de rentrer chez lui dès qu'il le souhaite, puisqu'il marche sans aide",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q10-C3",
+          "text": "ROUGE, car toute personne sortie d'une eau à 11 °C doit être classée en urgence absolue",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le START le classe VERT : il marche. Mais une victime d'eau froide continue de se refroidir après la sortie de l'eau : la réévaluation régulière est indispensable, et la sortie du dispositif passe par un contrôle.",
+        "incorrect": "❌ Marcher ne veut pas dire hors de danger après une immersion en eau froide. À l'inverse, classer ROUGE tous les naufragés ferait perdre le sens du triage.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q11",
+      "text": "Homme 40 ans, inconscient, respire normalement, vient de vomir de l'eau. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 64,
+        "spo2": 90,
+        "rr": 14,
+        "gcs": 8,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 104,
+          "diastolic": 64
+        },
+        "state": "inconscient, respire, a vomi"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q11-C1",
+          "text": "Position latérale de sécurité, bouche dégagée, respiration contrôlée en continu, protégé du froid",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q11-C2",
+          "text": "Allongé sur le dos, la tête surélevée sur un sac, pour qu'il respire plus facilement en attendant l'équipe",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q11-C3",
+          "text": "Assis contre un muret, pour que l'eau restante s'écoule mieux par la bouche",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un patient inconscient qui respire et vomit doit être en PLS : elle protège les voies aériennes de l'inhalation. La respiration est contrôlée en permanence : la noyade peut évoluer vers l'arrêt respiratoire.",
+        "incorrect": "❌ Sur le dos, un patient inconscient qui vomit risque l'inhalation. Assis, il ne protège pas ses voies aériennes.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q12",
+      "text": "Un collègue secouriste, trempé après avoir aidé à sortir des naufragés, tremble de froid mais veut continuer. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q12-C1",
+          "text": "Vous le faites relever : il se change et se réchauffe avant de reprendre son poste",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q12-C2",
+          "text": "Vous le laissez continuer : il connaît ses limites, et chaque paire de bras compte ce soir",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q12-C3",
+          "text": "Vous lui donnez une couverture de survie et il reprend tout de suite les soins sur le quai",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un sauveteur en hypothermie perd sa dextérité et son jugement : il devient un risque pour lui et pour les victimes. Se changer et se réchauffer prend quelques minutes et préserve la capacité de l'équipe sur la durée.",
+        "incorrect": "❌ Laisser un secouriste se refroidir revient à préparer une victime de plus. L'auto-protection fait partie de la mission.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q13",
+      "text": "Une famille vous demande si sa fille, passagère du bateau, fait partie des victimes. Que répondez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q13-C1",
+          "text": "Vous l'orientez vers le point d'accueil des familles, où la liste des passagers est centralisée",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q13-C2",
+          "text": "Vous parcourez avec eux les patients allongés au PMA, pour qu'ils la cherchent eux-mêmes",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q13-C3",
+          "text": "Vous leur donnez les noms et l'état des victimes que vous avez vous-même prises en charge sur le quai",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les informations nominatives sur les victimes sont centralisées et transmises par les autorités (police, compagnie, CARE team) au point d'accueil des familles. C'est la seule façon d'éviter erreurs et annonces contradictoires.",
+        "incorrect": "❌ Faire circuler les familles dans le PMA désorganise les soins et expose la dignité des patients. Donner des informations médicales nominatives viole le secret médical.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q14",
+      "text": "Homme 40 ans, a « bu la tasse », se sentait bien, mais tousse et s'essouffle davantage une heure après. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 108,
+        "spo2": 92,
+        "rr": 26,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 124,
+          "diastolic": 78
+        },
+        "state": "conscient, toux et dyspnée croissantes"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q14-C1",
+          "text": "Il est réévalué en priorité et signalé au médecin : la détérioration après immersion peut être tardive",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q14-C2",
+          "text": "Rien de plus : il était bien à la sortie de l'eau, la toux est seulement la fin de l'irritation",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q14-C3",
+          "text": "Vous lui conseillez de rentrer se reposer au chaud chez lui, puis de consulter son médecin demain matin",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Une aggravation respiratoire dans les heures qui suivent une immersion est le signe d'une atteinte pulmonaire qui progresse. Essoufflement croissant = réévaluation immédiate et avis médical, parfois reclassement en catégorie supérieure.",
+        "incorrect": "❌ Un état initial rassurant ne protège pas d'une aggravation secondaire. Le renvoyer à domicile expose à une détresse respiratoire nocturne.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-de-l-airway-et-spo",
+        "algorithme-start-et-triage-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q15",
+      "text": "Pourquoi noter l'heure de sortie de l'eau de chaque victime sur sa fiche TRACER ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q15-C1",
+          "text": "La durée d'immersion guide la gravité, l'orientation et le pronostic, en particulier en eau froide",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q15-C2",
+          "text": "Uniquement pour le rapport administratif de la compagnie de navigation, après l'événement",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q15-C3",
+          "text": "Pour fixer l'ordre d'arrivée des victimes à l'hôpital, qui doit respecter exactement le même ordre",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ En eau froide, la durée d'immersion est un critère essentiel : elle oriente la gravité, les décisions de réanimation et le choix de l'hôpital (centre capable de réchauffement extracorporel). Notée sur la fiche, elle suit le patient.",
+        "incorrect": "❌ La durée d'immersion est une donnée clinique, pas administrative. L'ordre d'évacuation dépend de la gravité, pas de l'ordre de sortie de l'eau.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q16",
+      "text": "Paolo, 48 ans, sorti de l'eau après 20 minutes : T° 33 °C, grelotte fortement, conscient, pouls à 70. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 70,
+        "spo2": 95,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 122,
+          "diastolic": 78
+        },
+        "state": "conscient, grelotte"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q16-C1",
+          "text": "Allongé, vêtements mouillés retirés, isolé, couvert, manipulé doucement",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q16-C2",
+          "text": "Le faire marcher jusqu'au bus chauffé pour qu'il se réchauffe par l'effort",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q16-C3",
+          "text": "Le plonger dans un bain chaud pour remonter sa température au plus vite",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hypothermie modérée chez un patient encore conscient qui grelotte : on stoppe les pertes (vêtements mouillés, sol, vent), on couvre, on le garde allongé et on le manipule avec douceur. S'il avale bien, une boisson chaude et sucrée apporte de l'énergie aux frissons.",
+        "incorrect": "❌ Marcher renvoie le sang froid des jambes vers le cœur et peut faire chuter la température centrale. Un bain chaud provoque une chute de tension brutale.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Paolo",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q17",
+      "text": "Le joran se lève : rafales et vagues d'un mètre. Une vingtaine de naufragés attendent sur le quai. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q17-C1",
+          "text": "Les mettre à l'abri du vent sans attendre, avec leur suivi",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q17-C2",
+          "text": "Les laisser sur le quai, car déplacer des naufragés refroidis serait dangereux",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q17-C3",
+          "text": "Les faire monter sur un bateau CGN amarré, plus proche que le bâtiment",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le vent multiplie les pertes de chaleur d'une personne mouillée. Un abri (salle du débarcadère, bus chauffé, bâtiment proche) est une mesure de soins, pas de confort. Les patients gardent leurs fiches, pour que le suivi ne se perde pas.",
+        "incorrect": "❌ Rester exposé au vent aggrave l'hypothermie de tout le groupe. Un bateau amarré dans les vagues n'est pas un abri sûr.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q18",
+      "text": "Réévaluation de Paolo après 40 minutes : T° 34,5 °C, il grelotte encore, plus lucide. Il demande à se lever pour aller aux toilettes. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 78,
+        "spo2": 96,
+        "rr": 16,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 74
+        },
+        "state": "lucide, grelotte encore"
+      },
+      "choices": [
+        {
+          "id": "CAT-10-Q18-C1",
+          "text": "Il reste allongé : urinal ou aide, car se lever peut provoquer un malaise",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q18-C2",
+          "text": "Il peut y aller seul, sa température remonte et il est maintenant lucide",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q18-C3",
+          "text": "Il peut y aller s'il boit d'abord une boisson chaude pour se donner des forces",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Il s'améliore, mais un hypothermique qui se lève brusquement peut faire un malaise : ses vaisseaux sont encore dilatés et sa tension s'adapte mal. On l'aide à rester allongé (urinal, bassin) et on poursuit le réchauffement passif. L'amélioration se confirme avant toute mobilisation.",
+        "incorrect": "❌ Une température qui remonte n'autorise pas encore l'effort. Une chute aux toilettes chez un patient seul et refroidi peut tourner au drame.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Paolo",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q19",
+      "text": "Pourquoi la régulation envoie-t-elle les hypothermiques sévères en arrêt cardiaque vers le CHUV plutôt qu'à l'hôpital le plus proche ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q19-C1",
+          "text": "Il dispose d'une circulation extracorporelle pour les réchauffer",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q19-C2",
+          "text": "Parce que les hôpitaux régionaux n'ont pas le droit d'accueillir de noyés",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q19-C3",
+          "text": "Parce que le CHUV est l'hôpital le plus proche de tous les quais du Léman",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un hypothermique sévère en arrêt peut survivre sans séquelles s'il est réchauffé par une machine de circulation extracorporelle (ECMO), disponible seulement dans certains centres. D'où l'adage : on n'est pas mort tant qu'on n'est pas chaud et mort. La RCP se poursuit pendant tout le transport.",
+        "incorrect": "❌ Il n'existe pas d'interdiction d'accueil. La raison est l'équipement : seul un centre doté de circulation extracorporelle offre une chance à ces patients.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021",
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-10-Q20",
+      "text": "Quelques jours après le naufrage, un débriefing technique réunit les équipes. Quel est son objectif ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-10-Q20-C1",
+          "text": "Comprendre ce qui a marché ou non pour améliorer les procédures",
+          "correct": true
+        },
+        {
+          "id": "CAT-10-Q20-C2",
+          "text": "Identifier le secouriste responsable des décès pour pouvoir le sanctionner",
+          "correct": false
+        },
+        {
+          "id": "CAT-10-Q20-C3",
+          "text": "Remplacer le soutien psychologique, en traitant les émotions de chacun",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le débriefing technique, à froid, analyse les faits : alerte, coordination, matériel, communications. Il cherche des améliorations, jamais un coupable ; c'est ce qui permet à chacun de dire franchement ce qui n'a pas fonctionné. Le soutien psychologique est une démarche distincte.",
+        "incorrect": "❌ Un débriefing qui cherche un coupable pousse chacun à se taire, et les mêmes erreurs se reproduisent. Mélanger analyse technique et soutien émotionnel dessert les deux.",
+        "naca": null
+      },
+      "domains": [
+        "gestion-psychologique-des-victimes-et-collegues",
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
       "reviewed": false
     }
   ]

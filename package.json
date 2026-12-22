@@ -15,11 +15,12 @@
     "content:migrate": "node scripts/migrate.mjs legacy/index.html content",
     "content:lint": "node scripts/lint-content.mjs content",
     "content:lint:strict": "node scripts/lint-content.mjs content --strict",
-    "ci": "npm run typecheck && npm run test && npm run content:lint && npm run content:audit",
+    "ci": "npm run typecheck && npm run test && npm run content:lint && npm run content:audit && node scripts/typography.mjs content --check && node scripts/ui-dashes.mjs",
     "content:balance": "node scripts/balance-choices.mjs content --apply",
     "content:adapt": "node scripts/adapt-levels.mjs content --apply",
+    "content:typo": "node scripts/typography.mjs content --apply",
     "content:audit": "node scripts/audit-levels.mjs content",
-    "content:rebuild": "npm run content:migrate && npm run content:balance && npm run content:adapt && npm run content:lint && npm run content:audit",
+    "content:rebuild": "npm run content:migrate && npm run content:balance && npm run content:adapt && npm run content:typo && npm run content:lint && npm run content:audit",
     "anatomy:build": "node scripts/build-anatomy.mjs"
   },
   "dependencies": {
@@ -27,6 +28,7 @@
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
+    "@supabase/supabase-js": "2.120.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.26.2",

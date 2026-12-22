@@ -30,8 +30,14 @@ const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
  */
 const CODE_LENGTH = 7;
 
+/** Espace réservé aux codes du catalogue v1 ; les graines 32 bits historiques restent inchangées. */
+export const QUIZ_BANK_V1 = 0x100000000;
+export const MAX_SESSION_SEED = 2 * QUIZ_BANK_V1 - 1;
+export const isBankSeed = (seed: number) => seed >= QUIZ_BANK_V1 && seed <= MAX_SESSION_SEED;
+
 export function seedToCode(seed: number): string {
-  let n = seed >>> 0;
+  if (!Number.isSafeInteger(seed) || seed < 0 || seed > MAX_SESSION_SEED) throw new Error('Graine hors plage');
+  let n = seed;
   let out = '';
   for (let i = 0; i < CODE_LENGTH; i++) {
     out = ALPHABET[n % ALPHABET.length] + out;
@@ -51,8 +57,8 @@ export function codeToSeed(code: string): number {
     if (i === -1) throw new Error(`Code de session invalide : caractère « ${ch} »`);
     n = n * ALPHABET.length + i;
   }
-  if (n > 0xffffffff) throw new Error('Code de session invalide : hors plage');
-  return n >>> 0;
+  if (n > MAX_SESSION_SEED) throw new Error('Code de session invalide : hors plage');
+  return n;
 }
 
 export function randomSeed(): number {

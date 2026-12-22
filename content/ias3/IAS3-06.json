@@ -2,7 +2,7 @@
   "id": "IAS3-06",
   "mode": "ias3",
   "status": "published",
-  "title": "AVP — Moto vs. camion, Homme 31 ans",
+  "title": "Accident de moto contre un camion : homme de 31 ans",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -45,7 +45,7 @@
       ],
       "feedback": {
         "correct": "✅ L'algorithme <C>ABCDE sur polytraumatisme : Catastrophic bleeding d'abord, puis airway avec protection rachidienne, puis breathing, puis circulation. 2 VVP larges calibre (≥16G) pour réanimation volémique rapide si nécessaire.",
-        "incorrect": "❌ Le retrait du casque sans technique à 2 sauveteurs est dangereux sur suspicion rachidienne. La fracture de membre n'est pas la priorité — le choc hémorragique (TA 86/50) met la vie en jeu.",
+        "incorrect": "❌ Le retrait du casque sans technique à 2 sauveteurs est dangereux sur suspicion rachidienne. La fracture de membre n'est pas la priorité : le choc hémorragique (TA 86/50) met la vie en jeu.",
         "naca": "NACA V-VI"
       },
       "domains": [
@@ -94,7 +94,7 @@
         }
       ],
       "feedback": {
-        "correct": "✅ <C>ABCDE : on arrête d'abord l'hémorragie massive, puis on ouvre les voies aériennes en protégeant la colonne cervicale, on assure la respiration (oxygène sur délégation médicale) et on recherche les signes de choc — pouls rapide, peau pâle et froide, tension basse. Ici, TA 86/50 et pouls à 130 : choc probable, alarme 144 en urgence.",
+        "correct": "✅ <C>ABCDE : on arrête d'abord l'hémorragie massive, puis on ouvre les voies aériennes en protégeant la colonne cervicale, on assure la respiration (oxygène sur délégation médicale) et on recherche les signes de choc, pouls rapide, peau pâle et froide, tension basse. Ici, TA 86/50 et pouls à 130 : choc probable, alarme 144 en urgence.",
         "incorrect": "❌ Le retrait du casque se fait à deux, tête maintenue dans l'axe, et seulement si nécessaire. Une fracture de membre peut attendre : le choc hémorragique, lui, menace la vie immédiatement.",
         "naca": "NACA V-VI"
       },
@@ -129,7 +129,7 @@
       "choices": [
         {
           "id": "IAS3-06-Q02-C1",
-          "text": "Signaler hémothorax suspecté au médecin SMUR, O₂ 15L/min, perfusion en cours, ne pas ponctionner — hors compétence IAS 3",
+          "text": "Signaler hémothorax suspecté au médecin SMUR, O₂ 15L/min, perfusion en cours, ne pas ponctionner : hors compétence IAS 3",
           "correct": true
         },
         {
@@ -145,8 +145,8 @@
       ],
       "feedback": {
         "correct": "✅ L'exsuflation à l'aiguille et le drainage thoracique sont des actes médicaux. Le rôle IAS 3 : reconnaître, transmettre, maintenir la perfusion, O₂ maximal, et préparer le matériel sur demande du médecin.",
-        "incorrect": "❌ La ponction pleurale est hors compétence IAS 3 sans délégation médicale explicite. La signaler rapidement permet au médecin SMUR d'intervenir en urgence — c'est votre valeur ajoutée.",
-        "naca": "NACA VI – Hémothorax sous tension"
+        "incorrect": "❌ La ponction pleurale est hors compétence IAS 3 sans délégation médicale explicite. La signaler rapidement permet au médecin SMUR d'intervenir en urgence : c'est votre valeur ajoutée.",
+        "naca": "NACA VI : Hémothorax sous tension"
       },
       "domains": [],
       "levels": [

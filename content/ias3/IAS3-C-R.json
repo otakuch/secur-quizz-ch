@@ -2,7 +2,7 @@
   "id": "IAS3-C-R",
   "mode": "ias3",
   "status": "published",
-  "title": "Urgences respiratoires — Adulte asthmatique + enfant en détresse",
+  "title": "Urgences respiratoires : adulte asthmatique et enfant en détresse",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -39,13 +39,13 @@
         },
         {
           "id": "IAS3-C-R-Q01-C3",
-          "text": "Vous lui donnez deux nouvelles bouffées de spray — peut-être qu'elle n'en a pas pris assez la première fois",
+          "text": "Vous lui donnez deux nouvelles bouffées de spray : peut-être qu'elle n'en a pas pris assez la première fois",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "Position spontanée = meilleure position (ne pas la changer). Oxygène à plein débit immédiat sur saturation à 85%. Alerte 144 urgente. Son spray est inefficace après plusieurs utilisations sans effet.",
-        "incorrect": "L'allonger aggrave la respiration. Sa position penchée est la meilleure — la changer nuit. Un spray supplémentaire sans effet est inutile.",
+        "incorrect": "L'allonger aggrave la respiration. Sa position penchée est la meilleure : la changer nuit. Un spray supplémentaire sans effet est inutile.",
         "naca": "NACA V"
       },
       "domains": [],
@@ -75,23 +75,23 @@
       "choices": [
         {
           "id": "IAS3-C-R-Q02-C1",
-          "text": "Oui — ses bronches s'ouvrent, la crise se termine",
+          "text": "Oui : ses bronches s'ouvrent, la crise se termine",
           "correct": false
         },
         {
           "id": "IAS3-C-R-Q02-C2",
-          "text": "Non — la disparition des sifflements signifie que presque plus d'air passe.",
+          "text": "Non : la disparition des sifflements signifie que presque plus d'air passe.",
           "correct": true
         },
         {
           "id": "IAS3-C-R-Q02-C3",
-          "text": "C'est neutre — les sifflements peuvent disparaître puis revenir pendant une crise",
+          "text": "C'est neutre : les sifflements peuvent disparaître puis revenir pendant une crise",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "C'est un signe de danger extrême. Rappel 144 en urgence absolue.\n\nSilence dans la poitrine sur asthme grave = danger immédiat. Le sifflement a besoin d'air pour exister — plus de sifflement signifie plus (presque) d'air. Rappel 144 en urgence maximale et ballon de ventilation prêt.",
-        "incorrect": "C'est une erreur classique. Le silence n'est pas une amélioration — c'est le signe que l'asphyxie est proche.",
+        "correct": "C'est un signe de danger extrême. Rappel 144 en urgence absolue.\n\nSilence dans la poitrine sur asthme grave = danger immédiat. Le sifflement a besoin d'air pour exister : plus de sifflement signifie plus (presque) d'air. Rappel 144 en urgence maximale et ballon de ventilation prêt.",
+        "incorrect": "C'est une erreur classique. Le silence n'est pas une amélioration : c'est le signe que l'asphyxie est proche.",
         "naca": "NACA VI"
       },
       "domains": [],
@@ -121,12 +121,12 @@
       "choices": [
         {
           "id": "IAS3-C-R-Q03-C1",
-          "text": "Vous comprimez le ballon rapidement et fort — c'est urgent, il faut envoyer le maximum d'air le plus vite possible",
+          "text": "Vous comprimez le ballon rapidement et fort : c'est urgent, il faut envoyer le maximum d'air le plus vite possible",
           "correct": false
         },
         {
           "id": "IAS3-C-R-Q03-C2",
-          "text": "Vous attendez que le médecin arrive pour ventiler — c'est un acte médical",
+          "text": "Vous attendez que le médecin arrive pour ventiler : c'est un acte médical",
           "correct": false
         },
         {
@@ -137,7 +137,7 @@
       ],
       "feedback": {
         "correct": "Vous laissez l'air sortir complètement entre chaque insufflation. Masque bien appliqué sur le visage.\n\nVentilation lente et douce sur asthme : insufflations lentes, basses pression, laisser sortir complètement avant la suivante. Ventiler vite et fort sur asthme peut provoquer une rupture pulmonaire. L'ordre téléphonique du médecin autorise l'acte.",
-        "incorrect": "Ventiler vite et fort sur asthme est dangereux — risque de barotraumatisme. L'ordre médical téléphonique est une délégation valide pour cet acte.",
+        "incorrect": "Ventiler vite et fort sur asthme est dangereux : risque de barotraumatisme. L'ordre médical téléphonique est une délégation valide pour cet acte.",
         "naca": "NACA VI"
       },
       "domains": [],
@@ -252,22 +252,22 @@
         "rr": 20,
         "gcs": 15,
         "ecg": "sinusal_tachy",
-        "state": "consciente — enfant"
+        "state": "consciente : enfant"
       },
       "choices": [
         {
           "id": "IAS3-C-R-Q05-C1",
-          "text": "Une crise d'asthme — les enfants peuvent avoir des crises comme les adultes",
+          "text": "Une crise d'asthme : les enfants peuvent avoir des crises comme les adultes",
           "correct": false
         },
         {
           "id": "IAS3-C-R-Q05-C2",
-          "text": "Un faux croup (laryngite sous-glottique) — fièvre + bruit rauque 'comme un aboiement' + début progressif depuis le matin sont les signes caractéristiques",
+          "text": "Un faux croup (laryngite sous-glottique) : fièvre + bruit rauque 'comme un aboiement' + début progressif depuis le matin sont les signes caractéristiques",
           "correct": true
         },
         {
           "id": "IAS3-C-R-Q05-C3",
-          "text": "Un corps étranger dans la gorge — le bruit rauque indique probablement qu'elle a avalé quelque chose",
+          "text": "Un corps étranger dans la gorge : le bruit rauque indique probablement qu'elle a avalé quelque chose",
           "correct": false
         }
       ],
@@ -296,7 +296,7 @@
         "rr": 24,
         "gcs": 15,
         "ecg": "sinusal_tachy",
-        "state": "consciente — enfant"
+        "state": "consciente : enfant"
       },
       "choices": [
         {
@@ -306,7 +306,7 @@
         },
         {
           "id": "IAS3-C-R-Q06-C2",
-          "text": "Vous lui mettez directement le masque adulte à oxygène — c'est plus important que la position",
+          "text": "Vous lui mettez directement le masque adulte à oxygène : c'est plus important que la position",
           "correct": false
         },
         {
@@ -316,7 +316,7 @@
         }
       ],
       "feedback": {
-        "correct": "(position assise confortable), l'oxygène humidifié si disponible, l'appelez le 144, et vous surveillez que la respiration ne se détériore pas)\n\nL'enfant en faux croup respire mieux dans les bras d'un parent (position assise, moins d'anxiété = moins d'effort respiratoire). L'air frais ou l'oxygène humidifié aide. Ne pas forcer un masque sur un enfant agité — l'agitation aggrave l'obstruction.",
+        "correct": "(position assise confortable), l'oxygène humidifié si disponible, l'appelez le 144, et vous surveillez que la respiration ne se détériore pas)\n\nL'enfant en faux croup respire mieux dans les bras d'un parent (position assise, moins d'anxiété = moins d'effort respiratoire). L'air frais ou l'oxygène humidifié aide. Ne pas forcer un masque sur un enfant agité : l'agitation aggrave l'obstruction.",
         "incorrect": "Coucher aggrave la respiration. Forcer un masque adulte sur un enfant qui pleure augmente son agitation et son travail respiratoire. La position dans les bras du parent est la priorité.",
         "naca": "NACA IV"
       },
@@ -340,7 +340,7 @@
         "rr": 28,
         "gcs": 15,
         "ecg": "sinusal_tachy",
-        "state": "consciente — enfant"
+        "state": "consciente : enfant"
       },
       "choices": [
         {
@@ -350,12 +350,12 @@
         },
         {
           "id": "IAS3-C-R-Q07-C2",
-          "text": "Vous lui demandez de souffler dans un morceau de papier — si elle peut le déplacer c'est que sa respiration est suffisante",
+          "text": "Vous lui demandez de souffler dans un morceau de papier : si elle peut le déplacer c'est que sa respiration est suffisante",
           "correct": false
         },
         {
           "id": "IAS3-C-R-Q07-C3",
-          "text": "Vous mesurez sa tension artérielle — une tension basse indique une détresse sévère",
+          "text": "Vous mesurez sa tension artérielle : une tension basse indique une détresse sévère",
           "correct": false
         }
       ],
@@ -384,22 +384,22 @@
         "rr": 26,
         "gcs": 15,
         "ecg": "sinusal_tachy",
-        "state": "consciente — enfant"
+        "state": "consciente : enfant"
       },
       "choices": [
         {
           "id": "IAS3-C-R-Q08-C1",
-          "text": "Vous lui donnez un comprimé de paracétamol adulte en le cassant en deux — c'est la dose appropriée pour un enfant",
+          "text": "Vous lui donnez un comprimé de paracétamol adulte en le cassant en deux : c'est la dose appropriée pour un enfant",
           "correct": false
         },
         {
           "id": "IAS3-C-R-Q08-C2",
-          "text": "Vous ne lui administrez aucun médicament — sauf si vous avez un ordre médical explicite et le bon médicament à la bonne dose pour son âge et son poids.",
+          "text": "Vous ne lui administrez aucun médicament : sauf si vous avez un ordre médical explicite et le bon médicament à la bonne dose pour son âge et son poids.",
           "correct": true
         },
         {
           "id": "IAS3-C-R-Q08-C3",
-          "text": "Vous lui appliquez des compresses d'eau froide sur le front — c'est un remède naturel efficace et sans risque",
+          "text": "Vous lui appliquez des compresses d'eau froide sur le front : c'est un remède naturel efficace et sans risque",
           "correct": false
         }
       ],
@@ -428,7 +428,7 @@
         "rr": 24,
         "gcs": 15,
         "ecg": "sinusal",
-        "state": "consciente — enfant 5 ans"
+        "state": "consciente : enfant 5 ans"
       },
       "choices": [
         {
@@ -443,7 +443,7 @@
         },
         {
           "id": "IAS3-C-R-Q09-C3",
-          "text": "Vous l'encouragez à continuer de tousser — la toux efficace est le moyen le plus puissant pour expulser un corps étranger",
+          "text": "Vous l'encouragez à continuer de tousser : la toux efficace est le moyen le plus puissant pour expulser un corps étranger",
           "correct": true
         }
       ],
@@ -473,7 +473,7 @@
         "rr": 0,
         "gcs": 3,
         "ecg": "asystolie",
-        "state": "inconscient — enfant 5 ans"
+        "state": "inconscient : enfant 5 ans"
       },
       "choices": [
         {
@@ -483,12 +483,12 @@
         },
         {
           "id": "IAS3-C-R-Q10-C2",
-          "text": "Vous démarrez immédiatement les compressions thoraciques 30:2 comme pour un adulte — la rapidité prime",
+          "text": "Vous démarrez immédiatement les compressions thoraciques 30:2 comme pour un adulte : la rapidité prime",
           "correct": false
         },
         {
           "id": "IAS3-C-R-Q10-C3",
-          "text": "Uniquement des souffles de bouche-à-bouche sans compressions — les compressions peuvent blesser un enfant",
+          "text": "Uniquement des souffles de bouche-à-bouche sans compressions : les compressions peuvent blesser un enfant",
           "correct": false
         }
       ],
@@ -517,7 +517,7 @@
         "rr": 22,
         "gcs": 15,
         "ecg": "sinusal",
-        "state": "consciente — enfant 5 ans"
+        "state": "consciente : enfant 5 ans"
       },
       "choices": [
         {
@@ -532,13 +532,13 @@
         },
         {
           "id": "IAS3-C-R-Q11-C3",
-          "text": "Vous pouvez la laisser se lever et marcher — si elle pleure, c'est qu'elle respire bien",
+          "text": "Vous pouvez la laisser se lever et marcher : si elle pleure, c'est qu'elle respire bien",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Après une réanimation, même réussie, surveillance étroite : oxygène maintenu, position confortable, rien à boire, médecin impératif. Un enfant qui pleure respire — mais le corps étranger a peut-être migré ou causé une blessure.",
-        "incorrect": "Donner à boire après un étouffement est risqué — corps étranger possible encore en place, lésion des voies aériennes. La laisser marcher seule est prématuré.",
+        "correct": "Après une réanimation, même réussie, surveillance étroite : oxygène maintenu, position confortable, rien à boire, médecin impératif. Un enfant qui pleure respire : mais le corps étranger a peut-être migré ou causé une blessure.",
+        "incorrect": "Donner à boire après un étouffement est risqué : corps étranger possible encore en place, lésion des voies aériennes. La laisser marcher seule est prématuré.",
         "naca": "NACA V"
       },
       "domains": [
@@ -561,12 +561,12 @@
         "rr": 20,
         "gcs": 15,
         "ecg": "sinusal",
-        "state": "consciente — enfant 3 ans"
+        "state": "consciente : enfant 3 ans"
       },
       "choices": [
         {
           "id": "IAS3-C-R-Q12-C1",
-          "text": "Vous l'éloignez de l'enfant — son anxiété est contagieuse et aggrave l'état de l'enfant",
+          "text": "Vous l'éloignez de l'enfant : son anxiété est contagieuse et aggrave l'état de l'enfant",
           "correct": false
         },
         {
@@ -581,7 +581,7 @@
         }
       ],
       "feedback": {
-        "correct": "(tenir l'enfant, parler doucement), et vous restez vous-même calme pour le rassurer)\n\nUn parent calme aide l'enfant à être moins agité — et moins d'agitation = moins d'effort respiratoire. Lui donner un rôle concret l'implique positivement. Votre calme est une technique à part entière.",
+        "correct": "(tenir l'enfant, parler doucement), et vous restez vous-même calme pour le rassurer)\n\nUn parent calme aide l'enfant à être moins agité : et moins d'agitation = moins d'effort respiratoire. Lui donner un rôle concret l'implique positivement. Votre calme est une technique à part entière.",
         "incorrect": "Éloigner le parent d'un jeune enfant aggrave souvent l'anxiété de l'enfant. L'envoyer téléphoner peut le mettre dans un état de panique plus intense s'il doit décrire l'urgence.",
         "naca": "NACA III"
       },
@@ -605,7 +605,7 @@
         "rr": 22,
         "gcs": 15,
         "ecg": "sinusal",
-        "state": "consciente — enfant 3 ans"
+        "state": "consciente : enfant 3 ans"
       },
       "choices": [
         {
@@ -620,13 +620,13 @@
         },
         {
           "id": "IAS3-C-R-Q13-C3",
-          "text": "Vous lui demandez d'attendre votre accord avant de partir — vous avez une responsabilité légale sur lui",
+          "text": "Vous lui demandez d'attendre votre accord avant de partir : vous avez une responsabilité légale sur lui",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "Le faux croup est connu pour s'aggraver la nuit. Une amélioration temporelle ne signifie pas que c'est terminé. L'évaluation médicale est obligatoire. Informer le père de ce risque fait partie de votre devoir de conseil.",
-        "incorrect": "La saturation normale ne garantit pas la suite. Vous n'avez pas de responsabilité légale pour retenir quelqu'un — vous informez, vous ne retenez pas.",
+        "incorrect": "La saturation normale ne garantit pas la suite. Vous n'avez pas de responsabilité légale pour retenir quelqu'un : vous informez, vous ne retenez pas.",
         "naca": "NACA III"
       },
       "domains": [
@@ -653,12 +653,12 @@
         "rr": 18,
         "gcs": 15,
         "ecg": "sinusal",
-        "state": "consciente — employée"
+        "state": "consciente : employée"
       },
       "choices": [
         {
           "id": "IAS3-C-R-Q14-C1",
-          "text": "Vous lui expliquez les médicaments contre l'asthme en détail — vous avez les connaissances pour ça en IAS3",
+          "text": "Vous lui expliquez les médicaments contre l'asthme en détail : vous avez les connaissances pour ça en IAS3",
           "correct": false
         },
         {
@@ -668,7 +668,7 @@
         },
         {
           "id": "IAS3-C-R-Q14-C3",
-          "text": "Vous refusez toute discussion sur les médicaments — c'est strictement du domaine médical",
+          "text": "Vous refusez toute discussion sur les médicaments : c'est strictement du domaine médical",
           "correct": false
         }
       ],
@@ -709,7 +709,7 @@
         },
         {
           "id": "IAS3-C-R-Q15-C2",
-          "text": "Aucune — un secouriste de niveau 3 est suffisant pour toutes les urgences",
+          "text": "Aucune : un secouriste de niveau 3 est suffisant pour toutes les urgences",
           "correct": false
         },
         {

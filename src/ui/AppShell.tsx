@@ -5,12 +5,15 @@ import { Icon } from './Icon';
 import { FEATURES } from '../config/features';
 
 /** Rubriques de navigation. N'existent ici que les écrans réellement livrés. */
-export type Section = 'home' | 'training' | 'flashcards' | 'practice' | 'level';
+export type Section = 'account' | 'presentation' | 'home' | 'training' | 'simulation' | 'flashcards' | 'referentiels' | 'seance' | 'practice' | 'level';
 
 const NAV: { id: Section; label: string; short: string; icon: IconName }[] = [
   { id: 'home', label: 'Accueil', short: 'Accueil', icon: 'home' },
-  { id: 'training', label: 'Entraînement', short: 'Scénarios', icon: 'intervention' },
+  { id: 'training', label: 'Quiz', short: 'Quiz', icon: 'intervention' },
+  { id: 'simulation', label: 'Simulation', short: 'Simul.', icon: 'catastrophe' },
   { id: 'flashcards', label: 'Révision', short: 'Révision', icon: 'flashcards' },
+  { id: 'referentiels', label: 'Référentiels', short: 'Référentiels', icon: 'debrief' },
+  { id: 'seance', label: 'Séance', short: 'Séance', icon: 'groups' },
   { id: 'practice', label: 'Exercices', short: 'Exercices', icon: 'practice' },
 ].filter((item) => item.id !== 'practice' || FEATURES.practice) as {
   id: Section;
@@ -50,7 +53,7 @@ function Brand({ onHome }: { onHome: () => void }) {
       <img className="sq-brand__mark" src={asset('brand/mark.svg')} alt="" width={36} height={36} />
       <span className="sq-brand__text">
         <span className="sq-brand__name">
-          SECUR-QUIZ <span className="sq-brand__version">v4</span>
+          SECUR-QUIZ <span className="sq-brand__version">v4.1</span>
         </span>
         <span className="sq-brand__tag">Training Suite CH</span>
       </span>
@@ -68,6 +71,7 @@ export function AppShell({
   current,
   level,
   theme,
+  signedIn = false,
   onNavigate,
   onTheme,
   children,
@@ -75,6 +79,7 @@ export function AppShell({
   current: Section | null;
   level: Level | null;
   theme: string;
+  signedIn?: boolean;
   onNavigate: (section: Section) => void;
   onTheme: () => void;
   children: ReactNode;
@@ -83,14 +88,14 @@ export function AppShell({
   const navigable = level !== null;
 
   return (
-    <div className="sq-app" data-nav={navigable ? 'on' : 'off'}>
+    <div className="sq-app" data-nav={navigable ? 'on' : 'off'} data-space={current === 'simulation' ? 'simulation' : current === 'training' || current === 'flashcards' ? 'quiz' : 'common'}>
       <a className="sq-skip" href="#contenu">
         Aller au contenu
       </a>
 
       <header className="sq-topbar">
         <div className="sq-topbar__inner">
-          <Brand onHome={() => onNavigate(navigable ? 'home' : 'level')} />
+          <Brand onHome={() => onNavigate(navigable ? 'home' : 'presentation')} />
 
           {navigable && (
             <nav className="sq-nav" aria-label="Navigation principale">
@@ -121,11 +126,23 @@ export function AppShell({
                 onClick={() => onNavigate('level')}
                 aria-current={current === 'level' ? 'page' : undefined}
                 title="Changer de cadre d'intervention"
+                aria-label="Changer de cadre d'intervention"
               >
                 <Icon name="profile" size={18} />
                 <span className="sq-level-chip__text">{LEVEL_SHORT[level]}</span>
               </button>
             )}
+            <button
+              className="sq-level-chip sq-account-btn"
+              aria-label={signedIn ? 'Mon compte' : 'Connexion'}
+              aria-current={current === 'account' ? 'page' : undefined}
+              data-signed-in={signedIn}
+              onClick={() => onNavigate('account')}
+              title={signedIn ? 'Mon compte' : 'Connexion'}
+            >
+              <Icon name="lock" size={18} />
+              <span className="sq-account-btn__label">{signedIn ? 'Mon compte' : 'Connexion'}</span>
+            </button>
             <button
               className="sq-icon-btn"
               onClick={onTheme}
@@ -158,11 +175,12 @@ export function AppShell({
 
       {navigable && (
         <nav className="sq-mobilenav" aria-label="Navigation principale (mobile)">
-          {[...NAV, { id: 'level' as Section, label: 'Cadre', short: 'Cadre', icon: 'profile' as IconName }].map(
+          {NAV.map(
             (item) => (
               <button
                 key={item.id}
                 className="sq-mobilenav__item"
+                aria-label={item.label}
                 aria-current={current === item.id ? 'page' : undefined}
                 onClick={() => onNavigate(item.id)}
               >

@@ -1,0 +1,24 @@
+/* Référentiels : composants du design clinique, sans ressources distantes. */
+.sq-reference-filters { display: grid; gap: 12px 20px; align-items: end; }
+.sq-reference-search { margin: 0; min-width: 0; }
+.sq-reference-search .sq-input { width: 100%; }
+.sq-reference-categories { border: 0; min-width: 0; padding: 0; }
+.sq-reference-categories legend { font-size: .92rem; font-weight: 600; margin-bottom: 6px; }
+.sq-reference-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.sq-reference-filter { min-height: 44px; padding: 0 12px; border: 1px solid var(--sq-border-strong); border-radius: var(--sq-radius-pill); color: var(--sq-text); font-size: .9rem; font-weight: 600; }
+.sq-reference-filter[aria-pressed='true'] { background: var(--sq-primary-soft); border-color: var(--sq-primary-action); color: var(--sq-text); }
+.sq-reference-count { grid-column: 1 / -1; }
+.sq-reference-network { margin-bottom: var(--sq-space-4); }
+.sq-reference-grid { display: grid; gap: var(--sq-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+.sq-reference-card { display: flex; flex-direction: column; gap: 7px; min-width: 0; overflow-wrap: anywhere; }
+.sq-reference-card__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.sq-reference-card__top .sq-module__icon { background: var(--sq-secondary-soft); color: var(--sq-secondary-action); }
+.sq-reference-kind { display: inline-flex; border: 1px solid var(--sq-border-strong); border-radius: var(--sq-radius-pill); padding: 3px 9px; font-size: .75rem; font-weight: 650; color: var(--sq-text); }
+.sq-reference-kind[data-kind='official'] { background: var(--sq-secondary-soft); color: var(--sq-secondary-action); border-color: var(--sq-secondary-action); }
+.sq-reference-kind[data-kind='local'], .sq-reference-kind[data-kind='project'] { background: var(--sq-alert-warn-bg); }
+.sq-reference-publisher { color: var(--sq-text); font-weight: 600; font-size: .86rem; }
+.sq-reference-description { color: var(--sq-text-secondary); font-size: .92rem; line-height: 1.5; margin: 5px 0 9px; }
+.sq-reference-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+.sq-reference-actions .sq-btn { text-decoration: none; flex: 1 1 auto; min-height: 44px; text-align: center; padding-inline: 10px; white-space: normal; }
+.sq-reference-empty { display: grid; gap: 10px; justify-items: start; }
+@media (min-width: 740px) { .sq-reference-filters { grid-template-columns: minmax(0, 1fr) auto; } }

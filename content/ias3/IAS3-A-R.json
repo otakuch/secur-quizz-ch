@@ -2,7 +2,7 @@
   "id": "IAS3-A-R",
   "mode": "ias3",
   "status": "published",
-  "title": "Accident de voiture — Polytraumatisé, 38 ans",
+  "title": "Accident de voiture : conducteur de 38 ans coincé",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -29,7 +29,7 @@
       "choices": [
         {
           "id": "IAS3-A-R-Q01-C1",
-          "text": "Contrôler le gros saignement de la cuisse — un saignement d'artère peut tuer en moins de 3 minutes",
+          "text": "Contrôler le gros saignement de la cuisse : un saignement d'artère peut tuer en moins de 3 minutes",
           "correct": true
         },
         {
@@ -39,7 +39,7 @@
         },
         {
           "id": "IAS3-A-R-Q01-C3",
-          "text": "Ne pas toucher au blessé et attendre les secours médicaux — il faut d'abord sécuriser la scène",
+          "text": "Ne pas toucher au blessé et attendre les secours médicaux : il faut d'abord sécuriser la scène",
           "correct": false
         }
       ],
@@ -78,7 +78,7 @@
       "choices": [
         {
           "id": "IAS3-A-R-Q02-C1",
-          "text": "Vous surélevez la jambe à 45° et doublez les compresses — la surélévation ralentit le débit",
+          "text": "Vous surélevez la jambe à 45° et doublez les compresses : la surélévation ralentit le débit",
           "correct": false
         },
         {
@@ -88,12 +88,12 @@
         },
         {
           "id": "IAS3-A-R-Q02-C3",
-          "text": "Vous attendez l'arrivée des secours médicaux pour le garrot — vous pourriez couper la circulation et nécroser la jambe",
+          "text": "Vous attendez l'arrivée des secours médicaux pour le garrot : vous pourriez couper la circulation et nécroser la jambe",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Quand la compression ne suffit pas sur un saignement qui gicle, le garrot est posé immédiatement le plus haut possible sur la cuisse. L'heure de pose est obligatoire — les médecins doivent savoir depuis combien de temps le garrot est en place.",
+        "correct": "Quand la compression ne suffit pas sur un saignement qui gicle, le garrot est posé immédiatement le plus haut possible sur la cuisse. L'heure de pose est obligatoire : les médecins doivent savoir depuis combien de temps le garrot est en place.",
         "incorrect": "Sur une artère sectionnée, la surélévation et les compresses supplémentaires ne suffisent pas. Attendre peut être fatal. Le garrot est précisément votre outil pour cette urgence.",
         "naca": "NACA VI"
       },
@@ -188,7 +188,7 @@
       ],
       "feedback": {
         "correct": "Vous l'allongez (jambes légèrement surélevées si pas de blessure au dos), maintenez l'oxygène et alertez le 144 en urgence\n\nPouls rapide + tension basse + pâleur + transpiration = signes d'un choc par manque de sang. Position allongée jambes légèrement surélevées (si pas de suspicion de blessure vertébrale), oxygène maintenu, alerte urgente au 144.",
-        "incorrect": "Ces signes ne sont pas du stress — c'est un choc sévère qui peut mener à la mort sans action rapide. Donner à boire à quelqu'un en choc est contre-indiqué avant les soins médicaux.",
+        "incorrect": "Ces signes ne sont pas du stress : c'est un choc sévère qui peut mener à la mort sans action rapide. Donner à boire à quelqu'un en choc est contre-indiqué avant les soins médicaux.",
         "naca": "NACA V-VI"
       },
       "domains": [
@@ -231,7 +231,7 @@
         },
         {
           "id": "IAS3-A-R-Q05-C3",
-          "text": "Vous n'immobilisez pas — les fractures du bras ne sont pas urgentes comparées aux autres blessures",
+          "text": "Vous n'immobilisez pas : les fractures du bras ne sont pas urgentes comparées aux autres blessures",
           "correct": false
         }
       ],
@@ -267,7 +267,7 @@
       "choices": [
         {
           "id": "IAS3-A-R-Q06-C1",
-          "text": "Le matelas à dépression seul suffit — vous le faites glisser dedans directement depuis le siège",
+          "text": "Le matelas à dépression seul suffit : vous le faites glisser dedans directement depuis le siège",
           "correct": false
         },
         {
@@ -320,12 +320,12 @@
         },
         {
           "id": "IAS3-A-R-Q07-C2",
-          "text": "La civière portée par deux secouristes — c'est le moyen de transport standard",
+          "text": "La civière portée par deux secouristes : c'est le moyen de transport standard",
           "correct": false
         },
         {
           "id": "IAS3-A-R-Q07-C3",
-          "text": "Le brancard rigide plat — il est plus rapide à installer et transporte correctement",
+          "text": "Le brancard rigide plat : il est plus rapide à installer et transporte correctement",
           "correct": false
         }
       ],
@@ -363,7 +363,7 @@
       "choices": [
         {
           "id": "IAS3-A-R-Q08-C1",
-          "text": "Le brassard peut se mettre sur la veste — l'isolation n'a pas d'importance. Un seul chiffre suffit.",
+          "text": "Le brassard peut se mettre sur la veste : l'isolation n'a pas d'importance. Un seul chiffre suffit.",
           "correct": false
         },
         {
@@ -373,7 +373,7 @@
         },
         {
           "id": "IAS3-A-R-Q08-C3",
-          "text": "Vous gonflez le brassard le plus possible puis relâchez d'un coup — c'est la technique la plus rapide",
+          "text": "Vous gonflez le brassard le plus possible puis relâchez d'un coup : c'est la technique la plus rapide",
           "correct": false
         }
       ],
@@ -414,7 +414,7 @@
         },
         {
           "id": "IAS3-A-R-Q09-C2",
-          "text": "Les chiffres dans votre mémoire suffisent — vous les transmettrez verbalement aux secours",
+          "text": "Les chiffres dans votre mémoire suffisent : vous les transmettrez verbalement aux secours",
           "correct": false
         },
         {
@@ -425,7 +425,7 @@
       ],
       "feedback": {
         "correct": "(pouls, saturation, tension, fréquence respiratoire, état de conscience) et tout changement observé)\n\nLa documentation complète à chaque mesure est obligatoire : heure, tous les paramètres, observations. L'évolution dans le temps est aussi importante que les chiffres actuels. Les secours médicaux ont besoin de cette traçabilité.",
-        "incorrect": "Ne noter que les changements perd l'image globale. Garder en mémoire est insuffisant et non traçable — une fiche écrite est obligatoire.",
+        "incorrect": "Ne noter que les changements perd l'image globale. Garder en mémoire est insuffisant et non traçable : une fiche écrite est obligatoire.",
         "naca": "NACA IV"
       },
       "domains": [],
@@ -460,22 +460,22 @@
         },
         {
           "id": "IAS3-A-R-Q10-C2",
-          "text": "Uniquement les chiffres du dernier relevé de constantes — c'est ce que le médecin demande en priorité",
+          "text": "Uniquement les chiffres du dernier relevé de constantes : c'est ce que le médecin demande en priorité",
           "correct": false
         },
         {
           "id": "IAS3-A-R-Q10-C3",
-          "text": "Vous laissez le patient tout expliquer lui-même — votre rôle s'arrête à l'arrivée des secours médicaux",
+          "text": "Vous laissez le patient tout expliquer lui-même : votre rôle s'arrête à l'arrivée des secours médicaux",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Transmission structurée : urgence actuelle → mécanisme → état initial → évolution → gestes (avec heures). Vous êtes le seul à avoir vu le début — votre témoignage complet est irremplaçable. Le médecin ne peut pas se baser uniquement sur les chiffres finaux.",
+        "correct": "Transmission structurée : urgence actuelle → mécanisme → état initial → évolution → gestes (avec heures). Vous êtes le seul à avoir vu le début : votre témoignage complet est irremplaçable. Le médecin ne peut pas se baser uniquement sur les chiffres finaux.",
         "incorrect": "Les chiffres seuls sans contexte sont insuffisants. Le patient peut ne pas se souvenir des détails. Votre rôle inclut une transmission complète.",
         "naca": "NACA IV"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv"
+        "alerte-et-transmission-du-bilan"
       ],
       "levels": [
         "secouriste",
@@ -503,7 +503,7 @@
       "choices": [
         {
           "id": "IAS3-A-R-Q11-C1",
-          "text": "Vous le retenez de force — il a subi un trauma grave et n'est pas en état de décider",
+          "text": "Vous le retenez de force : il a subi un trauma grave et n'est pas en état de décider",
           "correct": false
         },
         {
@@ -513,7 +513,7 @@
         },
         {
           "id": "IAS3-A-R-Q11-C3",
-          "text": "Vous respectez sa décision sans rien faire — un adulte conscient peut toujours refuser les soins",
+          "text": "Vous respectez sa décision sans rien faire : un adulte conscient peut toujours refuser les soins",
           "correct": false
         }
       ],
@@ -552,12 +552,12 @@
       "choices": [
         {
           "id": "IAS3-A-R-Q12-C1",
-          "text": "Vous rincez tout à l'eau claire — c'est suffisant pour un usage d'urgence",
+          "text": "Vous rincez tout à l'eau claire : c'est suffisant pour un usage d'urgence",
           "correct": false
         },
         {
           "id": "IAS3-A-R-Q12-C2",
-          "text": "Vous nettoyez tout avec du gel antibactérien pour les mains — c'est un désinfectant polyvalent",
+          "text": "Vous nettoyez tout avec du gel antibactérien pour les mains : c'est un désinfectant polyvalent",
           "correct": false
         },
         {
@@ -606,12 +606,12 @@
         },
         {
           "id": "IAS3-A-R-Q13-C2",
-          "text": "Vous finissez votre intervention puis vous désinfectez la plaie — la priorité reste le blessé",
+          "text": "Vous finissez votre intervention puis vous désinfectez la plaie : la priorité reste le blessé",
           "correct": false
         },
         {
           "id": "IAS3-A-R-Q13-C3",
-          "text": "Un contact ponctuel avec du sang ne présente aucun risque — seuls les piqûres par aiguille sont dangereuses",
+          "text": "Un contact ponctuel avec du sang ne présente aucun risque : seuls les piqûres par aiguille sont dangereuses",
           "correct": false
         }
       ],
@@ -620,9 +620,7 @@
         "incorrect": "Le sang sur une plaie ouverte représente un risque réel de contamination. Reporter la désinfection augmente le risque. Tout contact sang-plaie doit être signalé.",
         "naca": "NACA I"
       },
-      "domains": [
-        "tracer-et-suivi-des-victimes-au-pma"
-      ],
+      "domains": [],
       "levels": [
         "secouriste",
         "sante"
@@ -649,7 +647,7 @@
       "choices": [
         {
           "id": "IAS3-A-R-Q14-C1",
-          "text": "Vous ne pouvez rien faire — filmer sur la voie publique est légal",
+          "text": "Vous ne pouvez rien faire : filmer sur la voie publique est légal",
           "correct": false
         },
         {
@@ -659,13 +657,13 @@
         },
         {
           "id": "IAS3-A-R-Q14-C3",
-          "text": "Vous saisissez le téléphone de la personne — c'est votre droit pour protéger le blessé",
+          "text": "Vous saisissez le téléphone de la personne : c'est votre droit pour protéger le blessé",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "La protection de la dignité et de la vie privée du patient fait partie de vos devoirs. Vous pouvez demander fermement à la personne d'arrêter, alerter la police si elle refuse, mais vous ne pouvez pas vous emparer de son téléphone — c'est une voie de fait.",
-        "incorrect": "Rien faire laisse le patient exposé sans raison. Saisir le téléphone est illégal — vous vous exposeriez à des poursuites.",
+        "correct": "La protection de la dignité et de la vie privée du patient fait partie de vos devoirs. Vous pouvez demander fermement à la personne d'arrêter, alerter la police si elle refuse, mais vous ne pouvez pas vous emparer de son téléphone : c'est une voie de fait.",
+        "incorrect": "Rien faire laisse le patient exposé sans raison. Saisir le téléphone est illégal : vous vous exposeriez à des poursuites.",
         "naca": "NACA I"
       },
       "domains": [],
@@ -700,7 +698,7 @@
         },
         {
           "id": "IAS3-A-R-Q15-C2",
-          "text": "Le rapport n'est pas obligatoire pour un secouriste — c'est uniquement pour les ambulanciers professionnels",
+          "text": "Le rapport n'est pas obligatoire pour un secouriste : c'est uniquement pour les ambulanciers professionnels",
           "correct": false
         },
         {
@@ -715,7 +713,7 @@
         "naca": "NACA I"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv"
+        "alerte-et-transmission-du-bilan"
       ],
       "levels": [
         "secouriste",

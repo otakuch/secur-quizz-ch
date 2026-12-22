@@ -23,9 +23,9 @@ const ELECTRODE_COLORS: Record<ElectrodeId, number> = {
 };
 
 const ELECTRODE_LABELS: Record<ElectrodeId, string> = {
-  RA: 'Rouge — bras droit',
-  LA: 'Jaune — bras gauche',
-  LL: 'Vert — jambe gauche',
+  RA: 'Rouge : bras droit',
+  LA: 'Jaune : bras gauche',
+  LL: 'Vert : jambe gauche',
 };
 
 /**
@@ -118,7 +118,7 @@ export function Scope3LeadExercise() {
         onSurfaceClick={handleHit}
         onUnavailable={setUnavailable}
         debugZones={debugZones}
-        label="Modèle anatomique — placement des électrodes"
+        label="Modèle anatomique : placement des électrodes"
       />
 
       <aside className="practice-panel">
@@ -148,7 +148,7 @@ export function Scope3LeadExercise() {
               />
               <span>{ELECTRODE_LABELS[id]}</span>
               {/* L'état ne repose pas seulement sur la couleur du point. */}
-              <span className="electrode__state">{placements[id] ? 'posée' : '—'}</span>
+              <span className="electrode__state">{placements[id] ? 'posée' : 'à poser'}</span>
             </button>
           ))}
         </div>
@@ -175,7 +175,7 @@ function describeElectrode(a: ScopeAssessment['electrodes'][ElectrodeId]): strin
     case 'missing':
       return 'électrode non posée';
     case 'sternum':
-      return 'zone sternale — à laisser libre pour les palettes de défibrillation';
+      return 'zone sternale : à laisser libre pour les palettes de défibrillation';
     case 'swapped':
       return `posée dans la zone de ${ELECTRODE_LABELS[a.detectedTarget]}`;
     case 'off-target':
@@ -197,7 +197,7 @@ function ScopeFeedback({ result }: { result: ScopeAssessment }) {
           const a = result.electrodes[id];
           return (
             <li key={id} data-ok={a.status === 'correct'}>
-              <strong>{ELECTRODE_LABELS[id]}</strong> — {describeElectrode(a)}
+              <strong>{ELECTRODE_LABELS[id]}</strong> : {describeElectrode(a)}
             </li>
           );
         })}
@@ -271,7 +271,7 @@ export function TourniquetExercise() {
         onSceneReady={addWound}
         onUnavailable={setUnavailable}
         debugZones={debugZones}
-        label="Modèle anatomique — pose du garrot, plaie à la cuisse gauche"
+        label="Modèle anatomique : pose du garrot, plaie à la cuisse gauche"
       />
 
       <aside className="practice-panel">
@@ -394,12 +394,12 @@ function describeTourniquet(a: TourniquetAssessment): { title: string; detail: s
     case 'too-low':
       return {
         title: 'Trop proche de la plaie',
-        detail: `À ${a.distanceAboveWoundCm.toFixed(1)} cm — visez 5 à 7 cm au-dessus.`,
+        detail: `À ${a.distanceAboveWoundCm.toFixed(1)} cm : visez 5 à 7 cm au-dessus.`,
       };
     case 'too-high':
       return {
         title: 'Trop haut',
-        detail: `À ${a.distanceAboveWoundCm.toFixed(1)} cm — un garrot inutilement proximal sacrifie du membre sain.`,
+        detail: `À ${a.distanceAboveWoundCm.toFixed(1)} cm : un garrot inutilement proximal sacrifie du membre sain.`,
       };
   }
 }

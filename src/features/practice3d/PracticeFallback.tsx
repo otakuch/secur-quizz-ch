@@ -16,13 +16,13 @@ export function PracticeFallback({
     <section className="practice-fallback">
       <p className="eyebrow">
         {reason === 'model'
-          ? 'Mannequin 3D introuvable — repères textuels'
+          ? 'Mannequin 3D introuvable : repères textuels'
           : 'Visualisation 3D indisponible sur cet appareil'}
       </p>
 
       {type === 'scope' ? (
         <>
-          <h2>Repères — scope 3 brins (IEC)</h2>
+          <h2>Repères : scope 3 brins (IEC)</h2>
           <dl className="briefing__grid">
             <div className="briefing__cell">
               <dt>Rouge · RA</dt>
@@ -43,7 +43,7 @@ export function PracticeFallback({
         </>
       ) : (
         <>
-          <h2>Repères — pose du garrot</h2>
+          <h2>Repères : pose du garrot</h2>
           <dl className="briefing__grid">
             <div className="briefing__cell">
               <dt>Position</dt>

@@ -1,9 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import type { Case, Question } from '../src/content/schema';
+import { createRng } from '../src/engine/rng';
 import {
   buildDeck,
   currentCardId,
   deckDomains,
+  deckOrder,
   deckProgress,
   gradeCard,
   initDeck,
@@ -84,6 +86,31 @@ describe('constitution du paquet', () => {
 
   it('énumère les domaines réellement présents', () => {
     expect(deckDomains(buildDeck(cases, { level: 'sante' }))).toEqual(['rcp', 'triage']);
+  });
+
+  it("rappelle la situation du scénario : description clinique, ou l'événement pour un afflux", () => {
+    const deck = buildDeck(cases, { level: 'sante' });
+    expect(deck.find((c) => c.id === 'Q1')!.situation).toBe('ctx');
+    expect(deck.find((c) => c.id === 'C1')!.situation).toBe('x');
+  });
+
+  it('mélange les scénarios mais garde les questions d’un même scénario dans leur ordre', () => {
+    const many: Case[] = Array.from({ length: 6 }, (_, k) => ({
+      ...base,
+      id: `IAS3-0${k + 1}`,
+      questions: [q(`K${k}-1`), q(`K${k}-2`), q(`K${k}-3`)],
+    }));
+    const deck = buildDeck(many, { level: 'sante' });
+    for (let seed = 1; seed < 20; seed++) {
+      const order = deckOrder(deck, createRng(seed));
+      expect(order).toHaveLength(18);
+      for (let k = 0; k < 6; k++) {
+        const at = order.indexOf(`K${k}-1`);
+        expect(order.slice(at, at + 3)).toEqual([`K${k}-1`, `K${k}-2`, `K${k}-3`]);
+      }
+    }
+    const orders = new Set([1, 2, 3, 4, 5].map((s) => deckOrder(deck, createRng(s)).join()));
+    expect(orders.size).toBeGreaterThan(1);
   });
 });
 

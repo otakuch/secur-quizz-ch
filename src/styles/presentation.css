@@ -1,0 +1,203 @@
+/* Page d'introduction : les jetons et les visuels sont ceux de SECUR-QUIZ. */
+.sq-page.sq-presentation {
+  max-width: 1320px;
+}
+.sq-intro-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--sq-border);
+  border-radius: var(--sq-radius-lg);
+  background: var(--sq-surface);
+  box-shadow: var(--sq-shadow-sm);
+  overflow: hidden;
+}
+.sq-intro-hero__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(24px, 4vw, 56px);
+}
+.sq-intro-hero__copy .sq-eyebrow {
+  color: var(--sq-secondary-action);
+}
+.sq-intro-hero h1 {
+  margin: 12px 0 16px;
+  font-size: clamp(2.15rem, 3.9vw, 4rem);
+  line-height: 1.06;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  color: var(--sq-text);
+}
+.sq-intro-hero__lede {
+  max-width: 51ch;
+  font-size: var(--step-1);
+  line-height: 1.6;
+  color: var(--sq-text-secondary);
+}
+.sq-intro-hero__actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  justify-items: start;
+}
+.sq-intro-hero__note {
+  font-size: var(--step--1);
+  color: var(--sq-text-secondary);
+}
+.sq-intro-hero__photo {
+  min-width: 0;
+  overflow: hidden;
+  min-height: 0;
+}
+.sq-intro-hero__photo .sq-photo {
+  width: 100%;
+  height: 100%;
+  max-height: 460px;
+  min-height: 200px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+.sq-intro-break {
+  display: none;
+}
+.sq-intro-modules,
+.sq-intro-method {
+  margin-top: clamp(28px, 3vw, 42px);
+}
+.sq-intro-modules h2,
+.sq-intro-method h2 {
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sq-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+.sq-intro-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+  padding: clamp(18px, 2.3vw, 28px);
+  border: 1px solid var(--sq-border);
+  border-radius: var(--sq-radius-lg);
+  background: var(--sq-surface);
+  box-shadow: var(--sq-shadow-sm);
+}
+.sq-intro-card__icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--sq-radius-md);
+  color: var(--sq-secondary-action);
+  background: var(--sq-secondary-soft);
+}
+.sq-intro-card h3 {
+  font-size: var(--step-1);
+  line-height: 1.25;
+  font-weight: 700;
+}
+.sq-intro-card p,
+.sq-intro-method p {
+  color: var(--sq-text-secondary);
+}
+.sq-intro-card .sq-intro-card__detail {
+  padding-top: 12px;
+  margin-top: auto;
+  border-top: 1px solid var(--sq-border);
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--sq-secondary-action);
+}
+.sq-intro-method {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--sq-border);
+  border-radius: var(--sq-radius-lg);
+  background: var(--sq-surface);
+}
+.sq-intro-method h2 {
+  margin-bottom: 12px;
+}
+.sq-intro-method p {
+  max-width: 58ch;
+  line-height: 1.6;
+}
+.sq-intro-benefits {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+}
+.sq-intro-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--sq-text-secondary);
+  font-size: var(--step--1);
+}
+.sq-intro-benefits .sq-icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--sq-secondary-action);
+}
+.sq-intro-benefits strong {
+  color: var(--sq-text);
+  font-size: var(--step-0);
+}
+.sq-intro-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0 28px;
+  color: var(--sq-text-secondary);
+  font-size: var(--step--1);
+}
+.sq-intro-bottom p {
+  max-width: 78ch;
+}
+@media (min-width: 620px) {
+  .sq-intro-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 860px) {
+  .sq-intro-hero {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    min-height: 380px;
+  }
+  .sq-intro-hero__photo .sq-photo {
+    max-height: none;
+    min-height: 380px;
+    position: absolute;
+    inset: 0;
+  }
+  .sq-intro-break {
+    display: initial;
+  }
+  .sq-intro-method {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+@media (max-width: 420px) {
+  .sq-intro-hero__actions,
+  .sq-intro-hero__actions .sq-btn,
+  .sq-intro-bottom .sq-btn {
+    width: 100%;
+  }
+  .sq-intro-hero__actions .sq-btn,
+  .sq-intro-bottom .sq-btn {
+    justify-content: center;
+  }
+}

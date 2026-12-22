@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 
 /**
@@ -18,6 +19,26 @@ import App from './App';
 import './styles/fonts.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
+
+/**
+ * Mise à jour hors ligne.
+ *
+ * Au retour sur le site après une mise en ligne, le service worker sert
+ * d'abord la version en cache. Le nouveau s'installe en arrière-plan ; dès
+ * qu'il prend la main, la page se recharge sur la nouvelle version (les
+ * sessions en cours sont enregistrées sur l'appareil, rien n'est perdu).
+ * Le corpus de révision est maintenant inclus dans le bundle, pour rester
+ * disponible même si une nouvelle version est publiée pendant la session.
+ *
+ * Une application laissée ouverte (PWA installée, tablette de salle)
+ * vérifie aussi les mises à jour toutes les heures.
+ */
+registerSW({
+  immediate: true,
+  onRegisteredSW(_url, registration) {
+    if (registration) setInterval(() => void registration.update(), 60 * 60 * 1000);
+  },
+});
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

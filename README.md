@@ -1,8 +1,18 @@
-# 🚑 SECUR-QUIZ v4 — Training Suite (CH)
+# 🚑 SECUR-QUIZ v4.1 — Training Suite (CH)
 
 Simulateur d'entraînement pour secouristes **IAS 3** et intervenants en **médecine de catastrophe** en Suisse.
 
 > **Note sur la v3 :** l'ancien README annonçait une génération de scénarios par l'API Google Gemini. Cette fonctionnalité n'existait pas dans le code livré — aucun appel réseau n'était présent. La v4 assume ce qu'elle est : **une base de scénarios validés, 100 % hors-ligne**, sans clé API ni dépendance à un service tiers. C'est un choix délibéré : du contenu médical relu par des pairs vaut mieux que du contenu généré non vérifié.
+
+
+## Deux espaces (v4.1)
+
+- **Quiz / SECUR-QUIZ** : QCM IAS 3 et catastrophe, révision, codes de session et séances de groupe.
+- **Simulation / SECUR-SIM** : pré-triage interactif existant, catalogue de scénarios fictifs, journal et débriefing, sans plan de situation. Le PMA dynamique, le commandement et la session collective restent à développer; leurs QCM restent accessibles dans Quiz.
+- Les comptes, référentiels, historiques de quiz, thèmes et cadre de pratique restent communs. Les difficultés sont indépendantes (migration de la préférence précédente au premier démarrage).
+- Passer d'un espace à l'autre conserve la simulation en mémoire et suspend son horloge tant qu'elle est masquée. La simulation ne survit pas encore à un rechargement; les sessions de quiz conservent leur sauvegarde existante. Les exercices 3D restent désactivés.
+- Accès direct : `?espace=quiz` ou `?espace=simulation` après choix du cadre. Pas de nouvelle dépendance ni service réseau.
+- Les pré-triages restent des démonstrations non relues, et le plan ne révèle aucune classification.
 
 ---
 
@@ -12,12 +22,19 @@ Simulateur d'entraînement pour secouristes **IAS 3** et intervenants en **méde
 - **Mode Catastrophe** — gestion de scène (METHANE), triage (START), poste médical avancé (PMA), TRACER.
 - **Scope multiparamétrique** — relevé simulé des constantes (FC, SpO₂, TA, FR, GCS, tracé ECG).
 - **Débriefing par domaine** — analyse de la maîtrise par protocole, pas par mots-clés.
+- **Référentiels** — bibliothèque recherchable par thème (IAS 3, SRC, XABCDE, 144, KATAMED, METHANE, START, PMA et TRACER), liens vers les publications officielles et accès à la révision. Fiches embarquées, documents externes accessibles en ligne. Les projets et protocoles locaux non fournis sont identifiés comme tels.
 - **Sessions reproductibles** — un code à 7 caractères rejoue exactement le même tirage, pour un débriefing collectif.
 - **Hors-ligne** — installable en PWA, fonctionne sans réseau (tunnels, montagne, sous-sols).
 
+## Comptes et synchronisation
+
+Le mode invité conserve les sessions locales existantes. La connexion à un compte Supabase ouvre un espace séparé : les sessions individuelles sont synchronisées entre appareils, tandis que le cadre de pratique, la difficulté et le tableau du formateur restent locaux et isolés par compte. Aucun compte n'est simulé si Supabase n'est pas configuré.
+
+Voir [configuration et sécurité des comptes](docs/ACCOUNTS.md).
+
 ## 🎚 Niveaux de pratique
 
-Au lancement, l'utilisateur déclare son cadre d'intervention. Ce n'est pas un réglage de difficulté :
+Au premier lancement, une page de présentation explique les modules et permet de choisir son cadre d'intervention. Les visites suivantes ouvrent le tableau de bord ; le bouton « Présentation » permet de revenir à l'introduction. Le cadre d'intervention n'est pas un réglage de difficulté :
 
 - **Secouriste (IAS 3)** — questions ramenées au champ de compétence défini par le [règlement IAS niveau 3](https://www.144.ch/wp-content/uploads/2023/04/First-Aid-IVR-Doc.-30-Kursreglement-IVR-Stufe-3-f.pdf) : évaluation X-ABCDE, surveillance au tensiomètre, thermomètre et oxymètre, glycémie capillaire, oxygène **sur délégation médicale**, BLS-AED SRC, garrot, immobilisation des extrémités, assistance aux professionnels. Aucun médicament de son propre chef, ni voie veineuse, ni ballon de ventilation, ni lecture d'ECG.
 - **Professionnel de la santé** — corpus complet, gestes délégués et thérapeutiques compris.
@@ -28,21 +45,21 @@ Une question dont la bonne réponse sort du champ IAS 3 n'est pas simplement ret
 
 | | Questions servies |
 |---|---|
-| Secouriste IAS 3 | 200 (dont 25 variantes) |
-| Professionnel de la santé | 223 |
+| Secouriste IAS 3 | 377 (dont 45 variantes) |
+| Professionnel de la santé | 380 |
 
 Les questions sur la *limite* de compétence (« ne pas donner d'aspirine sans ordre médical ») restent au niveau secouriste : c'est précisément ce qu'il doit savoir.
 
-Les adaptations vivent dans `content/adaptations/niveaux.json` (variantes, niveaux imposés, corrections, cas publiés), appliquées par `npm run content:adapt`. `npm run content:audit` — exécuté par la CI — échoue si une question servie aux secouristes attend un geste hors champ, ou si son énoncé suppose de lire un ECG. ⚠️ Les 25 variantes sont à relire par un instructeur (`reviewed: false`).
+Les adaptations vivent dans `content/adaptations/` — `niveaux.json` (variantes, niveaux imposés, corrections, cas publiés) `catastrophe-15.json` (87 questions ajoutées pour porter chaque cas catastrophe à 15) et `catastrophe-20.json` (70 questions qui prolongent chaque cas à 20 : réévaluations au PMA, rebondissements, régulation et transport, levée du dispositif) — appliquées par `npm run content:adapt`. `npm run content:audit` — exécuté par la CI — échoue si une question servie aux secouristes attend un geste hors champ, ou si son énoncé suppose de lire un ECG. ⚠️ Les 45 variantes et les 157 questions ajoutées sont à relire par un instructeur (`reviewed: false`).
 
 ## 📊 Contenu
 
 | | Cas | Questions |
 |---|---|---|
 | IAS 3 publiés | 12 | 119 (dont 19 variantes secouriste) |
-| Catastrophe publiés | 14 | 129 (dont 6 variantes secouriste) |
+| Catastrophe publiés | 14 | 306 — 20 questions par cas à chaque niveau (157 ajoutées, 26 variantes secouriste) |
 | **Récupérés** (statut `draft`) | 4 | 60 |
-| **Total** | **30** | **308** |
+| **Total** | **30** | **485** |
 
 Les cas récupérés proviennent de jeux de données présents dans la v3 mais **jamais chargés par l'application**. Les quatre cas IAS 3 récupérés (A à D) sont écrits au niveau réel d'un secouriste d'entreprise — alarme 144, X-ABCDE, DAE, garrot, oxymètre, limites de compétence : ils sont **publiés**. Les quatre cas catastrophe récupérés (`CAT-0x-R`) doublonnent les cas publiés et restent hors rotation.
 
@@ -104,8 +121,12 @@ La CI utilise un **cliquet** (`content/.length-bias-baseline.json`) : elle écho
 ⚠️ `content:migrate` régénère depuis le monolithe v3 et **écrase le contenu curé**. Ne jamais le lancer seul :
 
 ```bash
-npm run content:rebuild   # migrate → balance → adapt → lint → audit, dans cet ordre
+npm run content:rebuild   # migrate → balance → adapt → typo → lint → audit, dans cet ordre
 ```
+
+**Typographie.** Aucun tiret long (« — ») ni demi-cadratin à l'écran : `content:typo` (`scripts/typography.mjs`) les remplace par « : », une virgule ou « à » selon la phrase ; `content:adapt` l'applique aussi en écrivant. La CI vérifie le contenu (`typography.mjs --check`) et les textes de l'interface (`scripts/ui-dashes.mjs`, commentaires exclus).
+
+**Titres et domaines.** `niveaux.json` réécrit les titres de cas incohérents (`titles`) et corrige le tagging automatique (`domains`) : METHANE et TRACER n'existent qu'en afflux de victimes ; les questions de transmission en urgence individuelle relèvent du domaine « Alerte et transmission du bilan ».
 
 ## 🗂 Mode révision (cartes)
 
@@ -142,6 +163,35 @@ En IAS 3, l'interface le dit explicitement (« Aide facultative », bouton secon
 **Réévaluation.** Quand un patient déjà vu revient (« Réévaluation Patient A après 15 min »), l'écart avec le relevé précédent s'affiche. La flèche donne le sens de la variation, la couleur son interprétation clinique — les deux ne coïncident pas : une FC qui descend de 144 à 88 baisse (▼) et c'est une amélioration.
 
 Le rapprochement repose sur `patientRef`, extrait de l'énoncé à la migration. Non identifié → `null`, et la comparaison est simplement désactivée : mieux vaut aucune tendance qu'un rapprochement entre deux patients différents.
+
+## ⏱ Difficulté
+
+Indépendante du niveau (secouriste / santé), qui choisit les questions. La difficulté fixe les conditions, et se choisit sur l'accueil, l'écran Entraînement ou à la création d'une séance :
+
+| | Chronomètre | Aides |
+|---|---|---|
+| Découverte | aucun | toutes |
+| Confirmé | 15 s + lecture (≈ 12 caractères/s), de 30 à 90 s ; +10 s si l'évaluation est exigée au PMA, +15 s en réponses multiples | toutes |
+| Expert | 60 % du temps Confirmé, de 20 à 60 s | sans moniteur d'aide en urgence individuelle (au PMA, l'évaluation reste exigée) |
+
+Temps écoulé : la question est verrouillée, comptée non réussie, et la correction s'affiche. Le code de séance porte la difficulté ; un code créé avant reste valide, en Découverte. Code : `src/engine/difficulty.ts`.
+
+**Débriefing.** Il ne conclut que sur ce que la session permet : thèmes vus au moins deux fois, puis la liste des questions manquées avec la conduite attendue et leur référence.
+
+## 🚨 Médecine de catastrophe : hub et simulation (lot P0)
+
+L'entrée « Afflux de victimes » ouvre un hub de cinq activités. Deux fonctionnent : **Connaissances** (les scénarios à questions) et **Pré-triage**, une simulation où l'on examine des victimes avant de les classer, en temps simulé, avec événements, débriefing calculé et rejeu. Le scénario MCI-001 est un **brouillon de démonstration non relu**. Gestion du PMA, Commandement et Exercice collectif sont affichés comme indisponibles. Détail, matrice d'audit et limites : `docs/INCIDENT_P0.md`.
+
+## 👥 Sessions multiples et séance de groupe
+
+**Sessions conservées.** Chaque session est enregistrée sur l'appareil : plusieurs peuvent être en cours en même temps (reprendre, abandonner), et les sessions terminées forment un historique (50 au plus) dont on peut rouvrir le débriefing. Un rechargement de page ne perd plus rien.
+
+**Séance de groupe, sans serveur.** Le site reste 100 % statique ; la comparaison passe par deux codes :
+
+1. **Code de séance** (9 caractères, ex. `44K-MVP-69Y`) : le formateur le crée et le projette. Il fixe le module, le niveau et la graine du tirage — tous les participants jouent exactement le même scénario, dans le même ordre.
+2. **Code de résultat** (~40 caractères) : chaque participant l'obtient en fin de session (pseudo, réussite question par question, durée) et le transmet au formateur, qui le colle dans le **tableau comparatif** : classement, détail par question, questions les plus échouées pour le débriefing, export CSV.
+
+Les deux codes portent un contrôle de saisie (une faute de frappe est détectée), **pas une signature** : un participant déterminé peut fabriquer un code. Le dispositif convient à l'entraînement entre pairs, pas à une évaluation certificative. Rien ne quitte l'appareil sans que le participant le transmette lui-même. Code : `src/engine/seance.ts`, `src/engine/store.ts`, `src/routes/Seance.tsx`.
 
 ## 🖼 Illustrations de cas
 
@@ -343,3 +393,12 @@ Outil d'entraînement théorique. Il ne remplace **en aucun cas** une formation 
 CC BY-NC-SA 4.0 — la v3 n'avait pas de licence, ce qui interdisait juridiquement toute réutilisation par un centre de formation.
 
 Tiers : le mannequin 3D dérive de BodyParts3D, © The Database Center for Life Science, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) — Mitsuhashi N. et al., *BodyParts3D: 3D structure database for anatomical concepts*, Nucleic Acids Res. 2009 (doi:10.1093/nar/gkn613). Modifications : peau seule, couche externe, quantification, relief génital aplani, short ajouté.
+
+
+## Banque de variations hors ligne (catalogue v1)
+
+- **Quiz** : 26 cas sources et 14 variantes (20 entrées IAS 3, 20 catastrophe). Le fichier `content/variants/quiz-v1.json` contient les titres, les formulations alternatives et, le cas échéant, le contexte de briefing. Les 50 formulations alternatives ne modifient pas les faits médicaux, constantes, propositions, corrections, niveaux ou ordre des questions. Les variantes sont signalées non relues. La révision conserve le corpus source, sans duplication des cartes.
+- **Simulation** : 10 contextes (5 historiques et 5 recomposés). `content/variants/incident-v1.json` décrit les lieux fictifs, les pools de profils et les variantes d'identité/présentation. 22 profils adultes dérivent des données de démonstration existantes. Les nouveaux contextes varient dès Découverte, avec une sélection déterministe des profils. Tous restent des démonstrations non relues. Les plans de situation ont été retirés, les illustrations et XABCDE conservés.
+- **Codes** : les nouveaux codes à 7 caractères utilisent un espace réservé au catalogue v1 et un slot immuable. Le choix dépend du code, du mode et du niveau; les anciens codes continuent d'utiliser le corpus historique. Les codes formateur et résultats conservent leurs formats.
+- **Ajout de contenu** : ajouter une entrée de variante à la banque, avec un identifiant inédit, un cas source publié, des identifiants de question existants et des formulations relues. Ajouter son identifiant **à la fin** de la liste de slots du mode; ne jamais renuméroter les slots ou réaffecter un identifiant existant. Les nouveaux scénarios de pré-triage référencent des profils selon des emplacements cohérents. Les tests de conformité doivent évoluer avec les ajouts. Toute nouvelle connaissance clinique nécessite une validation par un instructeur suisse.
+- Les banques JSON sont embarquées dans l'application et contrôlées par les schémas et tests. Aucun appel réseau, serveur de données ou clé API n'est nécessaire.

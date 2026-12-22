@@ -50,5 +50,9 @@
   {
     "id": "gestion-psychologique-des-victimes-et-collegues",
     "label": "Gestion psychologique des victimes et collègues"
+  },
+  {
+    "id": "alerte-et-transmission-du-bilan",
+    "label": "Alerte et transmission du bilan"
   }
 ]

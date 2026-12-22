@@ -1,0 +1,38 @@
+name: Validation architecture Quiz et Simulation
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run ci
+      - run: npm run build
+      - name: Installer Playwright (outil de test uniquement)
+        run: npm install --prefix "$RUNNER_TEMP/secur-responsive" --no-save --no-package-lock playwright@1.55.0
+      - name: Vérifier les écrans et parcours dans Chrome
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/secur-responsive/node_modules/playwright
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/secur-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/test-responsive.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: responsive-qa
+          path: responsive-qa/
+          if-no-files-found: warn
