@@ -44,7 +44,7 @@ describe('code de séance', () => {
     for (const mode of ['ias3', 'catastrophe'] as const) {
       for (const level of ['secouriste', 'sante'] as const) {
         for (const difficulty of ['decouverte', 'confirme', 'expert'] as const) {
-          for (const seed of [0, 1, 0xffffffff, 123456789]) {
+          for (const seed of [0, 1, 0xffffffff, 123456789, 0x100000000, 0x1ffffffff]) {
             const s = { mode, level, seed, difficulty };
             expect(decodeSeance(encodeSeance(s))).toEqual(s);
             const r = { seance: s, caseHash: 7, pseudo: 'A', answers: [true], durationSec: 1 };

@@ -8,7 +8,7 @@ import features from './src/config/features.json';
 const singleFile = process.env.SINGLEFILE === '1';
 
 /** Version du cache hors ligne : à incrémenter à chaque changement d'assets. */
-const CACHE_VERSION = 'secur-quiz-v4.4';
+const CACHE_VERSION = 'secur-quiz-v4.5';
 
 export default defineConfig({
   // Base relative : le même build fonctionne à la racine d'un domaine et

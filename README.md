@@ -8,7 +8,7 @@ Simulateur d'entraînement pour secouristes **IAS 3** et intervenants en **méde
 ## Deux espaces (v4.1)
 
 - **Quiz / SECUR-QUIZ** : QCM IAS 3 et catastrophe, révision, codes de session et séances de groupe.
-- **Simulation / SECUR-SIM** : pré-triage interactif existant, catalogue de scénarios fictifs, journal, débriefing et plan indicatif 2D. Le PMA dynamique, le commandement et la session collective restent à développer; leurs QCM restent accessibles dans Quiz.
+- **Simulation / SECUR-SIM** : pré-triage interactif existant, catalogue de scénarios fictifs, journal et débriefing, sans plan de situation. Le PMA dynamique, le commandement et la session collective restent à développer; leurs QCM restent accessibles dans Quiz.
 - Les comptes, référentiels, historiques de quiz, thèmes et cadre de pratique restent communs. Les difficultés sont indépendantes (migration de la préférence précédente au premier démarrage).
 - Passer d'un espace à l'autre conserve la simulation en mémoire et suspend son horloge tant qu'elle est masquée. La simulation ne survit pas encore à un rechargement; les sessions de quiz conservent leur sauvegarde existante. Les exercices 3D restent désactivés.
 - Accès direct : `?espace=quiz` ou `?espace=simulation` après choix du cadre. Pas de nouvelle dépendance ni service réseau.
@@ -393,3 +393,12 @@ Outil d'entraînement théorique. Il ne remplace **en aucun cas** une formation 
 CC BY-NC-SA 4.0 — la v3 n'avait pas de licence, ce qui interdisait juridiquement toute réutilisation par un centre de formation.
 
 Tiers : le mannequin 3D dérive de BodyParts3D, © The Database Center for Life Science, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) — Mitsuhashi N. et al., *BodyParts3D: 3D structure database for anatomical concepts*, Nucleic Acids Res. 2009 (doi:10.1093/nar/gkn613). Modifications : peau seule, couche externe, quantification, relief génital aplani, short ajouté.
+
+
+## Banque de variations hors ligne (catalogue v1)
+
+- **Quiz** : 26 cas sources et 14 variantes (20 entrées IAS 3, 20 catastrophe). Le fichier `content/variants/quiz-v1.json` contient les titres, les formulations alternatives et, le cas échéant, le contexte de briefing. Les 50 formulations alternatives ne modifient pas les faits médicaux, constantes, propositions, corrections, niveaux ou ordre des questions. Les variantes sont signalées non relues. La révision conserve le corpus source, sans duplication des cartes.
+- **Simulation** : 10 contextes (5 historiques et 5 recomposés). `content/variants/incident-v1.json` décrit les lieux fictifs, les pools de profils et les variantes d'identité/présentation. 22 profils adultes dérivent des données de démonstration existantes. Les nouveaux contextes varient dès Découverte, avec une sélection déterministe des profils. Tous restent des démonstrations non relues. Les plans de situation ont été retirés, les illustrations et XABCDE conservés.
+- **Codes** : les nouveaux codes à 7 caractères utilisent un espace réservé au catalogue v1 et un slot immuable. Le choix dépend du code, du mode et du niveau; les anciens codes continuent d'utiliser le corpus historique. Les codes formateur et résultats conservent leurs formats.
+- **Ajout de contenu** : ajouter une entrée de variante à la banque, avec un identifiant inédit, un cas source publié, des identifiants de question existants et des formulations relues. Ajouter son identifiant **à la fin** de la liste de slots du mode; ne jamais renuméroter les slots ou réaffecter un identifiant existant. Les nouveaux scénarios de pré-triage référencent des profils selon des emplacements cohérents. Les tests de conformité doivent évoluer avec les ajouts. Toute nouvelle connaissance clinique nécessite une validation par un instructeur suisse.
+- Les banques JSON sont embarquées dans l'application et contrôlées par les schémas et tests. Aucun appel réseau, serveur de données ou clé API n'est nécessaire.

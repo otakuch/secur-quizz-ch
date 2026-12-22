@@ -85,11 +85,10 @@
 .sq-sim-hub { grid-template-columns: minmax(0,1fr); align-items:start; }
 .sq-sim-hub .hub__item[data-state='demo'] { grid-row: span 3; }
 @media (min-width: 880px) { .sq-sim-hub { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); } }
-.sq-sim-preview, .sq-sim-map { margin:0; border:1px solid var(--sq-border); border-radius:10px; overflow:hidden; }
-.sq-sim-preview img, .sq-sim-map img { display:block; width:100%; height:auto; }
+.sq-sim-preview { margin:0; border:1px solid var(--sq-border); border-radius:10px; overflow:hidden; }
+.sq-sim-preview img { display:block; width:100%; height:auto; }
 .sq-sim-preview img { aspect-ratio: 16/9; object-fit:cover; }
-.sq-sim-preview figcaption, .sq-sim-map figcaption { padding:8px 10px; font-size:.82rem; color:var(--sq-text-secondary); }
-.sq-sim-map { margin-top:12px; max-width:620px; }
+.sq-sim-preview figcaption { padding:8px 10px; font-size:.82rem; color:var(--sq-text-secondary); }
 .sq-sim-hub select { width:100%; max-width:100%; min-height:48px; }
 .sq-app[data-space='simulation'] .pretriage-header .sq-eyebrow::before { content:'EXERCICE FICTIF'; font-size:.7rem; color:#f4cd75; margin-right:6px; }
 @media (max-width: 759px) { .sq-sim-hub .hub__item[data-state='demo'] { grid-row:auto; } .sq-space-actions .sq-btn { flex:1 1 155px; } }

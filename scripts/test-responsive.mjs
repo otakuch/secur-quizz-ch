@@ -62,7 +62,8 @@ async function run([width,height]) {
     await btn('Simulation').click();
     await page.getByRole('heading',{name:'SECUR-SIM',exact:true}).waitFor();
     await page.getByLabel('Difficulté du pré-triage').selectOption(width===320||width===390||width===1440?'expert':'decouverte');
-    await page.getByLabel('Scénario de pré-triage').selectOption('MCI-001');
+    const scenarioId = [320,390,768,1440].includes(width) ? 'MCI-008' : 'MCI-001';
+    await page.getByLabel('Scénario de pré-triage').selectOption(scenarioId);
     await check('06-simulation');
     await btn("Ouvrir l'exercice de démonstration").click();
     await btn('Commencer').waitFor();
@@ -71,7 +72,7 @@ async function run([width,height]) {
     await page.locator('.pretriage-card').waitFor();
     await check('08-victime');
     await page.getByText('Rappel XABCDE (optionnel)',{exact:true}).click();
-    await page.getByText('Plan indicatif de la scène (2D)',{exact:true}).click();
+    assert(await page.getByText(/Plan indicatif de la scène/).count()===0,'le plan de situation doit être retiré');
     await btn('Observer la respiration').click();
     await page.locator('.category').first().click();
     await check('09-examen-categorie');
@@ -84,7 +85,7 @@ async function run([width,height]) {
       await btn('3. Valider la catégorie').click();
     }
     await btn('Valider mes choix').click();
-    await page.getByText(/Débriefing · MCI-001/).waitFor();
+    await page.getByText(new RegExp('Débriefing · '+scenarioId)).waitFor();
     await check('10-debriefing');
     await btn('Révision').click();
     await btn(/Tous les thèmes, mélangés/).waitFor();

@@ -10,8 +10,8 @@ import type { Difficulty } from '../src/engine/difficulty';
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('scénarios de pré-triage simplifié', () => {
-  it('présente cinq contextes distincts et vérifie leur corpus', async () => {
-    expect(incidentCatalog.map((c) => c.id)).toEqual(['MCI-001','MCI-002','MCI-004','MCI-005','MCI-006']);
+  it('présente dix contextes distincts et vérifie leur corpus', async () => {
+    expect(incidentCatalog.map((c) => c.id)).toEqual(['MCI-001','MCI-002','MCI-004','MCI-005','MCI-006','MCI-007','MCI-008','MCI-009','MCI-010','MCI-011']);
     const categories = new Set<string>();
     for (const row of incidentCatalog) {
       const def = await loadIncident(row.id);
@@ -52,11 +52,11 @@ describe('scénarios de pré-triage simplifié', () => {
   it('adapte les effectifs par difficulté et conserve une simulation reproductible', async () => {
     const limits = { decouverte: [3, 5], confirme: [6, 8], expert: [9, 12] } as const;
     for (const row of incidentCatalog) {
-      const base = await loadIncident(row.id);
       for (const difficulty of Object.keys(limits) as Difficulty[]) {
         const counts = new Set<number>();
         const [min, max] = limits[difficulty];
         for (let seed = 1; seed <= 30; seed++) {
+          const base = await loadIncident(row.id, 'decouverte', seed);
           const def = await loadIncident(row.id, difficulty, seed);
           counts.add(def.patients.length);
           expect(def.patients.length).toBeGreaterThanOrEqual(min);

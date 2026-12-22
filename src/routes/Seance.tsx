@@ -2,8 +2,7 @@ import { DIFFICULTY_LABEL, type Difficulty } from '../engine/difficulty';
 import { DifficultyPicker } from '../ui/DifficultyPicker';
 import { useEffect, useMemo, useState } from 'react';
 import type { Case, Level, Mode } from '../content/schema';
-import { drawCase } from '../content/draw';
-import { randomSeed } from '../engine/rng';
+import { drawCase, freshQuizSeed } from '../content/draw';
 import {
   buildBoard,
   caseHash,
@@ -189,7 +188,7 @@ function Host({ level, storage }: { level: Level; storage: AccountStorage }) {
     const code = encodeSeance({
       mode,
       level: seanceLevel,
-      seed: randomSeed(),
+      seed: freshQuizSeed(mode, [], seanceLevel),
       difficulty,
     });
     const s: StoredSeance = {
