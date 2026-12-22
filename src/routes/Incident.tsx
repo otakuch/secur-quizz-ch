@@ -236,10 +236,10 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
   useEffect(() => {
     if (!active) return;
     const list = victimList.current;
-    const active = list?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
-    if (!list || !active) return;
+    const activeButton = list?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (!list || !activeButton) return;
     const box = list.getBoundingClientRect();
-    const item = active.getBoundingClientRect();
+    const item = activeButton.getBoundingClientRect();
     if (item.top < box.top) list.scrollTop -= box.top - item.top;
     else if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom;
     if (item.left < box.left) list.scrollLeft -= box.left - item.left;
