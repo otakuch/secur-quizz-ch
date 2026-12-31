@@ -621,7 +621,7 @@ describe('parcours utilisateur', () => {
     }
   });
 
-  it('le choix Expert du hub pré-triage augmente le nombre de fiches sans afficher un compteur', async () => {
+  it('le choix Expert du hub pré-triage distribue les fiches sans afficher un compteur', async () => {
     const user = userEvent.setup();
     render(<App />);
     await pickLevel(user);
@@ -633,8 +633,8 @@ describe('parcours utilisateur', () => {
     expect(await screen.findByText(/Pré-triage · MCI-001 · Expert/)).toBeDefined();
     await user.click(screen.getByRole('button', { name: 'Commencer' }));
     const actual = screen.getAllByText('À classer').length;
-    expect(actual).toBeGreaterThanOrEqual(9);
-    expect(actual).toBeLessThanOrEqual(12);
+    expect(actual).toBe(1);
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeDefined();
     expect(screen.queryByRole('progressbar')).toBeNull();
     expect(screen.queryByText(/victimes validées/i)).toBeNull();
   });

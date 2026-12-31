@@ -536,3 +536,10 @@
     padding: 2px;
   }
 }
+
+/* Dossiers transmis : état d'attente sobre, sans compteur ni animation intrusive. */
+.pretriage-flow { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--sq-secondary-action); color: var(--sq-text); background: var(--sq-secondary-soft); border-radius: var(--sq-radius-md); font-size: .88rem; font-weight: 600; }
+.pretriage-empty { min-height: 180px; align-items: center; justify-content: center; text-align: center; }
+.pretriage-empty svg { color: var(--sq-secondary-action); }
+.pretriage-empty p { color: var(--sq-text-secondary); font-size: .9rem; }
+.pretriage-victims .victims:empty { display: none; }

@@ -61,7 +61,9 @@ async function run([width,height]) {
     await check('05-reponse');
     await btn('Simulation').click();
     await page.getByRole('heading',{name:'SECUR-SIM',exact:true}).waitFor();
-    await page.getByLabel('Difficulté du pré-triage').selectOption(width===320||width===390||width===1440?'expert':'decouverte');
+    const difficulty = width===320||width===1440?'expert':width===390?'confirme':'decouverte';
+    const progressive = difficulty!=='decouverte';
+    await page.getByLabel('Difficulté du pré-triage').selectOption(difficulty);
     const scenarioId = [320,390,768,1440].includes(width) ? 'MCI-008' : 'MCI-001';
     await page.getByLabel('Scénario de pré-triage').selectOption(scenarioId);
     await check('06-simulation');
@@ -77,13 +79,22 @@ async function run([width,height]) {
     await page.locator('.category').first().click();
     await check('09-examen-categorie');
     assert(await btn('Valider mes choix').isDisabled(),'validation finale prématurée');
+    const firstId = await page.locator('.victim[aria-pressed=true] .victim__id').textContent();
     await btn('3. Valider la catégorie').click();
-    const n = await page.locator('.victim').count();
-    for(let i=0;i<n;i++){
-      await page.locator('.victim').nth(i).click();
+    if(progressive) assert(await page.locator('.victim').filter({hasText:firstId.trim()}).count()===0,'le dossier transmis doit disparaître');
+    let processed = 1;
+    while(await btn('Valider mes choix').isDisabled() && processed < 15){
+      const next = progressive ? page.locator('.victim').first() : page.locator('.victim').filter({hasText:'À classer'}).first();
+      await next.waitFor({timeout:15000});
+      await next.click();
+      const id = await page.locator('.victim[aria-pressed=true] .victim__id').textContent();
       await page.locator('.category').first().click();
       await btn('3. Valider la catégorie').click();
+      if(progressive) assert(await page.locator('.victim').filter({hasText:id.trim()}).count()===0,'le dossier transmis doit disparaître');
+      processed++;
     }
+    if(progressive) assert(processed>=(difficulty==='confirme'?6:9) && processed<=(difficulty==='confirme'?8:12),'effectif progressif incorrect');
+    assert(await btn('Valider mes choix').isEnabled(),'validation finale indisponible après toutes les arrivées');
     await btn('Valider mes choix').click();
     await page.getByText(new RegExp('Débriefing · '+scenarioId)).waitFor();
     await check('10-debriefing');

@@ -11,9 +11,10 @@
  * Une commande invalide est REJETÉE avec son motif ; l'état ne change pas.
  */
 import { createRng, shuffle } from '../rng';
+import type { Difficulty } from '../difficulty';
 import { EXAM_REGIONS, type Category, type Exam, type IncidentDefinition, type Region } from './schema';
 
-export const ENGINE_VERSION = '0.1.0';
+export const ENGINE_VERSION = '0.2.0';
 
 export type Role = 'secouriste' | 'formateur';
 
@@ -30,6 +31,7 @@ export type Command =
   | (Base & { type: 'PAUSE' })
   | (Base & { type: 'RESUME' })
   | (Base & { type: 'ADVANCE_TIME'; deltaMs: number })
+  | (Base & { type: 'ARRIVE_NEXT' })
   | (Base & { type: 'EXAMINE'; patientId: string; exam: Exam; region?: Region })
   | (Base & { type: 'CLASSIFY'; patientId: string; category: Category })
   | (Base & { type: 'END' });
@@ -42,6 +44,7 @@ export type IncidentEvent = {
   commandId: string;
 } & (
   | { type: 'STARTED' | 'PAUSED' | 'RESUMED' | 'ENDED' }
+  | { type: 'ARRIVED'; patientId: string }
   | { type: 'MESSAGE'; from: string; text: string; scheduledId: string }
   /** Changement d'état réel : réservé au formateur et au débriefing. */
   | { type: 'PATIENT_STAGE'; patientId: string; stage: number; scheduledId: string; hidden: true }
@@ -80,6 +83,9 @@ export interface IncidentState {
   revision: number;
   /** Ordre de présentation des victimes, tiré de la graine. */
   order: string[];
+  /** Mode de distribution et liste des victimes déjà accueillies. */
+  difficulty: Difficulty;
+  arrivedIds: string[];
   patients: Record<string, PatientState>;
   firedEvents: string[];
   appliedCommands: string[];
@@ -88,8 +94,21 @@ export interface IncidentState {
 
 export type Result = { ok: true; state: IncidentState } | { ok: false; reason: string; state: IncidentState };
 
-export function initIncident(def: IncidentDefinition, seed: number): IncidentState {
+/** Une file en temps réel indépendante du chronomètre clinique facultatif. */
+export const arrivalDelayMs = (difficulty: Difficulty, waiting: boolean): number | null =>
+  difficulty === 'decouverte' ? null : waiting ? 2_000 : difficulty === 'confirme' ? 12_000 : 7_000;
+
+export const needsAssessment = (patient: PatientState): boolean =>
+  patient.category === null || patient.classifiedAtStage !== patient.stage;
+
+export function initIncident(def: IncidentDefinition, seed: number, difficulty: Difficulty = 'decouverte'): IncidentState {
   const ids = def.patients.map((p) => p.id);
+  const shuffled = shuffle(ids, createRng(seed));
+  // Présenter dès l'ouverture les dossiers évolutifs, sans faire varier leur
+  // horaire clinique parce qu'ils arrivent plus tard dans la file.
+  const evolving = new Set(def.events.flatMap(e => e.type === 'patient_stage' ? [e.patientId] : []));
+  const order = difficulty === 'decouverte' ? shuffled : [...shuffled.filter(id => evolving.has(id)), ...shuffled.filter(id => !evolving.has(id))];
+  const initial = difficulty === 'decouverte' ? order.length : Math.max(evolving.size, difficulty === 'confirme' ? 2 : 1);
   return {
     incidentId: def.id,
     scenarioVersion: def.version,
@@ -98,7 +117,9 @@ export function initIncident(def: IncidentDefinition, seed: number): IncidentSta
     status: 'ready',
     simTimeMs: 0,
     revision: 0,
-    order: shuffle(ids, createRng(seed)),
+    order,
+    difficulty,
+    arrivedIds: order.slice(0, initial),
     patients: Object.fromEntries(
       ids.map((id) => [
         id,
@@ -123,6 +144,7 @@ export function dispatch(def: IncidentDefinition, state: IncidentState, cmd: Com
   const next: IncidentState = {
     ...state,
     patients: { ...state.patients },
+    arrivedIds: [...state.arrivedIds],
     firedEvents: [...state.firedEvents],
     log: [...state.log],
   };
@@ -144,6 +166,15 @@ export function dispatch(def: IncidentDefinition, state: IncidentState, cmd: Com
       next.status = 'running';
       emit({ type: 'STARTED' });
       break;
+
+    case 'ARRIVE_NEXT': {
+      if (state.status !== 'running') return reject(state, "Arrivée impossible : l'exercice n'est pas en cours.");
+      const id = next.order.find(id => !next.arrivedIds.includes(id));
+      if (!id) return reject(state, 'Toutes les victimes sont déjà arrivées.');
+      next.arrivedIds.push(id);
+      emit({ type: 'ARRIVED', patientId: id });
+      break;
+    }
 
     case 'PAUSE':
       if (state.status !== 'running') return reject(state, "L'exercice n'est pas en cours.");
@@ -188,6 +219,8 @@ export function dispatch(def: IncidentDefinition, state: IncidentState, cmd: Com
       const p = next.patients[cmd.patientId];
       const pd = def.patients.find((x) => x.id === cmd.patientId);
       if (!p || !pd) return reject(state, `Victime inconnue : ${cmd.patientId}`);
+      if (!state.arrivedIds.includes(p.id)) return reject(state, 'Cette victime n’est pas encore arrivée.');
+      if (state.difficulty !== 'decouverte' && !needsAssessment(p)) return reject(state, 'Cette victime a déjà quitté le pré-triage.');
       const result = pd.stages[p.stage].findings[cmd.exam];
       if (!result) return reject(state, `Examen non prévu : ${cmd.exam}`);
       if (cmd.region && !EXAM_REGIONS[cmd.exam].includes(cmd.region))
@@ -208,6 +241,8 @@ export function dispatch(def: IncidentDefinition, state: IncidentState, cmd: Com
       if (state.status !== 'running') return reject(state, "Classement impossible : l'exercice n'est pas en cours.");
       const p = next.patients[cmd.patientId];
       if (!p) return reject(state, `Victime inconnue : ${cmd.patientId}`);
+      if (!state.arrivedIds.includes(p.id)) return reject(state, 'Cette victime n’est pas encore arrivée.');
+      if (state.difficulty !== 'decouverte' && !needsAssessment(p)) return reject(state, 'Cette victime a déjà quitté le pré-triage.');
       if (p.category === cmd.category && p.classifiedAtStage === p.stage)
         return reject(state, 'Victime déjà classée dans cette catégorie.');
       next.patients[p.id] = {
@@ -222,6 +257,8 @@ export function dispatch(def: IncidentDefinition, state: IncidentState, cmd: Com
 
     case 'END':
       if (state.status === 'ready') return reject(state, "L'exercice n'a pas commencé.");
+      if (state.difficulty !== 'decouverte' && (state.arrivedIds.length < state.order.length || state.arrivedIds.some(id => needsAssessment(state.patients[id]))))
+        return reject(state, 'Attendez les prochaines arrivées et validez les évaluations en cours.');
       next.status = 'ended';
       emit({ type: 'ENDED' });
       break;

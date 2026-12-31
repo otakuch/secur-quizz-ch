@@ -38,7 +38,10 @@ export interface Debrief {
 }
 
 export function debrief(def: IncidentDefinition, state: IncidentState): Debrief {
-  const patients: PatientDebrief[] = def.patients.map((pd) => {
+  // Les personnes non encore accueillies lors d'une fin chronométrée ne
+  // constituent pas une erreur de triage.
+  const arrived = def.patients.filter(pd => state.arrivedIds.includes(pd.id));
+  const patients: PatientDebrief[] = arrived.map((pd) => {
     const ps = state.patients[pd.id];
     const { category: expected, path } = startTriage(pd.stages[ps.stage].facts);
     const given = ps.category;
@@ -63,7 +66,7 @@ export function debrief(def: IncidentDefinition, state: IncidentState): Debrief 
     };
   });
 
-  const evolved = def.patients.filter((pd) => state.patients[pd.id].stage > 0);
+  const evolved = arrived.filter((pd) => state.patients[pd.id].stage > 0);
   const reevaluated = evolved.filter((pd) => {
     const ps = state.patients[pd.id];
     return ps.classifiedAtStage === ps.stage && ps.observations.some((o) => o.stage === ps.stage);
