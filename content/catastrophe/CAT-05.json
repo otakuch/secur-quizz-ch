@@ -2,13 +2,13 @@
   "id": "CAT-05",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Déraillement CFF — Tunnel de base du Gothard",
+  "title": "Déraillement CFF : Tunnel de base du Gothard",
   "difficulty": null,
   "location": null,
   "briefing": {
     "kind": "incident",
     "time": "T0 + 6 min",
-    "weather": "Été, 26°C en surface — 12°C dans le tunnel, air raréfié",
+    "weather": "Été, 26°C en surface : 12°C dans le tunnel, air raréfié",
     "incident": "Déraillement partiel d'un IC2000 à 45 km/h à 12 km de l'entrée nord (Erstfeld). 6 wagons déversés, train bloqué. Fumée légère visible côté motrice.",
     "estimatedVictims": "~60 blessés dont 8-10 graves estimés. 400 passagers à évacuer.",
     "description": "Vous êtes informé par la centrale 144 Uri. Accès tunnel fermé aux ambulances (hauteur insuffisante). Les CFF activent leur plan d'urgence. Un train de secours CFF est en route (ETA 18 min). Des passagers évacuent à pied dans le tunnel obscur."
@@ -27,12 +27,12 @@
         },
         {
           "id": "CAT-05-Q01-C2",
-          "text": "Attendre l'arrivée du train de secours CFF avant toute action — sans accès au tunnel, impossible d'agir.",
+          "text": "Attendre l'arrivée du train de secours CFF avant toute action : sans accès au tunnel, impossible d'agir.",
           "correct": false
         },
         {
           "id": "CAT-05-Q01-C3",
-          "text": "Entrer à pied dans le tunnel pour rejoindre les victimes — la distance est gérable.",
+          "text": "Entrer à pied dans le tunnel pour rejoindre les victimes : la distance est gérable.",
           "correct": false
         }
       ],
@@ -78,18 +78,18 @@
         },
         {
           "id": "CAT-05-Q02-C2",
-          "text": "JAUNE — conscient malgré SpO₂ 87%, peut attendre l'arrivée de renforts.",
+          "text": "JAUNE : conscient malgré SpO₂ 87%, peut attendre l'arrivée de renforts.",
           "correct": false
         },
         {
           "id": "CAT-05-Q02-C3",
-          "text": "ROUGE mais attendre le médecin SMUR avant tout geste — aucune action sans prescription.",
+          "text": "ROUGE mais attendre le médecin SMUR avant tout geste : aucune action sans prescription.",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "O₂ 15L/min, position demi-assise, VVP, scope. Décision exsufflation ou drain par médecin SMUR. Rega pour évacuation rapide vers l'hôpital cantonal d'Uri à Altdorf.\n\n✅ Triade trauma thoracique + hémodynamique instable = ROUGE urgent. O₂ haut débit immédiat, scope pour détecter tamponnade possible (choc cardiogénique). Exsufflation/drain = acte médical SMUR. Rega critique sur un trauma thoracique en zone alpine : Altdorf à 8 min, CHUV à 20 min voie aérienne.",
-        "incorrect": "❌ SpO₂ 87% + TA 88/52 = détresse hémodynamique non compensée. Un JAUNE implique un patient stable pouvant attendre — ce n'est pas ce tableau.",
+        "incorrect": "❌ SpO₂ 87% + TA 88/52 = détresse hémodynamique non compensée. Un JAUNE implique un patient stable pouvant attendre : ce n'est pas ce tableau.",
         "naca": null
       },
       "domains": [
@@ -102,6 +102,57 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q02-S",
+      "text": "Premier blessé sorti par les CFF : homme 52 ans, choc thoracique violent, FR 34, SpO₂ 87 %, TA 88/52, incapable de parler. Triage et action ?",
+      "phase": "ambulance",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 132,
+        "spo2": 87,
+        "bp": {
+          "systolic": 88,
+          "diastolic": 52
+        },
+        "rr": 34,
+        "gcs": 11,
+        "ecg": "sinusal_tachy",
+        "state": "obnubilé, détresse respiratoire"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q02-S-C1",
+          "text": "ROUGE : FR > 30, demi-assis s'il le tolère, O₂ selon consignes, médecin prévenu",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q02-S-C2",
+          "text": "JAUNE : il reste conscient malgré la SpO₂ à 87 %, il peut attendre l'arrivée des renforts",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q02-S-C3",
+          "text": "ROUGE, mais aucun geste avant l'arrivée du médecin : rien ne se fait sans prescription",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ FR à 34 : ROUGE selon le START. Après un choc thoracique violent, une lésion du poumon ou du thorax est probable. Position qui soulage la respiration, oxygène selon la délégation médicale, alerte au médecin.",
+        "incorrect": "❌ La conscience ne classe pas : la respiration décide. Positionner et oxygéner selon les consignes fait partie de vos gestes ; attendre sans rien faire n'est pas une option.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-brulures-bsc-geneve",
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
       "reviewed": false
     },
     {
@@ -127,12 +178,12 @@
         },
         {
           "id": "CAT-05-Q03-C4",
-          "text": "Laisser partir tous les valides immédiatement — ils obstruent la zone de secours",
+          "text": "Laisser partir tous les valides immédiatement : ils obstruent la zone de secours",
           "correct": false
         },
         {
           "id": "CAT-05-Q03-C5",
-          "text": "Administrer une antalgie systématique à tous les sortants — le tunnel génère des traumatismes diffus",
+          "text": "Administrer une antalgie systématique à tous les sortants : le tunnel génère des traumatismes diffus",
           "correct": false
         }
       ],
@@ -178,12 +229,12 @@
         },
         {
           "id": "CAT-05-Q04-C2",
-          "text": "Anisocorie légère = variante normale chez l'enfant — surveiller sans s'alarmer.",
+          "text": "Anisocorie légère = variante normale chez l'enfant : surveiller sans s'alarmer.",
           "correct": false
         },
         {
           "id": "CAT-05-Q04-C3",
-          "text": "Signe mineur — l'urgence est la TA basse, traiter le choc en premier.",
+          "text": "Signe mineur : l'urgence est la TA basse, traiter le choc en premier.",
           "correct": false
         }
       ],
@@ -217,7 +268,7 @@
         },
         {
           "id": "CAT-05-Q05-C2",
-          "text": "Concentrer tous les patients à Altdorf — c'est l'hôpital de référence de la zone.",
+          "text": "Concentrer tous les patients à Altdorf : c'est l'hôpital de référence de la zone.",
           "correct": false
         },
         {
@@ -227,7 +278,7 @@
         }
       ],
       "feedback": {
-        "correct": "✅ Saturation hospitalière locale = régulation cantonale élargie via SIRIO. Le Gothard est à la jonction de 4 cantons (Uri, Schwyz, Ticino, Graubünden) — le SIRIO inter-cantonal permet de distribuer sur Lucerne, Zurich et Berne. POLYPOINT active les capacités nationales si l'événement dépasse les ressources romandes.",
+        "correct": "✅ Saturation hospitalière locale = régulation cantonale élargie via SIRIO. Le Gothard est à la jonction de 4 cantons (Uri, Schwyz, Ticino, Graubünden) : le SIRIO inter-cantonal permet de distribuer sur Lucerne, Zurich et Berne. POLYPOINT active les capacités nationales si l'événement dépasse les ressources romandes.",
         "incorrect": "❌ Saturer Altdorf avec 18+ ROUGE = dégradation de la qualité des soins pour tous. Attendre = victimes stables qui décompensent.",
         "naca": null
       },
@@ -266,12 +317,12 @@
         },
         {
           "id": "CAT-05-Q06-C2",
-          "text": "Bradycardie vagale classique post-traumatisme — atropine 0.5mg IV et surveiller.",
+          "text": "Bradycardie vagale classique post-traumatisme : atropine 0.5mg IV et surveiller.",
           "correct": false
         },
         {
           "id": "CAT-05-Q06-C3",
-          "text": "Le pacemaker garantit une FC stable — la bradycardie 42 est impossible avec un pacemaker fonctionnel.",
+          "text": "Le pacemaker garantit une FC stable : la bradycardie 42 est impossible avec un pacemaker fonctionnel.",
           "correct": false
         }
       ],
@@ -287,6 +338,280 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q06-S",
+      "text": "Homme 68 ans, porteur d'un pacemaker : pouls à 42 à l'oxymètre, TA 78/48, après un choc violent à la poitrine. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 42,
+        "spo2": 91,
+        "bp": {
+          "systolic": 78,
+          "diastolic": 48
+        },
+        "rr": 24,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "state": "conscient, pâle, bradycardie sévère"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q06-S-C1",
+          "text": "Signe d'alarme : allongé, médecin alerté en urgence, DAE à portée, surveillance continue",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q06-S-C2",
+          "text": "Rien d'inquiétant : avec un pacemaker, un pouls lent est normal et attendu après un choc",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q06-S-C3",
+          "text": "Le faire marcher un peu pour accélérer son cœur, avant de réévaluer son pouls dans 10 minutes",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un pouls à 42 avec une tension basse malgré un pacemaker, après un choc thoracique, évoque une lésion du cœur ou un dysfonctionnement de l'appareil : urgence cardiologique. Allongé, surveillé, DAE à portée (électrodes à distance du boîtier).",
+        "incorrect": "❌ Un pacemaker est justement censé empêcher un pouls aussi lent. L'effort aggraverait un cœur défaillant.",
+        "naca": null
+      },
+      "domains": [
+        "reanimation-cardiopulmonaire-src-2021"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q11",
+      "text": "Passager 45 ans sorti à pied du tunnel. Plaie du cuir chevelu qui saigne, conscient, orienté, FR 18. Catégorie START et geste ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 92,
+        "spo2": 97,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 132,
+          "diastolic": 84
+        },
+        "state": "conscient, marche"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q11-C1",
+          "text": "VERT : il marche ; pansement compressif sur la plaie, puis réévaluation en zone VERT",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q11-C2",
+          "text": "ROUGE : une plaie du crâne qui saigne autant signe toujours une lésion cérébrale grave",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q11-C3",
+          "text": "JAUNE d'office, car tout traumatisme crânien doit être classé au minimum en catégorie JAUNE",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le START commence par la marche : qui marche est VERT. Le cuir chevelu, très vascularisé, saigne beaucoup sans que ce soit un signe de gravité ; un pansement compressif suffit. La réévaluation en zone VERT rattrapera une aggravation (somnolence, vomissements).",
+        "incorrect": "❌ L'abondance du saignement du cuir chevelu impressionne mais ne classe pas. Le START s'applique dans l'ordre : marche, respiration, circulation, conscience. Classer ROUGE un ambulatoire mobilise des moyens qui manqueront aux vrais ROUGE.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q12",
+      "text": "Femme 30 ans, fracture ouverte de jambe. Le sang gicle malgré une compression directe bien faite. Consciente, FR 24, TA 100/60. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 124,
+        "spo2": 96,
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 100,
+          "diastolic": 60
+        },
+        "state": "consciente, saignement en jet"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q12-C1",
+          "text": "Garrot 5 à 7 cm au-dessus de la plaie, hors articulation, heure notée : catégorie ROUGE",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q12-C2",
+          "text": "Garrot posé directement sur la plaie, là où il comprime le vaisseau qui saigne",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q12-C3",
+          "text": "Compression et surélévation seules : en IMV, le garrot reste réservé aux seuls membres amputés",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hémorragie massive non contrôlée par la compression : le garrot s'impose, 5 à 7 cm au-dessus de la plaie et jamais sur une articulation. L'heure de pose est écrite sur le garrot et sur la fiche TRACER : elle conditionne la prise en charge à l'hôpital.",
+        "incorrect": "❌ Sur la plaie, le garrot comprime des tissus lésés sans fermer l'axe artériel. Le garrot n'est pas réservé aux amputations : toute hémorragie massive qui résiste à la compression le justifie.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q13",
+      "text": "Un passager a respiré la fumée de la motrice pendant 10 minutes. Il tousse, a mal à la tête. L'oxymètre affiche 96 %. Que retenez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 104,
+        "spo2": 96,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "state": "conscient, céphalées, toux"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q13-C1",
+          "text": "Une SpO₂ normale n'exclut pas une intoxication au CO : O₂ selon consignes et avis médical",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q13-C2",
+          "text": "SpO₂ à 96 % : l'oxygénation est bonne, il peut rejoindre la zone VERT puis rentrer seul chez lui",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q13-C3",
+          "text": "Lui faire boire de l'eau fraîche pour calmer la toux, puis le libérer s'il se sent mieux",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'oxymètre de pouls ne distingue pas l'hémoglobine liée au CO de celle liée à l'oxygène : il affiche une valeur rassurante chez un intoxiqué. Maux de tête après exposition à la fumée = suspicion de CO : oxygène selon les consignes médicales et évaluation par le médecin du PMA.",
+        "incorrect": "❌ Chez une victime de fumées, une SpO₂ normale est un piège classique : la carboxyhémoglobine est lue comme de l'oxyhémoglobine. Le libérer sans avis médical expose à une intoxication méconnue.",
+        "naca": null
+      },
+      "domains": [
+        "inhalation-de-fumee-et-co",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q14",
+      "text": "Un patient JAUNE quitte le PMA pour une ambulance. Que devient sa fiche TRACER ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q14-C1",
+          "text": "Mise à jour (heure, destination, vecteur) et départ avec le patient ; le PMA garde son relevé",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q14-C2",
+          "text": "Elle reste au PMA pour l'archivage, et l'hôpital receveur établira de son côté son propre dossier",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q14-C3",
+          "text": "Elle sera complétée au débriefing final, quand tous les patients auront été évacués",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La fiche TRACER suit le patient : c'est elle qui transmet catégorie, gestes et heures à l'équipe suivante. Le PMA note le départ (heure, vecteur, destination) dans son propre registre : c'est ainsi qu'on sait à tout moment où se trouve chaque victime.",
+        "incorrect": "❌ Une fiche qui reste au PMA prive l'hôpital des gestes effectués et des heures clés. Remplie après coup, elle repose sur la mémoire : en IMV, ce qui n'est pas noté au moment n'existe pas.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q15",
+      "text": "Le train de secours CFF ramène 150 passagers VERT à l'entrée du tunnel. Comment les gérez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q15-C1",
+          "text": "Zone VERT encadrée : enregistrement nominatif, réévaluation régulière, eau et couvertures",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q15-C2",
+          "text": "Les laisser rentrer par leurs propres moyens : ils marchent, ils ne relèvent plus du dispositif",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q15-C3",
+          "text": "Les envoyer tous aux urgences d'Altdorf, pour qu'aucune lésion ne passe inaperçue ce soir",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Les VERT ne sont pas « sortis » du dispositif : ils doivent être recensés (les familles et les autorités les chercheront), et réévalués, car certains se dégradent (lésions internes, inhalation de fumée). Eau et couvertures : il fait 12 °C dans le tunnel, l'attente peut être longue.",
+        "incorrect": "❌ Laisser partir sans enregistrement rend impossible le décompte des victimes. Envoyer 150 VERT aux urgences sature les hôpitaux qui reçoivent les ROUGE.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
       "reviewed": false
     },
     {
@@ -307,7 +632,7 @@
         },
         {
           "id": "CAT-05-Q07-C3",
-          "text": "Interdire toute information jusqu'à la conférence de presse officielle — évite les erreurs.",
+          "text": "Interdire toute information jusqu'à la conférence de presse officielle : évite les erreurs.",
           "correct": false
         }
       ],
@@ -352,12 +677,12 @@
         },
         {
           "id": "CAT-05-Q08-C2",
-          "text": "Il est indemne physiquement — lui dire de s'asseoir et d'attendre, l'urgence est aux blessés physiques.",
+          "text": "Il est indemne physiquement : lui dire de s'asseoir et d'attendre, l'urgence est aux blessés physiques.",
           "correct": false
         },
         {
           "id": "CAT-05-Q08-C3",
-          "text": "Sédation légère pour stopper la dissociation — le midazolam est efficace sur ce type de réaction.",
+          "text": "Sédation légère pour stopper la dissociation : le midazolam est efficace sur ce type de réaction.",
           "correct": false
         }
       ],
@@ -392,7 +717,7 @@
         },
         {
           "id": "CAT-05-Q09-C2",
-          "text": "Préservation de la scène pour enquête pénale (police cantonale) — aucune modification de la zone avant autorisation judiciaire",
+          "text": "Préservation de la scène pour enquête pénale (police cantonale) : aucune modification de la zone avant autorisation judiciaire",
           "correct": false
         },
         {
@@ -412,7 +737,7 @@
         }
       ],
       "feedback": {
-        "correct": "En Suisse, tout décès accidentel potentiellement non naturel nécessite un constat médico-légal officiel, la préservation des lieux pour enquête, le signalement au Ministère Public et une identification formelle par le service de médecine légale. L'information des familles se fait en personne par un officier de police accompagné d'un professionnel de santé — jamais par téléphone seul.",
+        "correct": "En Suisse, tout décès accidentel potentiellement non naturel nécessite un constat médico-légal officiel, la préservation des lieux pour enquête, le signalement au Ministère Public et une identification formelle par le service de médecine légale. L'information des familles se fait en personne par un officier de police accompagné d'un professionnel de santé : jamais par téléphone seul.",
         "incorrect": "L'information téléphonique d'un décès est contraire aux bonnes pratiques suisses d'annonce d'un deuil. La préservation de la scène est une décision judiciaire, non médicale.",
         "naca": null
       },
@@ -424,6 +749,220 @@
         "sante"
       ],
       "patientRef": null,
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q16",
+      "text": "Marco, 24 ans, sorti du tunnel sur une civière : douleur du bassin, ne peut pas marcher, conscient, FR 24, pouls radial à 112. Catégorie et conduite ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 112,
+        "spo2": 97,
+        "rr": 24,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 118,
+          "diastolic": 74
+        },
+        "state": "conscient, douleur du bassin"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q16-C1",
+          "text": "JAUNE : immobilisé à plat, réévalué souvent, car le bassin peut saigner",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q16-C2",
+          "text": "VERT : il est conscient, il parle et sa respiration reste sous 30 par minute",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q16-C3",
+          "text": "JAUNE, mais à faire asseoir puis lever doucement pour tester l'appui sur la jambe",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Au START, il ne marche pas, respire sous 30/min, a un pouls radial et obéit : JAUNE. Mais une fracture du bassin peut saigner abondamment à l'intérieur, sans rien de visible. On l'immobilise à plat, on ne le mobilise pas, et on le réévalue souvent : pouls, tension, couleur, conscience.",
+        "incorrect": "❌ Un blessé qui ne peut pas marcher n'est pas VERT. Tester l'appui sur un bassin douloureux peut déplacer la fracture et relancer le saignement.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": "Marco",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q17",
+      "text": "L'autoroute A2 est fermée en aval par un accident : les ambulances attendues auront au moins 40 minutes de retard. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q17-C1",
+          "text": "Le signaler au responsable du PMA ; garder les patients au chaud et les réévaluer",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q17-C2",
+          "text": "Charger les JAUNE dans des voitures privées de passagers volontaires pour gagner du temps",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q17-C3",
+          "text": "Rien de particulier : la centrale 144 est forcément au courant et adaptera seule la suite",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un retard d'évacuation change toute la planification : la conduite doit le savoir pour demander d'autres moyens (hélicoptères, autre itinéraire) et réordonner les priorités. Pendant l'attente, le froid du portail et l'immobilité aggravent les blessés : couvertures, isolation du sol et réévaluation régulière.",
+        "incorrect": "❌ Des véhicules privés sans soignant ni suivi font perdre la trace des patients et la surveillance en route. Supposer que l'information circule seule est la source classique des trous de coordination.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q18",
+      "text": "Réévaluation de Marco 20 minutes plus tard : pouls à 132, TA 86/52, pâle, couvert de sueurs, somnolent. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 132,
+        "spo2": 95,
+        "rr": 26,
+        "gcs": 14,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 86,
+          "diastolic": 52
+        },
+        "state": "pâle, sueurs, somnolent"
+      },
+      "choices": [
+        {
+          "id": "CAT-05-Q18-C1",
+          "text": "ROUGE : alerter le médecin, priorité d'évacuation, à plat et au chaud",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q18-C2",
+          "text": "JAUNE inchangé : la somnolence s'explique par la fatigue de l'évacuation du tunnel",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q18-C3",
+          "text": "Lui surélever le bassin et les jambes sur un sac pour faire remonter la tension",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Pouls qui monte, tension qui baisse, pâleur, sueurs et somnolence : c'est un choc hémorragique, ici très probablement d'origine pelvienne. Il passe ROUGE, le médecin est alerté et son évacuation devient prioritaire. On ne mobilise pas le bassin, on le garde à plat et au chaud.",
+        "incorrect": "❌ Attribuer la somnolence à la fatigue fait manquer le choc. Soulever un bassin fracturé déplace les fragments et aggrave le saignement.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": "Marco",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q19",
+      "text": "Un passager âgé blessé au bras ne parle qu'italien et refuse de monter dans l'ambulance. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q19-C1",
+          "text": "Trouver un interprète parmi les passagers ou le personnel CFF, et s'assurer qu'il comprend",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q19-C2",
+          "text": "Le faire monter quand même : un blessé qui ne comprend pas la langue ne peut pas refuser les soins",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q19-C3",
+          "text": "Noter qu'il refuse et le laisser partir seul, puisqu'on ne peut pas communiquer avec lui",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Un refus n'est valable que s'il est éclairé : la personne doit avoir compris ce qu'on lui propose et ce qu'elle risque. Sur une ligne qui traverse le Tessin, un passager ou un employé CFF italophone se trouve facilement. Si, informé, il maintient son refus et qu'il est capable de discernement, on le respecte et on le documente.",
+        "incorrect": "❌ La barrière de la langue ne supprime pas le droit de refuser des soins ; elle oblige à mieux informer. Le laisser partir sans avoir pu lui expliquer, c'est l'abandonner.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-05-Q20",
+      "text": "Un passager VERT, resté 45 minutes dans la fumée du tunnel, veut partir sans passer par le point d'enregistrement. Pourquoi insister ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-05-Q20-C1",
+          "text": "Pour le recenser et pouvoir le joindre en cas de symptômes retardés",
+          "correct": true
+        },
+        {
+          "id": "CAT-05-Q20-C2",
+          "text": "Parce que les CFF doivent établir sa facture de rapatriement avant son départ du site",
+          "correct": false
+        },
+        {
+          "id": "CAT-05-Q20-C3",
+          "text": "Parce qu'un VERT n'a pas le droit de quitter le site avant la levée du dispositif",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'enregistrement sert à deux choses : savoir qui était dans le train, pour que la police puisse dire aux familles qui est sain et sauf, et pouvoir contacter la personne si des symptômes apparaissent plus tard (inhalation de fumée, choc psychique). On lui remet aussi les consignes de surveillance.",
+        "incorrect": "❌ Un VERT capable de discernement peut partir ; on ne le retient pas de force. L'enregistrement n'a rien à voir avec une facturation.",
+        "naca": null
+      },
+      "domains": [
+        "tracer-et-suivi-des-victimes-au-pma",
+        "inhalation-de-fumee-et-co"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
       "reviewed": false
     },
     {
@@ -439,7 +978,7 @@
         },
         {
           "id": "CAT-05-Q10-C2",
-          "text": "Le débriefing est facultatif — les professionnels de secours sont formés à gérer le stress seuls.",
+          "text": "Le débriefing est facultatif : les professionnels de secours sont formés à gérer le stress seuls.",
           "correct": false
         },
         {
@@ -450,7 +989,7 @@
       ],
       "feedback": {
         "correct": "Débriefing psychologique CISM (Critical Incident Stress Management) dans les 24-72h pour toutes les équipes exposées. Rapport d'intervention IMV transmis à la centrale 144 et au médecin cantonal.\n\n✅ Le CISM (Critical Incident Stress Management) est le standard suisse pour la santé psychologique des secouristes post-IMV. L'exposition à des décès multiples, des enfants blessés ou des situations de triage difficile est un facteur de PTSD professionnel documenté. Le rapport IMV alimente les bases de données de médecine de catastrophe pour améliorer les futurs plans.",
-        "incorrect": "❌ Les professionnels de secours ne sont pas immunisés contre le PTSD — ils y sont même plus exposés. Un seul débriefing immédiat ne suffit pas : la réaction de stress différée (24-72h) est le pattern le plus fréquent.",
+        "incorrect": "❌ Les professionnels de secours ne sont pas immunisés contre le PTSD : ils y sont même plus exposés. Un seul débriefing immédiat ne suffit pas : la réaction de stress différée (24-72h) est le pattern le plus fréquent.",
         "naca": null
       },
       "domains": [

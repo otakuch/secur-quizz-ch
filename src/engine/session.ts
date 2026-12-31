@@ -1,3 +1,4 @@
+import type { Difficulty } from './difficulty';
 import type { Case, CaseIndexEntry, Level, Mode, Question, Vitals } from '../content/schema';
 import { createRng, shuffle, type Rng } from './rng';
 
@@ -18,10 +19,14 @@ export interface AnsweredQuestion {
   correct: boolean;
   domains: string[];
   elapsedMs: number;
+  /** Temps écoulé sans réponse : la question compte comme non réussie. */
+  timedOut?: boolean;
 }
 
 export interface SessionState {
   mode: Mode;
+  /** Conditions de jeu ; absent dans les sessions antérieures = Découverte. */
+  difficulty?: Difficulty;
   seed: number;
   caseId: string;
   questionIndex: number;
@@ -158,10 +163,12 @@ export function startSession(
   caseId: string,
   seed: number,
   history: readonly string[] = [],
-  now = Date.now()
+  now = Date.now(),
+  difficulty: Difficulty = 'decouverte'
 ): SessionState {
   return {
     mode,
+    difficulty,
     seed,
     caseId,
     questionIndex: 0,
@@ -206,17 +213,20 @@ export function answerQuestion(
   state: SessionState,
   presented: PresentedQuestion,
   selectedChoiceIds: readonly string[],
-  elapsedMs: number
+  elapsedMs: number,
+  opts: { timedOut?: boolean } = {}
 ): SessionState {
   const { question } = presented;
+  const timedOut = Boolean(opts.timedOut);
   const entry: AnsweredQuestion = {
     questionId: question.id,
     caseId: state.caseId,
     presentedChoiceIds: presented.choices.map((c) => c.id),
-    selectedChoiceIds: [...selectedChoiceIds],
-    correct: gradeAnswer(question, selectedChoiceIds),
+    selectedChoiceIds: timedOut ? [] : [...selectedChoiceIds],
+    correct: timedOut ? false : gradeAnswer(question, selectedChoiceIds),
     domains: question.domains,
     elapsedMs,
+    ...(timedOut ? { timedOut: true } : {}),
   };
   return { ...state, answers: [...state.answers, entry] };
 }

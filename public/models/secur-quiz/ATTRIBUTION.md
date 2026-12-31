@@ -1,0 +1,3 @@
+# Modèles procéduraux de démonstration
+
+Créés pour ce pack avec des primitives géométriques trimesh. Aucun modèle anatomique tiers téléchargé ou redistribué. Les objets sont volontairement schématiques, non riggés, sans animations, et sans calibration clinique. Les positions, dimensions et postures des équipements sont provisoires. Ne pas les utiliser comme référentiel anatomique ou médical. Les ressources MakeHuman, MPFB, BodyParts3D et Z-Anatomy ne sont pas incluses. Vérifier la licence de tout asset de remplacement et documenter son auteur, URL, version, licence, transformations et empreinte.

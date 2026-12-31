@@ -32,6 +32,6 @@
   },
   "unassigned": {
     "ias3-demo-hemorragie-jambe": "Aucun cas publié ne décrit une plaie hémorragique de jambe chez un randonneur : IAS3-A-R est un accident de voiture sur l'A1, IAS3-06 un motard, IAS3-D-R ne comporte pas de plaie. L'affecter induirait une information absente du scénario.",
-    "cat-demo-01-collision-multiple": "Contredit le briefing de CAT-01 sur des points qui comptent pour la décision : car debout contre une voiture, route sèche d'automne, aucun camion — le scénario décrit un car couché sur le flanc après un choc avec un camion, de la neige et une route verglacée, une falaise de 4 m. Aucun autre cas ne correspond."
+    "cat-demo-01-collision-multiple": "Contredit le briefing de CAT-01 sur des points qui comptent pour la décision : car debout contre une voiture, route sèche d'automne, aucun camion, le scénario décrit un car couché sur le flanc après un choc avec un camion, de la neige et une route verglacée, une falaise de 4 m. Aucun autre cas ne correspond."
   }
 }

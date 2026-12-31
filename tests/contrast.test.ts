@@ -50,7 +50,7 @@ describe('lisibilité de l’interface', () => {
     }
   );
 
-  it('l’orange sécurité reste conforme pour les aplats et bordures', () => {
+  it('le bleu d’action reste conforme pour les aplats et bordures', () => {
     // « Signal » est désormais le corail d'action du pack (#b9402d) :
     // conforme en aplat (3:1) comme en texte (4,5:1).
     expect(contrast(tokenValue('--signal'), card)).toBeGreaterThanOrEqual(3);
@@ -107,11 +107,11 @@ describe('palette du pack — combinaisons employées', () => {
     expect(contrast(v(fg), v(bg))).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('texte blanc sur le corail d’action (boutons principaux)', () => {
+  it('texte blanc sur le bleu d’action (boutons principaux)', () => {
     expect(contrast(WHITE, v('--sq-primary-action'))).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('onglet actif : texte graphite sur corail clair', () => {
+  it('onglet actif : texte graphite sur bleu clair', () => {
     expect(contrast(v('--sq-text'), v('--sq-primary'))).toBeGreaterThanOrEqual(4.5);
   });
 
@@ -129,10 +129,10 @@ describe('palette du pack — combinaisons employées', () => {
   });
 
   describe('limites documentées : ces couleurs ne portent pas de texte', () => {
-    it('blanc sur corail clair : insuffisant', () => {
+    it('blanc sur bleu clair : insuffisant', () => {
       expect(contrast(WHITE, v('--sq-primary'))).toBeLessThan(4.5);
     });
-    it('bleu clair en texte : insuffisant', () => {
+    it('turquoise clair en texte : insuffisant', () => {
       expect(contrast(v('--sq-secondary'), v('--sq-surface'))).toBeLessThan(4.5);
     });
     it('bordure décorative du pack : insuffisante pour délimiter un champ', () => {

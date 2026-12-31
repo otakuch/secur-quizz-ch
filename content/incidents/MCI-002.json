@@ -1,0 +1,140 @@
+{
+  "id": "MCI-002",
+  "version": "0.1.0",
+  "status": "draft",
+  "reviewed": false,
+  "reviewer": null,
+  "title": "Accident ferroviaire",
+  "setting": "Lieu fictif : aire sécurisée d'une gare, en journée.",
+  "briefing": "À la suite d’un déraillement à faible vitesse, des adultes ont été rassemblés sur une aire sécurisée. Les équipes ferroviaires ont confirmé l’arrêt du trafic. Pré-triez les victimes à l’aide des observations disponibles.",
+  "patients": [
+    {
+      "id": "V-01",
+      "label": "Femme, 29 ans, voyageuse",
+      "location": "Près du point de rassemblement",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Elle est debout et tient son poignet.",
+          "facts": {
+            "walks": true,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 19,
+            "radialPulse": true,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Elle marche seule.",
+            "respiration": "Elle respire, 19 par minute.",
+            "voies": "Elle parle normalement.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Elle exécute un ordre simple.",
+            "saignement": "Éraflure superficielle, pas de saignement abondant."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-02",
+      "label": "Homme, 58 ans, voyageur",
+      "location": "Assis près d'un banc",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Il grimace et tient sa cheville.",
+          "facts": {
+            "walks": false,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 24,
+            "radialPulse": true,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Il ne peut pas marcher à cause de sa douleur.",
+            "respiration": "Il respire, 24 par minute.",
+            "voies": "Voies aériennes libres, il parle.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Il exécute un ordre simple.",
+            "saignement": "Pas de saignement visible."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-03",
+      "label": "Femme, 42 ans, voyageuse",
+      "location": "Allongée dans l'aire de secours",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Elle ouvre les yeux par intermittence.",
+          "facts": {
+            "walks": false,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 24,
+            "radialPulse": true,
+            "obeysCommands": false
+          },
+          "findings": {
+            "marche": "Elle ne peut pas se lever.",
+            "respiration": "Elle respire, 24 par minute.",
+            "voies": "Voies aériennes libres.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Elle ne répond pas aux ordres simples.",
+            "saignement": "Petite plaie superficielle au front."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-04",
+      "label": "Homme, 63 ans, voyageur",
+      "location": "Allongé près de l'aire de secours",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Il ne réagit pas.",
+          "facts": {
+            "walks": false,
+            "breathes": false,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 0,
+            "radialPulse": false,
+            "obeysCommands": false
+          },
+          "findings": {
+            "marche": "Il ne peut pas marcher.",
+            "respiration": "Aucune respiration spontanée.",
+            "voies": "Aucune respiration après libération des voies aériennes dans la simulation.",
+            "pouls": "Pouls radial non perçu.",
+            "ordres": "Aucune réponse.",
+            "saignement": "Pas de saignement visible."
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "doctrineRef": {
+    "id": "START",
+    "version": "corpus-v4",
+    "reviewed": false
+  },
+  "durationMs": 480000,
+  "roles": [
+    "secouriste"
+  ],
+  "objectives": [
+    {
+      "id": "triage",
+      "text": "Classer chaque victime adulte à partir des examens acquis."
+    },
+    {
+      "id": "methode",
+      "text": "Examiner avant de valider la catégorie."
+    }
+  ]
+}

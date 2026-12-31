@@ -2,16 +2,16 @@
   "id": "CAT-03-R",
   "mode": "catastrophe",
   "status": "draft",
-  "title": "Mouvement de foule — Paléo Festival, Nyon",
+  "title": "Mouvement de foule : Paléo Festival, Nyon",
   "difficulty": "hard",
-  "location": "Nyon, Canton de Vaud (VD) — frontalier Haute-Savoie (F)",
+  "location": "Nyon, Canton de Vaud (VD) : frontalier Haute-Savoie (F)",
   "briefing": {
     "kind": "incident",
     "time": "Non précisé",
     "weather": "Non précisé",
-    "incident": "Mouvement de foule — Paléo Festival, Nyon",
+    "incident": "Mouvement de foule : Paléo Festival, Nyon",
     "estimatedVictims": "Non précisé",
-    "description": "Samedi soir, 23h15. La scène principale du Paléo Festival de Nyon (VD) vient d'accueillir 50 000 spectateurs pour le concert de clôture. À la sortie, une bousculade éclate dans le goulet d'étranglement de la porte Nord (passage de 4 m de large pour 12 000 personnes). Des cris, des chutes en cascade, des personnes piétinées et comprimées contre les barrières métalliques. Votre équipe SMUR 144 Vaud est la première à arriver sur les lieux, 8 minutes après l'appel. La Centrale CECAL 144 signale plusieurs dizaines de victimes au sol. La gendarmerie vaudoise (117) et les sapeurs-pompiers de Nyon (118) sont en route. Des spectateurs français (Haute-Savoie) font partie des victimes — la frontière est à 5 km."
+    "description": "Samedi soir, 23h15. La scène principale du Paléo Festival de Nyon (VD) vient d'accueillir 50 000 spectateurs pour le concert de clôture. À la sortie, une bousculade éclate dans le goulet d'étranglement de la porte Nord (passage de 4 m de large pour 12 000 personnes). Des cris, des chutes en cascade, des personnes piétinées et comprimées contre les barrières métalliques. Votre équipe SMUR 144 Vaud est la première à arriver sur les lieux, 8 minutes après l'appel. La Centrale CECAL 144 signale plusieurs dizaines de victimes au sol. La gendarmerie vaudoise (117) et les sapeurs-pompiers de Nyon (118) sont en route. Des spectateurs français (Haute-Savoie) font partie des victimes : la frontière est à 5 km."
   },
   "questions": [
     {
@@ -137,22 +137,22 @@
       "choices": [
         {
           "id": "CAT-03-R-Q04-C1",
-          "text": "NOIR (décédée ou survivabilité nulle en contexte IMV) — en IMV, l'absence de ventilation après LVA et l'absence de pouls impose la classification NOIR pour préserver les ressources pour les victimes sauvables",
+          "text": "NOIR (décédée ou survivabilité nulle en contexte IMV) : en IMV, l'absence de ventilation après LVA et l'absence de pouls impose la classification NOIR pour préserver les ressources pour les victimes sauvables",
           "correct": true
         },
         {
           "id": "CAT-03-R-Q04-C2",
-          "text": "ROUGE — débuter RCP immédiatement",
+          "text": "ROUGE : débuter RCP immédiatement",
           "correct": false
         },
         {
           "id": "CAT-03-R-Q04-C3",
-          "text": "ORANGE — attendre des ressources supplémentaires pour tenter la RCP",
+          "text": "ORANGE : attendre des ressources supplémentaires pour tenter la RCP",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "✅ En contexte IMV, la RCP sur un arrêt cardiaque primaire non traumatique sans ressources disponibles est classé NOIR selon START. La RCP mobilise 2 personnes pendant 30 minutes — en IMV avec 30 victimes, c'est inacceptable. L'exception : ACR traumatique direct chez enfant.",
+        "correct": "✅ En contexte IMV, la RCP sur un arrêt cardiaque primaire non traumatique sans ressources disponibles est classé NOIR selon START. La RCP mobilise 2 personnes pendant 30 minutes : en IMV avec 30 victimes, c'est inacceptable. L'exception : ACR traumatique direct chez enfant.",
         "incorrect": "❌ En situation normale hors IMV, la RCP serait initiée. En IMV avec ressources limitées, le protocole START classe NOIR tout arrêt cardio-respiratoire sans ventilation spontanée après LVA, afin de sauver le maximum de victimes sauvables.",
         "naca": null
       },
@@ -177,23 +177,23 @@
       "choices": [
         {
           "id": "CAT-03-R-Q05-C1",
-          "text": "ROUGE — détresse respiratoire + état de choc (TA<90, FC>120) + Sat 85% + GCS altéré. Libération des voies aériennes, oxygénothérapie haute concentration, pose d'une VVP, transfert PMA immédiat",
+          "text": "ROUGE : détresse respiratoire + état de choc (TA<90, FC>120) + Sat 85% + GCS altéré. Libération des voies aériennes, oxygénothérapie haute concentration, pose d'une VVP, transfert PMA immédiat",
           "correct": true
         },
         {
           "id": "CAT-03-R-Q05-C2",
-          "text": "ORANGE — état stable pour l'instant, surveillance",
+          "text": "ORANGE : état stable pour l'instant, surveillance",
           "correct": false
         },
         {
           "id": "CAT-03-R-Q05-C3",
-          "text": "VERT — victime consciente et marchante",
+          "text": "VERT : victime consciente et marchante",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "✅ Critères ROUGE réunis : FR altérée, TA<90, FC>120, Sat<90%, GCS<15. En compression thoracique (crush syndrome), l'hypoxie et le choc sont liés. L'oxygène haute concentration et la VVP sont les premières actions au PMA.",
-        "incorrect": "❌ Ne pas sous-estimer une Sat à 85% avec FC à 140 et TA à 85. Ces chiffres signent un état de choc compensé avec détresse respiratoire — classification ROUGE impérative.",
+        "incorrect": "❌ Ne pas sous-estimer une Sat à 85% avec FC à 140 et TA à 85. Ces chiffres signent un état de choc compensé avec détresse respiratoire : classification ROUGE impérative.",
         "naca": null
       },
       "domains": [
@@ -220,17 +220,17 @@
       "choices": [
         {
           "id": "CAT-03-R-Q06-C1",
-          "text": "JAUNE (retardé) — fracture isolée stable, orientation vers PRV (zone verte) avec immobilisation provisoire et antalgique. Réorientation vers Hôpital de la Tour ou HUG pédiatrie secondairement.",
+          "text": "JAUNE (retardé) : fracture isolée stable, orientation vers PRV (zone verte) avec immobilisation provisoire et antalgique. Réorientation vers Hôpital de la Tour ou HUG pédiatrie secondairement.",
           "correct": true
         },
         {
           "id": "CAT-03-R-Q06-C2",
-          "text": "ROUGE — douleur intense, priorité absolue",
+          "text": "ROUGE : douleur intense, priorité absolue",
           "correct": false
         },
         {
           "id": "CAT-03-R-Q06-C3",
-          "text": "VERT — victime marchante, pas de prise en charge nécessaire",
+          "text": "VERT : victime marchante, pas de prise en charge nécessaire",
           "correct": false
         }
       ],
@@ -265,7 +265,7 @@
         },
         {
           "id": "CAT-03-R-Q07-C2",
-          "text": "Refuser les renforts français — les ressources suisses sont suffisantes",
+          "text": "Refuser les renforts français : les ressources suisses sont suffisantes",
           "correct": false
         },
         {
@@ -276,7 +276,7 @@
       ],
       "feedback": {
         "correct": "Le SAMU 74 peut envoyer des SMUR en renfort sous coordination du Médecin Directeur d'Intervention suisse. Les victimes françaises peuvent être redirigées vers l'Hôpital d'Annemasse si saturation des HUG/CHUV.\n\n✅ L'Accord de Karlsruhe (1996) organise la coopération transfrontalière entre France et Suisse pour les secours. En IMV à Nyon (5 km de la frontière), les SMUR de Haute-Savoie peuvent renforcer sous commandement unifié 144. Les victimes françaises stables peuvent être évacuées vers Annemasse/Annecy pour désaturer les hôpitaux vaudois.",
-        "incorrect": "❌ En IMV transfrontalier, le refus des renforts ou le transfert non coordonné sont des erreurs graves. L'Accord de Karlsruhe prévoit exactement ce type de coopération — la Centrale 144 est le point de coordination.",
+        "incorrect": "❌ En IMV transfrontalier, le refus des renforts ou le transfert non coordonné sont des erreurs graves. L'Accord de Karlsruhe prévoit exactement ce type de coopération : la Centrale 144 est le point de coordination.",
         "naca": null
       },
       "domains": [
@@ -390,7 +390,7 @@
         },
         {
           "id": "CAT-03-R-Q10-C3",
-          "text": "Ne pas gérer les familles — c'est le rôle de la sécurité privée du festival",
+          "text": "Ne pas gérer les familles : c'est le rôle de la sécurité privée du festival",
           "correct": false
         }
       ],
@@ -418,12 +418,12 @@
       "choices": [
         {
           "id": "CAT-03-R-Q11-C1",
-          "text": "Classification ROUGE — signes neurologiques déficitaires.",
+          "text": "Classification ROUGE : signes neurologiques déficitaires.",
           "correct": true
         },
         {
           "id": "CAT-03-R-Q11-C2",
-          "text": "Classification JAUNE — victime consciente et hémodynamique stable",
+          "text": "Classification JAUNE : victime consciente et hémodynamique stable",
           "correct": false
         },
         {
@@ -476,7 +476,7 @@
       ],
       "feedback": {
         "correct": "(ROUGE/JAUNE/VERT/NOIR), ressources engagées sur place, PMA opérationnel (oui/non), évacuations en cours (nombre/destination), besoins supplémentaires (sang, SMUR, hélicoptère Rega), estimation heure de fin d'intervention)\n\n✅ Le bilan intermédiaire structuré toutes les 20-30 minutes est obligatoire en IMV. Il permet à la Centrale 144 de moduler les ressources, de pré-alerter les hôpitaux et d'organiser les EVASAN héliportées (Rega Base de Lausanne ou Genève).",
-        "incorrect": "❌ Sans bilan structuré régulier, la Centrale 144 ne peut pas anticiper les besoins. Le bilan verbal libre perd des informations critiques. Attendre la fin est inacceptable — la régulation se fait en temps réel.",
+        "incorrect": "❌ Sans bilan structuré régulier, la Centrale 144 ne peut pas anticiper les besoins. Le bilan verbal libre perd des informations critiques. Attendre la fin est inacceptable : la régulation se fait en temps réel.",
         "naca": null
       },
       "domains": [
@@ -509,7 +509,7 @@
         },
         {
           "id": "CAT-03-R-Q13-C3",
-          "text": "Utiliser le parking central du festival éclairé — plus simple pour les hélicoptères",
+          "text": "Utiliser le parking central du festival éclairé : plus simple pour les hélicoptères",
           "correct": false
         }
       ],
@@ -539,7 +539,7 @@
         },
         {
           "id": "CAT-03-R-Q14-C2",
-          "text": "Envoyer toutes les victimes au centre le plus proche — Hôpital de Nyon — par défaut",
+          "text": "Envoyer toutes les victimes au centre le plus proche, Hôpital de Nyon, par défaut",
           "correct": false
         },
         {
@@ -577,7 +577,7 @@
         },
         {
           "id": "CAT-03-R-Q15-C2",
-          "text": "Retourner immédiatement en service normal sans débriefing — l'équipe est rodée",
+          "text": "Retourner immédiatement en service normal sans débriefing : l'équipe est rodée",
           "correct": false
         },
         {

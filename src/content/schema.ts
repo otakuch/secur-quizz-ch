@@ -65,7 +65,7 @@ export const FeedbackSchema = z.object({
     .string()
     .regex(
       /^NACA (0|I{1,3}|IV|VI{0,2})(-(0|I{1,3}|IV|VI{0,2}))?([ ,–-]+.+)?$/,
-      'grade NACA attendu, ex. « NACA V » ou « NACA V – Choc cardiogénique »'
+      'grade NACA attendu, ex. « NACA V » ou « NACA V : Choc cardiogénique »'
     )
     .nullable(),
 });

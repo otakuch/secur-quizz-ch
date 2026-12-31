@@ -1,0 +1,167 @@
+{
+  "id": "MCI-006",
+  "version": "0.1.0",
+  "status": "draft",
+  "reviewed": false,
+  "reviewer": null,
+  "title": "Accident lors d'un événement public",
+  "setting": "Lieu fictif : zone de secours d'une manifestation, structure évacuée.",
+  "briefing": "Une petite tribune temporaire s'est effondrée accidentellement. Les équipes de sécurité ont isolé la structure. Des adultes sont regroupés hors du danger pour un pré-triage.",
+  "patients": [
+    {
+      "id": "V-01",
+      "label": "Femme, 27 ans, spectatrice",
+      "location": "Debout près d'un secouriste",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Elle tient son coude.",
+          "facts": {
+            "walks": true,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 19,
+            "radialPulse": true,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Elle marche seule.",
+            "respiration": "Elle respire, 19 par minute.",
+            "voies": "Elle parle normalement.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Elle exécute un ordre simple.",
+            "saignement": "Éraflure légère."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-02",
+      "label": "Homme, 34 ans, spectateur",
+      "location": "Debout au point de rassemblement",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Il paraît inquiet mais répond de façon cohérente.",
+          "facts": {
+            "walks": true,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 20,
+            "radialPulse": true,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Il marche sans aide.",
+            "respiration": "Il respire, 20 par minute.",
+            "voies": "Voies aériennes libres.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Il exécute un ordre simple.",
+            "saignement": "Pas de saignement visible."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-03",
+      "label": "Femme, 61 ans, spectatrice",
+      "location": "Assise sur le sol",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Elle tient sa jambe avec une forte douleur.",
+          "facts": {
+            "walks": false,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 25,
+            "radialPulse": true,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Elle ne peut pas marcher.",
+            "respiration": "Elle respire, 25 par minute.",
+            "voies": "Elle parle.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Elle exécute un ordre simple.",
+            "saignement": "Pas de saignement extérieur abondant."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-04",
+      "label": "Homme, 46 ans, bénévole",
+      "location": "Allongé dans l'aire de secours",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Il respire rapidement.",
+          "facts": {
+            "walks": false,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 35,
+            "radialPulse": true,
+            "obeysCommands": true
+          },
+          "findings": {
+            "marche": "Il ne peut pas se lever.",
+            "respiration": "Il respire, 35 par minute.",
+            "voies": "Voies aériennes libres.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Il exécute un ordre simple.",
+            "saignement": "Pas de saignement visible."
+          }
+        }
+      ]
+    },
+    {
+      "id": "V-05",
+      "label": "Femme, 52 ans, spectatrice",
+      "location": "Allongée près d'un témoin",
+      "stages": [
+        {
+          "fromMs": 0,
+          "appearance": "Elle semble désorientée.",
+          "facts": {
+            "walks": false,
+            "breathes": true,
+            "breathesAfterAirway": false,
+            "respiratoryRate": 22,
+            "radialPulse": true,
+            "obeysCommands": false
+          },
+          "findings": {
+            "marche": "Elle ne marche pas.",
+            "respiration": "Elle respire, 22 par minute.",
+            "voies": "Voies aériennes libres.",
+            "pouls": "Pouls radial présent.",
+            "ordres": "Elle n'exécute pas les ordres simples.",
+            "saignement": "Petite éraflure du visage."
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "doctrineRef": {
+    "id": "START",
+    "version": "corpus-v4",
+    "reviewed": false
+  },
+  "durationMs": 480000,
+  "roles": [
+    "secouriste"
+  ],
+  "objectives": [
+    {
+      "id": "triage",
+      "text": "Classer chaque victime adulte à partir des examens acquis."
+    },
+    {
+      "id": "methode",
+      "text": "Examiner avant de valider la catégorie."
+    }
+  ]
+}

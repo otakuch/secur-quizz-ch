@@ -1,0 +1,271 @@
+{
+  "version": "0.1.0-draft",
+  "coordinateConvention": {
+    "units": "metres approximatifs",
+    "standing": "Y up, +Z anterior, -X patient right",
+    "supine": "rotation +90° autour de X; orientation et picking à revalider"
+  },
+  "models": [
+    {
+      "id": "adult-male-01",
+      "label": "Adulte masculin",
+      "asset": "models/secur-quiz/humans/adult-male-01.glb",
+      "previewFront": "assets/secur-quiz/incident/patients/adult-male-01-front.webp",
+      "previewBack": "assets/secur-quiz/incident/patients/adult-male-01-back.webp",
+      "posture": "standing",
+      "reviewed": false,
+      "clinicalCalibration": null,
+      "regions": [
+        "head",
+        "neck",
+        "thorax",
+        "abdomen",
+        "pelvis",
+        "right_shoulder",
+        "right_upper_arm",
+        "right_forearm",
+        "right_hand",
+        "right_thigh",
+        "right_knee",
+        "right_lower_leg",
+        "right_foot",
+        "left_shoulder",
+        "left_upper_arm",
+        "left_forearm",
+        "left_hand",
+        "left_thigh",
+        "left_knee",
+        "left_lower_leg",
+        "left_foot"
+      ],
+      "notes": "Mannequin procédural segmenté, non anatomiquement validé. Vues de secours debout, y compris pour le modèle allongé."
+    },
+    {
+      "id": "adult-female-01",
+      "label": "Adulte féminin",
+      "asset": "models/secur-quiz/humans/adult-female-01.glb",
+      "previewFront": "assets/secur-quiz/incident/patients/adult-female-01-front.webp",
+      "previewBack": "assets/secur-quiz/incident/patients/adult-female-01-back.webp",
+      "posture": "standing",
+      "reviewed": false,
+      "clinicalCalibration": null,
+      "regions": [
+        "head",
+        "neck",
+        "thorax",
+        "abdomen",
+        "pelvis",
+        "right_shoulder",
+        "right_upper_arm",
+        "right_forearm",
+        "right_hand",
+        "right_thigh",
+        "right_knee",
+        "right_lower_leg",
+        "right_foot",
+        "left_shoulder",
+        "left_upper_arm",
+        "left_forearm",
+        "left_hand",
+        "left_thigh",
+        "left_knee",
+        "left_lower_leg",
+        "left_foot"
+      ],
+      "notes": "Mannequin procédural segmenté, non anatomiquement validé. Vues de secours debout, y compris pour le modèle allongé."
+    },
+    {
+      "id": "senior-01",
+      "label": "Adulte âgé",
+      "asset": "models/secur-quiz/humans/senior-01.glb",
+      "previewFront": "assets/secur-quiz/incident/patients/senior-01-front.webp",
+      "previewBack": "assets/secur-quiz/incident/patients/senior-01-back.webp",
+      "posture": "standing",
+      "reviewed": false,
+      "clinicalCalibration": null,
+      "regions": [
+        "head",
+        "neck",
+        "thorax",
+        "abdomen",
+        "pelvis",
+        "right_shoulder",
+        "right_upper_arm",
+        "right_forearm",
+        "right_hand",
+        "right_thigh",
+        "right_knee",
+        "right_lower_leg",
+        "right_foot",
+        "left_shoulder",
+        "left_upper_arm",
+        "left_forearm",
+        "left_hand",
+        "left_thigh",
+        "left_knee",
+        "left_lower_leg",
+        "left_foot"
+      ],
+      "notes": "Mannequin procédural segmenté, non anatomiquement validé. Vues de secours debout, y compris pour le modèle allongé."
+    },
+    {
+      "id": "child-01",
+      "label": "Enfant schématique",
+      "asset": "models/secur-quiz/humans/child-01.glb",
+      "previewFront": "assets/secur-quiz/incident/patients/child-01-front.webp",
+      "previewBack": "assets/secur-quiz/incident/patients/child-01-back.webp",
+      "posture": "standing",
+      "reviewed": false,
+      "clinicalCalibration": null,
+      "regions": [
+        "head",
+        "neck",
+        "thorax",
+        "abdomen",
+        "pelvis",
+        "right_shoulder",
+        "right_upper_arm",
+        "right_forearm",
+        "right_hand",
+        "right_thigh",
+        "right_knee",
+        "right_lower_leg",
+        "right_foot",
+        "left_shoulder",
+        "left_upper_arm",
+        "left_forearm",
+        "left_hand",
+        "left_thigh",
+        "left_knee",
+        "left_lower_leg",
+        "left_foot"
+      ],
+      "notes": "Mannequin procédural segmenté, non anatomiquement validé. Vues de secours debout, y compris pour le modèle allongé."
+    },
+    {
+      "id": "pregnant-01",
+      "label": "Adulte enceinte schématique",
+      "asset": "models/secur-quiz/humans/pregnant-01.glb",
+      "previewFront": "assets/secur-quiz/incident/patients/pregnant-01-front.webp",
+      "previewBack": "assets/secur-quiz/incident/patients/pregnant-01-back.webp",
+      "posture": "standing",
+      "reviewed": false,
+      "clinicalCalibration": null,
+      "regions": [
+        "head",
+        "neck",
+        "thorax",
+        "abdomen",
+        "pelvis",
+        "right_shoulder",
+        "right_upper_arm",
+        "right_forearm",
+        "right_hand",
+        "right_thigh",
+        "right_knee",
+        "right_lower_leg",
+        "right_foot",
+        "left_shoulder",
+        "left_upper_arm",
+        "left_forearm",
+        "left_hand",
+        "left_thigh",
+        "left_knee",
+        "left_lower_leg",
+        "left_foot"
+      ],
+      "notes": "Mannequin procédural segmenté, non anatomiquement validé. Vues de secours debout, y compris pour le modèle allongé."
+    },
+    {
+      "id": "adult-supine-01",
+      "label": "Adulte allongé",
+      "asset": "models/secur-quiz/humans/adult-supine-01.glb",
+      "previewFront": "assets/secur-quiz/incident/patients/adult-supine-01-front.webp",
+      "previewBack": "assets/secur-quiz/incident/patients/adult-supine-01-back.webp",
+      "posture": "supine",
+      "reviewed": false,
+      "clinicalCalibration": null,
+      "regions": [
+        "head",
+        "neck",
+        "thorax",
+        "abdomen",
+        "pelvis",
+        "right_shoulder",
+        "right_upper_arm",
+        "right_forearm",
+        "right_hand",
+        "right_thigh",
+        "right_knee",
+        "right_lower_leg",
+        "right_foot",
+        "left_shoulder",
+        "left_upper_arm",
+        "left_forearm",
+        "left_hand",
+        "left_thigh",
+        "left_knee",
+        "left_lower_leg",
+        "left_foot"
+      ],
+      "notes": "Mannequin procédural segmenté, non anatomiquement validé. Vues de secours debout, y compris pour le modèle allongé."
+    }
+  ],
+  "equipment": [
+    {
+      "id": "electrode-ra",
+      "asset": "models/secur-quiz/equipment/electrode-ra.glb",
+      "reviewed": false
+    },
+    {
+      "id": "electrode-la",
+      "asset": "models/secur-quiz/equipment/electrode-la.glb",
+      "reviewed": false
+    },
+    {
+      "id": "electrode-ll",
+      "asset": "models/secur-quiz/equipment/electrode-ll.glb",
+      "reviewed": false
+    },
+    {
+      "id": "dressing",
+      "asset": "models/secur-quiz/equipment/dressing.glb",
+      "reviewed": false
+    },
+    {
+      "id": "cuff",
+      "asset": "models/secur-quiz/equipment/cuff.glb",
+      "reviewed": false
+    },
+    {
+      "id": "spo2-sensor",
+      "asset": "models/secur-quiz/equipment/spo2-sensor.glb",
+      "reviewed": false
+    },
+    {
+      "id": "blanket",
+      "asset": "models/secur-quiz/equipment/blanket.glb",
+      "reviewed": false
+    },
+    {
+      "id": "splint",
+      "asset": "models/secur-quiz/equipment/splint.glb",
+      "reviewed": false
+    },
+    {
+      "id": "tourniquet",
+      "asset": "models/secur-quiz/equipment/tourniquet.glb",
+      "reviewed": false
+    },
+    {
+      "id": "monitor",
+      "asset": "models/secur-quiz/equipment/monitor.glb",
+      "reviewed": false
+    },
+    {
+      "id": "stretcher",
+      "asset": "models/secur-quiz/equipment/stretcher.glb",
+      "reviewed": false
+    }
+  ]
+}

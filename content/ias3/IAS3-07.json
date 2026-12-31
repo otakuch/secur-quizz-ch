@@ -2,7 +2,7 @@
   "id": "IAS3-07",
   "mode": "ias3",
   "status": "published",
-  "title": "Intoxication aux opioïdes — Homme 29 ans",
+  "title": "Intoxication aux opioïdes : homme de 29 ans",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -34,7 +34,7 @@
         },
         {
           "id": "IAS3-07-Q01-C2",
-          "text": "Naloxone 0.4mg IV immédiat sans ordre médical — urgence vitale",
+          "text": "Naloxone 0.4mg IV immédiat sans ordre médical : urgence vitale",
           "correct": false
         },
         {
@@ -138,7 +138,7 @@
         }
       ],
       "feedback": {
-        "correct": "(demi-vie naloxone < demi-vie opioïdes), proposer surveillance 4h minimum aux urgences, contention si danger pour lui-même)\n\n✅ La demi-vie de la naloxone (30-90 min) est souvent inférieure à celle de l'opioïde consommé — risque de re-sédation réel à 1-2h. Information claire, surveillance obligatoire. Re-doser la naloxone doit être prescrit.",
+        "correct": "(demi-vie naloxone < demi-vie opioïdes), proposer surveillance 4h minimum aux urgences, contention si danger pour lui-même)\n\n✅ La demi-vie de la naloxone (30-90 min) est souvent inférieure à celle de l'opioïde consommé : risque de re-sédation réel à 1-2h. Information claire, surveillance obligatoire. Re-doser la naloxone doit être prescrit.",
         "incorrect": "❌ Un patient conscient après antidote peut re-sédater rapidement. Le laisser partir = risque vital. Re-doser sans prescription dépasse la compétence IAS 3.",
         "naca": "NACA IV"
       },
@@ -183,12 +183,12 @@
         }
       ],
       "feedback": {
-        "correct": "Transmission complète au médecin.\n\n✅ Le fentanyl de rue est souvent adulteré (nitazènes, xylazine — résistant à la naloxone). Connaitre le cocktail consommé oriente la prise en charge médicale. Anamnèse sans jugement = meilleur résultat clinique.",
-        "incorrect": "❌ Les informations sur les substances sont critiques pour la réanimation. Xylazine (tranquillisant vétérinaire) mélangé au fentanyl ne répond pas à la naloxone — le médecin urgentiste doit le savoir.",
+        "correct": "Transmission complète au médecin.\n\n✅ Le fentanyl de rue est souvent adulteré (nitazènes, xylazine : résistant à la naloxone). Connaitre le cocktail consommé oriente la prise en charge médicale. Anamnèse sans jugement = meilleur résultat clinique.",
+        "incorrect": "❌ Les informations sur les substances sont critiques pour la réanimation. Xylazine (tranquillisant vétérinaire) mélangé au fentanyl ne répond pas à la naloxone : le médecin urgentiste doit le savoir.",
         "naca": "NACA IV"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv"
+        "alerte-et-transmission-du-bilan"
       ],
       "levels": [
         "secouriste",
@@ -216,12 +216,12 @@
       "choices": [
         {
           "id": "IAS3-07-Q04-C1",
-          "text": "Les soins médicaux sont prioritaires.",
+          "text": "Soins d'abord : la police l'entendra une fois son état stabilisé",
           "correct": true
         },
         {
           "id": "IAS3-07-Q04-C2",
-          "text": "Autoriser la police à interroger maintenant — coopération avec les autorités obligatoire",
+          "text": "Autoriser la police à interroger maintenant : coopération avec les autorités obligatoire",
           "correct": false
         },
         {
@@ -231,7 +231,7 @@
         }
       ],
       "feedback": {
-        "correct": "Informer la police qu'elle peut interroger le patient une fois médicalement autorisé, pas pendant les soins.\n\n✅ Les soins primés sur l'enquête. Le secret médical protège les informations confiées dans le cadre des soins. La police peut être informée que le patient sera disponible pour audition après stabilisation médicale.",
+        "correct": "Les soins passent avant l'enquête : on indique à la police que le patient pourra être entendu une fois son état stabilisé, pas pendant les soins.\n\n✅ Le secret médical protège les informations confiées dans le cadre des soins. La police peut être informée que le patient sera disponible pour audition après stabilisation médicale.",
         "incorrect": "❌ Interrompre les soins pour une audition policière viole l'éthique médicale et met en danger le patient. Le secret médical ne couvre pas l'identité du patient (déjà connue) mais les informations de santé.",
         "naca": "NACA IV"
       },
@@ -282,7 +282,7 @@
         "naca": "NACA V"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv"
+        "gestion-psychologique-des-victimes-et-collegues"
       ],
       "levels": [
         "secouriste",

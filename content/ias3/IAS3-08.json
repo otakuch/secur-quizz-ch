@@ -2,7 +2,7 @@
   "id": "IAS3-08",
   "mode": "ias3",
   "status": "published",
-  "title": "Brûlures — Homme 52 ans, incendie appartement",
+  "title": "Brûlures : homme de 52 ans, incendie d'appartement",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -29,7 +29,7 @@
       "choices": [
         {
           "id": "IAS3-08-Q01-C1",
-          "text": "Inhalation de fumée avec œdème laryngé évolutif — airway menacé.",
+          "text": "Inhalation de fumée avec œdème laryngé évolutif : airway menacé.",
           "correct": true
         },
         {
@@ -46,7 +46,7 @@
       "feedback": {
         "correct": "O₂ 15L/min masque HC, intubation précoce à anticiper avec SMUR\n\n✅ Voix rauque + poils nasaux roussis + suie = inhalation de fumée avec risque d'œdème laryngé explosif. La fenêtre d'intubation se ferme en minutes. Alerte SMUR pour intubation précoce avant obstruction complète. C'est la menace n°1.",
         "incorrect": "❌ Les brûlures cutanées sont importantes mais JAMAIS la priorité sur l'obstruction des voies aériennes. Une SpO₂ 91% avec CO potentiel signifie que le pulse-oxymètre surestime la saturation (il ne différencie pas HbO2 et HbCO).",
-        "naca": "NACA V – Inhalation fumée, brûlures profondes"
+        "naca": "NACA V : Inhalation fumée, brûlures profondes"
       },
       "domains": [
         "protocole-brulures-bsc-geneve",
@@ -137,13 +137,13 @@
         },
         {
           "id": "IAS3-08-Q03-C3",
-          "text": "Pas de refroidissement — aggrave les lésions en vasoconstriction",
+          "text": "Pas de refroidissement : aggrave les lésions en vasoconstriction",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Brûlures >20% : refroidissement partiel localisé seulement.\n\n✅ Protocole PICA/BSC Genève : eau à 15°C exactement (ni froide ni tiède), 20 minutes max, surveiller température centrale. Sur >20% de surface, risque d'hypothermie systémique si refroidissement total — refroidissement localisé seulement.",
-        "incorrect": "❌ L'eau glacée (<10°C) aggrave les lésions tissulaires par vasoconstriction et risque d'hypothermie. Pas de refroidissement du tout est aussi une erreur — il réduit la profondeur de brûlure si appliqué dans les 30 min.",
+        "correct": "Brûlures >20% : refroidissement partiel localisé seulement.\n\n✅ Protocole PICA/BSC Genève : eau à 15°C exactement (ni froide ni tiède), 20 minutes max, surveiller température centrale. Sur >20% de surface, risque d'hypothermie systémique si refroidissement total : refroidissement localisé seulement.",
+        "incorrect": "❌ L'eau glacée (<10°C) aggrave les lésions tissulaires par vasoconstriction et risque d'hypothermie. Pas de refroidissement du tout est aussi une erreur : il réduit la profondeur de brûlure si appliqué dans les 30 min.",
         "naca": "NACA V"
       },
       "domains": [
@@ -185,12 +185,12 @@
         },
         {
           "id": "IAS3-08-Q04-C3",
-          "text": "La morphine est contre-indiquée sur brûlé inhalation — risque dépression respiratoire",
+          "text": "La morphine est contre-indiquée sur brûlé inhalation : risque dépression respiratoire",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "✅ Surveillance morphine : dépression respiratoire (FR), SaO₂, sédation excessive (conscience), efficacité (EVA). Naloxone à portée. La morphine est indiquée sur brûlé avec l'inhalation — la douleur est réelle et la gestion de la FR est possible par ventilation assistée si nécessaire.",
+        "correct": "✅ Surveillance morphine : dépression respiratoire (FR), SaO₂, sédation excessive (conscience), efficacité (EVA). Naloxone à portée. La morphine est indiquée sur brûlé avec l'inhalation : la douleur est réelle et la gestion de la FR est possible par ventilation assistée si nécessaire.",
         "incorrect": "❌ La TA seule est insuffisante. La dépression respiratoire est le risque principal de la morphine, surtout avec inhalation de fumée déjà présente. La morphine reste indiquée (douleur brûlure justifie antalgique puissant).",
         "naca": "NACA V"
       },
@@ -276,7 +276,7 @@
         },
         {
           "id": "IAS3-08-Q05-C2",
-          "text": "HUG Genève pour tous les brûlés genevois — logique géographique",
+          "text": "HUG Genève pour tous les brûlés genevois : logique géographique",
           "correct": false
         },
         {
@@ -286,7 +286,7 @@
         }
       ],
       "feedback": {
-        "correct": "✅ Protocole BSC Genève : critères de transfert centre brûlés — >20% SCB, localisation critique, brûlures spéciales, inhalation. CHUV et USZ sont les 2 centres suisses de référence. Régulation médicale SMUR choisit selon disponibilité lit et distance.",
+        "correct": "✅ Protocole BSC Genève : critères de transfert centre brûlés, >20% SCB, localisation critique, brûlures spéciales, inhalation. CHUV et USZ sont les 2 centres suisses de référence. Régulation médicale SMUR choisit selon disponibilité lit et distance.",
         "incorrect": "❌ HUG ne dispose pas d'unité de brûlés spécialisée. CHUV et USZ sont les centres de référence. Le patient ici cumule inhalation + >20% SCB + face = critères de transfert en centre spécialisé.",
         "naca": "NACA V"
       },

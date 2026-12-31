@@ -2,7 +2,7 @@
   "id": "IAS3-01",
   "mode": "ias3",
   "status": "published",
-  "title": "Douleur thoracique — Homme 58 ans",
+  "title": "Douleur thoracique : homme de 58 ans",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -46,7 +46,7 @@
       "feedback": {
         "correct": "✅ Approche ABCDE correcte. Airway libre, Breathing optimisé par O₂ HC, Circulation évaluée par scope. La demi-assise réduit la précharge et la dyspnée. La VVP prépare la voie thérapeutique pour le médecin.",
         "incorrect": "❌ L'approche ABCDE s'impose d'emblée. O₂ haut débit (BPCO absente ici), monitoring continu et VVP sont la base avant toute médication. Ne jamais attendre passivement.",
-        "naca": "NACA IV – Urgence vitale potentielle (SCA probable)"
+        "naca": "NACA IV : Urgence vitale potentielle (SCA probable)"
       },
       "domains": [
         "approche-c-abcde-et-hemorragies",
@@ -94,7 +94,7 @@
       "feedback": {
         "correct": "✅ X-ABCDE dans votre champ : la position demi-assise soulage le cœur et la respiration, l'oxygène s'administre selon la délégation médicale de votre service, l'oxymètre et le tensiomètre documentent l'évolution. Le DAE à portée anticipe l'arrêt cardiaque, un risque réel dans un syndrome coronarien.",
         "incorrect": "❌ Aucun médicament sans ordre médical, aspirine comprise. Un patient suspect d'infarctus ne marche pas : tout effort augmente le besoin en oxygène du cœur. Il reste sur place, au repos, surveillé, DAE prêt.",
-        "naca": "NACA IV – Urgence vitale potentielle (SCA probable)"
+        "naca": "NACA IV : Urgence vitale potentielle (SCA probable)"
       },
       "domains": [
         "approche-c-abcde-et-hemorragies",
@@ -141,8 +141,8 @@
       ],
       "feedback": {
         "correct": "✅ Le traitement par antiagrégant plaquettaire est une info cruciale à transmettre. Toute administration médicamenteuse sans ordre médical sort du scope IAS 3. Préparer le défibrillateur est pertinent : risque FV sur STEMI.",
-        "incorrect": "❌ L'IAS 3 n'administre pas de médicaments sans ordre médical. Le Plavix (clopidogrel) modifie la prise en charge — c'est une info à transmettre impérativement, pas à contourner.",
-        "naca": "NACA V – Risque vital immédiat (STEMI antérieur)"
+        "incorrect": "❌ L'IAS 3 n'administre pas de médicaments sans ordre médical. Le Plavix (clopidogrel) modifie la prise en charge : c'est une info à transmettre impérativement, pas à contourner.",
+        "naca": "NACA V : Risque vital immédiat (STEMI antérieur)"
       },
       "domains": [
         "reanimation-cardiopulmonaire-src-2021"
@@ -187,9 +187,9 @@
         }
       ],
       "feedback": {
-        "correct": "✅ Le Plavix (clopidogrel) est un antiagrégant plaquettaire : une information décisive pour l'équipe médicale, qui adaptera le traitement. Votre rôle : recueillir, noter, transmettre — avec l'heure de la dernière prise si le patient la connaît.",
+        "correct": "✅ Le Plavix (clopidogrel) est un antiagrégant plaquettaire : une information décisive pour l'équipe médicale, qui adaptera le traitement. Votre rôle : recueillir, noter, transmettre, avec l'heure de la dernière prise si le patient la connaît.",
         "incorrect": "❌ Ajouter, retirer ou modifier un médicament n'est pas dans vos compétences, même pour un produit en vente libre. Le traitement habituel du patient est une information à transmettre, pas à ajuster.",
-        "naca": "NACA IV – Urgence vitale potentielle (SCA probable)"
+        "naca": "NACA IV : Urgence vitale potentielle (SCA probable)"
       },
       "domains": [
         "reanimation-cardiopulmonaire-src-2021"
@@ -236,10 +236,9 @@
       "feedback": {
         "correct": "✅ BAV complet suspecté. Choc cardiogénique débutant. Position de Trendelenburg optimise le retour veineux. Le DAE doit être prêt : risque d'asystolie. Transmission SMUR urgente avec paramètres actuels.",
         "incorrect": "❌ L'administration d'atropine est un acte médical hors compétence IAS 3 sans délégation. La décompensation hémodynamique nécessite une réponse structurée ABCDE, pas pharmacologique d'emblée.",
-        "naca": "NACA V – Choc cardiogénique"
+        "naca": "NACA V : Choc cardiogénique"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv",
         "reanimation-cardiopulmonaire-src-2021"
       ],
       "levels": [
@@ -284,10 +283,9 @@
       "feedback": {
         "correct": "✅ Pouls lent, tension basse et somnolence : l'état s'aggrave, un choc d'origine cardiaque est probable. Allongé à plat, le cerveau est mieux irrigué. Rappeler le 144 permet à la centrale d'adapter les moyens engagés (médecin d'urgence). Le DAE est prêt : l'arrêt cardiaque peut survenir.",
         "incorrect": "❌ Asseoir ou relever un patient en choc fait chuter l'irrigation du cerveau. Toute aggravation se signale immédiatement au 144 : les moyens engagés au départ ne correspondent peut-être plus à la situation.",
-        "naca": "NACA V – Choc cardiogénique"
+        "naca": "NACA V : Choc cardiogénique"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv",
         "reanimation-cardiopulmonaire-src-2021"
       ],
       "patientRef": null,
@@ -298,7 +296,7 @@
     },
     {
       "id": "IAS3-01-Q04",
-      "text": "Le patient perd connaissance — pouls carotidien absent, ECG : fibrillation ventriculaire. Action immédiate ?",
+      "text": "Le patient perd connaissance, pouls carotidien absent, ECG : fibrillation ventriculaire. Action immédiate ?",
       "multiSelect": false,
       "vitals": {
         "hr": 0,
@@ -328,10 +326,9 @@
       "feedback": {
         "correct": "✅ Algorithme SRC 2021 : RCP immédiate puis choc dès possible. Ratio 30:2. Le DAE analyse et choque la FV. Chaque minute sans choc = -10% de survie. Bien.",
         "incorrect": "❌ Le 'precordial thump' n'est plus recommandé (SRC 2021). La ventilation seule sans compressions est insuffisante. RCP + DAE immédiat reste la priorité absolue sur FV.",
-        "naca": "NACA VII – Arrêt cardiorespiratoire"
+        "naca": "NACA VII : Arrêt cardiorespiratoire"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv",
         "reanimation-cardiopulmonaire-src-2021"
       ],
       "levels": [
@@ -372,10 +369,9 @@
       "feedback": {
         "correct": "✅ BLS-AED selon le SRC : inconscient et respiration anormale = arrêt cardiaque. Compressions sans délai, DAE dès que possible : c'est lui qui analyse le rythme, pas vous. Chaque minute sans choc sur une fibrillation fait chuter la survie d'environ 10 %.",
         "incorrect": "❌ Le coup de poing sternal n'est plus recommandé, et la recherche du pouls retarde les compressions. Les insufflations seules n'assurent aucune circulation. Compressions et DAE, immédiatement.",
-        "naca": "NACA VII – Arrêt cardiorespiratoire"
+        "naca": "NACA VII : Arrêt cardiorespiratoire"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv",
         "reanimation-cardiopulmonaire-src-2021"
       ],
       "patientRef": null,
@@ -420,10 +416,9 @@
       "feedback": {
         "correct": "✅ Post-RACS : soins de qualité déterminants pour le pronostic neurologique. PLS si inconscient, O₂ continu, normothermie, transmission précise (heure ACR, rythme initial, nb chocs, RACS).",
         "incorrect": "❌ Après RACS le patient reste instable et peut re-fibriller. PLS si non protégé, O₂ continu, jamais de boisson. Le monitoring ne s'arrête pas.",
-        "naca": "NACA VI – Post-ACR stabilisé"
+        "naca": "NACA VI : Post-ACR stabilisé"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv",
         "reanimation-cardiopulmonaire-src-2021"
       ],
       "levels": [
@@ -468,10 +463,9 @@
       "feedback": {
         "correct": "✅ Après un retour de circulation, le risque de nouvel arrêt est élevé : le DAE reste branché, électrodes en place, et la respiration est contrôlée en permanence. La PLS protège les voies aériennes d'un patient inconscient qui respire. Notez l'heure du retour de la respiration et le nombre de chocs pour la transmission.",
         "incorrect": "❌ Le DAE ne délivre jamais de choc sans analyse : on ne retire pas les électrodes. Un patient inconscient ne boit rien (risque d'inhalation) et ne s'assoit pas : il est en PLS, sous surveillance continue.",
-        "naca": "NACA VI – Post-ACR stabilisé"
+        "naca": "NACA VI : Post-ACR stabilisé"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv",
         "reanimation-cardiopulmonaire-src-2021"
       ],
       "patientRef": null,

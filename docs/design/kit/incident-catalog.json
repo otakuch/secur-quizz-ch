@@ -1,0 +1,68 @@
+[
+  {
+    "id": "MCI-001",
+    "title": "Collision routière collective",
+    "status": "draft",
+    "reviewed": false,
+    "clinicalContent": null,
+    "map": "assets/secur-quiz/incident/maps/mci-001.svg",
+    "imageSmall": "assets/secur-quiz/incident/cases/mci-001-400.webp",
+    "imageLarge": "assets/secur-quiz/incident/cases/mci-001-800.webp",
+    "alt": "Illustration fictive : Collision routière collective"
+  },
+  {
+    "id": "MCI-002",
+    "title": "Accident ferroviaire",
+    "status": "draft",
+    "reviewed": false,
+    "clinicalContent": null,
+    "map": "assets/secur-quiz/incident/maps/mci-002.svg",
+    "imageSmall": "assets/secur-quiz/incident/cases/mci-002-400.webp",
+    "imageLarge": "assets/secur-quiz/incident/cases/mci-002-800.webp",
+    "alt": "Illustration fictive : Accident ferroviaire"
+  },
+  {
+    "id": "MCI-003",
+    "title": "Avalanche",
+    "status": "draft",
+    "reviewed": false,
+    "clinicalContent": null,
+    "map": "assets/secur-quiz/incident/maps/mci-003.svg",
+    "imageSmall": "assets/secur-quiz/incident/cases/mci-003-400.webp",
+    "imageLarge": "assets/secur-quiz/incident/cases/mci-003-800.webp",
+    "alt": "Illustration fictive : Avalanche"
+  },
+  {
+    "id": "MCI-004",
+    "title": "Incendie habitation",
+    "status": "draft",
+    "reviewed": false,
+    "clinicalContent": null,
+    "map": "assets/secur-quiz/incident/maps/mci-004.svg",
+    "imageSmall": "assets/secur-quiz/incident/cases/mci-004-400.webp",
+    "imageLarge": "assets/secur-quiz/incident/cases/mci-004-800.webp",
+    "alt": "Illustration fictive : Incendie habitation"
+  },
+  {
+    "id": "MCI-005",
+    "title": "Accident industriel",
+    "status": "draft",
+    "reviewed": false,
+    "clinicalContent": null,
+    "map": "assets/secur-quiz/incident/maps/mci-005.svg",
+    "imageSmall": "assets/secur-quiz/incident/cases/mci-005-400.webp",
+    "imageLarge": "assets/secur-quiz/incident/cases/mci-005-800.webp",
+    "alt": "Illustration fictive : Accident industriel"
+  },
+  {
+    "id": "MCI-006",
+    "title": "Événement public",
+    "status": "draft",
+    "reviewed": false,
+    "clinicalContent": null,
+    "map": "assets/secur-quiz/incident/maps/mci-006.svg",
+    "imageSmall": "assets/secur-quiz/incident/cases/mci-006-400.webp",
+    "imageLarge": "assets/secur-quiz/incident/cases/mci-006-800.webp",
+    "alt": "Illustration fictive : Événement public"
+  }
+]

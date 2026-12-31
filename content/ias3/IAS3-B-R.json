@@ -2,7 +2,7 @@
   "id": "IAS3-B-R",
   "mode": "ias3",
   "status": "published",
-  "title": "Malaise — Homme 64 ans, ancienne entreprise",
+  "title": "Malaise en réunion : homme de 64 ans",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -34,12 +34,12 @@
         },
         {
           "id": "IAS3-B-R-Q01-C2",
-          "text": "Vous lui prenez la tension artérielle — une tension élevée confirme l'AVC",
+          "text": "Vous lui prenez la tension artérielle : une tension élevée confirme l'AVC",
           "correct": false
         },
         {
           "id": "IAS3-B-R-Q01-C3",
-          "text": "Vous lui demandez de marcher — si ses jambes fonctionnent c'est que c'est moins grave",
+          "text": "Vous lui demandez de marcher : si ses jambes fonctionnent c'est que c'est moins grave",
           "correct": false
         }
       ],
@@ -75,7 +75,7 @@
       "choices": [
         {
           "id": "IAS3-B-R-Q02-C1",
-          "text": "Vous autorisez — c'est un médicament courant contre la tension, pas dangereux",
+          "text": "Vous autorisez : c'est un médicament courant contre la tension, pas dangereux",
           "correct": false
         },
         {
@@ -85,7 +85,7 @@
         },
         {
           "id": "IAS3-B-R-Q02-C3",
-          "text": "Vous lui donnez de l'eau pour avaler le médicament — l'hydratation est importante dans ces cas",
+          "text": "Vous lui donnez de l'eau pour avaler le médicament : l'hydratation est importante dans ces cas",
           "correct": false
         }
       ],
@@ -126,17 +126,17 @@
         },
         {
           "id": "IAS3-B-R-Q03-C2",
-          "text": "Sur le côté gauche en position latérale de sécurité — c'est la position universelle pour tous les patients inconscients",
+          "text": "Sur le côté gauche en position latérale de sécurité : c'est la position universelle pour tous les patients inconscients",
           "correct": false
         },
         {
           "id": "IAS3-B-R-Q03-C3",
-          "text": "Position demi-assise (30 à 45 degrés), tête légèrement inclinée vers le côté faible — et surtout rien à boire ni à manger",
+          "text": "Position demi-assise (30 à 45 degrés), tête légèrement inclinée vers le côté faible : et surtout rien à boire ni à manger",
           "correct": true
         }
       ],
       "feedback": {
-        "correct": "La difficulté à avaler signifie que du liquide peut partir dans les poumons. Position demi-assise, tête vers le côté atteint. Rien à boire ni à manger. La position latérale est pour les personnes inconscientes — il est conscient.",
+        "correct": "La difficulté à avaler signifie que du liquide peut partir dans les poumons. Position demi-assise, tête vers le côté atteint. Rien à boire ni à manger. La position latérale est pour les personnes inconscientes : il est conscient.",
         "incorrect": "À plat, ses sécrétions risquent de partir dans les poumons. La position latérale est réservée aux personnes inconscientes. Donner à boire peut provoquer une pneumonie si l'avalement est difficile.",
         "naca": "NACA IV"
       },
@@ -172,12 +172,12 @@
         },
         {
           "id": "IAS3-B-R-Q04-C2",
-          "text": "Sans le nom exact ce n'est pas utile — vous notez juste 'médicament contre la coagulation inconnu'",
+          "text": "Sans le nom exact ce n'est pas utile : vous notez juste 'médicament contre la coagulation inconnu'",
           "correct": false
         },
         {
           "id": "IAS3-B-R-Q04-C3",
-          "text": "Cette information n'est pas urgente — les médecins à l'hôpital feront une prise de sang pour voir",
+          "text": "Cette information n'est pas urgente : les médecins à l'hôpital feront une prise de sang pour voir",
           "correct": false
         }
       ],
@@ -209,7 +209,7 @@
       "choices": [
         {
           "id": "IAS3-B-R-Q05-C1",
-          "text": "Vous attendez les secours médicaux avant de donner le choc — un défibrillateur mal utilisé peut tuer",
+          "text": "Vous attendez les secours médicaux avant de donner le choc : un défibrillateur mal utilisé peut tuer",
           "correct": false
         },
         {
@@ -224,8 +224,8 @@
         }
       ],
       "feedback": {
-        "correct": "Séquence correcte : vérifier que personne ne touche → annoncer → choc → compressions immédiatement après. Ne jamais attendre après le choc avant de reprendre — le cœur a besoin des compressions pour se stabiliser.",
-        "incorrect": "Le défibrillateur est conçu pour être utilisé par les secouristes — son analyse est automatique et sûre. Attendre après le choc sans reprendre les compressions réduit les chances de survie.",
+        "correct": "Séquence correcte : vérifier que personne ne touche → annoncer → choc → compressions immédiatement après. Ne jamais attendre après le choc avant de reprendre : le cœur a besoin des compressions pour se stabiliser.",
+        "incorrect": "Le défibrillateur est conçu pour être utilisé par les secouristes : son analyse est automatique et sûre. Attendre après le choc sans reprendre les compressions réduit les chances de survie.",
         "naca": "NACA VII"
       },
       "domains": [
@@ -257,12 +257,12 @@
       "choices": [
         {
           "id": "IAS3-B-R-Q06-C1",
-          "text": "Vous l'asseyez pour le rassurer — il est conscient et parle, c'est bon signe",
+          "text": "Vous l'asseyez pour le rassurer : il est conscient et parle, c'est bon signe",
           "correct": false
         },
         {
           "id": "IAS3-B-R-Q06-C2",
-          "text": "Vous retirez les électrodes du défibrillateur — elles collent et doivent être inconfortables",
+          "text": "Vous retirez les électrodes du défibrillateur : elles collent et doivent être inconfortables",
           "correct": false
         },
         {
@@ -308,18 +308,18 @@
         },
         {
           "id": "IAS3-B-R-Q07-C2",
-          "text": "Les convulsions avant un arrêt cardiaque ne sont pas pertinentes — vous vous concentrez sur la réanimation déjà effectuée",
+          "text": "Les convulsions avant un arrêt cardiaque ne sont pas pertinentes : vous vous concentrez sur la réanimation déjà effectuée",
           "correct": false
         },
         {
           "id": "IAS3-B-R-Q07-C3",
-          "text": "Vous demandez au témoin de réécrire le texte mot pour mot pour que ce soit précis — le témoignage verbal n'est pas fiable",
+          "text": "Vous demandez au témoin de réécrire le texte mot pour mot pour que ce soit précis : le témoignage verbal n'est pas fiable",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "(2 minutes) et la description des convulsions, et vous transmettez cette information aux secours médicaux — ça peut changer le diagnostic)\n\nDes convulsions avant l'arrêt peuvent indiquer une crise d'épilepsie, un AVC avec arrêt secondaire, ou autre. La durée et la description précise sont des informations diagnostiques pour les médecins. Notez et transmettez.",
-        "incorrect": "Les convulsions avant un arrêt sont une information cruciale pour le diagnostic. Le témoin verbal est recevable — vous le notez dans votre rapport.",
+        "correct": "(2 minutes) et la description des convulsions, et vous transmettez cette information aux secours médicaux : ça peut changer le diagnostic)\n\nDes convulsions avant l'arrêt peuvent indiquer une crise d'épilepsie, un AVC avec arrêt secondaire, ou autre. La durée et la description précise sont des informations diagnostiques pour les médecins. Notez et transmettez.",
+        "incorrect": "Les convulsions avant un arrêt sont une information cruciale pour le diagnostic. Le témoin verbal est recevable : vous le notez dans votre rapport.",
         "naca": "NACA V"
       },
       "domains": [],
@@ -349,22 +349,22 @@
       "choices": [
         {
           "id": "IAS3-B-R-Q08-C1",
-          "text": "Le clignotement indique que la batterie est faible — vous devez changer les piles",
+          "text": "Le clignotement indique que la batterie est faible : vous devez changer les piles",
           "correct": false
         },
         {
           "id": "IAS3-B-R-Q08-C2",
-          "text": "Le clignotement confirme que l'appareil détecte bien le pouls à chaque battement du cœur — c'est le signal normal de fonctionnement",
+          "text": "Le clignotement confirme que l'appareil détecte bien le pouls à chaque battement du cœur : c'est le signal normal de fonctionnement",
           "correct": true
         },
         {
           "id": "IAS3-B-R-Q08-C3",
-          "text": "Le clignotement signifie que la valeur n'est pas fiable — il faut retirer et remettre le capteur",
+          "text": "Le clignotement signifie que la valeur n'est pas fiable : il faut retirer et remettre le capteur",
           "correct": false
         }
       ],
       "feedback": {
-        "correct": "Le clignotement régulier de l'oxymètre de pouls correspond à chaque battement cardiaque détecté — c'est le fonctionnement normal. Si le clignotement est irrégulier ou absent, la mesure n'est pas fiable.",
+        "correct": "Le clignotement régulier de l'oxymètre de pouls correspond à chaque battement cardiaque détecté : c'est le fonctionnement normal. Si le clignotement est irrégulier ou absent, la mesure n'est pas fiable.",
         "incorrect": "Le clignotement régulier est le signe de bon fonctionnement. C'est l'absence de clignotement ou un clignotement irrégulier qui indique un problème.",
         "naca": "NACA III"
       },
@@ -395,7 +395,7 @@
       "choices": [
         {
           "id": "IAS3-B-R-Q09-C1",
-          "text": "Vous acceptez — l'aspirine est en vente libre et protège le cœur",
+          "text": "Vous acceptez : l'aspirine est en vente libre et protège le cœur",
           "correct": false
         },
         {
@@ -405,7 +405,7 @@
         },
         {
           "id": "IAS3-B-R-Q09-C3",
-          "text": "Vous refusez — donner un médicament sans ordre médical n'est pas dans vos compétences, même l'aspirine.",
+          "text": "Vous refusez : donner un médicament sans ordre médical n'est pas dans vos compétences, même l'aspirine.",
           "correct": true
         }
       ],
@@ -443,17 +443,17 @@
       "choices": [
         {
           "id": "IAS3-B-R-Q10-C1",
-          "text": "Vous respectez son souhait — un patient conscient a le droit à la confidentialité sur sa santé.",
+          "text": "Vous respectez son souhait : un patient conscient a le droit à la confidentialité sur sa santé.",
           "correct": true
         },
         {
           "id": "IAS3-B-R-Q10-C2",
-          "text": "Vous appelez la famille quand même — pour un événement aussi grave, c'est votre devoir",
+          "text": "Vous appelez la famille quand même : pour un événement aussi grave, c'est votre devoir",
           "correct": false
         },
         {
           "id": "IAS3-B-R-Q10-C3",
-          "text": "Vous informez les collègues présents — ils sont témoins de l'événement et ont le droit de savoir",
+          "text": "Vous informez les collègues présents : ils sont témoins de l'événement et ont le droit de savoir",
           "correct": false
         }
       ],
@@ -489,7 +489,7 @@
       "choices": [
         {
           "id": "IAS3-B-R-Q11-C1",
-          "text": "Vous lui mettez quelque chose entre les dents pour éviter qu'il se morde la langue — c'est le geste standard",
+          "text": "Vous lui mettez quelque chose entre les dents pour éviter qu'il se morde la langue : c'est le geste standard",
           "correct": false
         },
         {
@@ -499,7 +499,7 @@
         },
         {
           "id": "IAS3-B-R-Q11-C3",
-          "text": "Vous lui maintenez les membres fermement pour stopper les convulsions — les mouvements peuvent provoquer des blessures",
+          "text": "Vous lui maintenez les membres fermement pour stopper les convulsions : les mouvements peuvent provoquer des blessures",
           "correct": false
         }
       ],
@@ -535,12 +535,12 @@
       "choices": [
         {
           "id": "IAS3-B-R-Q12-C1",
-          "text": "Vous le réveillez énergiquement — il est important qu'il reste conscient après une crise",
+          "text": "Vous le réveillez énergiquement : il est important qu'il reste conscient après une crise",
           "correct": false
         },
         {
           "id": "IAS3-B-R-Q12-C2",
-          "text": "Vous lui donnez à boire — il doit avoir la gorge sèche après une crise",
+          "text": "Vous lui donnez à boire : il doit avoir la gorge sèche après une crise",
           "correct": false
         },
         {
@@ -586,12 +586,12 @@
         },
         {
           "id": "IAS3-B-R-Q13-C2",
-          "text": "Vous l'envoyez chercher du sucre — ça ne peut pas faire de mal d'essayer",
+          "text": "Vous l'envoyez chercher du sucre : ça ne peut pas faire de mal d'essayer",
           "correct": false
         },
         {
           "id": "IAS3-B-R-Q13-C3",
-          "text": "Vous ne répondez pas — il n'y a pas de temps à perdre en explications",
+          "text": "Vous ne répondez pas : il n'y a pas de temps à perdre en explications",
           "correct": false
         }
       ],
@@ -627,23 +627,23 @@
       "choices": [
         {
           "id": "IAS3-B-R-Q14-C1",
-          "text": "Une seule fois à l'arrivée suffit — si rien n'a changé visuellement, les constantes restent stables",
+          "text": "Une seule fois à l'arrivée suffit : si rien n'a changé visuellement, les constantes restent stables",
           "correct": false
         },
         {
           "id": "IAS3-B-R-Q14-C2",
-          "text": "Toutes les 3 à 5 minutes sur un patient instable — avec notation de l'heure et des valeurs à chaque mesure",
+          "text": "Toutes les 3 à 5 minutes sur un patient instable : avec notation de l'heure et des valeurs à chaque mesure",
           "correct": true
         },
         {
           "id": "IAS3-B-R-Q14-C3",
-          "text": "Toutes les 15 minutes — c'est la fréquence standard pour tous les patients",
+          "text": "Toutes les 15 minutes : c'est la fréquence standard pour tous les patients",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "Sur un patient instable (état neurologique variable, antécédent d'arrêt cardiaque, confusion fluctuante), les constantes doivent être réévaluées toutes les 3 à 5 minutes. L'évolution rapide nécessite une surveillance rapprochée.",
-        "incorrect": "Une seule mesure est insuffisante — l'état peut changer rapidement. 15 minutes est trop long sur un patient instable. 3 à 5 minutes est la fréquence adaptée.",
+        "incorrect": "Une seule mesure est insuffisante : l'état peut changer rapidement. 15 minutes est trop long sur un patient instable. 3 à 5 minutes est la fréquence adaptée.",
         "naca": "NACA IV"
       },
       "domains": [],
@@ -673,12 +673,12 @@
       "choices": [
         {
           "id": "IAS3-B-R-Q15-C1",
-          "text": "Pas de limite de temps — vous devez tout expliquer en détail même si ça prend 10 minutes",
+          "text": "Pas de limite de temps : vous devez tout expliquer en détail même si ça prend 10 minutes",
           "correct": false
         },
         {
           "id": "IAS3-B-R-Q15-C2",
-          "text": "Vous n'avez pas à parler — votre fiche de relevé suffit, ils liront eux-mêmes",
+          "text": "Vous n'avez pas à parler : votre fiche de relevé suffit, ils liront eux-mêmes",
           "correct": false
         },
         {
@@ -689,12 +689,11 @@
       ],
       "feedback": {
         "correct": "Une transmission efficace se fait en 60 à 90 secondes : état actuel (urgence) → mécanisme → évolution → gestes effectués → constantes. La fiche écrite complète la transmission verbale mais ne la remplace pas.",
-        "incorrect": "Une longue explication sans structure retarde la prise en charge. La fiche seule est insuffisante — le médecin a besoin des détails verbaux pour les points non documentés.",
+        "incorrect": "Une longue explication sans structure retarde la prise en charge. La fiche seule est insuffisante : le médecin a besoin des détails verbaux pour les points non documentés.",
         "naca": "NACA III"
       },
       "domains": [
-        "protocole-methane-et-transmission-imv",
-        "tracer-et-suivi-des-victimes-au-pma"
+        "alerte-et-transmission-du-bilan"
       ],
       "levels": [
         "secouriste",

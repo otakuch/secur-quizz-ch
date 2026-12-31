@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "profileAliases": [
+    {
+      "id": "P-12",
+      "base": "P-01",
+      "label": "Femme, environ 38 ans",
+      "appearance": "Debout, elle montre une éraflure à la main."
+    },
+    {
+      "id": "P-13",
+      "base": "P-02",
+      "label": "Homme, environ 57 ans",
+      "appearance": "Debout, il tient son épaule et semble inquiet."
+    },
+    {
+      "id": "P-14",
+      "base": "P-03",
+      "label": "Femme, environ 29 ans",
+      "appearance": "Debout, elle discute avec les témoins."
+    },
+    {
+      "id": "P-15",
+      "base": "P-04",
+      "label": "Homme, environ 64 ans",
+      "appearance": "Assis au sol, il indique une douleur au genou."
+    },
+    {
+      "id": "P-16",
+      "base": "P-05",
+      "label": "Femme, environ 43 ans",
+      "appearance": "Assise, elle signale une douleur à la cheville."
+    },
+    {
+      "id": "P-17",
+      "base": "P-06",
+      "label": "Homme, environ 51 ans",
+      "appearance": "Allongé et conscient, il indique une douleur à la jambe."
+    },
+    {
+      "id": "P-18",
+      "base": "P-07",
+      "label": "Femme, environ 62 ans",
+      "appearance": "Assise, elle respire rapidement et ne se relève pas."
+    },
+    {
+      "id": "P-19",
+      "base": "P-08",
+      "label": "Homme, environ 34 ans",
+      "appearance": "Allongé, pâle, il semble très faible."
+    },
+    {
+      "id": "P-20",
+      "base": "P-09",
+      "label": "Femme, environ 57 ans",
+      "appearance": "Allongée, elle paraît désorientée et ne répond pas clairement."
+    },
+    {
+      "id": "P-21",
+      "base": "P-10",
+      "label": "Homme, environ 63 ans",
+      "appearance": "Allongé, sans réaction à la voix."
+    },
+    {
+      "id": "P-22",
+      "base": "P-11",
+      "label": "Femme, environ 49 ans",
+      "appearance": "Allongée, sans réaction apparente."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "MCI-007",
+      "title": "Chute collective dans un gymnase",
+      "setting": "Lieu fictif : gymnase municipal, espace de regroupement sécurisé.",
+      "briefing": "Lors d'une activité sportive pour adultes, plusieurs personnes ont chuté. Les témoins ont interrompu l'activité, alerté les secours et regroupé les personnes qui peuvent se déplacer. Vous débutez le pré-triage dans la zone sécurisée.",
+      "slots": [
+        {
+          "location": "Près du banc",
+          "profileIds": [
+            "P-01",
+            "P-02",
+            "P-12",
+            "P-13"
+          ]
+        },
+        {
+          "location": "Au bord du terrain",
+          "profileIds": [
+            "P-04",
+            "P-05",
+            "P-15",
+            "P-16"
+          ]
+        },
+        {
+          "location": "Au sol près des gradins",
+          "profileIds": [
+            "P-07",
+            "P-08",
+            "P-18",
+            "P-19"
+          ]
+        },
+        {
+          "location": "Près de la sortie",
+          "profileIds": [
+            "P-03",
+            "P-14",
+            "P-06",
+            "P-17"
+          ]
+        }
+      ],
+      "durationMs": 480000
+    },
+    {
+      "id": "MCI-008",
+      "title": "Collision lors d'une course cycliste",
+      "setting": "Lieu fictif : aire de regroupement à proximité du parcours d'une course cycliste adulte.",
+      "briefing": "Une chute collective a interrompu une épreuve sportive. L'organisateur a neutralisé le tronçon concerné et sollicité les secours. Plusieurs adultes attendent dans une zone sécurisée pour un pré-triage.",
+      "slots": [
+        {
+          "location": "Près de la barrière",
+          "profileIds": [
+            "P-02",
+            "P-13",
+            "P-03",
+            "P-14"
+          ]
+        },
+        {
+          "location": "Au bord du parcours sécurisé",
+          "profileIds": [
+            "P-06",
+            "P-17",
+            "P-04",
+            "P-15"
+          ]
+        },
+        {
+          "location": "Près du poste des bénévoles",
+          "profileIds": [
+            "P-07",
+            "P-18",
+            "P-09",
+            "P-20"
+          ]
+        },
+        {
+          "location": "Dans l'aire de regroupement",
+          "profileIds": [
+            "P-01",
+            "P-12",
+            "P-05",
+            "P-16"
+          ]
+        },
+        {
+          "location": "Au sol dans la zone sécurisée",
+          "profileIds": [
+            "P-10",
+            "P-21",
+            "P-11",
+            "P-22"
+          ]
+        }
+      ],
+      "durationMs": 480000
+    },
+    {
+      "id": "MCI-009",
+      "title": "Accident de manutention dans un entrepôt",
+      "setting": "Lieu fictif : cour sécurisée d'un entrepôt logistique.",
+      "briefing": "Un accident de manutention a blessé plusieurs adultes. L'activité est arrêtée, la zone de danger est interdite et les secours sont alertés. Les personnes se trouvent dans la cour sécurisée. Vous effectuez leur pré-triage.",
+      "slots": [
+        {
+          "location": "À proximité du point de rassemblement",
+          "profileIds": [
+            "P-01",
+            "P-12",
+            "P-03",
+            "P-14"
+          ]
+        },
+        {
+          "location": "Assis près de l'entrée",
+          "profileIds": [
+            "P-04",
+            "P-15",
+            "P-05",
+            "P-16"
+          ]
+        },
+        {
+          "location": "Au sol dans la cour",
+          "profileIds": [
+            "P-08",
+            "P-19",
+            "P-10",
+            "P-21"
+          ]
+        }
+      ],
+      "durationMs": 480000
+    },
+    {
+      "id": "MCI-010",
+      "title": "Incident lors de l'évacuation d'une gare",
+      "setting": "Lieu fictif : hall d'une gare, zone d'accueil sécurisée.",
+      "briefing": "Pendant une évacuation, plusieurs voyageurs adultes sont tombés ou se sont blessés. Le personnel a sécurisé l'espace d'accueil et alerté les secours. Vous procédez au pré-triage des personnes rassemblées.",
+      "slots": [
+        {
+          "location": "Près du point d'accueil",
+          "profileIds": [
+            "P-01",
+            "P-12",
+            "P-02",
+            "P-13"
+          ]
+        },
+        {
+          "location": "Près des sièges",
+          "profileIds": [
+            "P-05",
+            "P-16",
+            "P-06",
+            "P-17"
+          ]
+        },
+        {
+          "location": "Dans le hall sécurisé",
+          "profileIds": [
+            "P-07",
+            "P-18",
+            "P-09",
+            "P-20"
+          ]
+        },
+        {
+          "location": "À côté des bénévoles",
+          "profileIds": [
+            "P-03",
+            "P-14",
+            "P-04",
+            "P-15"
+          ]
+        }
+      ],
+      "durationMs": 480000
+    },
+    {
+      "id": "MCI-011",
+      "title": "Chute collective dans un centre de loisirs",
+      "setting": "Lieu fictif : salle d'accueil d'un centre de loisirs, espace sécurisé.",
+      "briefing": "Lors d'un événement pour adultes, plusieurs personnes ont chuté. L'activité a cessé et les secours sont en route. Les témoins les ont orientées vers un espace sécurisé. Vous devez évaluer et classer chaque personne.",
+      "slots": [
+        {
+          "location": "Près de l'accueil",
+          "profileIds": [
+            "P-03",
+            "P-14",
+            "P-01",
+            "P-12"
+          ]
+        },
+        {
+          "location": "Au pied d'un banc",
+          "profileIds": [
+            "P-04",
+            "P-15",
+            "P-05",
+            "P-16"
+          ]
+        },
+        {
+          "location": "Dans la salle d'accueil",
+          "profileIds": [
+            "P-08",
+            "P-19",
+            "P-09",
+            "P-20"
+          ]
+        },
+        {
+          "location": "Près de la porte",
+          "profileIds": [
+            "P-02",
+            "P-13",
+            "P-06",
+            "P-17"
+          ]
+        },
+        {
+          "location": "Au sol dans l'espace dégagé",
+          "profileIds": [
+            "P-10",
+            "P-21",
+            "P-11",
+            "P-22"
+          ]
+        }
+      ],
+      "durationMs": 480000
+    }
+  ]
+}

@@ -148,9 +148,17 @@ describe('traçabilité du pack', () => {
   it('les seuls fichiers modifiés sont documentés', () => {
     const modified = manifest.filter((e) => e.modified).map((e) => e.path);
     expect(modified.sort()).toEqual([
-      'assets/secur-quiz/icons/intervention.svg',
-      'assets/secur-quiz/icons/sprite.svg',
-    ]);
+  "assets/secur-quiz/brand/logo-dark.svg",
+  "assets/secur-quiz/brand/logo-light.svg",
+  "assets/secur-quiz/brand/mark.svg",
+  "assets/secur-quiz/icons/intervention.svg",
+  "assets/secur-quiz/icons/sprite.svg",
+  "assets/secur-quiz/pwa/favicon.svg",
+  "assets/secur-quiz/pwa/icon-192-maskable.png",
+  "assets/secur-quiz/pwa/icon-192.png",
+  "assets/secur-quiz/pwa/icon-512-maskable.png",
+  "assets/secur-quiz/pwa/icon-512.png"
+]);
   });
 
   it('la maquette de référence n’est pas publiée', () => {

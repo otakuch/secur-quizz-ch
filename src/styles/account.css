@@ -1,0 +1,61 @@
+.sq-page.sq-account {
+  max-width: 1030px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: start;
+  padding-top: clamp(24px, 6vw, 65px);
+}
+.sq-account__info > p:not(.sq-eyebrow) {
+  color: var(--sq-text-secondary);
+  margin: 14px 0;
+  max-width: 47ch;
+}
+.sq-account__benefits {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  margin: 24px 0;
+}
+.sq-account__benefits li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--sq-text-secondary);
+}
+.sq-account__benefits .sq-icon {
+  color: var(--sq-secondary-action);
+  flex: none;
+}
+.sq-account__panel {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.sq-account__form,.sq-account__buttons {
+  display: grid;
+  gap: 12px;
+}
+.sq-account__form .sq-field { margin: 0; }
+.sq-account__links { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; }
+.sq-account__identity { display: flex; align-items: center; gap: 12px; overflow-wrap: anywhere; }
+.sq-account__identity p, .sq-account__hint { color: var(--sq-text-secondary); font-size: var(--step--1); }
+.sq-account__avatar { display: grid; place-items: center; width: 52px; height: 52px; flex: none;
+  background: var(--sq-secondary-soft); color: var(--sq-secondary-action); border-radius: 50%; }
+.sq-account-btn { flex: none; }
+.sq-account-btn[data-signed-in='true'] { background: var(--sq-secondary-soft); color: var(--sq-secondary-action); }
+@media (min-width: 760px) {
+  .sq-page.sq-account { grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr); align-items: center; }
+}
+/* Les trois contrôles de la barre restent accessibles sur écran étroit. */
+@media (max-width: 1100px) {
+  .sq-account-btn .sq-account-btn__label { display: none; }
+  .sq-account-btn { width: 40px; padding: 0; }
+}
+@media (max-width: 380px) {
+  .sq-topbar__inner { gap: 4px; padding-inline: 8px; }
+  .sq-topbar__tools { gap: 4px; }
+  .sq-brand__name { font-size: .88rem; }
+  .sq-brand { gap: 4px; }
+  .sq-status--offline { padding: 4px; font-size: 0; }
+}

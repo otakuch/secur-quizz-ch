@@ -8,7 +8,7 @@ import features from './src/config/features.json';
 const singleFile = process.env.SINGLEFILE === '1';
 
 /** Version du cache hors ligne : à incrémenter à chaque changement d'assets. */
-const CACHE_VERSION = 'secur-quiz-v4.2';
+const CACHE_VERSION = 'secur-quiz-v4.5';
 
 export default defineConfig({
   // Base relative : le même build fonctionne à la racine d'un domaine et
@@ -16,6 +16,11 @@ export default defineConfig({
   base: './',
   // Interrupteurs de fonctionnalités, remplacés par des littéraux : le code
   // d'un module désactivé est éliminé du bundle.
+  // La démo en fichier unique n'a pas de service worker : l'enregistrement
+  // y est remplacé par une fonction vide.
+  resolve: singleFile
+    ? { alias: { 'virtual:pwa-register': new URL('./src/pwa-register-stub.ts', import.meta.url).pathname } }
+    : undefined,
   define: {
     __FEATURE_PRACTICE__: JSON.stringify(features.practice === true),
   },
@@ -26,6 +31,11 @@ export default defineConfig({
       : [
           VitePWA({
             registerType: 'autoUpdate',
+            // Enregistré depuis src/main.tsx (virtual:pwa-register), pas par
+            // le petit script injecté : lui ne recharge jamais la page. Un
+            // appareil déjà installé restait sur l'ANCIENNE version après une
+            // mise en ligne, jusqu'au chargement suivant.
+            injectRegister: false,
             // Les icônes du manifest sont déjà couvertes par globPatterns.
             // Les ajouter une seconde fois créait des doublons à révisions
             // contradictoires, que Workbox rejette : plus RIEN n'était
@@ -41,7 +51,8 @@ export default defineConfig({
               // ateliers pratiques sont actifs : inutile de le faire
               // télécharger à tous pour un module masqué.
               globPatterns: [
-                `**/*.{js,css,html,woff2,svg,webp,png${features.practice === true ? ',glb' : ''}}`,
+                '**/*.{js,css,html,woff2,svg,webp,png}',
+                ...(features.practice ? ['models/practice/mannequin.glb'] : []),
               ],
               // Seuls les fichiers émis et hachés par Vite (assets/nom-HASH.ext,
               // à plat) sont immuables. Le pack graphique vit lui aussi sous
@@ -51,6 +62,11 @@ export default defineConfig({
               dontCacheBustURLsMatching: /^assets\/[^/]+-[A-Za-z0-9_-]{8}\.\w+$/,
               navigateFallback: 'index.html',
               cleanupOutdatedCaches: true,
+              // Explicites : sans le script injecté, le plugin n'ajoutait plus
+              // clientsClaim, et la première visite n'était pas prise en
+              // charge hors ligne avant un second chargement.
+              clientsClaim: true,
+              skipWaiting: true,
             },
             // Manifest existant, enrichi des icônes du pack graphique.
             manifest: {
@@ -62,8 +78,8 @@ export default defineConfig({
               start_url: './',
               scope: './',
               display: 'standalone',
-              background_color: '#EFEEEB',
-              theme_color: '#B9402D',
+              background_color: '#EEF3F8',
+              theme_color: '#285CCC',
               icons: [
                 {
                   src: 'assets/secur-quiz/pwa/icon-192.png',

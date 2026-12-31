@@ -2,7 +2,7 @@
   "id": "CAT-06",
   "mode": "catastrophe",
   "status": "published",
-  "title": "Inondation soudaine — Quartier des Îles, Sion",
+  "title": "Inondation soudaine : Quartier des Îles, Sion",
   "difficulty": null,
   "location": null,
   "briefing": {
@@ -27,12 +27,12 @@
         },
         {
           "id": "CAT-06-Q01-C2",
-          "text": "Wader dans l'eau pour rejoindre les victimes — leur état est trop urgent pour attendre.",
+          "text": "Wader dans l'eau pour rejoindre les victimes : leur état est trop urgent pour attendre.",
           "correct": false
         },
         {
           "id": "CAT-06-Q01-C3",
-          "text": "Attendre que l'eau redescende avant toute intervention — la sécurité prime.",
+          "text": "Attendre que l'eau redescende avant toute intervention : la sécurité prime.",
           "correct": false
         }
       ],
@@ -72,17 +72,17 @@
       "choices": [
         {
           "id": "CAT-06-Q02-C1",
-          "text": "ROUGE — hypothermie profonde stade III (T° 28°C).",
+          "text": "ROUGE : hypothermie profonde stade III (T° 28°C).",
           "correct": true
         },
         {
           "id": "CAT-06-Q02-C2",
-          "text": "JAUNE — hypothermie légère, réchauffer avec couvertures chauffantes standards et observer.",
+          "text": "JAUNE : hypothermie légère, réchauffer avec couvertures chauffantes standards et observer.",
           "correct": false
         },
         {
           "id": "CAT-06-Q02-C3",
-          "text": "ROUGE — RCP immédiate, la FC 42 est incompatible avec la vie.",
+          "text": "ROUGE : RCP immédiate, la FC 42 est incompatible avec la vie.",
           "correct": false
         }
       ],
@@ -128,7 +128,7 @@
         },
         {
           "id": "CAT-06-Q03-C2",
-          "text": "Il va mieux — laisser partir avec ses parents sous surveillance familiale.",
+          "text": "Il va mieux : laisser partir avec ses parents sous surveillance familiale.",
           "correct": false
         },
         {
@@ -176,7 +176,7 @@
         },
         {
           "id": "CAT-06-Q04-C4",
-          "text": "Risque de paludisme — l'eau stagnante attire les moustiques vecteurs",
+          "text": "Risque de paludisme : l'eau stagnante attire les moustiques vecteurs",
           "correct": false
         },
         {
@@ -186,7 +186,7 @@
         }
       ],
       "feedback": {
-        "correct": "Hypothermie différée, infections cutanées (eaux de crue = souillées), décompensation chronique et leptospirose sont les 4 menaces documentées en post-inondation suisse. Le paludisme n'est pas endémique en Suisse — les vecteurs (Anopheles) ne sont pas présents à cette altitude/latitude.",
+        "correct": "Hypothermie différée, infections cutanées (eaux de crue = souillées), décompensation chronique et leptospirose sont les 4 menaces documentées en post-inondation suisse. Le paludisme n'est pas endémique en Suisse : les vecteurs (Anopheles) ne sont pas présents à cette altitude/latitude.",
         "incorrect": "Le paludisme est absent de Suisse. Leptospirose (bactérie transmise par les urines de rongeurs dans l'eau) est un risque réel post-inondation, même en Suisse.",
         "naca": null
       },
@@ -213,12 +213,12 @@
         },
         {
           "id": "CAT-06-Q05-C2",
-          "text": "Chaque service (police, pompiers, SMUR) gère sa propre recherche — la coordination vient ensuite.",
+          "text": "Chaque service (police, pompiers, SMUR) gère sa propre recherche : la coordination vient ensuite.",
           "correct": false
         },
         {
           "id": "CAT-06-Q05-C3",
-          "text": "Attendre le retour de l'eau pour récupérer l'enfant — pas d'action possible dans l'eau.",
+          "text": "Attendre le retour de l'eau pour récupérer l'enfant : pas d'action possible dans l'eau.",
           "correct": false
         }
       ],
@@ -264,12 +264,12 @@
         },
         {
           "id": "CAT-06-Q06-C2",
-          "text": "Jus de fruits et biscuits — suffisant pour une hypoglycémie légère.",
+          "text": "Jus de fruits et biscuits : suffisant pour une hypoglycémie légère.",
           "correct": false
         },
         {
           "id": "CAT-06-Q06-C3",
-          "text": "Attendre — la confusion est probablement liée au choc émotionnel, pas au sucre.",
+          "text": "Attendre : la confusion est probablement liée au choc émotionnel, pas au sucre.",
           "correct": false
         }
       ],
@@ -323,7 +323,7 @@
       ],
       "feedback": {
         "correct": "✅ Conscient et capable d'avaler : le sucre rapide par la bouche (comprimés, gel, boisson sucrée) est votre geste, suivi d'un contrôle à 15 minutes et d'un sucre lent. S'il ne peut plus avaler : plus rien par la bouche, PLS et médecin du PMA. Signalez l'absence d'insuline : elle devra être remplacée.",
-        "incorrect": "❌ Tant qu'il avale, ne pas attendre : le cerveau manque de sucre. L'insuline ferait baisser encore la glycémie — et aucun médicament ne s'administre sans ordre médical.",
+        "incorrect": "❌ Tant qu'il avale, ne pas attendre : le cerveau manque de sucre. L'insuline ferait baisser encore la glycémie : et aucun médicament ne s'administre sans ordre médical.",
         "naca": null
       },
       "domains": [
@@ -348,7 +348,7 @@
         },
         {
           "id": "CAT-06-Q07-C2",
-          "text": "Continuer les soins sur place — une inondation prend du temps, on a quelques minutes.",
+          "text": "Continuer les soins sur place : une inondation prend du temps, on a quelques minutes.",
           "correct": false
         },
         {
@@ -374,6 +374,552 @@
       "reviewed": false
     },
     {
+      "id": "CAT-06-Q07-S",
+      "text": "La digue montre des signes de nouvelle rupture. Le PC ordonne l'évacuation immédiate du PMA. Vous avez 3 patients ROUGE en cours de soins. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q07-S-C1",
+          "text": "Évacuer tout le monde, ROUGE compris : un PMA inondé n'aide plus personne",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q07-S-C2",
+          "text": "Continuer les soins sur place : une inondation prend toujours un peu de temps, on a quelques minutes",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q07-S-C3",
+          "text": "Évacuer les VERT et les JAUNE, et rester avec les ROUGE qui ne peuvent pas être déplacés",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La sécurité prime : si le PC ordonne l'évacuation, on part avec tous les patients, en poursuivant les gestes essentiels pendant le transfert. Rester, c'est risquer de perdre patients et soignants.",
+        "incorrect": "❌ Une crue peut monter de plusieurs dizaines de centimètres en minutes. Personne ne reste en arrière, ni patient ni soignant.",
+        "naca": null
+      },
+      "domains": [
+        "algorithme-start-et-triage-imv",
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q09",
+      "text": "Homme 40 ans sorti de l'eau. Conscient, parle normalement, frissonne intensément, T° 34 °C. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 98,
+        "spo2": 96,
+        "rr": 20,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 134,
+          "diastolic": 82
+        },
+        "state": "conscient, frissons, T° 34 °C"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q09-C1",
+          "text": "Vêtements mouillés retirés, couvertures, abri ; boisson chaude sucrée s'il avale bien",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q09-C2",
+          "text": "Bain chaud immédiat dans le gymnase, pour remonter la température le plus vite possible",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q09-C3",
+          "text": "Frictionner vigoureusement bras et jambes, puis lui donner un petit alcool pour le réchauffer",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hypothermie légère : il frissonne, il est conscient. Retirer l'humidité, isoler, couvrir ; une boisson chaude sucrée est possible chez une victime parfaitement consciente. Les frissons montrent que le corps produit encore de la chaleur.",
+        "incorrect": "❌ Un réchauffement brutal ou la friction des membres renvoient du sang froid vers le cœur. L'alcool dilate les vaisseaux cutanés et accélère la perte de chaleur.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q10",
+      "text": "Femme 30 ans, enceinte de 32 semaines, tombée dans l'eau en évacuant. Douleur abdominale, TA 100/60, FC 110. Comment l'installez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 110,
+        "spo2": 97,
+        "rr": 22,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 100,
+          "diastolic": 60
+        },
+        "state": "consciente, enceinte 32 SA, douleur abdominale"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q10-C1",
+          "text": "Couchée sur le côté gauche, médecin du PMA alerté, évacuation obstétricale prioritaire",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q10-C2",
+          "text": "Allongée sur le dos, jambes surélevées, comme pour tout état de choc débutant pris en charge au PMA",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q10-C3",
+          "text": "Assise, pour la rassurer, en attendant de voir si les douleurs passent dans l'heure",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Allongée sur le dos, l'utérus comprime la veine cave et fait chuter la tension : le décubitus latéral gauche l'évite. Douleur abdominale après traumatisme chez une femme enceinte = urgence obstétricale jusqu'à preuve du contraire (décollement placentaire).",
+        "incorrect": "❌ Sur le dos, après 20 semaines, la compression de la veine cave aggrave l'hypotension. Attendre que la douleur « passe » peut laisser évoluer un décollement placentaire.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q11",
+      "text": "Enfant 6 ans, a bu la tasse, tousse encore, SpO₂ 95 %. Ses parents veulent rentrer chez des amis. Que leur dites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 118,
+        "spo2": 95,
+        "rr": 28,
+        "gcs": 15,
+        "ecg": "sinusal_tachy",
+        "bp": {
+          "systolic": 98,
+          "diastolic": 60
+        },
+        "state": "conscient, toux persistante"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q11-C1",
+          "text": "Une toux persistante après immersion impose un avis médical : risque d'aggravation différée",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q11-C2",
+          "text": "Ils peuvent partir : un enfant qui tousse évacue l'eau de ses poumons, c'est le signe que tout va bien",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q11-C3",
+          "text": "Ils peuvent partir s'ils reviennent demain matin pour un contrôle au centre d'accueil",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Après une immersion, toute toux persistante, gêne respiratoire ou somnolence justifie une évaluation médicale : l'atteinte pulmonaire peut se révéler plusieurs heures plus tard. Expliquez-le simplement aux parents et faites évaluer l'enfant avant tout départ.",
+        "incorrect": "❌ La toux n'est pas une preuve de guérison. Les complications respiratoires après submersion peuvent apparaître dans les heures qui suivent, souvent la nuit.",
+        "naca": null
+      },
+      "domains": [
+        "triage-pediatrique-et-specificites-enfant",
+        "gestion-de-l-airway-et-spo"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q12",
+      "text": "Homme 50 ans, diabétique, plaie au pied causée par un débris dans l'eau de crue. Quelle prise en charge ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q12-C1",
+          "text": "Rinçage abondant à l'eau potable, pansement propre, signalement au médecin (infection, tétanos)",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q12-C2",
+          "text": "Désinfecter à l'alcool puis le laisser repartir : une petite plaie au pied guérit seule en quelques jours",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q12-C3",
+          "text": "Rincer avec l'eau de la crue, la plus disponible, puis fermer la plaie avec des sutures adhésives",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'eau de crue est souillée (égouts, terre) : le risque infectieux est élevé, surtout chez un diabétique dont la cicatrisation est fragile. Rinçage abondant à l'eau potable, pansement, et transmission au médecin pour décider de l'antibiothérapie et du rappel antitétanique.",
+        "incorrect": "❌ Rincer avec l'eau de crue contamine la plaie. Fermer une plaie souillée enferme les germes. Un diabétique avec une plaie au pied doit être vu par un médecin.",
+        "naca": null
+      },
+      "domains": [
+        "protocoles-traumatologie-et-immobilisation"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q13",
+      "text": "Un habitant vous supplie de l'accompagner dans la zone inondée pour sortir son voisin âgé. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q13-C1",
+          "text": "Vous refusez d'entrer dans l'eau et transmettez l'adresse exacte au PC pour les bateaux",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q13-C2",
+          "text": "Vous y allez avec lui en vous tenant par la main : à deux, le courant est moins dangereux",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q13-C3",
+          "text": "Vous lui conseillez d'y retourner seul, puisqu'il connaît bien le quartier et les accès",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'eau rapide et froide tue aussi les sauveteurs non équipés : 15 cm de courant suffisent à faire chuter un adulte. L'adresse précise, transmise au PC, permet d'envoyer les pompiers et leurs bateaux. Votre sécurité conditionne celle de toutes les victimes que vous prendrez en charge.",
+        "incorrect": "❌ Entrer dans une crue sans équipement ni formation ajoute des victimes. Renvoyer l'habitant seul l'expose au même danger.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q14",
+      "text": "Plusieurs personnes âgées évacuées sans leurs médicaments demandent quoi faire. Quelle est votre conduite ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q14-C1",
+          "text": "Recenser traitements et horaires, signaler au médecin les traitements vitaux (insuline, anticoagulant…)",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q14-C2",
+          "text": "Leur donner les médicaments de la trousse du PMA qui ressemblent le plus à leur traitement",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q14-C3",
+          "text": "Leur dire d'attendre la réouverture des pharmacies demain matin, une nuit sans traitement étant sans risque",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Certains traitements ne supportent pas l'interruption (insuline, anticoagulants, antiépileptiques, cardiaques). Votre rôle : une liste claire (nom, médicament, horaire) transmise au médecin, qui organisera la continuité avec la pharmacie de garde.",
+        "incorrect": "❌ Aucun médicament ne s'administre sans ordre médical, a fortiori « au plus proche ». Interrompre certains traitements pendant une nuit peut décompenser une maladie chronique.",
+        "naca": null
+      },
+      "domains": [
+        "ethique-medicale-et-consentement"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q15",
+      "text": "Une heure après le début, la centrale 144 demande un point de situation. Que transmettez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q15-C1",
+          "text": "Un METHANE actualisé : victimes par catégorie, danger de la digue, accès, moyens nécessaires",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q15-C2",
+          "text": "Un récit chronologique détaillé de toutes les prises en charge réalisées depuis votre arrivée",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q15-C3",
+          "text": "Rien tant que le bilan n'est pas définitif, pour ne pas transmettre des chiffres encore faux",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le METHANE se répète à chaque évolution : nombre de victimes par catégorie, dangers (la digue menace de céder), accès, moyens présents et nécessaires. Des chiffres provisoires, annoncés comme tels, valent mieux que le silence.",
+        "incorrect": "❌ Un récit détaillé noie l'information utile. Attendre un bilan définitif prive la centrale des éléments pour dimensionner les renforts.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q16",
+      "text": "Nathalie, 68 ans, sortie de sa cave inondée : consciente, grelotte, T° 35 °C, jambes engourdies, ne tient pas debout. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 96,
+        "spo2": 96,
+        "rr": 18,
+        "gcs": 15,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 128,
+          "diastolic": 80
+        },
+        "state": "consciente, grelotte"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q16-C1",
+          "text": "Vêtements mouillés retirés, isolée du sol, couverte, allongée",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q16-C2",
+          "text": "La frictionner vigoureusement et la faire marcher pour relancer la circulation",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q16-C3",
+          "text": "La placer sous une douche très chaude dès l'arrivée au centre d'accueil",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Hypothermie légère : on stoppe les pertes de chaleur (vêtements mouillés retirés, isolation du sol, couverture, protection du vent) et on la manipule avec douceur. Si elle est bien consciente et avale sans difficulté, des boissons chaudes et sucrées aident. On réévalue la température et la conscience.",
+        "incorrect": "❌ Frictionner ou faire marcher envoie le sang froid des membres vers le cœur. Une douche très chaude provoque une chute de tension brutale et peut brûler une peau insensible au froid.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Nathalie",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q17",
+      "text": "La police annonce que l'eau de crue charrie du mazout échappé des citernes de chauffage. Plusieurs évacués en ont sur la peau. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q17-C1",
+          "text": "Gants, retirer les vêtements imprégnés, laver la peau à l'eau et au savon",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q17-C2",
+          "text": "Essuyer le mazout avec un chiffon sec et laisser sécher le reste sur la peau",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q17-C3",
+          "text": "Nettoyer la peau avec de l'essence ou un solvant, plus efficace sur les graisses",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ Le mazout irrite la peau et les yeux, et ses vapeurs s'inhalent. On se protège d'abord (gants), on retire les vêtements imprégnés (dans un sac fermé), puis on lave abondamment à l'eau et au savon. Les yeux se rincent à l'eau claire. Toute gêne respiratoire est signalée.",
+        "incorrect": "❌ Laisser le produit sur la peau prolonge l'irritation. Les solvants attaquent la peau et ajoutent leur propre toxicité.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q18",
+      "text": "Réévaluation de Nathalie 30 minutes plus tard : T° 34 °C, elle ne grelotte plus, devient confuse, pouls à 58. Que retenez-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "vitals": {
+        "hr": 58,
+        "spo2": 94,
+        "rr": 12,
+        "gcs": 13,
+        "ecg": "sinusal",
+        "bp": {
+          "systolic": 104,
+          "diastolic": 64
+        },
+        "state": "confuse, ne grelotte plus"
+      },
+      "choices": [
+        {
+          "id": "CAT-06-Q18-C1",
+          "text": "Elle s'aggrave : manipulation douce, à plat, rien à boire, priorité",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q18-C2",
+          "text": "Elle va mieux : elle a cessé de grelotter, on peut lui proposer de se lever",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q18-C3",
+          "text": "On lui redonne une boisson bien chaude pour accélérer son réchauffement",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'arrêt des frissons sans réchauffement est un signe d'aggravation : l'organisme n'arrive plus à produire de chaleur. Confusion et pouls lent confirment une hypothermie qui progresse. À ce stade, un mouvement brusque peut déclencher un trouble du rythme : manipulation minimale, à plat, rien par la bouche, évacuation prioritaire et médecin prévenu.",
+        "incorrect": "❌ Ne plus grelotter n'est pas guérir. Une patiente confuse ne boit plus : risque de fausse route. La lever pourrait déclencher un arrêt cardiaque.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies"
+      ],
+      "patientRef": "Nathalie",
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q19",
+      "text": "La centrale 144 signale que l'accès principal de l'hôpital de Sion est inondé. Une ambulance est prête à partir avec un patient JAUNE. Que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q19-C1",
+          "text": "Attendre la destination et l'itinéraire donnés par la régulation",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q19-C2",
+          "text": "Partir vers Sion : l'équipage trouvera bien un autre accès une fois sur place",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q19-C3",
+          "text": "Choisir vous-même l'hôpital le plus proche qui ne soit pas touché par la crue",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ La destination d'un patient est décidée par la régulation, qui connaît les capacités et les accès en temps réel. Le PMA annonce le patient et attend sa destination ; elle est notée sur la fiche avant le départ.",
+        "incorrect": "❌ Partir sans destination confirmée expose à une errance du véhicule. Choisir soi-même l'hôpital court-circuite la répartition et peut saturer un service.",
+        "naca": null
+      },
+      "domains": [
+        "protocole-methane-et-transmission-imv",
+        "tracer-et-suivi-des-victimes-au-pma"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "CAT-06-Q20",
+      "text": "Votre équipe a travaillé plusieurs heures dans l'eau de crue, mêlée aux égouts. Avant de quitter le site, que faites-vous ?",
+      "phase": "pma",
+      "multiSelect": false,
+      "choices": [
+        {
+          "id": "CAT-06-Q20-C1",
+          "text": "Retirer la tenue souillée, se laver, désinfecter et signaler toute plaie",
+          "correct": true
+        },
+        {
+          "id": "CAT-06-Q20-C2",
+          "text": "Rien : l'eau de crue est surtout de l'eau de pluie, sans risque pour la santé",
+          "correct": false
+        },
+        {
+          "id": "CAT-06-Q20-C3",
+          "text": "Garder la tenue pour rentrer et la laver demain en machine avec le linge familial",
+          "correct": false
+        }
+      ],
+      "feedback": {
+        "correct": "✅ L'eau de crue contient des eaux usées, des hydrocarbures et des débris. Les plaies s'infectent facilement. Avant de partir : tenue retirée et ensachée, lavage, désinfection et signalement de toute plaie, même petite. Une fièvre ou une diarrhée dans les jours suivants justifie de consulter en mentionnant l'exposition.",
+        "incorrect": "❌ L'eau de crue n'est pas propre. Rapporter une tenue contaminée à domicile expose la famille.",
+        "naca": null
+      },
+      "domains": [
+        "approche-c-abcde-et-hemorragies",
+        "gestion-psychologique-des-victimes-et-collegues"
+      ],
+      "patientRef": null,
+      "levels": [
+        "secouriste",
+        "sante"
+      ],
+      "reviewed": false
+    },
+    {
       "id": "CAT-06-Q08",
       "text": "Le bilan de l'inondation : 28 victimes dont 3 décès par noyade, 1 enfant retrouvé vivant par hypothermie sévère. Quelle information transmettez-vous au médecin cantonal valaisan dans les 24h ?",
       "phase": "pma",
@@ -391,13 +937,13 @@
         },
         {
           "id": "CAT-06-Q08-C3",
-          "text": "La police rédige le rapport — les secouristes ne font pas de rapport dans les IMV climatiques.",
+          "text": "La police rédige le rapport : les secouristes ne font pas de rapport dans les IMV climatiques.",
           "correct": false
         }
       ],
       "feedback": {
         "correct": "✅ Le rapport IMV est une obligation légale et une source d'amélioration des plans ORCA cantonaux. Les inondations valaisannes (1993, 2000, 2005) ont chacune modifié les procédures suite aux analyses post-événement. La documentation des manques (pas assez de matériel hypothermie, accès trop lents) alimente directement les stocks de précaution.",
-        "incorrect": "❌ Un appel téléphonique ne remplace pas un rapport structuré. La police rédige un rapport pénal/d'enquête — les secouristes rédigent le rapport médical qui est une source d'information différente et complémentaire.",
+        "incorrect": "❌ Un appel téléphonique ne remplace pas un rapport structuré. La police rédige un rapport pénal/d'enquête : les secouristes rédigent le rapport médical qui est une source d'information différente et complémentaire.",
         "naca": null
       },
       "domains": [

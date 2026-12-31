@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Case, Level, Mode } from '../content/schema';
 import { caseIndex, domainLabel, loadCase } from '../content/loader';
-import { createRng, shuffle } from '../engine/rng';
+import { createRng } from '../engine/rng';
 import { COGNITIVE_LABELS, cognitiveLevelOf, familyOf, type FamilyId } from '../engine/cardFamilies';
 import { Icon } from '../ui/Icon';
 import type { IconName } from '../ui/assets';
@@ -9,6 +9,7 @@ import {
   buildDeck,
   currentCardId,
   deckDomains,
+  deckOrder,
   deckProgress,
   gradeCard,
   initDeck,
@@ -49,8 +50,14 @@ export function Flashcards({
   initialDomain?: string | null;
 }) {
   const [cases, setCases] = useState<Case[] | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode | 'tous'>('tous');
-  const [domain, setDomain] = useState<string | null>(initialDomain);
+  /**
+   * Thème choisi : `undefined` tant que rien n'est choisi, `null` pour tout
+   * le corpus. Sans choix explicite, un testeur partait sur un mélange de
+   * tous les thèmes et ne comprenait pas ce qu'on lui demandait.
+   */
+  const [domain, setDomain] = useState<string | null | undefined>(initialDomain ?? undefined);
   const [deck, setDeck] = useState<DeckState | null>(null);
   const [revealed, setRevealed] = useState(false);
   /**
@@ -63,33 +70,59 @@ export function Flashcards({
    * retournement encore, donc aucune animation au premier affichage.
    */
   const [turns, setTurns] = useState(0);
+  /** Situation dépliée : repliée par défaut, pour que la question reste visible sur mobile. */
+  const [situationOpen, setSituationOpen] = useState(false);
 
   const flip = () => {
     setRevealed(true);
     setTurns((t) => t + 1);
   };
 
-  // Tout le corpus est nécessaire pour composer un paquet : contrairement au
-  // quiz, on ne travaille pas sur un scénario mais sur un thème transversal.
+  // Le corpus est local. Le délai protège aussi l'interface d'une
+  // régression qui réintroduirait un chargement sans réponse.
   useEffect(() => {
-    let cancelled = false;
+    let settled = false;
+    const timeout = window.setTimeout(() => {
+      settled = true;
+      setLoadError('Le chargement prend trop de temps. Rechargez la page ou revenez à l’accueil.');
+    }, 10_000);
+
     Promise.all(
       caseIndex
         .filter((c) => c.status === 'published')
         .map((c) => loadCase(c.mode, c.id))
-    ).then((loaded) => {
-      if (!cancelled) setCases(loaded);
-    });
+    ).then(
+      (loaded) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        if (loaded.length === 0) setLoadError('Aucun scénario publié dans le corpus.');
+        else setCases(loaded);
+      },
+      (e: unknown) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        setLoadError(e instanceof Error ? e.message : 'Chargement impossible.');
+      }
+    );
     return () => {
-      cancelled = true;
+      settled = true;
+      window.clearTimeout(timeout);
     };
   }, []);
 
-  const allCards = useMemo(() => (cases ? buildDeck(cases, { level }) : []), [cases, level]);
-  const domains = useMemo(() => deckDomains(allCards), [allCards]);
+  // Cartes du domaine d'exercice choisi, tous thèmes confondus : la liste
+  // des thèmes et leurs effectifs en découlent.
+  const modeCards = useMemo(
+    () => (cases ? buildDeck(cases, { level, mode }) : []),
+    [cases, level, mode]
+  );
+  const domains = useMemo(() => deckDomains(modeCards), [modeCards]);
+  const countFor = (d: string) => modeCards.filter((c) => c.domains.includes(d)).length;
 
   const cards = useMemo(
-    () => (cases ? buildDeck(cases, { level, mode, domain }) : []),
+    () => (cases ? buildDeck(cases, { level, mode, domain: domain ?? null }) : []),
     [cases, level, mode, domain]
   );
 
@@ -97,20 +130,21 @@ export function Flashcards({
   const card: Flashcard | null = deck ? (byId.get(currentCardId(deck) ?? '') ?? null) : null;
 
   function start() {
-    const order = shuffle(
-      cards.map((c) => c.id),
-      createRng(Date.now() >>> 0)
-    );
+    const order = deckOrder(cards, createRng(Date.now() >>> 0));
     setDeck(initDeck(cards, order));
     setRevealed(false);
     setTurns(0);
+    setSituationOpen(false);
   }
 
   function grade(g: 'acquis' | 'a-revoir') {
     if (!deck || !card) return;
+    // La carte suivante appartient souvent au même scénario : la situation
+    // déjà lue reste repliée, celle d'un nouveau scénario aussi.
     setDeck(gradeCard(deck, card.id, g));
     setRevealed(false);
     setTurns(0);
+    setSituationOpen(false);
   }
 
   // Révision au clavier : Espace retourne, 1 et 2 jugent. Réviser au clavier
@@ -129,10 +163,30 @@ export function Flashcards({
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  if (loadError) {
+    return (
+      <main className="sq-page">
+        <p className="sq-eyebrow">Révision · cartes</p>
+        <p role="alert" className="sq-note sq-note--error">
+          Les cartes de révision n'ont pas pu être chargées. {loadError}
+        </p>
+        <div className="actions">
+          <button className="sq-btn sq-btn--primary" onClick={() => window.location.reload()}>
+            Recharger la page
+          </button>
+          <button className="sq-btn sq-btn--ghost" onClick={onExit}>
+            Retour
+          </button>
+        </div>
+      </main>
+    );
+  }
+
   if (!cases) {
     return (
       <main className="sq-page">
-        <p className="eyebrow">Chargement du corpus…</p>
+        <p className="sq-eyebrow" role="status">Chargement du corpus…</p>
+        <button className="sq-btn sq-btn--ghost" onClick={onExit}>Retour</button>
       </main>
     );
   }
@@ -145,44 +199,67 @@ export function Flashcards({
           <Icon name="flashcards" size={16} /> Révision · cartes
         </p>
         <h1 className="sq-pagehead__title">Restituer, pas reconnaître</h1>
-        <p className="sq-pagehead__lede">
-          La conduite est cachée : formulez-la avant de retourner la carte. Vous jugez vous-même
-          si elle était acquise — les cartes ratées reviennent.
-        </p>
+        <ol className="fc-howto">
+          <li>Lisez la situation et la question, au recto.</li>
+          <li>Formulez votre conduite à voix haute ou par écrit, sans regarder.</li>
+          <li>Retournez la carte et jugez-vous honnêtement : les cartes « À revoir » reviennent plus loin.</li>
+        </ol>
 
         <div className="filters">
           <div className="field">
             <label htmlFor="fc-mode">Domaine d'exercice</label>
-            <select id="fc-mode" value={mode} onChange={(e) => setMode(e.target.value as Mode | 'tous')}>
-              <option value="tous">Tout le corpus</option>
+            <select id="fc-mode" value={mode} onChange={(e) => {
+              setMode(e.target.value as Mode | 'tous');
+              // Un thème absent du nouveau domaine viderait le paquet.
+              setDomain((d) => (d === null ? null : undefined));
+            }}>
+              <option value="tous">Urgence individuelle et afflux de victimes</option>
               <option value="ias3">Urgence individuelle</option>
               <option value="catastrophe">Afflux de victimes</option>
             </select>
           </div>
-
-          <div className="field">
-            <label htmlFor="fc-domain">Thème</label>
-            <select
-              id="fc-domain"
-              value={domain ?? ''}
-              onChange={(e) => setDomain(e.target.value || null)}
-            >
-              <option value="">Tous les thèmes</option>
-              {domains.map((d) => (
-                <option key={d} value={d}>
-                  {domainLabel(d)}
-                </option>
-              ))}
-            </select>
-          </div>
         </div>
 
-        <p className="sq-count">
-          {cards.length} carte{cards.length > 1 ? 's' : ''} pour ce filtre
+        <fieldset className="fc-themes">
+          <legend>Choisissez un thème</legend>
+          <div className="fc-themes__grid">
+            {domains.map((d) => (
+              <button
+                key={d}
+                type="button"
+                className="fc-theme"
+                aria-pressed={domain === d}
+                disabled={countFor(d) === 0}
+                onClick={() => setDomain(d)}
+              >
+                <span className="fc-theme__name">{domainLabel(d)}</span>
+                <span className="fc-theme__count">{countFor(d)}</span>
+              </button>
+            ))}
+            <button
+              type="button"
+              className="fc-theme fc-theme--all"
+              aria-pressed={domain === null}
+              onClick={() => setDomain(null)}
+            >
+              <span className="fc-theme__name">Tous les thèmes, mélangés</span>
+              <span className="fc-theme__count">{modeCards.length}</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <p className="sq-count" aria-live="polite">
+          {domain === undefined
+            ? 'Choisissez un thème pour composer le paquet.'
+            : `${cards.length} carte${cards.length > 1 ? 's' : ''} · les questions d'un même scénario se suivent`}
         </p>
 
         <div className="actions">
-          <button className="sq-btn sq-btn--primary" onClick={start} disabled={cards.length === 0}>
+          <button
+            className="sq-btn sq-btn--primary"
+            onClick={start}
+            disabled={domain === undefined || cards.length === 0}
+          >
             Commencer
           </button>
           <button className="sq-btn sq-btn--ghost" onClick={onExit}>
@@ -207,14 +284,14 @@ export function Flashcards({
         <p style={{ fontSize: 'var(--step-1)', color: 'var(--ink-soft)' }}>
           {progress.struggled === 0
             ? 'Tout acquis du premier coup.'
-            : `${progress.struggled} carte${progress.struggled > 1 ? 's ont' : ' a'} demandé plusieurs passages — c'est la matière à retravailler.`}
+            : `${progress.struggled} carte${progress.struggled > 1 ? 's ont' : ' a'} demandé plusieurs passages : c'est la matière à retravailler.`}
         </p>
         <div className="actions">
           <button className="sq-btn sq-btn--primary" onClick={start}>
             Refaire le paquet
           </button>
           <button className="sq-btn sq-btn--secondary" onClick={() => setDeck(null)}>
-            Changer de filtre
+            Changer de thème
           </button>
           <button className="sq-btn sq-btn--ghost" onClick={onExit}>
             Accueil
@@ -246,7 +323,8 @@ export function Flashcards({
       <main className="sq-page flashcard">
         <div className="quiz__status">
           <span className="tag tag--id">
-            {card.caseId} · {progress.remaining} restante{progress.remaining > 1 ? 's' : ''}
+            {card.caseId} · {progress.remaining} restante
+            {progress.remaining > 1 ? 's' : ''}
           </span>
           {card.domains.slice(0, 2).map((d) => (
             <span className="tag tag--phase" key={d}>
@@ -305,6 +383,23 @@ export function Flashcards({
                 <div className="card__body">
                   {/* Titre de face symétrique au verso : on sait toujours de
                       quel côté de la carte on se trouve. */}
+                  {card.situation && (
+                    <div className="card__situation" data-open={situationOpen} title={card.caseTitle}>
+                      <p className="card__face-title">Situation</p>
+                      <p className="card__situation-text">{card.situation}</p>
+                      {card.situation.length > 140 && (
+                        <button
+                          type="button"
+                          className="card__situation-toggle"
+                          aria-expanded={situationOpen}
+                          disabled={revealed}
+                          onClick={() => setSituationOpen((o) => !o)}
+                        >
+                          {situationOpen ? 'Replier' : 'Lire toute la situation'}
+                        </button>
+                      )}
+                    </div>
+                  )}
                   <p className="card__face-title">Question</p>
                   <p className="card__prompt">{card.prompt}</p>
 
@@ -368,6 +463,9 @@ export function Flashcards({
                     </>
                   )}
                   {card.naca && <p className="card__naca">{card.naca}</p>}
+                  {/* Référence citable : un retour « telle réponse est
+                      discutable » ne sert que s'il désigne la question. */}
+                  <p className="card__ref-id">Réf. {card.id}</p>
                 </div>
 
                 <footer className="card__foot card__foot--grade">

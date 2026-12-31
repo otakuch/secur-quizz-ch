@@ -2,7 +2,7 @@
    SECUR Clinical Design System — jetons
    ───────────────────────────────────────────────────────────────
    Source : pack graphique SECUR-QUIZ v4 (docs/design/ASSETS.md).
-   Fond minéral, surfaces cliniques, corail d'action, bleu clinique,
+   Fond bleu-gris, surfaces blanches, bleu d'action et turquoise clinique,
    graphite. L'urgence vient du scénario, jamais de la surcharge.
 
    Trois couches, dans cet ordre :
@@ -22,29 +22,29 @@
 
 :root {
   /* ── 1. Palette du pack ─────────────────────────────────────── */
-  --sq-bg: #efeeeb;
-  --sq-surface: #fcfcfa;
-  --sq-surface-alt: #e5e3df;
+  --sq-bg: #eef3f8;
+  --sq-surface: #ffffff;
+  --sq-surface-alt: #e4edf6;
 
-  --sq-text: #292c30;
-  --sq-text-secondary: #62676b;
-  --sq-border: #d8d6d1; /* séparateurs décoratifs uniquement — 1,4:1 */
+  --sq-text: #1d2d42; /* encre graphite bleutée (refonte Swiss Medical Design) */
+  --sq-text-secondary: #536579;
+  --sq-nav: #254b82; /* navigation latérale bleue */
+  --sq-nav-deep: #1c355c;
+  --sq-border: #dce5ef; /* séparateurs décoratifs uniquement — 1,4:1 */
   /* Contour des champs et contrôles. La bordure du pack (1,4:1) ne
      délimite pas un champ de saisie au sens WCAG 1.4.11 (3:1). */
-  --sq-border-strong: #85837f;
+  --sq-border-strong: #788b9f;
 
-  /* Corail. #eb7057 ne porte PAS de texte blanc (3,0:1) : il sert de
-     fond à du texte graphite (4,7:1) ou d'accent décoratif. Le texte
-     blanc va sur #b9402d (5,5:1). */
-  --sq-primary: #eb7057;
-  --sq-primary-action: #b9402d;
-  --sq-primary-soft: #fbe9e3;
+  /* Bleu clair pour la sélection et bleu profond pour l'action. */
+  --sq-primary: #c3d9fc;
+  --sq-primary-action: #285ccc;
+  --sq-primary-text: #285ccc;
+  --sq-primary-soft: #e8f0ff;
 
-  /* Bleu clinique. #5e9fab est décoratif (2,9:1 en texte) ; textes et
-     boutons utilisent #276a75 (6,0:1). */
-  --sq-secondary: #5e9fab;
-  --sq-secondary-action: #276a75;
-  --sq-secondary-soft: #e4f0f1;
+  /* Turquoise décoratif ; contraste renforcé pour les textes. */
+  --sq-secondary: #48c4b8;
+  --sq-secondary-action: #0e756d;
+  --sq-secondary-soft: #e0f5f2;
 
   --sq-warning: #f4cd75; /* aplat sous texte graphite uniquement */
   --sq-success: #287a58;
@@ -89,12 +89,12 @@
   /* États pédagogiques. */
   --sq-state-correct: #287a58;
   --sq-state-wrong: #bc3038;
-  --sq-state-current: #eb7057;
-  --sq-state-pending: #d8d6d1;
+  --sq-state-current: #285ccc;
+  --sq-state-pending: #dce5ef;
 
   /* Alertes. */
-  --sq-alert-info-bg: #e4f0f1;
-  --sq-alert-info-text: #276a75;
+  --sq-alert-info-bg: #e0f5f2;
+  --sq-alert-info-text: #0e756d;
   --sq-alert-warn-bg: #fdf3dc;
   --sq-alert-error-text: #bc3038;
 
@@ -112,11 +112,11 @@
 
   /* Familles de cartes — accents du bandeau, jamais seuls porteurs
      d'information : le nom de famille est toujours écrit. */
-  --family-airway: #5e9fab;
-  --family-breathing: #276a75;
+  --family-airway: #48c4b8;
+  --family-breathing: #0e756d;
   --family-circulation: #bc3038;
   --family-disability: #6b4fa8;
-  --family-exposure: #b9402d;
+  --family-exposure: #285ccc;
   --family-methane: #4d5458;
   --family-triage: #e9a700;
   --family-pma: #287a58;
@@ -124,25 +124,24 @@
   --family-general: #62676b;
 
   /* ── 3. Anciens noms, rebranchés ───────────────────────────── */
-  --ink: #292c30;
-  --ink-soft: #62676b;
-  --ink-faint: #5c6165; /* reste ≥ 4,5:1 même sur --surface-technical */
-  --paper: #efeeeb;
-  --card: #fcfcfa;
-  --surface-technical: #e5e3df;
-  --param-blue: #276a75;
-  --rule: #d8d6d1;
-  --rule-strong: #85837f;
+  --ink: #1d2d42;
+  --ink-soft: #536579;
+  --ink-faint: #506176; /* reste ≥ 4,5:1 même sur --surface-technical */
+  --paper: #eef3f8;
+  --card: #ffffff;
+  --surface-technical: #e4edf6;
+  --param-blue: #0e756d;
+  --rule: #dce5ef;
+  --rule-strong: #788b9f;
 
   /* Le jaune-vert EPI n'existe plus que dans le reflet du retournement
      de carte, où il ne porte aucune information. */
   --hivis: #c6d600;
-  --hivis-deep: #276a75;
+  --hivis-deep: #285ccc;
 
-  /* « Signal » = l'action corail. Une seule couleur d'urgence dans
-     l'interface, conforme en texte comme en aplat (5,3:1). */
-  --signal: #b9402d;
-  --signal-text: #b9402d;
+  /* Action principale, distincte des couleurs de triage. */
+  --signal: #285ccc;
+  --signal-text: #285ccc;
 
   /* ── Typographie ── */
   /* Inter (interface) et IBM Plex Mono (constantes, identifiants),
@@ -179,36 +178,40 @@
 /* Thème sombre : préférence utilisateur, pas direction artistique. Le
    scope reste le seul élément sombre par défaut. */
 [data-theme='dark'] {
-  --sq-bg: #15191b;
-  --sq-surface: #1c2225;
-  --sq-surface-alt: #242b2e;
-  --sq-text: #e9e7e2;
-  --sq-text-secondary: #a7acaf;
-  --sq-border: #2c3437;
-  --sq-border-strong: #6a7174;
-  --sq-primary-soft: #3a2621;
-  --sq-secondary-action: #7fbfc9;
-  --sq-secondary-soft: #1f3134;
+  --sq-primary-action: #285ccc;
+  --sq-primary-text: #b9d1ff;
+  --sq-state-current: #7fa8f8;
+  --sq-primary: #37577e;
+  --sq-bg: #111b29;
+  --sq-surface: #19283a;
+  --sq-surface-alt: #25364b;
+  --sq-text: #eaf1fa;
+  --sq-text-secondary: #a8b8cb;
+  --sq-border: #34465a;
+  --sq-border-strong: #8a9db3;
+  --sq-primary-soft: #203b60;
+  --sq-secondary-action: #75d9cc;
+  --sq-secondary-soft: #203e40;
   --sq-success: #5cc097;
   --sq-danger: #f07a80;
   --sq-state-correct: #5cc097;
   --sq-state-wrong: #f07a80;
-  --sq-alert-info-bg: #1f3134;
-  --sq-alert-info-text: #7fbfc9;
+  --sq-alert-info-bg: #203e40;
+  --sq-alert-info-text: #75d9cc;
   --sq-alert-warn-bg: #3a3220;
   --sq-alert-error-text: #f07a80;
 
-  --ink: #e9e7e2;
-  --ink-soft: #a7acaf;
-  --ink-faint: #a7acaf;
-  --paper: #15191b;
-  --card: #1c2225;
-  --surface-technical: #242b2e;
-  --param-blue: #7fbfc9;
-  --rule: #2c3437;
-  --rule-strong: #6a7174;
-  --hivis-deep: #7fbfc9;
-  --signal-text: #f08a73;
+  --ink: #eaf1fa;
+  --ink-soft: #a8b8cb;
+  --ink-faint: #a8b8cb;
+  --paper: #111b29;
+  --card: #19283a;
+  --surface-technical: #25364b;
+  --param-blue: #75d9cc;
+  --rule: #34465a;
+  --rule-strong: #8a9db3;
+  --hivis-deep: #b9d1ff;
+  --signal-text: #b9d1ff;
   --triage-red: #f07a80;
   --triage-green: #5cc097;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
