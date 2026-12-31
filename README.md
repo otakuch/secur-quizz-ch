@@ -128,6 +128,12 @@ npm run content:rebuild   # migrate → balance → adapt → typo → lint → 
 
 **Titres et domaines.** `niveaux.json` réécrit les titres de cas incohérents (`titles`) et corrige le tagging automatique (`domains`) : METHANE et TRACER n'existent qu'en afflux de victimes ; les questions de transmission en urgence individuelle relèvent du domaine « Alerte et transmission du bilan ».
 
+## File d'arrivée du pré-triage
+
+- **Découverte** : tous les dossiers sont disponibles dès le départ et restent modifiables avant validation finale.
+- **Confirmé** (6 à 8 victimes) et **Expert** (9 à 12) : nouveaux dossiers à intervalle de 12 s et 7 s respectivement, sans compteur ni compte à rebours. La file démarre avec deux dossiers en Confirmé et un en Expert, ou davantage si le scénario exige des victimes évolutives dès le départ. Une file vide reçoit la fiche suivante après environ deux secondes. Les arrivées continuent même sans chronomètre clinique et s'arrêtent en pause.
+- Une catégorie validée transmet la victime et la retire de la file active. Une évolution clinique scénarisée ramène le dossier pour réévaluation. Les observations et toutes les décisions restent au journal, au débriefing et dans le rejeu. La validation finale n'est ouverte qu'une fois toutes les arrivées traitées; une fin chronométrée n'évalue pas les dossiers jamais accueillis.
+
 ## 🗂 Mode révision (cartes)
 
 Un troisième mode, distinct des scénarios : la carte demande de **restituer** la conduite avant de la découvrir, sans propositions à comparer.

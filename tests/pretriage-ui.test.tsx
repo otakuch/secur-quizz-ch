@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, act, fireEvent, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SimulationHub, IncidentExercise } from '../src/routes/Incident';
 import { incidentCatalog, loadIncident } from '../src/content/incidents';
 import { startTriage, IncidentDefinitionSchema, initIncident, learnerView } from '../src/engine/incident';
 import type { Difficulty } from '../src/engine/difficulty';
 
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
 
 describe('scénarios de pré-triage simplifié', () => {
   it('présente dix contextes distincts et vérifie leur corpus', async () => {
@@ -73,14 +73,46 @@ describe('scénarios de pré-triage simplifié', () => {
     }
   });
 
-  it.each([['confirme', 6, 8], ['expert', 9, 12]] as const)('charge réellement le niveau %s sans compteur', async (difficulty, min, max) => {
-    const user = userEvent.setup();
+  it.each([['confirme', 2, 12_000], ['expert', 1, 7_000]] as const)('distribue progressivement les dossiers au niveau %s', async (difficulty, initial, interval) => {
     render(<IncidentExercise incidentId="MCI-001" difficulty={difficulty} onExit={() => {}} />);
-    await user.click(await screen.findByRole('button', { name: 'Commencer' }));
-    const actual = screen.getAllByText('À classer').length;
-    expect(actual).toBeGreaterThanOrEqual(min);
-    expect(actual).toBeLessThanOrEqual(max);
+    const start = await screen.findByRole('button', { name: 'Commencer' });
+    vi.useFakeTimers();
+    fireEvent.click(start);
+    const list = () => within(screen.getByRole('region', {name: /Victimes/})).queryAllByRole('button');
+    expect(list()).toHaveLength(initial);
+    const final = screen.getByRole('button', {name:'Valider mes choix'}) as HTMLButtonElement;
+    expect(final.disabled).toBe(true);
     expect(screen.queryByRole('progressbar')).toBeNull();
     expect(screen.queryByText(/victimes validées/i)).toBeNull();
+    expect(screen.queryByRole('timer')).toBeNull();
+    const first = list()[0].querySelector('.victim__id')!.textContent!;
+    fireEvent.click(screen.getByRole('button', {name: /^ROUGE/}));
+    expect(list()).toHaveLength(initial); // le choix seul ne transmet rien
+    fireEvent.click(screen.getByRole('button', {name: '3. Valider la catégorie'}));
+    expect(list().some(b => b.textContent!.includes(first))).toBe(false);
+    expect(final.disabled).toBe(true);
+    const remaining = list().length;
+    fireEvent.click(screen.getByRole('button', {name: 'Pause'}));
+    act(() => vi.advanceTimersByTime(interval + 2000));
+    expect(list()).toHaveLength(remaining);
+    fireEvent.click(screen.getByRole('button', {name: 'Reprendre'}));
+    act(() => vi.advanceTimersByTime(remaining ? interval : 2000));
+    expect(list()).toHaveLength(remaining + 1);
+    expect(screen.getByText(/Nouvelle victime disponible/)).toBeTruthy();
+
+    // Traiter toute la file sans devoir attendre le délai normal lorsque la
+    // file est vide ; le résultat conserve les dossiers transmis.
+    let iterations = 0;
+    while (final.disabled && iterations++ < 15) {
+      if (!list().length) act(() => vi.advanceTimersByTime(2000));
+      fireEvent.click(screen.getByRole('button', {name: /^ROUGE/}));
+      fireEvent.click(screen.getByRole('button', {name: '3. Valider la catégorie'}));
+    }
+    expect(final.disabled).toBe(false);
+    expect(list()).toHaveLength(0);
+    fireEvent.click(final);
+    expect(screen.getByText('Victime par victime')).toBeTruthy();
+    expect(screen.getByText(new RegExp(first + ' ·'))).toBeTruthy();
+    expect(screen.getByText(/Décision/)).toBeTruthy();
   });
 });

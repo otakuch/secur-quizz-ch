@@ -222,3 +222,47 @@ describe('régions du corps', () => {
     expect(regionOf({ x: -0.2, y: 0.4 })).toBe('membre_inf_droit');
   });
 });
+
+describe('arrivées progressives au pré-triage', () => {
+  it('garde la file déterministe, masque les arrivées futures et empêche leur examen', () => {
+    const initial = initIncident(def, 13, 'expert');
+    expect(initial.arrivedIds).toEqual(['V-01']); // dossier évolutif prioritaire
+    let s = must(initial, cmd({type:'START'}));
+    const hidden = s.order.find(id => !s.arrivedIds.includes(id))!;
+    expect(learnerView(def,s).patients.map(p => p.id)).not.toContain(hidden);
+    expect(learnerView(def,s).pendingArrivals).toBe(true);
+    expect(dispatch(def,s,cmd({type:'EXAMINE',patientId:hidden,exam:'marche'})).ok).toBe(false);
+    expect(dispatch(def,s,cmd({type:'CLASSIFY',patientId:hidden,category:'vert'})).ok).toBe(false);
+    const arrive = cmd({type:'ARRIVE_NEXT'});
+    s = must(s,arrive);
+    expect(s.arrivedIds).toHaveLength(2);
+    expect(s.arrivedIds).toContain(hidden);
+    expect(must(s,arrive)).toBe(s);
+    expect(s.log.at(-1)).toMatchObject({type:'ARRIVED',patientId:hidden});
+  });
+
+  it('transmet la fiche validée, la rappelle si elle évolue et bloque la fin prématurée', () => {
+    let s = must(initIncident(def, 13, 'confirme'), cmd({type:'START'}));
+    s = must(s,cmd({type:'CLASSIFY',patientId:'V-01',category:'jaune'}));
+    expect(learnerView(def,s).patients.find(p => p.id === 'V-01')!.needsAssessment).toBe(false);
+    expect(dispatch(def,s,cmd({type:'EXAMINE',patientId:'V-01',exam:'marche'})).ok).toBe(false);
+    expect(dispatch(def,s,cmd({type:'END'})).ok).toBe(false);
+    s = must(s,cmd({type:'ADVANCE_TIME',deltaMs:305_000}));
+    expect(learnerView(def,s).patients.find(p => p.id === 'V-01')!.needsAssessment).toBe(true);
+    s = must(s,cmd({type:'CLASSIFY',patientId:'V-01',category:'rouge'}));
+    expect(learnerView(def,s).patients.find(p => p.id === 'V-01')!.needsAssessment).toBe(false);
+    expect(debrief(def,s).patients.find(p => p.id === 'V-01')!.given).toBe('rouge');
+  });
+
+  it('gèle les arrivées en pause, permet le rejeu et n’évalue pas les dossiers jamais arrivés', () => {
+    const cmds = [cmd({type:'START'}),cmd({type:'ARRIVE_NEXT'}),cmd({type:'PAUSE'})];
+    let s = replay(def,7,cmds,'expert');
+    expect(dispatch(def,s,cmd({type:'ARRIVE_NEXT'})).ok).toBe(false);
+    s = must(s,cmd({type:'RESUME'}));
+    s = must(s,cmd({type:'ADVANCE_TIME',deltaMs:def.durationMs}));
+    expect(debrief(def,s).triage.total).toBe(2);
+    expect(debrief(def,s).patients).toHaveLength(2);
+    expect(stateAt(def,7,cmds,1,'expert').arrivedIds).toHaveLength(1);
+    expect(stateAt(def,7,cmds,3,'expert')).toEqual(replay(def,7,cmds,'expert'));
+  });
+});

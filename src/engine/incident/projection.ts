@@ -8,7 +8,7 @@
  * c'est une règle d'affichage, pas un secret technique.)
  */
 import type { Category, Exam, IncidentDefinition, Region } from './schema';
-import type { IncidentEvent, IncidentState } from './reducer';
+import { needsAssessment, type IncidentEvent, type IncidentState } from './reducer';
 
 export interface PatientView {
   id: string;
@@ -18,6 +18,7 @@ export interface PatientView {
   observations: { exam: Exam; region: Region | null; result: string; simTimeMs: number }[];
   category: Category | null;
   classifiedAtMs: number | null;
+  needsAssessment: boolean;
 }
 
 export interface LearnerView {
@@ -25,6 +26,8 @@ export interface LearnerView {
   simTimeMs: number;
   durationMs: number;
   patients: PatientView[];
+  /** Indique seulement si d'autres arrivées sont prévues, sans effectif. */
+  pendingArrivals: boolean;
   journal: Exclude<IncidentEvent, { type: 'PATIENT_STAGE' }>[];
 }
 
@@ -33,7 +36,8 @@ export function learnerView(def: IncidentDefinition, state: IncidentState): Lear
     status: state.status,
     simTimeMs: state.simTimeMs,
     durationMs: def.durationMs,
-    patients: state.order.map((id) => {
+    pendingArrivals: state.arrivedIds.length < state.order.length,
+    patients: state.arrivedIds.map((id) => {
       const pd = def.patients.find((p) => p.id === id)!;
       const ps = state.patients[id];
       return {
@@ -45,6 +49,7 @@ export function learnerView(def: IncidentDefinition, state: IncidentState): Lear
         observations: ps.observations.map(({ exam, region, result, simTimeMs }) => ({ exam, region, result, simTimeMs })),
         category: ps.category,
         classifiedAtMs: ps.classifiedAtMs,
+        needsAssessment: needsAssessment(ps),
       };
     }),
     journal: state.log.filter(

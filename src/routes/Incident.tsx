@@ -13,6 +13,7 @@ import {
   CATEGORIES,
   EXAMS,
   debrief,
+  arrivalDelayMs,
   dispatch,
   initIncident,
   learnerView,
@@ -187,11 +188,11 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
     loadIncident(incidentId, difficulty, seed.current).then(
       (d) => {
         if (!alive) return;
-        const initial = initIncident(d, seed.current);
+        const initial = initIncident(d, seed.current, difficulty);
         stateRef.current = initial;
         setDef(d);
         setState(initial);
-        setSelected(initial.order[0] ?? null);
+        setSelected(initial.arrivedIds[0] ?? null);
       },
       (e: unknown) => { if (alive) setError(e instanceof Error ? e.message : 'Chargement impossible.'); }
     );
@@ -230,6 +231,26 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
   }, [active, running, timed, def]);
 
   const view = useMemo(() => (def && state ? learnerView(def, state) : null), [def, state]);
+  const progressive = difficulty !== 'decouverte';
+  const workPatients = view?.patients.filter(p => !progressive || p.needsAssessment) ?? [];
+  const patient = workPatients.find(p => p.id === selected) ?? workPatients[0];
+  const waiting = workPatients.length === 0;
+  const arrivedLength = view?.patients.length ?? 0;
+  const pendingArrivals = view?.pendingArrivals ?? false;
+
+  // Les arrivées continuent même sans chronomètre clinique. Pas de compte à
+  // rebours : le stagiaire ne connaît ni le prochain dossier ni l'effectif.
+  useEffect(() => {
+    const delay = arrivalDelayMs(difficulty, waiting);
+    if (!active || !running || !pendingArrivals || delay === null) return;
+    const t = setTimeout(() => send({ type: 'ARRIVE_NEXT' }), delay);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, running, pendingArrivals, arrivedLength, waiting, def, difficulty]);
+
+  useEffect(() => {
+    if (patient?.id !== selected) setSelected(patient?.id ?? null);
+  }, [patient?.id, selected]);
 
   // Les grands effectifs ne doivent pas allonger la page ni faire perdre
   // la prochaine victime : déplacer uniquement la liste, jamais la page.
@@ -244,7 +265,7 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
     else if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom;
     if (item.left < box.left) list.scrollLeft -= box.left - item.left;
     else if (item.right > box.right) list.scrollLeft += item.right - box.right;
-  }, [active, selected, running]);
+  }, [active, patient?.id, running, arrivedLength]);
 
   if (error) {
     return (
@@ -274,9 +295,10 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
         </figure>
         <p className="incident__briefing">{def.briefing}</p>
         <p className="pretriage-steps"><strong>1.</strong> Examiner <span>→</span> <strong>2.</strong> Choisir <span>→</span> <strong>3.</strong> Valider</p>
+        {progressive && <p className="sq-note">Les victimes arrivent au compte-gouttes. Après validation, la fiche quitte la file de travail. Réévaluez les victimes qui reviennent si leur état évolue.</p>}
         <label className="pretriage-timed">
           <input type="checkbox" checked={timed} onChange={(e) => setTimed(e.target.checked)} />
-          <span><strong>Mode chronométré</strong><small>Facultatif : {clock(def.durationMs)}, événements simulés et fin automatique. Sans cette option, avancez à votre rythme, avec un état stable.</small></span>
+          <span><strong>Mode chronométré</strong><small>Facultatif : {clock(def.durationMs)}, événements simulés et fin automatique. Sans cette option, l'état reste stable{progressive ? ', mais les arrivées restent progressives.' : '.'}</small></span>
         </label>
         {flag}
         <div className="actions">
@@ -291,25 +313,25 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
     return <IncidentDebrief def={def} state={state} commands={commands.current} seed={seed.current} onExit={onExit} />;
   }
 
-  const patient = view.patients.find((p) => p.id === selected) ?? view.patients[0];
-  const draft = drafts[patient.id];
+  const draft = patient ? drafts[patient.id] : undefined;
   const pendingCount = Object.keys(drafts).length;
-  const complete = view.patients.every((p) => p.category !== null) && pendingCount === 0;
-  const buttonCategory = draft ?? patient.category;
+  const complete = !pendingArrivals && view.patients.every((p) => progressive ? !p.needsAssessment : p.category !== null) && pendingCount === 0;
+  const buttonCategory = draft ?? (progressive ? undefined : patient?.category);
+  const latestArrival = view.journal.filter(e => e.type === 'ARRIVED').at(-1);
   const messages = view.journal.filter((e) => e.type === 'MESSAGE');
   const currentMessage = messages.at(-1);
 
   function validateCategory() {
-    if (!draft || !send({ type: 'CLASSIFY', patientId: patient.id, category: draft })) return;
+    if (!patient || !draft || !send({ type: 'CLASSIFY', patientId: patient.id, category: draft })) return;
     setDrafts((old) => {
       const next = { ...old };
       delete next[patient.id];
       return next;
     });
-    // Tous les dossiers restent modifiables ; ouvrir ensuite le prochain
-    // dossier non classé rend la progression explicite.
-    const next = view!.patients.find((p) => p.id !== patient.id && !p.category);
-    if (next) setSelected(next.id);
+    // En Confirmé/Expert le dossier validé quitte la file. En Découverte
+    // il reste accessible pour permettre la correction avant le débriefing.
+    const next = workPatients.find(p => p.id !== patient.id && (progressive ? p.needsAssessment : !p.category));
+    if (progressive || next) setSelected(next?.id ?? null);
   }
 
   return (
@@ -319,8 +341,8 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
           <p className="sq-eyebrow">Pré-triage · {def.id} · {DIFFICULTY_LABEL[difficulty]}</p>
           <h1 className="sq-pagehead__title">{def.title}</h1>
         </div>
-        {timed && <div className="pretriage-clock">
-          <p className="incident__clock" role="timer"><span>Temps simulé</span>{clock(view.simTimeMs)} / {clock(view.durationMs)}</p>
+        {(timed || progressive) && <div className="pretriage-clock">
+          {timed && <p className="incident__clock" role="timer"><span>Temps simulé</span>{clock(view.simTimeMs)} / {clock(view.durationMs)}</p>}
           <button className="sq-btn sq-btn--secondary sq-btn--sm" onClick={() => send({ type: running ? 'PAUSE' : 'RESUME' })}>{running ? 'Pause' : 'Reprendre'}</button>
         </div>}
       </header>
@@ -328,18 +350,19 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
       {currentMessage?.type === 'MESSAGE' && <p className="sq-note" role="status"><strong>{currentMessage.from} :</strong> {currentMessage.text}</p>}
       {state.status === 'paused' && <p className="sq-note" role="status">Exercice en pause.</p>}
       {notice && <p className="sq-note sq-note--error" role="alert">{notice}</p>}
+      {progressive && <p className="pretriage-flow" role="status">{waiting ? (pendingArrivals ? 'En attente de la prochaine victime…' : 'Aucun dossier en attente.') : latestArrival?.type === 'ARRIVED' && workPatients.some(p => p.id === latestArrival.patientId) ? `Nouvelle victime disponible · ${latestArrival.patientId}` : 'Pré-triage en cours · dossiers à traiter'}</p>}
 
       <div className="pretriage-grid">
         <section className="incident__panel pretriage-victims" aria-label="Victimes">
-          <h2 className="incident__h">Victimes</h2>
+          <h2 className="incident__h">{progressive ? 'File de pré-triage' : 'Victimes'}</h2>
           <ul className="victims" ref={victimList}>
-            {view.patients.map((p) => (
+            {workPatients.map((p) => (
               <li key={p.id}>
-                <button className="victim" aria-pressed={patient.id === p.id} onClick={() => setSelected(p.id)}>
+                <button className="victim" aria-pressed={patient?.id === p.id} onClick={() => setSelected(p.id)}>
                   <span className="victim__id">{p.id}</span>
                   <span className="victim__label">{p.label}</span>
                   <span className="victim__where">{p.location}</span>
-                  <CategoryTag category={p.category} />
+                  {progressive && p.category && p.needsAssessment ? <span className="tag" data-category="none">À réévaluer</span> : <CategoryTag category={p.category} />}
                   {drafts[p.id] && <small className="pretriage-pending">Choix non validé</small>}
                 </button>
               </li>
@@ -347,11 +370,12 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
           </ul>
         </section>
 
-        <section className="incident__panel pretriage-card" aria-label="Fiche victime">
+        {patient ? <section className="incident__panel pretriage-card" aria-label="Fiche victime" key={patient.id}>
           <div className="pretriage-patient">
             <div className="incident-avatar" aria-hidden="true"><Icon name="profile" size={32} /></div>
             <div><p className="sq-eyebrow">{patient.id}</p><h2>{patient.label}</h2><p>{patient.location}</p></div>
           </div>
+          {progressive && patient.category && patient.needsAssessment && <p className="sq-note">Victime revenue pour réévaluation. Catégorie précédente : {CATEGORY_LABEL[patient.category]}.</p>}
           <p className="pretriage-observed">{patient.appearance}</p>
           <h3 className="pretriage-section-title">1. Examiner</h3>
           <p className="incident__empty">Cliquez sur un examen pour obtenir son résultat. Renouvelez-le si nécessaire.</p>
@@ -386,15 +410,15 @@ export function IncidentExercise({ incidentId, difficulty = 'decouverte', active
               </button>
             ))}
           </div>
-          <p className="pretriage-choice" aria-live="polite">{draft ? `Choix en attente : ${CATEGORY_LABEL[draft]}` : patient.category ? `Catégorie validée : ${CATEGORY_LABEL[patient.category]}` : 'Choisissez une catégorie.'}</p>
+          <p className="pretriage-choice" aria-live="polite">{draft ? `Choix en attente : ${CATEGORY_LABEL[draft]}` : patient.category ? (progressive ? 'Choisissez une catégorie après réévaluation.' : `Catégorie validée : ${CATEGORY_LABEL[patient.category]}`) : 'Choisissez une catégorie.'}</p>
           <button className="sq-btn sq-btn--primary pretriage-validate" disabled={!draft || !running} onClick={validateCategory}>
             3. Valider la catégorie
           </button>
-        </section>
+        </section> : <section className="incident__panel pretriage-card pretriage-empty" aria-label="Attente de victimes"><Icon name="catastrophe" size={32} /><h2>{pendingArrivals ? 'Attente de la prochaine victime' : 'File de pré-triage vide'}</h2><p>{pendingArrivals ? (running ? 'La prochaine fiche s’ouvrira automatiquement.' : 'Reprenez l’exercice pour poursuivre les arrivées.') : 'Vous pouvez maintenant valider vos choix.'}</p></section>}
       </div>
       <section className="incident__panel pretriage-finish" aria-label="Validation finale">
         <div><h2 className="incident__h">Terminer le pré-triage</h2>
-          <p>{complete ? 'Toutes les catégories sont validées. Vous pouvez encore les modifier.' : pendingCount > 0 ? 'Confirmez les choix en attente avant de terminer.' : 'Validez une catégorie pour chaque victime.'}</p></div>
+          <p>{complete ? (progressive ? 'Le pré-triage est terminé. Accédez au débriefing.' : 'Toutes les catégories sont validées. Vous pouvez encore les modifier.') : pendingCount > 0 ? 'Confirmez les choix en attente avant de terminer.' : pendingArrivals ? 'Traitez les dossiers et attendez la fin des arrivées.' : 'Validez une catégorie pour chaque victime.'}</p></div>
         <button className="sq-btn sq-btn--primary" disabled={!complete || !running} onClick={() => send({ type: 'END' })}>Valider mes choix</button>
       </section>
       <details className="incident__panel pretriage-journal">
@@ -421,6 +445,8 @@ function JournalLine({ event: e }: { event: ReturnType<typeof learnerView>['jour
   switch (e.type) {
     case 'STARTED':
       return <>Début de l'exercice.</>;
+    case 'ARRIVED':
+      return <>{e.patientId} : arrivée au pré-triage.</>;
     case 'PAUSED':
       return <>Pause.</>;
     case 'RESUMED':
@@ -468,13 +494,13 @@ function IncidentDebrief({
   const d = useMemo(() => debrief(def, state), [def, state]);
   // Rejeu : seules les décisions sont des pas ; le temps qui passe entre deux est regroupé.
   const steps = useMemo(
-    () => commands.map((c, i) => ({ c, n: i + 1 })).filter(({ c }) => c.type !== 'ADVANCE_TIME'),
+    () => commands.map((c, i) => ({ c, n: i + 1 })).filter(({ c, n }) => c.type !== 'ADVANCE_TIME' || n === commands.length),
     [commands]
   );
   const [step, setStep] = useState(steps.length - 1);
   const at = useMemo(
-    () => learnerView(def, stateAt(def, seed, commands, steps[step]?.n ?? commands.length)),
-    [def, seed, commands, steps, step]
+    () => learnerView(def, stateAt(def, seed, commands, steps[step]?.n ?? commands.length, state.difficulty)),
+    [def, seed, commands, steps, step, state.difficulty]
   );
 
   return (
@@ -494,6 +520,7 @@ function IncidentDebrief({
         </p>
       )}
 
+      {state.arrivedIds.length < state.order.length && <p className="sq-note">Temps écoulé avant la fin des arrivées. Seules les victimes accueillies sont évaluées.</p>}
       {d.critical.length > 0 && (
         <>
           <h2 className="results__section">Erreurs critiques</h2>
